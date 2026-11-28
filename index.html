@@ -217,6 +217,64 @@ const LIB=[
  {id:"mob",n:"Mobility-Flow: 90/90, Cat-Cow, Hüftbeuger",p:"rec",e:"kg",bw:1,time:1},
  {id:"breath",n:"Atmung 4-6 (Box Breathing)",p:"rec",e:"kg",bw:1,time:1},
 ];
+/* Erweiterte Datenbank. Zeile: [id, Name, Steigerung kg (0 = Körpergewicht), Ermüdung 1–3, Tier 1–3] */
+(function(){
+ const A=(p,e,rows)=>rows.forEach(([id,n,inc,fat,t])=>{const o={id,n,p,e,fat,t};if(inc)o.inc=inc;else o.bw=1;LIB.push(o)});
+ const G=(g,v,e,rows)=>rows.forEach(([id,n,inc,fat,t])=>{const o={id,n,g,v,e,fat,t};if(inc)o.inc=inc;else o.bw=1;LIB.push(o)});
+ /* Glute-System (Contreras) */
+ G("thrust","full","gym",[["g_machht","Hip-Thrust-Maschine",5,2,1]]);
+ G("thrust","full","kh",[["g_slkhht","Einbeiniger KH Hip Thrust",2,2,2]]);
+ G("thrust","lockout","kg",[["g_slbridge","Einbeinige Glute Bridge",0,1,3],["g_isobridge","Glute Bridge mit 5 s Halten",0,1,3]]);
+ G("squat","bi","gym",[["g_frontsq","Front Squat",2.5,3,1],["g_legpress","Beinpresse (Füße tief)",5,2,2],["g_beltsq","Belt Squat",5,2,2]]);
+ G("squat","bi","kh",[["g_dbsq","KH Kniebeuge",2,2,2]]);
+ G("squat","bi","kg",[["g_sissy","Sissy Squat",0,2,3]]);
+ G("squat","uni","gym",[["g_smithbss","Bulgarian Split Squat (Smith)",2.5,3,1]]);
+ G("squat","uni","kh",[["g_latlunge","Seitlicher Ausfallschritt (Lateral Lunge)",2,2,2],["g_curtsy","Curtsy Lunge",2,2,2]]);
+ G("squat","uni","kg",[["g_pistol","Kistenkniebeuge einbeinig",0,2,2]]);
+ G("hinge","vert","gym",[["g_dl","Kreuzheben",2.5,3,1],["g_trapdl","Trap-Bar Kreuzheben",2.5,3,1],["g_sldl","Stiff-Leg Deadlift",2.5,3,2]]);
+ G("hinge","vert","kh",[["g_dbsldl","KH Einbeiniges RDL",2,2,2]]);
+ G("hinge","hor","gym",[["g_gluteham","Glute-Ham-Raise",2.5,2,2]]);
+ G("hinge","hor","kh",[["g_kbswing","Kettlebell Swing",4,1,2]]);
+ G("hinge","hor","kg",[["g_bandpt","Band Pull-through",0,1,3]]);
+ G("abd","front","kg",[["g_bandabd","Stehende Band-Abduktion",0,1,3]]);
+ G("abd","front","kh",[["g_sidestepup","Seitlicher Step-up",2,2,2]]);
+ G("abd","trans","kg",[["g_hydrant","Fire Hydrant mit Band",0,1,3],["g_bandsqwalk","Banded Squat Walk",0,1,3]]);
+ /* Bret-Basic-Kategorien und restliche Körperpartien */
+ A("squat","gym",[["frontsq","Front Squat",2.5,3,1],["legpress","Beinpresse",5,2,2],["hacksq","Hack Squat",5,2,2]]);
+ A("squat","kh",[["dbsq","KH Kniebeuge",2,2,2]]);
+ A("lunge","kh",[["walklunge","Walking Lunge",2,2,2],["stepup","Step-up (hohe Box)",2,2,2],["latlunge","Seitlicher Ausfallschritt",2,2,2]]);
+ A("hinge","gym",[["deadlift","Kreuzheben",2.5,3,1],["trapdl","Trap-Bar Kreuzheben",2.5,3,1]]);
+ A("hinge","kg",[["bridge1","Glute Bridge (Körpergewicht)",0,1,3]]);
+ A("hamIso","gym",[["seatcurl","Beinbeuger sitzend",2.5,1,3],["gluteham2","Glute-Ham-Raise",2.5,2,2]]);
+ A("hamIso","kg",[["slidercurl","Slider Leg Curl",0,1,3],["ballcurl","Swiss-Ball Beinbeuger",0,1,3]]);
+ A("calf","gym",[["seatcalf","Wadenheben sitzend",5,1,3],["lpcalf","Beinpressen-Wadenheben",5,1,3]]);
+ A("calf","kh",[["dbcalf","KH Wadenheben einbeinig",2,1,3]]);
+ A("hpush","gym",[["incbench","Schrägbankdrücken",2.5,3,1],["chestpress","Brustpresse (Maschine)",2.5,2,2],["cablefly","Kabel-Fliegende",1.25,1,3]]);
+ A("hpush","kh",[["khinc","KH Schrägbankdrücken",2,2,2],["khfly","KH Fliegende",1,1,3]]);
+ A("hpush","kg",[["dips","Dips",0,2,2],["declpush","Liegestütz Füße erhöht",0,2,2]]);
+ A("hpull","gym",[["cablerow","Rudern am Kabelzug sitzend",2.5,2,2],["tbar","T-Bar Rudern",2.5,3,1],["bbrow","Langhantelrudern vorgebeugt",2.5,3,1],["onearmcable","Einarmiges Kabelrudern",1.25,1,3]]);
+ A("hpull","kg",[["ringrow","Ring Rows",0,2,2]]);
+ A("vpush","gym",[["bbohp","Langhantel Schulterdrücken",2.5,3,1],["landmine","Landmine Press",2.5,2,2],["machohp","Schulterpresse (Maschine)",2.5,2,2]]);
+ A("vpush","kh",[["arnold","Arnold Press",2,2,2]]);
+ A("vpull","gym",[["neutrallat","Latzug Neutralgriff eng",2.5,2,2],["assistchin","Klimmzug mit Unterstützung",2.5,2,2]]);
+ A("vpull","kg",[["pullup","Klimmzug (Obergriff)",0,3,1]]);
+ A("rear","gym",[["pecdeck","Reverse Pec Deck",2.5,1,3],["cablerear","Kabel Rear Delt Fly",1.25,1,3]]);
+ A("rear","kg",[["bandapart","Band Pull-apart",0,1,3]]);
+ A("arms","gym",[["pushdown","Trizeps-Pushdown",2.5,1,3],["ohtri","Overhead Trizepsstrecken (Kabel)",1.25,1,3],["preacher","Preacher Curl",2.5,1,3]]);
+ A("arms","kh",[["hammer","Hammer Curls",1,1,3],["dbohtri","KH Trizepsstrecken über Kopf",1,1,3]]);
+ /* Rumpf nach Bret: vorn (core) und seitlich/rotatorisch (coreLat) */
+ const pal=LIB.find(x=>x.id==="pallof");if(pal)pal.p="coreLat";
+ A("core","kg",[["plank","Front Plank",0,1,3],["rollout","Ab-Rollout (Stability Ball)",0,2,3],["hangleg","Hanging Knee Raise",0,2,3]]);
+ A("coreLat","kg",[["sideplank","Side Plank",0,1,3]]);
+ A("coreLat","gym",[["cablechop","Cable Chop",1.25,1,3]]);
+ A("coreLat","kh",[["suitcase","Suitcase Carry (30 m)",4,1,3]]);
+ const T1={squat:1,hinge:1,thrust:1,hpush:1,hpull:2,vpush:1,vpull:2};
+ LIB.forEach(x=>{
+  if(x.g){if(!x.t)x.t=x.fat>=3?1:x.fat===2?2:3;return}
+  if(!x.t){x.t=T1[x.p]?(x.e==="gym"&&x.inc>=2.5&&["squat","hinge","hpush","vpush","thrust"].includes(x.p)?1:2):3}
+  if(!x.fat)x.fat=x.t===1?3:x.t===2?2:1;
+ });
+})();
 const BYID=Object.fromEntries(LIB.map(x=>[x.id,x]));
 const GCAT={
  thrust:{t:"Thrust / Bridge",v:{full:"volle ROM",lockout:"Lockout"}},
@@ -231,6 +289,7 @@ const DAY={
  OK:{t:"Oberkörper",s:["hpush","hpull","vpush","vpull","rear","arms"]},
  GKA:{t:"Ganzkörper A",s:["squat","hpush","hpull","thrust","core"]},
  GKB:{t:"Ganzkörper B",s:["hinge","vpush","vpull","lunge","core"]},
+ GK:{t:"Ganzkörper (Bret Basic)",s:["squat","hinge","hpush","hpull","vpush","vpull","core","coreLat"]},
  GL:{t:"Glute & Beine",s:[]},
  GLG:{t:"Ganzkörper Glute",s:[]},
  HU:{t:"Hybrid · Fokus Oberkörper",s:["hpush","hpull","vpull","squat","core"]},
@@ -280,7 +339,7 @@ let tab="heute",selPart="glutes",bodyView="back";
 const PARTS={glutes:"Po",quads:"Oberschenkel vorn",hams:"Beinbeuger",calves:"Waden",core:"Rumpf",chest:"Brust",back:"Rücken",shoulders:"Schultern",arms:"Arme"};
 const GOALN={hypertrophie:"Hypertrophie",kraft:"Kraft",definition:"Definition"};
 function partOf(pt){if(pt.startsWith("g:"))return pt==="g:squat"?"quads":"glutes";
- return{squat:"quads",lunge:"quads",plyo:"quads",hinge:"hams",hamIso:"hams",thrust:"glutes",gluteIso:"glutes",calf:"calves",core:"core",hpush:"chest",hpull:"back",vpull:"back",vpush:"shoulders",rear:"shoulders",arms:"arms"}[pt]}
+ return{squat:"quads",lunge:"quads",plyo:"quads",coreLat:"core",hinge:"hams",hamIso:"hams",thrust:"glutes",gluteIso:"glutes",calf:"calves",core:"core",hpush:"chest",hpull:"back",vpull:"back",vpush:"shoulders",rear:"shoulders",arms:"arms"}[pt]}
 function goalFor(pt){const part=partOf(pt),c=S.profile.partGoals&&S.profile.partGoals[part];return{part,custom:!!c,goal:c||S.profile.goal}}
 
 /* ---------- Logik ---------- */
@@ -292,11 +351,20 @@ const RET_DAYS={3:"1–3",7:"4–7",14:"8–14",28:"15–28",35:"28+"};
 function returnBase(){const d=+S.checkin.returnDays||7;const b=d<=3?.9:d<=7?.8:d<=14?.7:d<=28?.6:.5;return Math.min(1,Math.max(.4,b*(RET_MULT[S.checkin.returnWhat]||1)))}
 function returnFactor(){return Math.min(1,returnBase()+(RET_STEP[S.checkin.returnWhat]||.15)*S.returnSessions)}
 function returnRpeCap(f){return f<.6?6:f<.8?7:f<1?7.5:8}
-function pick(pattern){
+function choosePool(pool,rot,role,key,pat){
+ let c=pool.slice();
+ if(role==="main"){const f=c.filter(x=>x.t<=2);if(f.length)c=f}
+ else if((role==="acc"||role==="abd")&&(pat==="g"||["squat","lunge","hinge","thrust","hamIso"].includes(pat))){const f=c.filter(x=>x.t>=2);if(f.length)c=f}
+ const rank=x=>{const i=S.history.findIndex(h=>h.exercises.some(e=>e.exId===x.id||e.name===x.n));return i<0?99:i};
+ if(rot)c=c.map((x,i)=>[x,i]).sort((a,b)=>rank(b[0])-rank(a[0])||a[1]-b[1]).map(z=>z[0]);
+ return S.roll>0?c[(S.roll+hs(key))%c.length]:c[0];
+}
+function pick(pattern,rot,role){
  const sw=S.profile.swaps[pattern];const r=EQ_RANK[S.profile.equip];
  if(sw&&BYID[sw]&&EQ_RANK[BYID[sw].e]<=r)return BYID[sw];
  const c=LIB.filter(x=>x.p===pattern&&EQ_RANK[x.e]<=r).sort((a,b)=>EQ_RANK[b.e]-EQ_RANK[a.e]);
- return S.roll>0?c[(S.roll+hs(pattern))%c.length]:c[0];
+ if(!c.length)return null;
+ return choosePool(c,rot,role,pattern,pattern);
 }
 function hs(t){let h=0;for(const ch of t)h+=ch.charCodeAt(0);return h}
 function alternatives(pattern){const r=EQ_RANK[S.profile.equip];return LIB.filter(x=>x.p===pattern&&EQ_RANK[x.e]<=r)}
@@ -319,7 +387,7 @@ function suggest(ex,lib){
 const fmtKg=w=>(Math.round(w*100)/100).toString().replace(".",",")+" kg";
 const SEC={"g:hinge":{hams:.5},"g:squat":{glutes:.5},squat:{glutes:.5},lunge:{glutes:.5},hinge:{glutes:.5}};
 const CAND={lower:{t:"Lower",w:{glutes:1,quads:1,hams:1}},upper:{t:"Upper",w:{chest:1,back:1,shoulders:1}},full:{t:"Ganzkörper",w:{glutes:1,quads:1,chest:1,back:1}},hybU:{t:"Hybrid Upper",w:{chest:1,back:1,glutes:.6}},hybL:{t:"Hybrid Lower",w:{glutes:1,quads:1,hams:.7,chest:.3,back:.3}}};
-const FAM={GL:"lower",UK:"lower",OK:"upper",GLG:"full",GKA:"full",GKB:"full",HU:"hybU",HL:"hybL"};
+const FAM={GL:"lower",UK:"lower",OK:"upper",GLG:"full",GK:"full",GKA:"full",GKB:"full",HU:"hybU",HL:"hybL"};
 function nextGK(){const l=S.history[0]&&S.history[0].dayType;return l==="GKA"?"GKB":"GKA"}
 function partLoad(){const L={},now=Date.now();for(const h of S.history){const hrs=(now-new Date(h.date).getTime())/36e5;if(hrs>120)continue;const f=Math.pow(.5,Math.max(0,hrs)/36);for(const e of h.exercises){const l=BYID[e.exId];if(!l)continue;const key=l.g?"g:"+l.g:l.p;const n=e.logs.filter(x=>x.done).length;if(!n)continue;const pt=partOf(key);if(pt)L[pt]=(L[pt]||0)+n*f;const sec=SEC[key];if(sec)for(const k in sec)L[k]=(L[k]||0)+n*f*sec[k]}}return L}
 function suggestDay(){
@@ -330,7 +398,7 @@ function suggestDay(){
   let sc=num/den;if(k===lastFam)sc+=2;if(S.profile.gluteSystem&&gluteWeek()<3&&c.w.glutes>=1)sc-=1;
   if(!best||sc<best.sc)best={k,sc,c}}
  const gs=S.profile.gluteSystem;
- const dt={lower:gs?"GL":"UK",upper:"OK",full:gs?"GLG":nextGK(),hybU:"HU",hybL:"HL"}[best.k];
+ const dt={lower:gs?"GL":"UK",upper:"OK",full:gs?"GLG":"GK",hybU:"HU",hybL:"HL"}[best.k];
  const ago=Math.max(1,Math.round((Date.now()-new Date(last.date).getTime())/864e5));
  const fresh=Object.keys(best.c.w).filter(pt=>(L[pt]||0)<1.5).map(pt=>PARTS[pt]);
  return{dt,label:best.c.t,why:`Smart-Vorschlag ${best.c.t}: Letzte Einheit „${last.title}“ vor ${ago===1?"1 Tag":ago+" Tagen"}${fresh.length?", deshalb sind "+fresh.join(", ")+" frisch":""}.`}
@@ -338,23 +406,23 @@ function suggestDay(){
 function chooseDay(f){const gs=S.profile.gluteSystem;
  if(f==="lower")return gs?"GL":"UK";
  if(f==="upper")return"OK";
- if(f==="full"){if(gs)return"GLG";const l=S.history[0]&&S.history[0].dayType;return l==="GKA"?"GKB":"GKA"}
+ if(f==="full")return gs?"GLG":"GK";
  if(f==="hybU")return"HU";
  if(f==="hybL")return"HL";
  return suggestDay().dt}
-function nextDayType(){const gs=S.profile.gluteSystem;const rot=gs?(S.profile.days>=4?["GL","OK","GLG"]:["GLG"]):S.profile.days>=4?["UK","OK"]:["GKA","GKB"];const last=S.history[0]&&S.history[0].dayType;const i=rot.indexOf(last);return rot[(i+1)%2]}
+function nextDayType(){const gs=S.profile.gluteSystem;const rot=gs?(S.profile.days>=4?["GL","OK","GLG"]:["GLG"]):S.profile.days>=4?["UK","OK"]:["GK"];const last=S.history[0]&&S.history[0].dayType;const i=rot.indexOf(last);return rot[(i+1)%rot.length]}
 
 function lastVariant(cat){for(const h of S.history){const e=h.exercises.find(x=>x.cat===cat);if(e)return e.v}return null}
 function gluteWeek(){const t=Date.now()-7*864e5;return S.history.filter(h=>(h.dayType==="GL"||h.dayType==="GLG"||h.dayType==="HL")&&new Date(h.date).getTime()>t).length}
 function gluteCandidates(cat,v){const r=EQ_RANK[S.profile.equip];return LIB.filter(x=>x.g===cat&&x.v===v&&EQ_RANK[x.e]<=r).sort((a,b)=>EQ_RANK[b.e]-EQ_RANK[a.e])}
-function pickGlute(cat,v,mode,shuffle){
+function pickGlute(cat,v,mode,rot,role){
  let c=gluteCandidates(cat,v);if(!c.length)return null;
  const sw=S.profile.swaps["g:"+cat+":"+v];
  if(mode==="easy"||S.checkin.health!=="gesund"){const m=Math.min(...c.map(x=>x.fat));c=c.filter(x=>x.fat===m)}
  else if(mode==="moderat"){const f=c.filter(x=>x.fat<=2);if(f.length)c=f}
  const fx=c.find(x=>x.id===S.profile.focusEx);if(fx&&!(S.roll>0))return fx;
  if(sw){const s=c.find(x=>x.id===sw);if(s)return s}
- return S.roll>0?c[(S.roll+hs(cat+v))%c.length]:c[0];
+ return choosePool(c,rot,role,cat+v,"g");
 }
 
 function generate(){
@@ -379,7 +447,8 @@ function generate(){
   plan.notes.push({k:"acc",t:`Glute-System: je eine Übung aus Thrust/Bridge, Squat/Lunge, Hinge/Pull und Abduktion, Varianten im Wechsel zur letzten Einheit. Glute-Tag ${wk+1} von 3 diese Woche.`});
   slots=GC[dt].map((cat,k)=>{const vs=Object.keys(GCAT[cat].v);const lv=lastVariant(cat);const v=lv?vs[(vs.indexOf(lv)+1)%2]:vs[0];
    return{p:"g:"+cat,cat,v,role:k<2&&dt!=="HU"?"main":cat==="abd"?"abd":"acc",why:[GCAT[cat].t+" · "+GCAT[cat].v[v]]}});
-  if(dt==="GLG"||dt==="HL")slots.push({p:"hpush",role:"acc",why:[]},{p:"hpull",role:"acc",why:[]});
+  if(dt==="GLG")slots.push({p:"hpush",role:"acc",why:[]},{p:"hpull",role:"acc",why:[]},{p:"vpull",role:"acc",why:[]},{p:"vpush",role:"acc",why:[]},{p:"core",role:"acc",why:[]});
+  if(dt==="HL")slots.push({p:"hpush",role:"acc",why:[]},{p:"hpull",role:"acc",why:[]});
   if(dt==="HU")slots.unshift({p:"hpush",role:"main",why:[]},{p:"hpull",role:"main",why:[]},{p:"vpull",role:"acc",why:[]});
  }else{slots[0].role="main";slots[1].role="main";}
  // Kurzfristiges Ziel: Fokus-Übung zuerst
@@ -400,8 +469,8 @@ function generate(){
  // Dedupe nach Muster
  const seen=new Set();slots=slots.filter(s=>{if(seen.has(s.p))return false;seen.add(s.p);return true});
  // Dosierung
- let ex=slots.map(s=>{
-  const lib=s.cat?pickGlute(s.cat,s.v,mode):s.focus?BYID[s.focus]:pick(s.p);
+ let ex=slots.map((s,si)=>{
+  const lib=s.cat?pickGlute(s.cat,s.v,mode,si>0,s.role):s.focus?BYID[s.focus]:pick(s.p,si>0,s.role);
   if(!lib)return null;
   const gf=goalFor(s.p),gg=GOALS[gf.goal]||g;
   if(gf.custom&&gf.goal!==p.goal)s.why.push("Ziel "+PARTS[gf.part]+": "+GOALN[gf.goal]);
@@ -411,6 +480,12 @@ function generate(){
   if(s.weak)sets+=1;
   return{key:Math.random().toString(36).slice(2,8),exId:lib.id,name:lib.n,pattern:s.p,cat:s.cat,v:s.v,role:s.role,sets,repLo:lo,repHi:hi,rpe,bw:!!lib.bw,why:s.why.slice()};
  }).filter(Boolean);
+ // Tiers (GZCL): erste Hauptübung T1, zweite T2, Rest T3
+ {let m=0;ex.forEach(e=>{if(e.role==="main"){e.tier=m===0?"T1":"T2";m++}else if(e.role==="plyo")e.tier="Power";else e.tier=(BYID[e.exId]&&BYID[e.exId].t<=2)?"T2":"T3";
+  if(e.tier==="T1"&&(GOALS[goalFor(e.pattern).goal]||g)===GOALS.kraft){e.sets=5;e.repLo=2;e.repHi=4;e.rpe=8.5}
+  if(dt==="GK"&&e.tier==="T3"){e.sets=2;e.repLo=Math.max(e.repLo,8);e.repHi=Math.min(Math.max(e.repHi,12),15)}})}
+ if(dt==="GK")plan.notes.push({k:"acc",t:"Bret Basic: je eine Übung aus 8 Kategorien (Quad, Hüfte, Drücken und Ziehen horizontal und vertikal, Rumpf vorn und seitlich). T1 bleibt stabil für die Progression, T2 und T3 wechseln auf die am längsten nicht gemachte Übung."})
+ if(glute)plan.notes.push({k:"acc",t:"Tiers: T1 ist die schwere Hauptübung, T2 die Variation, T3 die Isolation (nach GZCL). T2 und T3 wechseln automatisch."})
  // Zeitbudget
  let cap=p.minutes;
  const est=list=>8+list.reduce((a,e)=>a+e.sets*(e.role==="main"?3.2:e.role==="plyo"?1.5:e.role==="abd"?1.5:2.3),0);
@@ -440,11 +515,11 @@ function generate(){
   plan.notes.push({k:"acc",t:`Wiedereinstieg (${RETURN_WHAT[c.returnWhat]}, ${RET_DAYS[c.returnDays]||c.returnDays} Tage Pause), Einheit ${S.returnSessions+1}: ${Math.round(f*100)} % Volumen, RPE max. ${String(cap2).replace(".",",")}, Gewichte ca. ${Math.round((1-(.7+.3*f))*100)} % leichter. Jede abgeschlossene Einheit steigert dich stufenweise bis zum vollen Programm.`});
  }
  if(glute&&c.health==="gesund"&&mode!=="easy"){
-  const pool=dt==="GL"?["hamIso","calf","core","rear"]:["hamIso","calf","core","rear"];
+  const pool=["hamIso","calf","core","rear"];
   for(const pt of pool){
    const ga=(GOALS[goalFor(pt).goal]||g).acc;
    if(est(ex)+ga[0]*2.3>cap-3)break;
-   const lib=pick(pt);if(!lib)continue;
+   const lib=pick(pt,true,"acc");if(!lib)continue;
    ex.push({key:Math.random().toString(36).slice(2,8),exId:lib.id,name:lib.n,pattern:pt,role:"acc",sets:ga[0],repLo:ga[1],repHi:ga[2],rpe:ga[3]-(mode==="moderat"?1:0),bw:!!lib.bw,why:["Extra bei "+cap+" Min"]});
   }
  }
@@ -501,6 +576,12 @@ function render(){
  $("#view").innerHTML={heute:vHeute,training:vTraining,verlauf:vVerlauf,profil:vProfil}[tab]();
 }
 const GCOL={hypertrophie:"var(--accent)",kraft:"var(--warn)",definition:"var(--good)"};
+function dbView(){
+ const eqL={gym:"Studio",kh:"KH",kg:"KG"},r=EQ_RANK[S.profile.equip];
+ const by=ps=>LIB.filter(x=>ps.includes(x.p));
+ const groups=[].concat(Object.entries(GCAT).flatMap(([k,c])=>Object.entries(c.v).map(([v,vl])=>["Glute · "+c.t+" · "+vl,LIB.filter(x=>x.g===k&&x.v===v)])),
+  [["Quad-dominant",by(["squat","lunge"])],["Hüft-dominant und Hamstrings",by(["hinge","hamIso"])],["Horizontal drücken",by(["hpush"])],["Horizontal ziehen",by(["hpull"])],["Vertikal drücken",by(["vpush"])],["Vertikal ziehen",by(["vpull"])],["Rumpf vorn und seitlich",by(["core","coreLat"])],["Waden",by(["calf"])],["Hintere Schulter",by(["rear"])],["Arme",by(["arms"])]]);
+ return`<div class="small muted" style="padding-top:8px">T1 = schwere Hauptübung, T2 = Variation, T3 = Isolation (GZCL). Ausgegraut = braucht mehr Equipment als eingestellt.</div>`+groups.map(([t,l])=>`<div style="padding-top:10px"><div class="eyebrow">${t}</div><div class="small" style="padding-top:4px">${l.map(x=>`<span style="${EQ_RANK[x.e]>r?"opacity:.45":""}">${esc(x.n)} <span class="muted">(${eqL[x.e]}, T${x.t})</span></span>`).join(" · ")}</div></div>`).join("")}
 function bodyMap(){
  const pg=S.profile.partGoals||{};
  const P=(part,shape)=>{const g=pg[part];return shape.replace("<","<").replace(/^<(\w+)/,`<$1 class="part${selPart===part?" sel":""}" data-part="${part}" role="button" tabindex="0" aria-label="${PARTS[part]}"${g?` style="fill:${GCOL[g]};fill-opacity:.85"`:""}`)};
@@ -566,7 +647,7 @@ function vHeute(){
   ${P.completed?`<div class="note good">Heute erledigt. Stark!</div>`:""}
   ${planStarted()&&!P.completed?`<div class="note acc">Training läuft. Änderungen an der Tagesform wirken erst nach „Neu würfeln“.</div>`:""}
   <div class="card"><div class="exlist">${P.exercises.map((e,i)=>`
-   <div class="exrow"><div class="idx">${i+1}</div><div style="min-width:0"><div style="font-weight:600">${esc(e.name)}</div>${e.why.length?`<div class="why">${esc(e.why.join(" · "))}</div>`:""}</div>
+   <div class="exrow"><div class="idx">${i+1}</div><div style="min-width:0"><div style="font-weight:600">${esc(e.name)} ${e.tier?`<span class="pill acc" style="font-size:11px;padding:1px 7px">${e.tier}</span>`:""}</div>${e.why.length?`<div class="why">${esc(e.why.join(" · "))}</div>`:""}</div>
    <div class="dose">${dose(e)}${e.time?"":`<div class="why">RPE ${String(e.rpe).replace(".",",")}</div>`}</div></div>`).join("")}</div></div>
   ${P.notes.map(n=>`<div class="note ${n.k}">${esc(n.t)}</div>`).join("")}
   ${P.completed?"":`<button class="btn block" data-act="start">${planStarted()?"Weiter trainieren":"Training starten"}</button>`}
@@ -579,7 +660,7 @@ function vTraining(){
  return`<section><div class="row between"><h2>${esc(P.title)}</h2><span class="pill num">${P.exercises.reduce((a,e)=>a+e.logs.filter(l=>l.done).length,0)}/${P.exercises.reduce((a,e)=>a+e.logs.length,0)} Sätze</span></div>
  <div class="small muted">RPE 10 = nichts mehr drin. RPE 8 = noch 2 Wdh. im Tank.</div>
  ${P.exercises.map((e,i)=>`<div class="card" data-ex="${i}">
-  <div class="row between" style="align-items:flex-start"><div style="min-width:0;flex:1"><h3>${esc(e.name)}</h3><div class="why">${dose(e)}${e.time?"":" · Ziel-RPE "+String(e.rpe).replace(".",",")+" ("+rir(e.rpe)+" im Tank)"}</div>${e.note?`<div class="why">${esc(e.note)}</div>`:""}</div>
+  <div class="row between" style="align-items:flex-start"><div style="min-width:0;flex:1"><h3>${esc(e.name)} ${e.tier?`<span class="pill acc" style="font-size:11px;padding:1px 7px;vertical-align:middle">${e.tier}</span>`:""}</h3><div class="why">${dose(e)}${e.time?"":" · Ziel-RPE "+String(e.rpe).replace(".",",")+" ("+rir(e.rpe)+" im Tank)"}</div>${e.note?`<div class="why">${esc(e.note)}</div>`:""}</div>
   ${e.time?"":`<button class="btn ghost sm" data-act="swap" data-i="${i}">Tauschen</button>`}</div>
   <div class="sets">
    ${e.time?"":`<div class="set head"><span></span><span style="text-align:center">${e.bw?"Zusatz kg":"kg"}</span><span style="text-align:center">Wdh.</span><span style="text-align:center">RPE</span><span></span></div>`}
@@ -631,9 +712,7 @@ function vProfil(){
  <div class="card"><div class="row between"><h3>Glute-System</h3><button class="chip" data-act="gs" aria-pressed="${!!p.gluteSystem}">${p.gluteSystem?"An":"Aus"}</button></div>
   <div class="small muted">Nach Bret Contreras: 3 Glute-Tage pro Woche, jeweils eine Übung aus jeder Kategorie. Die Variante wechselt jedes Mal. An Easy-Tagen und bei Erkältung wählt die App die Variante mit der geringsten Ermüdung.</div>
   ${p.gluteSystem?`<div class="small muted">${p.days>=4?"Rotation: Glute & Beine → Oberkörper → Ganzkörper Glute.":"Jede Einheit ist ein Ganzkörper-Glute-Tag."}</div>`:""}
-  <details><summary class="small" style="cursor:pointer;font-weight:600">Übungsdatenbank ansehen</summary>
-  ${Object.entries(GCAT).map(([k,c])=>`<div style="padding-top:10px"><div class="eyebrow">${c.t}</div>${Object.entries(c.v).map(([v,vl])=>`<div class="small" style="padding-top:4px"><b>${vl}:</b> ${LIB.filter(x=>x.g===k&&x.v===v).map(x=>esc(x.n)+(EQ_RANK[x.e]>EQ_RANK[p.equip]?" (nicht mit deinem Equipment)":"")).join(", ")}</div>`).join("")}</div>`).join("")}
-  </details></div>
+  <details><summary class="small" style="cursor:pointer;font-weight:600">Übungsdatenbank ansehen (${LIB.filter(x=>x.p!=="rec").length})</summary>${dbView()}</details></div>
  <div class="card"><h3>Rahmen</h3>
   <div class="scale"><div class="lbl"><b>Trainingstage pro Woche</b></div>${segBtns("p:days",[2,3,4,5,6].map(n=>[n,n]),p.days)}</div>
   ${p.gluteSystem?"":`<div class="small muted">${p.days>=4?"4+ Tage: Ober-/Unterkörper im Wechsel.":"2–3 Tage: Ganzkörper A/B im Wechsel."}</div>`}
