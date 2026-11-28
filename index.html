@@ -316,13 +316,31 @@ function suggest(ex,lib){
  return{w:top,base:top,note:last+" → gleiches Gewicht, 1 Wdh. mehr anpeilen"};
 }
 const fmtKg=w=>(Math.round(w*100)/100).toString().replace(".",",")+" kg";
+const SEC={"g:hinge":{hams:.5},"g:squat":{glutes:.5},squat:{glutes:.5},lunge:{glutes:.5},hinge:{glutes:.5}};
+const CAND={lower:{t:"Lower",w:{glutes:1,quads:1,hams:1}},upper:{t:"Upper",w:{chest:1,back:1,shoulders:1}},full:{t:"Ganzkörper",w:{glutes:1,quads:1,chest:1,back:1}},hybU:{t:"Hybrid Upper",w:{chest:1,back:1,glutes:.6}},hybL:{t:"Hybrid Lower",w:{glutes:1,quads:1,hams:.7,chest:.3,back:.3}}};
+const FAM={GL:"lower",UK:"lower",OK:"upper",GLG:"full",GKA:"full",GKB:"full",HU:"hybU",HL:"hybL"};
+function nextGK(){const l=S.history[0]&&S.history[0].dayType;return l==="GKA"?"GKB":"GKA"}
+function partLoad(){const L={},now=Date.now();for(const h of S.history){const hrs=(now-new Date(h.date).getTime())/36e5;if(hrs>120)continue;const f=Math.pow(.5,Math.max(0,hrs)/36);for(const e of h.exercises){const l=BYID[e.exId];if(!l)continue;const key=l.g?"g:"+l.g:l.p;const n=e.logs.filter(x=>x.done).length;if(!n)continue;const pt=partOf(key);if(pt)L[pt]=(L[pt]||0)+n*f;const sec=SEC[key];if(sec)for(const k in sec)L[k]=(L[k]||0)+n*f*sec[k]}}return L}
+function suggestDay(){
+ const L=partLoad(),tot=Object.values(L).reduce((a,b)=>a+b,0),last=S.history[0];
+ if(!last||tot<1.5)return{dt:nextDayType(),label:null,why:""};
+ const lastFam=FAM[last.dayType];let best=null;
+ for(const [k,c] of Object.entries(CAND)){let num=0,den=0;for(const [pt,w] of Object.entries(c.w)){num+=w*(L[pt]||0);den+=w}
+  let sc=num/den;if(k===lastFam)sc+=2;if(S.profile.gluteSystem&&gluteWeek()<3&&c.w.glutes>=1)sc-=1;
+  if(!best||sc<best.sc)best={k,sc,c}}
+ const gs=S.profile.gluteSystem;
+ const dt={lower:gs?"GL":"UK",upper:"OK",full:gs?"GLG":nextGK(),hybU:"HU",hybL:"HL"}[best.k];
+ const ago=Math.max(1,Math.round((Date.now()-new Date(last.date).getTime())/864e5));
+ const fresh=Object.keys(best.c.w).filter(pt=>(L[pt]||0)<1.5).map(pt=>PARTS[pt]);
+ return{dt,label:best.c.t,why:`Smart-Vorschlag ${best.c.t}: Letzte Einheit „${last.title}“ vor ${ago===1?"1 Tag":ago+" Tagen"}${fresh.length?", deshalb sind "+fresh.join(", ")+" frisch":""}.`}
+}
 function chooseDay(f){const gs=S.profile.gluteSystem;
  if(f==="lower")return gs?"GL":"UK";
  if(f==="upper")return"OK";
  if(f==="full"){if(gs)return"GLG";const l=S.history[0]&&S.history[0].dayType;return l==="GKA"?"GKB":"GKA"}
  if(f==="hybU")return"HU";
  if(f==="hybL")return"HL";
- return nextDayType()}
+ return suggestDay().dt}
 function nextDayType(){const gs=S.profile.gluteSystem;const rot=gs?(S.profile.days>=4?["GL","OK","GLG"]:["GLG"]):S.profile.days>=4?["UK","OK"]:["GKA","GKB"];const last=S.history[0]&&S.history[0].dayType;const i=rot.indexOf(last);return rot[(i+1)%2]}
 
 function lastVariant(cat){for(const h of S.history){const e=h.exercises.find(x=>x.cat===cat);if(e)return e.v}return null}
@@ -352,6 +370,7 @@ function generate(){
   return plan;
  }
  const dt=chooseDay(c.focus);plan.dayType=dt;plan.title=DAY[dt].t;
+ if(c.focus==="auto"){const sg=suggestDay();if(sg.why)plan.notes.push({k:"acc",t:sg.why})}
  const isLow=dt==="UK"||dt==="GL",isUp=dt==="OK";
  const GC={GL:["thrust","squat","hinge","abd"],GLG:["thrust","squat","hinge","abd"],HL:["thrust","squat","hinge"],HU:["thrust","abd"]};const glute=!!GC[dt]&&(S.profile.gluteSystem||dt==="GL"||dt==="GLG");
  let slots=DAY[dt].s.map(s=>({p:s,role:"acc",why:[]}));
@@ -522,7 +541,7 @@ function vHeute(){
  <section>
   <div class="row between"><h2>Wie geht's dir heute?</h2><div style="width:150px">${segBtns("detail",[[0,"Quick"],[1,"Detail"]],c.detail?1:0)}</div></div>
   <div class="card">
-   <div class="scale"><div class="lbl"><b>Worauf hast du Lust?</b></div><div class="chips">${[["auto","Auto"],["lower","Lower"],["upper","Upper"],["full","Ganzkörper"],["hybU","Hybrid · Upper"],["hybL","Hybrid · Lower"]].map(([v,l])=>`<button class="chip" data-set="focus" data-val="${v}" aria-pressed="${c.focus===v}">${l}</button>`).join("")}</div></div>
+   <div class="scale"><div class="lbl"><b>Worauf hast du Lust?</b></div><div class="chips">${[["auto",suggestDay().label?"Auto · "+suggestDay().label:"Auto"],["lower","Lower"],["upper","Upper"],["full","Ganzkörper"],["hybU","Hybrid · Upper"],["hybL","Hybrid · Lower"]].map(([v,l])=>`<button class="chip" data-set="focus" data-val="${v}" aria-pressed="${c.focus===v}">${l}</button>`).join("")}</div></div>
    <hr>
    ${c.detail?`<div class="gauge"><div class="big num" style="color:${col}">${r}</div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="row between"><span class="small muted">Readiness</span><span class="pill ${modeLbl[1]}">${modeLbl[0]}${c.mode==="auto"?" · auto":""}</span></div><div class="bar"><i style="width:${r}%;background:${col}"></i></div></div></div>
    ${scale("energy","Energie","leer","voll",c.energy)}
