@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 28.11.2026 · Version 28: Tausch ohne Springen, Zurück-Verlauf
+
+- **Problem/Auslöser:** Martin: Beim Tippen auf ↻ springt die Seite, am stärksten beim ersten Eintrag (mehrere Pixel), bei den folgenden subtiler. Er will, dass die Scrollposition exakt gleich bleibt, und dass ↶ so lange da ist, bis man wieder bei der Anfangsübung des ersten Vorschlags angekommen ist.
+- **Messung (Headless, 390 px Breite):** Beim ersten Tausch rutschte die gesamte Liste um 56,6 px, weil über der Liste die Hinweisbox „Training läuft“ erschien. Danach wanderten Zeilen je nach Namenslänge um 4,9 bis 28 px.
+- **Entscheidung:** Nur die getauschte Zeile wird ersetzt statt der ganzen Ansicht. Die Hinweisbox sitzt unter der Liste. Jede Zeile hat eine feste Mindesthöhe, Namen und Hinweise sind auf 2 Zeilen begrenzt. ↶ nutzt pro Zeile einen Verlauf (Stack) und verschwindet erst, wenn die Ausgangsübung wieder erreicht ist.
+- **Ergebnis:** Nach dem Fix 0,0 px Verschiebung von scrollY, der getauschten Zeile und aller Zeilen in 12 Tauschvorgängen. Verlauf getestet: 3 Tausche, 3 Rückschritte bis zur Anfangsübung, dann verschwindet ↶. Version 28.
+
 ## 28.11.2026 · Version 27: T2-Erklärung präzisiert
 
 - **Problem/Auslöser:** Martin: In der Erklärung unter dem Plan stand, T2 sei eine Variante von T1. Das stimmt nur meistens. T2 ist eine unterstützende Übung mit Carry-over zu T1. Das kann eine Variante sein, aber auch eine andere Übung.
