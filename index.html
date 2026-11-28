@@ -126,7 +126,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 </head><body>
 <div class="wrap">
-  <header class="top"><div class="brand">Tages<span>form</span></div><div class="row" style="gap:10px"><div class="date" id="today"></div><button class="btn ghost sm" id="fsBtn" data-act="fs" hidden>Vollbild</button></div></header>
+  <header class="top"><div class="brand">Tages<span>form</span></div><div class="date" id="today"></div></header>
   <main id="view"></main>
 </div>
 <div id="timer" class="timer" hidden></div>
@@ -140,6 +140,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
+const APP_VERSION="12";
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
 const LIB=[
@@ -762,6 +763,7 @@ function vProfil(){
  </div>
  <div class="card"><h3>Daten</h3>
   <div class="small muted">Alles bleibt nur in diesem Browser auf diesem Gerät gespeichert.</div>
+  <div class="row between"><span class="small">Version <b class="num">${APP_VERSION}</b>${window.__swReg?" · installierte App":""}</span>${window.__swReg?`<button class="btn ghost sm" data-act="checkupd">Auf Update prüfen</button>`:""}</div>
   <div class="row"><button class="btn ghost sm" data-act="export">Daten kopieren</button><button class="btn ghost sm" data-act="demo">Beispieldaten laden</button>
   ${confirmReset?`<button class="btn danger sm" data-act="reset2">Wirklich alles löschen</button><button class="btn ghost sm" data-act="reset0">Abbrechen</button>`:`<button class="btn ghost sm" data-act="reset">Zurücksetzen</button>`}</div>
   <label class="f">Daten importieren (JSON einfügen)<textarea id="imp" placeholder='{"profile":…}'></textarea></label>
@@ -819,13 +821,13 @@ document.addEventListener("click",ev=>{
    S.history.unshift({date:new Date().toISOString(),dayType:P.dayType,title:P.title,mode:P.mode,health:P.health,exercises:P.exercises.map(e=>({exId:S.profile.patternMode&&e.free?"pat:"+e.pattern:e.exId,name:S.profile.patternMode&&e.free?plabel(e):e.name,cat:e.cat,v:e.v,pat:e.pattern,logs:e.logs}))});
    if(P.health==="wieder"){S.returnSessions++;if(returnFactor()>=1){S.checkin.health="gesund";S.returnSessions=0;toast("Wiedereinstieg geschafft, ab jetzt volles Programm")}}
    S.roll=0;P.completed=true;clearInterval(timerH);$("#timer").hidden=true;save();tab="verlauf";render();scrollTo(0,0);if(P.health!=="wieder")toast("Training gespeichert");break}
-  case"fs":{const d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}else{(d.requestFullscreen?d.requestFullscreen({navigationUI:"hide"}):Promise.reject()).catch(()=>toast("Vollbild geht hier nicht. Nutze „Zum Startbildschirm“."))}break}
   case"gs":S.profile.gluteSystem=!S.profile.gluteSystem;if(!planStarted())S.plan=null;save();render();break;
   case"gear":{const e=P.exercises[i],t=b.dataset.t;if(e.logs.some(l=>l.done)){toast("Es sind schon Sätze abgehakt");break}const c=gearCands(e,t);if(!c.length)break;const lib=c[0];e.exId=lib.id;e.name=lib.n;e.bw=!!lib.bw;e.picked=1;const sg=suggest(e,lib);e.note=sg.note;e.weight=sg.w!=null?roundTo(sg.w*(e.load||1),lib.inc):null;e.logs.forEach(l=>{if(!l.done)l.w=e.weight??""});save();render();break}
   case"busy":{const e=P.exercises[i];if(e.logs.some(l=>l.done)){toast("Es sind schon Sätze abgehakt");break}const lib=busyNext(e);if(!lib){toast("Keine Alternative gefunden");break}e.busy=(e.busy||[]).concat(e.exId);e.exId=lib.id;e.name=lib.n;e.bw=!!lib.bw;e.picked=1;const sg=suggest(e,lib);e.note=sg.note;e.weight=sg.w!=null?roundTo(sg.w*(e.load||1),lib.inc):null;e.logs.forEach(l=>{if(!l.done)l.w=e.weight??""});save();render();toast("Ersatz: "+lib.n);break}
   case"pick":{const e=P.exercises[i],lib=BYID[b.dataset.id];if(!lib)break;e.exId=lib.id;e.name=lib.n;e.bw=!!lib.bw;e.free=false;e.picked=1;const sg=suggest(e,lib);e.note=sg.note;e.weight=sg.w!=null?roundTo(sg.w*(e.load||1),lib.inc):null;e.logs.forEach(l=>{if(!l.done)l.w=e.weight??""});save();render();break}
   case"pickcustom":{const v=(($("#cust-"+i)||{}).value||"").trim();if(!v)break;const e=P.exercises[i];e.exId="custom:"+v;e.name=v;e.bw=false;e.free=false;e.picked=1;e.note="";e.weight=null;save();render();break}
   case"unpick":{const e=P.exercises[i];if(e.logs.some(l=>l.done)){toast("Es sind schon Sätze abgehakt");break}e.free=true;e.picked=0;e.weight=null;e.note="";e.logs.forEach(l=>{l.w=""});save();render();break}
+  case"checkupd":{const r=window.__swReg;if(!r){toast("Nur in der installierten App");break}toast("Prüfe …");r.update().then(()=>{if(r.waiting||r.installing)toast("Update gefunden");else toast("Du hast die aktuelle Version")}).catch(()=>toast("Keine Verbindung"));break}
   case"delhist":S.history.splice(i,1);save();render();break;
   case"t+":timerEnd+=30000;tick();break;
   case"tstop":clearInterval(timerH);$("#timer").hidden=true;break;
@@ -848,8 +850,23 @@ document.addEventListener("change",ev=>{const t=ev.target;if(t.dataset&&t.datase
 document.addEventListener("keydown",ev=>{const t=ev.target;if((ev.key==="Enter"||ev.key===" ")&&t.dataset&&t.dataset.part){ev.preventDefault();selPart=t.dataset.part;render()}});
 document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset.log){S.plan.exercises[+t.dataset.i].logs[+t.dataset.j][t.dataset.log]=t.value;save()}else if(t.dataset.pfield==="name"){S.profile.name=t.value;save()}});
 try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}
-try{if(document.fullscreenEnabled&&!matchMedia("(display-mode: standalone)").matches)$("#fsBtn").hidden=false}catch(e){}
 render();
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+(function(){
+ if(!("serviceWorker" in navigator))return;
+ const had=!!navigator.serviceWorker.controller;let reloading=false;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had||reloading)return;reloading=true;location.reload()});
+ const bar=w=>{if(document.getElementById("updBar"))return;const d=document.createElement("div");d.id="updBar";
+  d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;display:flex;gap:12px;align-items:center;font-weight:600;box-shadow:0 4px 16px rgb(0 0 0 / .25);max-width:calc(100% - 32px)";
+  d.innerHTML='<span>Update verfügbar</span><button id="updBtn" style="border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);cursor:pointer">Neu laden</button>';
+  document.body.appendChild(d);document.getElementById("updBtn").onclick=()=>{w.postMessage("SKIP_WAITING")}};
+ navigator.serviceWorker.register("sw.js").then(reg=>{
+  window.__swReg=reg;
+  if(reg.waiting&&navigator.serviceWorker.controller)bar(reg.waiting);
+  reg.addEventListener("updatefound",()=>{const w=reg.installing;if(w)w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)bar(w)})});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)reg.update().catch(()=>{})});
+  reg.update().catch(()=>{});
+  if(tab==="profil")render();
+ }).catch(()=>{});
+})();
 </script>
 </body></html>
