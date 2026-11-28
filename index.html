@@ -140,7 +140,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="14";const APP_BUILD="2026-11-28T15:47:00Z";
+const APP_VERSION="15";const APP_BUILD="2026-11-28T16:20:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -724,6 +724,18 @@ function vHeute(){
   <button class="btn ghost block" data-act="regen">Neu würfeln</button>
  </section>`;
 }
+function lastBlock(e){
+ if(e.time)return"";
+ const L=lastLog(e.exId);if(!L)return"";
+ const done=L.e.logs.filter(l=>l.done&&+l.r>0);if(!done.length)return"";
+ const vol=l=>(+l.w||0)*(+l.r||0);
+ const tot=done.reduce((a,l)=>a+vol(l),0);
+ const now=e.logs.filter(l=>l.done),cur=now.reduce((a,l)=>a+vol(l),0);
+ const d=new Date(L.date).toLocaleDateString("de-DE",{day:"numeric",month:"short"});
+ let ar="→",cl="var(--muted)",cmp="heute noch offen";
+ if(now.length){if(cur>tot){ar="▲";cl="var(--good)";cmp="bisher über dem letzten Mal"}else if(cur<tot){ar="▼";cl="var(--warn)";cmp="bisher unter dem letzten Mal"}else{ar="=";cmp="bisher gleichauf"}}
+ const f=n=>(+n).toLocaleString("de-DE");
+ return`<div class="small" style="margin:6px 0 10px;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.12)"><div class="row between"><span class="muted">Letztes Mal · ${d}</span><span style="color:${cl}" class="num">${ar} ${cmp}</span></div><div class="num" style="margin-top:3px">${done.length} Sätze: ${done.map(l=>`${l.r}×${f(l.w)} kg`).join(" · ")}</div><div class="num muted">Volumen ${Math.round(tot).toLocaleString("de-DE")} kg${now.length?` · heute ${Math.round(cur).toLocaleString("de-DE")} kg`:""}</div></div>`}
 function vTraining(){
  ensurePlan();const P=S.plan;
  if(P.completed)return`<section><h2>${esc(P.title)}</h2><div class="empty">Training für heute abgeschlossen. Morgen gibt's den nächsten Plan.</div><button class="btn ghost block" data-tab-go="verlauf">Zum Verlauf</button></section>`;
@@ -734,6 +746,7 @@ function vTraining(){
   ${e.time||pview(e)?"":`<button class="btn ghost sm" data-act="busy" data-i="${i}">Besetzt</button>`}${S.profile.patternMode&&!e.free&&!e.time?`<button class="btn ghost sm" data-act="unpick" data-i="${i}">Muster</button>`:""}</div>
   ${(!pview(e)&&!e.time&&!e.picked&&!e.logs.some(l=>l.done))||(!pview(e)&&!e.time)?gearChips(e,i):""}
   ${pview(e)?`<div class="scale"><div class="lbl"><b>Was machst du heute?</b><span class="muted">Vorschläge</span></div><div class="chips">${(e.sugg||[]).filter(id=>BYID[id]).map(id=>`<button class="chip" data-act="pick" data-i="${i}" data-id="${id}">${esc(BYID[id].n)}</button>`).join("")}</div><div class="row"><input id="cust-${i}" type="text" placeholder="Eigene Übung eintippen" style="flex:1"><button class="btn ghost sm" data-act="pickcustom" data-i="${i}">OK</button></div></div>`:""}
+  ${lastBlock(e)}
   <div class="sets">
    ${e.time?"":`<div class="set head"><span></span><span style="text-align:center">${e.bw?"Zusatz kg":"kg"}</span><span style="text-align:center">Wdh.</span><span style="text-align:center">RPE</span><span></span></div>`}
    ${e.logs.map((l,j)=>e.time?`<div class="row between"><span class="small">${e.repLo}–${e.repHi} Minuten</span><button class="check" data-act="done" data-i="${i}" data-j="${j}" aria-pressed="${l.done}" aria-label="Erledigt">✓</button></div>`:`<div class="set ${l.done?"done":""}">
