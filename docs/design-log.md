@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 28.11.2026 · Version 27: T2-Erklärung präzisiert
+
+- **Problem/Auslöser:** Martin: In der Erklärung unter dem Plan stand, T2 sei eine Variante von T1. Das stimmt nur meistens. T2 ist eine unterstützende Übung mit Carry-over zu T1. Das kann eine Variante sein, aber auch eine andere Übung.
+- **Entscheidung:** Die Erklärung in den Tier-Hinweisen und in der Legende sagt jetzt „unterstützende Übung mit Carry-over zu T1 (meist Variante, kann auch eine andere Übung sein)“. Sonst wurde nichts geändert.
+- **Begründung:** Die Formulierung deckt beide Fälle ab. Sie bleibt so kurz, dass sie in die bestehende Hinweisbox passt.
+- **Ergebnis:** Reine Textkorrektur, keine Logikänderung. Version 27.
+
 ## 28.11.2026 · Version 26: Übung tauschen statt „Besetzt“
 
 - **Problem/Auslöser:** Martin: Der Button „Besetzt“ passt nicht zu dem, was er tut. Der Wechsel wirkt abrupt, die Liste springt, und der Toast oben lenkt ab. Er wünscht sich ein Zurück. Zusätzlich: Übergänge zwischen Auto und den Tagestyp-Chips auf der Heute-Seite wirken hakelig.

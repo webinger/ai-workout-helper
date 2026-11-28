@@ -150,7 +150,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="26";const APP_BUILD="2026-11-28T19:40:00Z";
+const APP_VERSION="27";const APP_BUILD="2026-11-28T19:30:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -553,7 +553,7 @@ function generate(){
   }
  }
  if(dt==="GK")plan.notes.push({k:"acc",t:"Bret Basic: je eine Übung aus 8 Kategorien (Quad, Hüfte, Drücken und Ziehen horizontal und vertikal, Rumpf vorn und seitlich). T1 bleibt stabil für die Progression, T2 und T3 wechseln auf die am längsten nicht gemachte Übung."})
- if(glute)plan.notes.push({k:"acc",t:"Tiers: T1 ist die schwere Hauptübung, T2 die Variation, T3 die Isolation (nach GZCL). T2 und T3 wechseln automatisch."})
+ if(glute)plan.notes.push({k:"acc",t:"Tiers: T1 ist die schwere Hauptübung, T2 die unterstützende Übung mit Carry-over zu T1 (meist eine Variante, kann aber auch eine andere Übung sein), T3 die Isolation (nach GZCL). T2 und T3 wechseln automatisch."})
  // Zeitbudget
  let cap=p.minutes;
  const est=list=>8+list.reduce((a,e)=>a+e.sets*(e.role==="main"?3.2:e.role==="plyo"?1.5:e.role==="abd"?1.5:2.3),0);
@@ -681,7 +681,7 @@ function dbView(){
   const by=ps=>LIB.filter(x=>ps.includes(x.p));
  const groups=[].concat(Object.entries(GCAT).flatMap(([k,c])=>Object.entries(c.v).map(([v,vl])=>["Glute · "+c.t+" · "+vl,LIB.filter(x=>x.g===k&&x.v===v)])),
   [["Quad-dominant",by(["squat","lunge"])],["Hüft-dominant und Hamstrings",by(["hinge","hamIso"])],["Horizontal drücken",by(["hpush"])],["Horizontal ziehen",by(["hpull"])],["Vertikal drücken",by(["vpush"])],["Vertikal ziehen",by(["vpull"])],["Rumpf vorn und seitlich",by(["core","coreLat","carry"])],["Waden",by(["calf"])],["Hintere Schulter",by(["rear"])],["Arme",by(["arms"])]]);
- return`<div class="small muted" style="padding-top:8px">T1 = schwere Hauptübung, T2 = Variation, T3 = Isolation (GZCL). Ausgegraut = am gewählten Ort nicht verfügbar.</div>`+groups.map(([t,l])=>`<div style="padding-top:10px"><div class="eyebrow">${t}</div><div class="small" style="padding-top:4px">${l.map(x=>`<span style="${allowed(x)?"":"opacity:.45"}">${esc(x.n)} <span class="muted">(${GT[gearType(x)]}, T${x.t})</span></span>`).join(" · ")}</div></div>`).join("")}
+ return`<div class="small muted" style="padding-top:8px">T1 = schwere Hauptübung, T2 = unterstützende Übung mit Carry-over zu T1 (meist Variante, kann auch eine andere Übung sein), T3 = Isolation (GZCL). Ausgegraut = am gewählten Ort nicht verfügbar.</div>`+groups.map(([t,l])=>`<div style="padding-top:10px"><div class="eyebrow">${t}</div><div class="small" style="padding-top:4px">${l.map(x=>`<span style="${allowed(x)?"":"opacity:.45"}">${esc(x.n)} <span class="muted">(${GT[gearType(x)]}, T${x.t})</span></span>`).join(" · ")}</div></div>`).join("")}
 function partTap(part){const r=REGION[part];
  if(zoom){if(r!==zoom)return;selTarget=part}
  else{if(selTarget===r)zoom=r;else selTarget=r}
