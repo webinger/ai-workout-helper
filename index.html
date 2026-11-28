@@ -324,7 +324,7 @@ const RETURN_WHAT={erkaeltung:"Erkältung",grippe:"Grippe / Fieber",corona:"Coro
 const KEY="tagesform.v1";
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 function defaults(){return{
- profile:{name:"Martin",goal:"hypertrophie",focusEx:"g_ht",focusTarget:"",focusDate:"",weak:["glutes"],gluteSystem:true,days:4,minutes:60,equip:"gym",swaps:{},partGoals:{glutes:"hypertrophie"}},
+ profile:{name:"Martin",goal:"hypertrophie",focusEx:"g_ht",focusTarget:"",focusDate:"",weak:["glutes"],gluteSystem:true,days:4,minutes:60,equip:"gym",place:"studio",places:{studio:{n:"Studio",eq:{mach:1,barbell:1,db:1}},home:{n:"Zu Hause",eq:{barbell:1,db:1}},travel:{n:"Unterwegs",eq:{}}},swaps:{},partGoals:{glutes:"hypertrophie"}},
  checkin:{date:todayISO(),detail:0,ready:70,energy:4,sleep:3,sore:2,stress:2,mode:"normal",focus:"auto",focusDate:todayISO(),health:"gesund",sick:"hals",returnDays:7,returnWhat:"erkaeltung"},
  returnSessions:0,plan:null,history:[]}}
 let S;
@@ -359,15 +359,21 @@ function choosePool(pool,rot,role,key,pat){
  if(rot)c=c.map((x,i)=>[x,i]).sort((a,b)=>rank(b[0])-rank(a[0])||a[1]-b[1]).map(z=>z[0]);
  return S.roll>0?c[(S.roll+hs(key))%c.length]:c[0];
 }
+const MACH=/maschine|beinpresse|hack squat|belt squat|kabel|cable|latzug|pulldown|pec deck|beinbeuger (liegend|sitzend)|smith|pushdown|pull-through|glute-ham|hyperextension|reverse hyper|wadenheben (stehend|sitzend)|brustpresse|schulterpresse|rudern am|abduktoren|preacher|unterstützung|face pull|pallof|brustgestützt/i;
+const GT={mach:"Maschine/Kabel",barbell:"Langhantel",db:"Kurzhantel",bw:"Eigengewicht"};
+function gearType(x){return x.bw||x.e==="kg"?"bw":MACH.test(x.n)?"mach":x.e==="kh"?"db":"barbell"}
+function placeEq(){const pl=S.profile.places[S.profile.place]||S.profile.places.studio;return pl.eq}
+function allowed(x){const t=gearType(x);return t==="bw"||!!placeEq()[t]}
+function gearFilter(list){const a=list.filter(allowed);return a.length?a:list.filter(x=>gearType(x)==="bw")}
 function pick(pattern,rot,role){
- const sw=S.profile.swaps[pattern];const r=EQ_RANK[S.profile.equip];
- if(sw&&BYID[sw]&&EQ_RANK[BYID[sw].e]<=r)return BYID[sw];
- const c=LIB.filter(x=>x.p===pattern&&EQ_RANK[x.e]<=r).sort((a,b)=>EQ_RANK[b.e]-EQ_RANK[a.e]);
+ const sw=S.profile.swaps[pattern];
+ if(sw&&BYID[sw]&&allowed(BYID[sw]))return BYID[sw];
+ const c=gearFilter(LIB.filter(x=>x.p===pattern)).sort((a,b)=>EQ_RANK[b.e]-EQ_RANK[a.e]);
  if(!c.length)return null;
  return choosePool(c,rot,role,pattern,pattern);
 }
 function hs(t){let h=0;for(const ch of t)h+=ch.charCodeAt(0);return h}
-function alternatives(pattern){const r=EQ_RANK[S.profile.equip];return LIB.filter(x=>x.p===pattern&&EQ_RANK[x.e]<=r)}
+function alternatives(pattern){return gearFilter(LIB.filter(x=>x.p===pattern))}
 function lastLog(exId){const n=BYID[exId]&&BYID[exId].n;for(const h of S.history){const e=h.exercises.find(x=>(x.exId===exId||x.name===n)&&x.logs.some(l=>l.done));if(e)return{e,date:h.date}}return null}
 const roundTo=(w,inc)=>Math.max(0,Math.round(w/(inc||2.5))*(inc||2.5));
 function suggest(ex,lib){
@@ -414,7 +420,7 @@ function nextDayType(){const gs=S.profile.gluteSystem;const rot=gs?(S.profile.da
 
 function lastVariant(cat){for(const h of S.history){const e=h.exercises.find(x=>x.cat===cat);if(e)return e.v}return null}
 function gluteWeek(){const t=Date.now()-7*864e5;return S.history.filter(h=>(h.dayType==="GL"||h.dayType==="GLG"||h.dayType==="HL")&&new Date(h.date).getTime()>t).length}
-function gluteCandidates(cat,v){const r=EQ_RANK[S.profile.equip];return LIB.filter(x=>x.g===cat&&x.v===v&&EQ_RANK[x.e]<=r).sort((a,b)=>EQ_RANK[b.e]-EQ_RANK[a.e])}
+function gluteCandidates(cat,v){return gearFilter(LIB.filter(x=>x.g===cat&&x.v===v)).sort((a,b)=>EQ_RANK[b.e]-EQ_RANK[a.e])}
 function pickGlute(cat,v,mode,rot,role){
  let c=gluteCandidates(cat,v);if(!c.length)return null;
  const sw=S.profile.swaps["g:"+cat+":"+v];
@@ -438,6 +444,7 @@ function generate(){
   return plan;
  }
  const dt=chooseDay(c.focus);plan.dayType=dt;plan.title=DAY[dt].t;
+ if(S.profile.place!=="studio"){const pl=S.profile.places[S.profile.place];plan.notes.push({k:"acc",t:`Ort: ${pl.n}. Verfügbar: ${Object.keys(pl.eq).filter(k=>pl.eq[k]).map(k=>GT[k]).concat([GT.bw]).join(", ")}. Der Plan nutzt nur diese Übungen.`})}
  if(c.focus==="auto"){const sg=suggestDay();if(sg.why)plan.notes.push({k:"acc",t:sg.why})}
  const isLow=dt==="UK"||dt==="GL",isUp=dt==="OK";
  const GC={GL:["thrust","squat","hinge","abd"],GLG:["thrust","squat","hinge","abd"],HL:["thrust","squat","hinge"],HU:["thrust","abd"]};const glute=!!GC[dt]&&(S.profile.gluteSystem||dt==="GL"||dt==="GLG");
@@ -577,11 +584,10 @@ function render(){
 }
 const GCOL={hypertrophie:"var(--accent)",kraft:"var(--warn)",definition:"var(--good)"};
 function dbView(){
- const eqL={gym:"Studio",kh:"KH",kg:"KG"},r=EQ_RANK[S.profile.equip];
- const by=ps=>LIB.filter(x=>ps.includes(x.p));
+  const by=ps=>LIB.filter(x=>ps.includes(x.p));
  const groups=[].concat(Object.entries(GCAT).flatMap(([k,c])=>Object.entries(c.v).map(([v,vl])=>["Glute · "+c.t+" · "+vl,LIB.filter(x=>x.g===k&&x.v===v)])),
   [["Quad-dominant",by(["squat","lunge"])],["Hüft-dominant und Hamstrings",by(["hinge","hamIso"])],["Horizontal drücken",by(["hpush"])],["Horizontal ziehen",by(["hpull"])],["Vertikal drücken",by(["vpush"])],["Vertikal ziehen",by(["vpull"])],["Rumpf vorn und seitlich",by(["core","coreLat"])],["Waden",by(["calf"])],["Hintere Schulter",by(["rear"])],["Arme",by(["arms"])]]);
- return`<div class="small muted" style="padding-top:8px">T1 = schwere Hauptübung, T2 = Variation, T3 = Isolation (GZCL). Ausgegraut = braucht mehr Equipment als eingestellt.</div>`+groups.map(([t,l])=>`<div style="padding-top:10px"><div class="eyebrow">${t}</div><div class="small" style="padding-top:4px">${l.map(x=>`<span style="${EQ_RANK[x.e]>r?"opacity:.45":""}">${esc(x.n)} <span class="muted">(${eqL[x.e]}, T${x.t})</span></span>`).join(" · ")}</div></div>`).join("")}
+ return`<div class="small muted" style="padding-top:8px">T1 = schwere Hauptübung, T2 = Variation, T3 = Isolation (GZCL). Ausgegraut = am gewählten Ort nicht verfügbar.</div>`+groups.map(([t,l])=>`<div style="padding-top:10px"><div class="eyebrow">${t}</div><div class="small" style="padding-top:4px">${l.map(x=>`<span style="${allowed(x)?"":"opacity:.45"}">${esc(x.n)} <span class="muted">(${GT[gearType(x)]}, T${x.t})</span></span>`).join(" · ")}</div></div>`).join("")}
 function bodyMap(){
  const pg=S.profile.partGoals||{};
  const P=(part,shape)=>{const g=pg[part];return shape.replace("<","<").replace(/^<(\w+)/,`<$1 class="part${selPart===part?" sel":""}" data-part="${part}" role="button" tabindex="0" aria-label="${PARTS[part]}"${g?` style="fill:${GCOL[g]};fill-opacity:.85"`:""}`)};
@@ -624,6 +630,8 @@ function vHeute(){
   <div class="row between"><h2>Wie geht's dir heute?</h2><div style="width:150px">${segBtns("detail",[[0,"Quick"],[1,"Detail"]],c.detail?1:0)}</div></div>
   <div class="card">
    <div class="scale"><div class="lbl"><b>Worauf hast du Lust?</b></div><div class="chips">${[["auto",suggestDay().label?"Auto · "+suggestDay().label:"Auto"],["lower","Lower"],["upper","Upper"],["full","Ganzkörper"],["hybU","Hybrid · Upper"],["hybL","Hybrid · Lower"]].map(([v,l])=>`<button class="chip" data-set="focus" data-val="${v}" aria-pressed="${c.focus===v}">${l}</button>`).join("")}</div></div>
+   <div class="scale"><div class="lbl"><b>Wo trainierst du?</b></div><div class="chips">${Object.entries(S.profile.places).map(([k,v])=>`<button class="chip" data-pset="place" data-val="${k}" aria-pressed="${S.profile.place===k}">${esc(v.n)}</button>`).join("")}</div>
+   <div class="small muted">${Object.keys(placeEq()).filter(k=>placeEq()[k]).map(k=>GT[k]).concat([GT.bw]).join(", ")}</div></div>
    <hr>
    ${c.detail?`<div class="gauge"><div class="big num" style="color:${col}">${r}</div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="row between"><span class="small muted">Readiness</span><span class="pill ${modeLbl[1]}">${modeLbl[0]}${c.mode==="auto"?" · auto":""}</span></div><div class="bar"><i style="width:${r}%;background:${col}"></i></div></div></div>
    ${scale("energy","Energie","leer","voll",c.energy)}
@@ -713,11 +721,14 @@ function vProfil(){
   <div class="small muted">Nach Bret Contreras: 3 Glute-Tage pro Woche, jeweils eine Übung aus jeder Kategorie. Die Variante wechselt jedes Mal. An Easy-Tagen und bei Erkältung wählt die App die Variante mit der geringsten Ermüdung.</div>
   ${p.gluteSystem?`<div class="small muted">${p.days>=4?"Rotation: Glute & Beine → Oberkörper → Ganzkörper Glute.":"Jede Einheit ist ein Ganzkörper-Glute-Tag."}</div>`:""}
   <details><summary class="small" style="cursor:pointer;font-weight:600">Übungsdatenbank ansehen (${LIB.filter(x=>x.p!=="rec").length})</summary>${dbView()}</details></div>
+ <div class="card"><h3>Orte und Equipment</h3>
+  <div class="small muted">Lege einmal fest, was du wo hast. Auf der Startseite tippst du dann nur den Ort an. Eigengewicht geht immer.</div>
+  ${Object.entries(p.places).map(([k,v])=>`<div class="scale"><div class="lbl"><b>${esc(v.n)}</b></div><div class="chips">${["mach","barbell","db"].map(t=>`<button class="chip" data-peq="${k}:${t}" aria-pressed="${!!v.eq[t]}">${GT[t]}</button>`).join("")}<span class="chip" style="opacity:.6">Eigengewicht</span></div></div>`).join("")}
+ </div>
  <div class="card"><h3>Rahmen</h3>
   <div class="scale"><div class="lbl"><b>Trainingstage pro Woche</b></div>${segBtns("p:days",[2,3,4,5,6].map(n=>[n,n]),p.days)}</div>
   ${p.gluteSystem?"":`<div class="small muted">${p.days>=4?"4+ Tage: Ober-/Unterkörper im Wechsel.":"2–3 Tage: Ganzkörper A/B im Wechsel."}</div>`}
   <div class="scale"><div class="lbl"><b>Minuten pro Einheit</b></div>${segBtns("p:minutes",[30,45,60,75,90].map(n=>[n,n]),p.minutes)}</div>
-  <div class="scale"><div class="lbl"><b>Equipment</b></div>${segBtns("p:equip",[["gym","Studio"],["kh","Kurzhanteln"],["kg","Körpergewicht"]],p.equip)}</div>
  </div>
  <div class="card"><h3>Daten</h3>
   <div class="small muted">Alles bleibt nur in diesem Browser auf diesem Gerät gespeichert.</div>
@@ -757,6 +768,7 @@ document.addEventListener("click",ev=>{
   if(k.startsWith("p:")){S.profile[k.slice(2)]=isNaN(+v)?v:+v;S.plan=planStarted()?S.plan:null}
   else{S.checkin[k]=isNaN(+v)?v:+v;S.checkin.date=todayISO();if(k==="health"&&v==="wieder"&&!planStarted())S.returnSessions=S.returnSessions||0}
   save();render();return}
+ if(b.dataset.peq){const [pl,t]=b.dataset.peq.split(":");const e=S.profile.places[pl].eq;if(e[t])delete e[t];else e[t]=1;if(!planStarted())S.plan=null;save();render();return}
  if(b.dataset.pset){S.profile[b.dataset.pset]=b.dataset.val;if(!planStarted())S.plan=null;save();render();return}
  if(b.dataset.weak){const w=b.dataset.weak,a=S.profile.weak;S.profile.weak=a.includes(w)?a.filter(x=>x!==w):a.concat(w);if(!planStarted())S.plan=null;save();render();return}
  const act=b.dataset.act,i=+b.dataset.i,j=+b.dataset.j,P=S.plan;
