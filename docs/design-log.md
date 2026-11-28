@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 28.11.2026 · Version 19: Warm-up-Schalter
+
+- **Problem/Auslöser:** Martin wollte vor dem Training passende Mobility- und Aufwärmübungen, zum Beispiel Overhead Pause Squat, Butcher Block Stretch und World's Greatest Stretch.
+- **Entscheidung:** Ein Schalter auf der Heute-Seite. Bei An erscheint über der Übungsliste und im Training ein Warm-up mit 2–3 Übungen aus einer Favoritenliste, passend zum Tagestyp (Unterkörper und Glute: Hüfte und Glute-Aktivierung, Oberkörper: Brust, Schulter, Brustwirbelsäule, Ganzkörper: von beidem). Dazu Aufwärmsätze der ersten Hauptübung bei 40, 60 und 80 % des Arbeitsgewichts. Die Favoriten pflegt Martin im Profil.
+- **Begründung:** Kurz halten (maximal etwa 8 Minuten) und passend zum Tag, ohne den Plan zu verändern. Das Warm-up fließt nicht in die Zeitplanung ein.
+- **Ergebnis:** Zehn Übungen in der Bibliothek, sechs davon als Startfavoriten. Standardmäßig aus.
+
 ## 28.11.2026 · Version 18: Vorschlag bei Auto vor- und zurückblättern
 
 - **Problem/Auslöser:** Martin wollte den Auto-Vorschlag vor- und zurückskippen können.

@@ -140,7 +140,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="18";const APP_BUILD="2026-11-28T16:58:00Z";
+const APP_VERSION="19";const APP_BUILD="2026-11-28T17:04:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -329,7 +329,7 @@ const RETURN_WHAT={erkaeltung:"Erkältung",grippe:"Grippe / Fieber",corona:"Coro
 const KEY="tagesform.v1";
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 function defaults(){return{
- profile:{name:"Martin",goal:"hypertrophie",focusEx:"g_ht",focusTarget:"",focusDate:"",weak:["glutes"],gluteSystem:true,days:4,minutes:60,equip:"gym",place:"studio",places:{studio:{n:"Studio",eq:{mach:1,barbell:1,db:1}},home:{n:"Zu Hause",eq:{barbell:1,db:1}},travel:{n:"Unterwegs",eq:{}}},swaps:{},partGoals:{glutes:"spezial"},regionGoals:{}},
+ profile:{name:"Martin",goal:"hypertrophie",focusEx:"g_ht",focusTarget:"",focusDate:"",weak:["glutes"],gluteSystem:true,warmup:false,warmFav:["ohps","butcher","wgs","bandbridge","wallslide","hipflex"],days:4,minutes:60,equip:"gym",place:"studio",places:{studio:{n:"Studio",eq:{mach:1,barbell:1,db:1}},home:{n:"Zu Hause",eq:{barbell:1,db:1}},travel:{n:"Unterwegs",eq:{}}},swaps:{},partGoals:{glutes:"spezial"},regionGoals:{}},
  checkin:{date:todayISO(),detail:0,ready:70,energy:4,sleep:3,sore:2,stress:2,mode:"normal",focus:"auto",gearDay:"egal",focusDate:todayISO(),health:"gesund",sick:"hals",returnDays:7,returnWhat:"erkaeltung"},
  returnSessions:0,plan:null,history:[]}}
 let S;
@@ -695,7 +695,8 @@ function vHeute(){
    <div class="scale"><div class="lbl"><b>Wo trainierst du?</b></div><div class="chips">${Object.entries(S.profile.places).map(([k,v])=>`<button class="chip" data-pset="place" data-val="${k}" aria-pressed="${S.profile.place===k}">${esc(v.n)}</button>`).join("")}</div>
    <div class="small muted">${Object.keys(placeEq()).filter(k=>placeEq()[k]).map(k=>GT[k]).concat([GT.bw]).join(", ")}</div></div>
    <div class="scale"><div class="lbl"><b>Heute bevorzugt</b></div>${segBtns("gearDay",[["egal","Egal"],["frei","Freihantel"],["geraete","Geräte"]],c.gearDay||"egal")}</div>
-   <div class="scale"><div class="lbl"><b>Plan zeigt</b><span class="muted">Übungen oder nur Bewegungsmuster</span></div>${segBtns("p:patternMode",[[0,"Übungen"],[1,"Nur Muster"]],S.profile.patternMode?1:0)}</div>
+   <div class="scale"><div class="lbl"><b>Warm-up</b><span class="muted">Mobility und Aufwärmsätze vor dem Training</span></div>${segBtns("p:warmup",[[0,"Aus"],[1,"An"]],S.profile.warmup?1:0)}</div>
+    <div class="scale"><div class="lbl"><b>Plan zeigt</b><span class="muted">Übungen oder nur Bewegungsmuster</span></div>${segBtns("p:patternMode",[[0,"Übungen"],[1,"Nur Muster"]],S.profile.patternMode?1:0)}</div>
    <hr>
    ${c.detail?`<div class="gauge"><div class="big num" style="color:${col}">${r}</div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="row between"><span class="small muted">Readiness</span><span class="pill ${modeLbl[1]}">${modeLbl[0]}${c.mode==="auto"?" · auto":""}</span></div><div class="bar"><i style="width:${r}%;background:${col}"></i></div></div></div>
    ${scale("energy","Energie","leer","voll",c.energy)}
@@ -718,7 +719,8 @@ function vHeute(){
   <div class="row between"><h2>${esc(P.title)}</h2><span class="pill num">ca. ${P.minutes} Min</span></div>
   ${P.completed?`<div class="note good">Heute erledigt. Stark!</div>`:""}
   ${planStarted()&&!P.completed?`<div class="note acc">Training läuft. Änderungen an der Tagesform wirken erst nach „Neu würfeln“.</div>`:""}
-  <div class="card"><div class="exlist">${P.exercises.map((e,i)=>`
+   ${warmHtml(P)}
+   <div class="card"><div class="exlist">${P.exercises.map((e,i)=>`
    <div class="exrow"><div class="idx">${i+1}</div><div style="min-width:0"><div style="font-weight:600">${esc(shown(e))} ${e.tier?`<span class="pill acc" style="font-size:11px;padding:1px 7px">${e.tier}</span>`:""}</div>${pview(e)?`<div class="why">z. B. ${esc(suggNames(e).slice(0,3).join(", "))}</div>`:""}${e.why.length?`<div class="why">${esc(e.why.join(" · "))}</div>`:""}</div>
    <div class="dose">${dose(e)}${e.time?"":`<div class="why">${pview(e)?"RIR "+rir(e.rpe):"RPE "+String(e.rpe).replace(".",",")}</div>`}${e.time||pview(e)||P.completed||e.logs.some(l=>l.done)?"":`<div><button class="btn ghost sm" style="margin-top:6px;padding:4px 10px;font-size:12px" data-act="busy" data-i="${i}">Besetzt</button></div>`}</div></div>`).join("")}</div></div>
   ${P.notes.map(n=>`<div class="note ${n.k}">${esc(n.t)}</div>`).join("")}
@@ -738,11 +740,41 @@ function lastBlock(e){
  if(now.length){if(cur>tot){ar="▲";cl="var(--good)";cmp="bisher über dem letzten Mal"}else if(cur<tot){ar="▼";cl="var(--warn)";cmp="bisher unter dem letzten Mal"}else{ar="=";cmp="bisher gleichauf"}}
  const f=n=>(+n).toLocaleString("de-DE");
  return`<div class="small" style="margin:6px 0 10px;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.12)"><div class="row between"><span class="muted">Letztes Mal · ${d}</span><span style="color:${cl}" class="num">${ar} ${cmp}</span></div><div class="num" style="margin-top:3px">${done.length} Sätze: ${done.map(l=>`${l.r}×${f(l.w)} kg`).join(" · ")}</div><div class="num muted">Volumen ${Math.round(tot).toLocaleString("de-DE")} kg${now.length?` · heute ${Math.round(cur).toLocaleString("de-DE")} kg`:""}</div></div>`}
+const WARM=[
+ {id:"ohps",n:"Overhead Pause Squat",d:"2×5, unten 3 s halten, Arme gestreckt über dem Kopf",t:"L",tag:"hip"},
+ {id:"butcher",n:"Butcher Block Stretch",d:"2×30 s, Unterarme auf Bank oder Block, Brust Richtung Boden sinken lassen (Brust, Schulter, Lat)",t:"U",tag:"chest"},
+ {id:"wgs",n:"World's Greatest Stretch",d:"2×4 pro Seite, Hüfte, Rotation und Brustwirbelsäule",t:"B",tag:"hip"},
+ {id:"9090",n:"90/90 Hip Switch",d:"2×6 pro Seite, Hüftrotation",t:"L",tag:"hip"},
+ {id:"catcow",n:"Cat-Cow mit Thoracic Rotation",d:"2×8, Brustwirbelsäule mobilisieren",t:"U",tag:"tspine"},
+ {id:"pullapart",n:"Band Pull-Apart",d:"2×15, hintere Schulter aktivieren",t:"U",tag:"shoulder"},
+ {id:"bandbridge",n:"Glute Bridge mit Band",d:"2×12, oben 2 s halten, Glute aktivieren",t:"L",tag:"glute"},
+ {id:"clam",n:"Clamshell oder Banded Walk",d:"2×12 pro Seite, Abduktoren aktivieren",t:"L",tag:"glute"},
+ {id:"hipflex",n:"Hip-Flexor-Stretch",d:"2×30 s pro Seite im Halbkniestand",t:"L",tag:"hip"},
+ {id:"wallslide",n:"Wall Slides",d:"2×10, Schulterblatt und Überkopf-Beweglichkeit",t:"U",tag:"shoulder"},
+];
+function warmup(P){
+ if(!S.profile.warmup||!P||P.dayType==="REC"||P.completed)return null;
+ const dt=P.dayType,up=["OK","HU"].includes(dt),lo=["UK","GL","HL"].includes(dt),reg=up?"U":lo?"L":"B";
+ const on=WARM.filter(w=>(S.profile.warmFav||[]).includes(w.id)&&(reg==="B"||w.t==="B"||w.t===reg));
+ const seed=+todayISO().replace(/\D/g,"")%97+(S.roll||0),out=[];
+ const take=w=>{if(w&&!out.includes(w))out.push(w)};
+ const rot=a=>a.length?a.map((_,i)=>a[(i+seed)%a.length]):a;
+ if(reg==="B"){take(rot(on.filter(w=>w.t==="B"))[0]);take(rot(on.filter(w=>w.t==="L"))[0]);take(rot(on.filter(w=>w.t==="U"))[0])}
+ else{if(!lo||S.profile.gluteSystem||dt==="GL")take(rot(on.filter(w=>w.tag==="glute"))[0]);rot(on).forEach(w=>{if(out.length<3)take(w)})}
+ const m=P.exercises.find(e=>e.role==="main"&&e.weight&&!e.bw&&!e.time),lib=m&&BYID[m.exId];
+ const ramp=m?[[.4,5],[.6,3],[.8,2]].map(([f,r])=>({w:roundTo(m.weight*f,lib.inc),r})):null;
+ return{items:out.slice(0,3),ramp,rampName:m?shown(m):"",min:Math.min(8,Math.round(out.slice(0,3).length*1.7+(ramp?2:0)))}
+}
+function warmHtml(P){const w=warmup(P);if(!w||(!w.items.length&&!w.ramp))return"";
+ return`<div class="card"><div class="row between"><h3>Warm-up</h3><span class="pill num">ca. ${w.min} Min</span></div>
+ ${w.items.map(x=>`<div style="padding:4px 0"><b>${esc(x.n)}</b><div class="small muted">${esc(x.d)}</div></div>`).join("")}
+ ${w.ramp?`<div style="padding:4px 0"><b>Aufwärmsätze ${esc(w.rampName)}</b><div class="small muted">${w.ramp.map(x=>`${fmtKg(x.w)} kg × ${x.r}`).join(" · ")} (40, 60, 80 %)</div></div>`:""}</div>`}
 function vTraining(){
  ensurePlan();const P=S.plan;
  if(P.completed)return`<section><h2>${esc(P.title)}</h2><div class="empty">Training für heute abgeschlossen. Morgen gibt's den nächsten Plan.</div><button class="btn ghost block" data-tab-go="verlauf">Zum Verlauf</button></section>`;
  return`<section><div class="row between"><h2>${esc(P.title)}</h2><span class="pill num">${P.exercises.reduce((a,e)=>a+e.logs.filter(l=>l.done).length,0)}/${P.exercises.reduce((a,e)=>a+e.logs.length,0)} Sätze</span></div>
  <div class="small muted">RPE 10 = nichts mehr drin. RPE 8 = noch 2 Wdh. im Tank.</div>
+ ${warmHtml(P)}
  ${P.exercises.map((e,i)=>`<div class="card" data-ex="${i}">
   <div class="row between" style="align-items:flex-start"><div style="min-width:0;flex:1"><h3>${esc(shown(e))} ${e.tier?`<span class="pill acc" style="font-size:11px;padding:1px 7px;vertical-align:middle">${e.tier}</span>`:""}</h3><div class="why">${dose(e)}${e.time?"":" · Ziel-RPE "+String(e.rpe).replace(".",",")+" ("+rir(e.rpe)+" im Tank)"}</div>${e.note?`<div class="why">${esc(e.note)}</div>`:""}</div>
   ${e.time||pview(e)?"":`<button class="btn ghost sm" data-act="busy" data-i="${i}">Besetzt</button>`}${S.profile.patternMode&&!e.free&&!e.time?`<button class="btn ghost sm" data-act="unpick" data-i="${i}">Muster</button>`:""}</div>
@@ -794,6 +826,7 @@ function vProfil(){
   ${milestone()}
   <div class="small muted">Die Fokus-Übung kommt an passenden Tagen immer als erste Übung, wenn du am frischesten bist.</div>
  </div>
+ <div class="card"><h3>Warm-up Favoriten</h3><div class="small muted">Daraus wählt das Warm-up je nach Tagestyp 2–3 Übungen, dazu Aufwärmsätze der ersten Hauptübung. Schalter auf der Heute-Seite.</div><div class="chips">${WARM.map(w=>`<button class="chip" data-warm="${w.id}" aria-pressed="${(p.warmFav||[]).includes(w.id)}">${esc(w.n)}</button>`).join("")}</div></div>
  <div class="card"><h3>Schwachstellen-Zusatz</h3><div class="small muted">Eigenständig und unabhängig vom Ziel-System oben.</div><div class="chips">${Object.entries(WEAK).map(([k,v])=>`<button class="chip" data-weak="${k}" aria-pressed="${p.weak.includes(k)}">${v.t}</button>`).join("")}</div>
   <div class="small muted">Jede gewählte Schwachstelle kommt als Extra-Übung ans Ende jeder Einheit (3 Sätze), egal welche Region oder welches Ziel gerade gilt. Bei knapper Zeit wird sie zuletzt gestrichen. Bei Easy, Krankheit und Wiedereinstieg wird sie wie alles andere reduziert.</div></div>
  <div class="card"><div class="row between"><h3>Glute-System</h3><button class="chip" data-act="gs" aria-pressed="${!!p.gluteSystem}">${p.gluteSystem?"An":"Aus"}</button></div>
@@ -852,6 +885,7 @@ document.addEventListener("click",ev=>{
   save();render();return}
  if(b.dataset.peq){const [pl,t]=b.dataset.peq.split(":");const e=S.profile.places[pl].eq;if(e[t])delete e[t];else e[t]=1;if(!planStarted())S.plan=null;save();render();return}
  if(b.dataset.pset){S.profile[b.dataset.pset]=b.dataset.val;if(!planStarted())S.plan=null;save();render();return}
+ if(b.dataset.warm){const w=b.dataset.warm,a=S.profile.warmFav||[];S.profile.warmFav=a.includes(w)?a.filter(x=>x!==w):a.concat(w);save();render();return}
  if(b.dataset.weak){const w=b.dataset.weak,a=S.profile.weak;S.profile.weak=a.includes(w)?a.filter(x=>x!==w):a.concat(w);if(!planStarted())S.plan=null;save();render();return}
  const act=b.dataset.act,i=+b.dataset.i,j=+b.dataset.j,P=S.plan;
  switch(act){
