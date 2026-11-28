@@ -140,7 +140,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="15";const APP_BUILD="2026-11-28T16:20:00Z";
+const APP_VERSION="16";const APP_BUILD="2026-11-28T16:53:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -459,7 +459,7 @@ function generate(){
  let slots=DAY[dt].s.map(s=>({p:s,role:"acc",why:[]}));
  if(glute){
   const wk=gluteWeek();
-  plan.notes.push({k:"acc",t:`Glute-System: je eine Übung aus Thrust/Bridge, Squat/Lunge, Hinge/Pull und Abduktion, Varianten im Wechsel zur letzten Einheit. Glute-Tag ${wk+1} von 3 diese Woche.`});
+  plan.notes.push({k:"acc",t:`Glute-System: je eine Übung aus Thrust/Bridge, Squat/Lunge, Hinge/Pull und Abduktion, Varianten im Wechsel zur letzten Einheit. Glute-Tag ${wk+1} von 3 in den letzten 7 Tagen.`});
   slots=GC[dt].map((cat,k)=>{const vs=Object.keys(GCAT[cat].v);const lv=lastVariant(cat);const v=lv?vs[(vs.indexOf(lv)+1)%2]:vs[0];
    return{p:"g:"+cat,cat,v,role:k<2&&dt!=="HU"?"main":cat==="abd"?"abd":"acc",why:[GCAT[cat].t+" · "+GCAT[cat].v[v]]}});
   if(dt==="GLG")slots.push({p:"hpush",role:"acc",why:[]},{p:"hpull",role:"acc",why:[]},{p:"vpull",role:"acc",why:[]},{p:"vpush",role:"acc",why:[]},{p:"core",role:"acc",why:[]});

@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 28.11.2026 · Version 16: Glute-Zähler als rollendes 7-Tage-Fenster benannt
+
+- **Problem/Auslöser:** Martin fragte, ob „Glute-Tag X von 3 diese Woche“ ab Montag zählt oder die vergangenen Tage. Rollend fand er besser.
+- **Entscheidung:** Die Zählung war schon rollend (letzte 7 mal 24 Stunden). Nur der Hinweistext heißt jetzt „in den letzten 7 Tagen“.
+- **Begründung:** Der Text soll zur tatsächlichen Logik passen, die auch der Smart-Vorschlag nutzt.
+- **Ergebnis:** Nur Textänderung, keine Logikänderung.
+
 ## 28.11.2026 · Version 15: „Letztes Mal“-Block in der Trainingsansicht
 
 - **Commit:** `d192736` (Branch `claude/project-thread-c292w6`, 16:14 UTC, noch nicht auf `main`)
