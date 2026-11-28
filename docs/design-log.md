@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 28.11.2026 · Version 21: Tagesprofile in der Glute-Rotation (Kraft und Pump)
+
+- **Problem/Auslöser:** Martin vermutete, dass Brets dritter Tag ein Definitions- bzw. Pump-Tag war, während Glute & Beine und Oberkörper Kraft-Tage mit schweren Hauptübungen sind. Er betonte, dass das Tier-Prinzip für den ganzen Tag gilt, also dass an Tag 3 entweder die T1-Übung mehr Wiederholungen hat oder es nur T2 und T3 beziehungsweise nur T3 gibt.
+- **Entscheidung:** Bei aktivem Glute-System bekommt jeder Tag der Rotation ein Profil. Glute & Beine und Oberkörper sind Kraft-Tage: T1 mit 4×3–6 Wdh., T2 mit 3×6–10 Wdh. Ganzkörper Glute ist der Pump-Tag ohne T1: T2 mit 3×10–15 Wdh., T3 mit 3×15–25 Wdh. und kurzen Pausen. Das Profil steht im Titel, zum Beispiel „Ganzkörper Glute · Pump-Tag“, und als Hinweis unter dem Plan.
+- **Begründung:** Das Profil steuert den Tier-Mix des ganzen Tages, nicht nur die Wiederholungen. T1 ist nach GZCL per Definition schwer, deshalb entfällt es am Pump-Tag. Tagesform, Easy, Krankheit und Wiedereinstieg wirken darüber und reduzieren Sätze und Intensität wie bisher. Ist das Ziel für die Partie bereits Kraft, bleibt dessen schwerere Vorgabe für T1.
+- **Ergebnis:** Eine Daily-Undulating-Rotation Kraft, Kraft, Pump. Die Schwellen sind Annahmen aus Brets Idee und sollten an Martins Erfahrung angepasst werden.
+
 ## 28.11.2026 · Version 20: „(Vorschlag)“ statt „(übersprungen)“ beim Durchblättern
 
 - **Problem/Auslöser:** Martin fand „(übersprungen)“ in der Auto-Zeile überflüssig, und der Hinweis stand offenbar doppelt da. Er wollte stattdessen sehen, welcher Tag der heutige Vorschlag ist.

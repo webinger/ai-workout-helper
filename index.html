@@ -140,7 +140,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="20";const APP_BUILD="2026-11-28T17:09:00Z";
+const APP_VERSION="21";const APP_BUILD="2026-11-28T17:13:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -504,6 +504,21 @@ function generate(){
  {let m=0;ex.forEach(e=>{if(e.role==="weak"){e.tier="Zusatz";return}if(e.role==="main"){e.tier=m===0?"T1":"T2";m++}else if(e.role==="plyo")e.tier="Power";else e.tier=(BYID[e.exId]&&BYID[e.exId].t<=2)?"T2":"T3";
   if(e.tier==="T1"&&(GOALS[goalFor(e.pattern).goal]||g)===GOALS.kraft){e.sets=5;e.repLo=2;e.repHi=4;e.rpe=8.5}
   if(dt==="GK"&&e.tier==="T3"){e.sets=2;e.repLo=Math.max(e.repLo,8);e.repHi=Math.min(Math.max(e.repHi,12),15)}})}
+ // Tagesprofil in der Glute-Rotation (Daily Undulating): Tag 1 und 2 Kraft, Tag 3 Pump ohne T1
+ if(S.profile.gluteSystem&&["GL","OK","GLG"].includes(dt)){
+  if(dt==="GLG"){
+   ex.forEach(e=>{if(e.role==="weak"||e.role==="plyo")return;
+    if(e.role==="main"){e.tier="T2";e.sets=3;e.repLo=10;e.repHi=15;e.rpe=8}
+    else{e.tier="T3";e.sets=3;e.repLo=15;e.repHi=25;e.rpe=8}});
+   plan.profile="Pump-Tag";plan.notes.push({k:"acc",t:"Pump-Tag: kein T1. T2 mit 10–15 Wdh., T3 mit 15–25 Wdh., kurze Pausen (45–60 s), gern als Supersatz. Ziel ist Durchblutung und Muskelermüdung statt schwerer Last."})
+  }else{
+   ex.forEach(e=>{
+    if(e.tier==="T1"&&(GOALS[goalFor(e.pattern).goal]||g)!==GOALS.kraft){e.sets=4;e.repLo=3;e.repHi=6;e.rpe=8.5}
+    else if(e.tier==="T2"){e.sets=3;e.repLo=6;e.repHi=10;e.rpe=8}});
+   plan.profile="Kraft-Tag";plan.notes.push({k:"acc",t:"Kraft-Tag: T1 schwer mit 3–6 Wdh., T2 mit 6–10 Wdh., T3 als Zubehör. Längere Pausen bei den Hauptübungen (2–3 Min)."})
+  }
+  plan.title=DAY[dt].t+" · "+plan.profile;
+ }
  if(dt==="GK")plan.notes.push({k:"acc",t:"Bret Basic: je eine Übung aus 8 Kategorien (Quad, Hüfte, Drücken und Ziehen horizontal und vertikal, Rumpf vorn und seitlich). T1 bleibt stabil für die Progression, T2 und T3 wechseln auf die am längsten nicht gemachte Übung."})
  if(glute)plan.notes.push({k:"acc",t:"Tiers: T1 ist die schwere Hauptübung, T2 die Variation, T3 die Isolation (nach GZCL). T2 und T3 wechseln automatisch."})
  // Zeitbudget
