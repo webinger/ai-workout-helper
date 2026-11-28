@@ -296,8 +296,9 @@ function pick(pattern){
  const sw=S.profile.swaps[pattern];const r=EQ_RANK[S.profile.equip];
  if(sw&&BYID[sw]&&EQ_RANK[BYID[sw].e]<=r)return BYID[sw];
  const c=LIB.filter(x=>x.p===pattern&&EQ_RANK[x.e]<=r).sort((a,b)=>EQ_RANK[b.e]-EQ_RANK[a.e]);
- return c[0];
+ return S.roll>0?c[(S.roll+hs(pattern))%c.length]:c[0];
 }
+function hs(t){let h=0;for(const ch of t)h+=ch.charCodeAt(0);return h}
 function alternatives(pattern){const r=EQ_RANK[S.profile.equip];return LIB.filter(x=>x.p===pattern&&EQ_RANK[x.e]<=r)}
 function lastLog(exId){const n=BYID[exId]&&BYID[exId].n;for(const h of S.history){const e=h.exercises.find(x=>(x.exId===exId||x.name===n)&&x.logs.some(l=>l.done));if(e)return{e,date:h.date}}return null}
 const roundTo=(w,inc)=>Math.max(0,Math.round(w/(inc||2.5))*(inc||2.5));
@@ -351,12 +352,11 @@ function pickGlute(cat,v,mode,shuffle){
  const sw=S.profile.swaps["g:"+cat+":"+v];
  if(mode==="easy"||S.checkin.health!=="gesund"){const m=Math.min(...c.map(x=>x.fat));c=c.filter(x=>x.fat===m)}
  else if(mode==="moderat"){const f=c.filter(x=>x.fat<=2);if(f.length)c=f}
- const fx=c.find(x=>x.id===S.profile.focusEx);if(fx&&!shuffle)return fx;
- if(sw&&!shuffle){const s=c.find(x=>x.id===sw);if(s)return s}
- if(shuffle)return c[Math.floor(Math.random()*Math.min(3,c.length))];
- return c[0];
+ const fx=c.find(x=>x.id===S.profile.focusEx);if(fx&&!(S.roll>0))return fx;
+ if(sw){const s=c.find(x=>x.id===sw);if(s)return s}
+ return S.roll>0?c[(S.roll+hs(cat+v))%c.length]:c[0];
 }
-let SHUFFLE=false;
+
 function generate(){
  const p=S.profile,c=S.checkin,g=GOALS[p.goal];
  const mode=effMode(c),r=readiness(c);
@@ -401,7 +401,7 @@ function generate(){
  const seen=new Set();slots=slots.filter(s=>{if(seen.has(s.p))return false;seen.add(s.p);return true});
  // Dosierung
  let ex=slots.map(s=>{
-  const lib=s.cat?pickGlute(s.cat,s.v,mode,SHUFFLE):s.focus?BYID[s.focus]:pick(s.p);
+  const lib=s.cat?pickGlute(s.cat,s.v,mode):s.focus?BYID[s.focus]:pick(s.p);
   if(!lib)return null;
   const gf=goalFor(s.p),gg=GOALS[gf.goal]||g;
   if(gf.custom&&gf.goal!==p.goal)s.why.push("Ziel "+PARTS[gf.part]+": "+GOALN[gf.goal]);
@@ -469,6 +469,7 @@ function mkRec(id){const l=BYID[id];return{key:id,exId:id,name:l.n,pattern:"rec"
 
 function planStarted(){return S.plan&&S.plan.exercises.some(e=>e.logs.some(l=>l.done))}
 function ensurePlan(force){
+ if(S.plan&&S.plan.date!==todayISO())S.roll=0;
  if(force||!S.plan||S.plan.date!==todayISO()||(!planStarted()&&!S.plan.completed)){S.plan=generate();save()}
 }
 function dose(e){
@@ -683,7 +684,7 @@ document.addEventListener("click",ev=>{
  switch(act){
   case"copy":{const t=message();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Kopiert"),()=>{const r=document.createRange();r.selectNodeContents($("#msg"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Text markiert")});break}
   case"start":tab="training";render();scrollTo(0,0);break;
-  case"regen":SHUFFLE=true;S.plan=generate();SHUFFLE=false;save();render();toast("Neu gewürfelt");break;
+  case"regen":S.roll=(S.roll||0)+1;S.profile.swaps={};S.plan=generate();save();render();toast("Neu gewürfelt");break;
   case"done":{const l=P.exercises[i].logs[j],e=P.exercises[i];l.done=!l.done;
    if(l.done&&!e.time){if(l.w===""&&e.weight)l.w=e.weight;if(l.r==="")l.r=e.repHi;if(l.rpe==="")l.rpe=e.rpe;startTimer(e.role==="main"?150:e.role==="plyo"?60:90)}
    save();render();break}
@@ -696,7 +697,7 @@ document.addEventListener("click",ev=>{
   case"finish":{const done=P.exercises.some(e=>e.logs.some(l=>l.done));if(!done){toast("Hake mindestens einen Satz ab");break}
    S.history.unshift({date:new Date().toISOString(),dayType:P.dayType,title:P.title,mode:P.mode,health:P.health,exercises:P.exercises.map(e=>({exId:e.exId,name:e.name,cat:e.cat,v:e.v,logs:e.logs}))});
    if(P.health==="wieder"){S.returnSessions++;if(returnFactor()>=1){S.checkin.health="gesund";S.returnSessions=0;toast("Wiedereinstieg geschafft, ab jetzt volles Programm")}}
-   P.completed=true;clearInterval(timerH);$("#timer").hidden=true;save();tab="verlauf";render();scrollTo(0,0);if(P.health!=="wieder")toast("Training gespeichert");break}
+   S.roll=0;P.completed=true;clearInterval(timerH);$("#timer").hidden=true;save();tab="verlauf";render();scrollTo(0,0);if(P.health!=="wieder")toast("Training gespeichert");break}
   case"fs":{const d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}else{(d.requestFullscreen?d.requestFullscreen({navigationUI:"hide"}):Promise.reject()).catch(()=>toast("Vollbild geht hier nicht. Nutze „Zum Startbildschirm“."))}break}
   case"gs":S.profile.gluteSystem=!S.profile.gluteSystem;if(!planStarted())S.plan=null;save();render();break;
   case"delhist":S.history.splice(i,1);save();render();break;
