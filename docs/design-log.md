@@ -10,6 +10,16 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 28.11.2026 · Version 24: Studio-Equipment nach echtem Studio
+
+- **Problem/Auslöser:** Martin beschrieb sein Studio: Hammer-Strength-Racks, Matrix-Steckgeräte inklusive Smith-Maschine, Hammer-Strength-Scheibengeräte, alle Lang- und Kurzhanteln, ein Freibereich mit Turm (Klimmzug, Dip, Bänder), ein Stretching-Raum, Power Plate und Faszienrolle. Im Profil gab es nur Maschinen/Kabel, Langhantel, Kurzhantel und Eigengewicht.
+- **Entscheidung:** Zwei neue Gerätekategorien für Übungen: Scheibengeräte (plate-loaded) und Smith-Maschine. Smith-Übungen zählen nicht mehr als Maschine. Scheibengeräte sind Hack Squat, Beinpresse, Brustpresse und Schulterpresse. Die Zuordnung läuft über den Übungsnamen und ist eine Annahme, die Martin gegenlesen sollte. Zusätzlich gibt es Faszienrolle und Power Plate als Orts-Option. Sie stehen als Warm-up-Favoriten zur Verfügung und erscheinen nur, wenn der Ort sie hat.
+- **Entscheidung (Freihantel/Geräte):** Der Schalter „Heute bevorzugt“ trennt jetzt sauber: Freihantel nur Langhantel und Kurzhantel, Geräte umfasst Steckgeräte, Scheibengeräte und Smith.
+- **Entscheidung (Klimmzug und Dip):** Sie bleiben Eigengewicht und sind an jedem Ort verfügbar. Ein eigener Turm-Schalter hätte nichts verändert und wurde deshalb nicht eingeführt.
+- **Begründung:** Die Kategorien folgen dem, was Martin beim Training tatsächlich vor sich hat. Dadurch landen Übungen wie Smith-Hip-Thrust, Hack Squat oder Klimmzüge nur dort, wo sie wirklich gehen.
+- **Migration:** Das gespeicherte Studio-Profil bekommt die neuen Geräte einmalig gesetzt (Feld `eqV`). Andere Orte bleiben unverändert.
+- **Ergebnis:** Der Ort Studio hat Maschinen/Kabel, Scheibengeräte, Smith, Langhantel, Kurzhantel, Faszienrolle und Power Plate. Eigengewicht geht immer.
+
 ## 28.11.2026 · Version 23: Bikini-Ziel und Glute-Satzvolumen statt „X von 3 Tagen“
 
 - **Problem/Auslöser:** Martin wollte für das Bikini-Model-Ziel optimieren (Glutes Priorität, V-Form, Schulter-Cap, wenig Brust und Trapez). Außerdem fand er feste „X von 3 Glute-Tagen“ unpassend: Glute-Einheiten werden über die Zeit gewählt, und die Info soll sich ändern, wenn er mehr Zeit wählt und dadurch Übungen dazukommen.

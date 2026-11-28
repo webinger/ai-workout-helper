@@ -140,7 +140,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="23";const APP_BUILD="2026-11-28T17:33:00Z";
+const APP_VERSION="24";const APP_BUILD="2026-11-28T18:30:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -331,12 +331,13 @@ const RETURN_WHAT={erkaeltung:"Erkältung",grippe:"Grippe / Fieber",corona:"Coro
 const KEY="tagesform.v1";
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 function defaults(){return{
- profile:{name:"Martin",goal:"hypertrophie",focusEx:"g_ht",focusTarget:"",focusDate:"",weak:["glutes"],gluteSystem:true,warmup:false,warmFav:["ohps","butcher","wgs","bandbridge","wallslide","hipflex"],days:4,minutes:60,equip:"gym",place:"studio",places:{studio:{n:"Studio",eq:{mach:1,barbell:1,db:1}},home:{n:"Zu Hause",eq:{barbell:1,db:1}},travel:{n:"Unterwegs",eq:{}}},swaps:{},partGoals:{glutes:"spezial"},regionGoals:{}},
+ profile:{name:"Martin",goal:"hypertrophie",focusEx:"g_ht",focusTarget:"",focusDate:"",weak:["glutes"],gluteSystem:true,warmup:false,warmFav:["ohps","butcher","wgs","bandbridge","wallslide","hipflex"],days:4,minutes:60,equip:"gym",place:"studio",places:{studio:{n:"Studio",eq:{mach:1,plate:1,smith:1,barbell:1,db:1,roller:1,pplate:1}},home:{n:"Zu Hause",eq:{barbell:1,db:1}},travel:{n:"Unterwegs",eq:{}}},swaps:{},partGoals:{glutes:"spezial"},regionGoals:{}},
  checkin:{date:todayISO(),detail:0,ready:70,energy:4,sleep:3,sore:2,stress:2,mode:"normal",focus:"auto",gearDay:"egal",focusDate:todayISO(),health:"gesund",sick:"hals",returnDays:7,returnWhat:"erkaeltung"},
  returnSessions:0,plan:null,history:[]}}
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){S=defaults()}
 S=Object.assign(defaults(),S);S.profile=Object.assign(defaults().profile,S.profile);S.checkin=Object.assign(defaults().checkin,S.checkin);
+if(!S.profile.eqV){S.profile.eqV=2;const st=S.profile.places&&S.profile.places.studio;if(st)Object.assign(st.eq,{plate:1,smith:1,roller:1,pplate:1})}
 if(S.profile.focusEx==="ht")S.profile.focusEx="g_ht";
 if(S.checkin.focusDate!==todayISO()){S.checkin.focus="auto";S.checkin.skip=0;S.checkin.gearDay="egal";S.checkin.focusDate=todayISO()}
 S.checkin.returnDays=[3,7,14,28,35].find(x=>(+S.checkin.returnDays||0)<=x)||35;
@@ -370,10 +371,12 @@ function choosePool(pool,rot,role,key,pat){
  return S.roll>0?c[(S.roll+hs(key))%c.length]:c[0];
 }
 const MACH=/maschine|beinpresse|hack squat|belt squat|kabel|cable|latzug|pulldown|pec deck|beinbeuger (liegend|sitzend)|smith|pushdown|pull-through|glute-ham|hyperextension|reverse hyper|wadenheben (stehend|sitzend)|brustpresse|schulterpresse|rudern am|abduktoren|preacher|unterstützung|face pull|pallof|brustgestützt/i;
-const GT={mach:"Maschine/Kabel",barbell:"Langhantel",db:"Kurzhantel",bw:"Eigengewicht"};
-function gearType(x){return x.bw||x.e==="kg"?"bw":MACH.test(x.n)?"mach":x.e==="kh"?"db":"barbell"}
+const GT={mach:"Maschine/Kabel",plate:"Scheibengeräte",smith:"Smith-Maschine",barbell:"Langhantel",db:"Kurzhantel",roller:"Faszienrolle",pplate:"Power Plate",bw:"Eigengewicht"};
+/* Scheibengeräte (Hammer Strength, plate-loaded) und Smith getrennt von Steckgeräten. Zuordnung nach Namen, bei Bedarf anpassen. */
+const PLATE=/hack squat|^beinpresse( |$)|brustpresse|schulterpresse/i;
+function gearType(x){return x.bw||x.e==="kg"?"bw":/smith/i.test(x.n)?"smith":PLATE.test(x.n)?"plate":MACH.test(x.n)?"mach":x.e==="kh"?"db":"barbell"}
 function placeEq(){const pl=S.profile.places[S.profile.place]||S.profile.places.studio;return pl.eq}
-function allowed(x){const t=gearType(x);if(t==="bw")return true;if(!placeEq()[t])return false;const d=S.checkin.gearDay;return d==="frei"?t!=="mach":d==="geraete"?t==="mach":true}
+function allowed(x){const t=gearType(x);if(t==="bw")return true;if(!placeEq()[t])return false;const d=S.checkin.gearDay;return d==="frei"?(t==="barbell"||t==="db"):d==="geraete"?(t==="mach"||t==="plate"||t==="smith"):true}
 function gearFilter(list){const a=list.filter(allowed);return a.length?a:list.filter(x=>gearType(x)==="bw")}
 function pick(pattern,rot,role){
  const sw=S.profile.swaps[pattern];
@@ -786,11 +789,13 @@ const WARM=[
  {id:"clam",n:"Clamshell oder Banded Walk",d:"2×12 pro Seite, Abduktoren aktivieren",t:"L",tag:"glute"},
  {id:"hipflex",n:"Hip-Flexor-Stretch",d:"2×30 s pro Seite im Halbkniestand",t:"L",tag:"hip"},
  {id:"wallslide",n:"Wall Slides",d:"2×10, Schulterblatt und Überkopf-Beweglichkeit",t:"U",tag:"shoulder"},
+ {id:"roll",n:"Faszienrolle",d:"Oberschenkel, Wade und Gesäß je 30–60 s langsam rollen, auf schmerzhaften Stellen verweilen",t:"B",tag:"mob",eq:"roller"},
+ {id:"pplate",n:"Power Plate",d:"2×30 s, niedrige Stufe, im Stand oder in leichter Kniebeuge",t:"B",tag:"mob",eq:"pplate"},
 ];
 function warmup(P){
  if(!S.profile.warmup||!P||P.dayType==="REC"||P.completed)return null;
  const dt=P.dayType,up=["OK","HU"].includes(dt),lo=["UK","GL","HL"].includes(dt),reg=up?"U":lo?"L":"B";
- const on=WARM.filter(w=>(S.profile.warmFav||[]).includes(w.id)&&(reg==="B"||w.t==="B"||w.t===reg));
+ const on=WARM.filter(w=>(S.profile.warmFav||[]).includes(w.id)&&(reg==="B"||w.t==="B"||w.t===reg)&&(!w.eq||placeEq()[w.eq]));
  const seed=+todayISO().replace(/\D/g,"")%97+(S.roll||0),out=[];
  const take=w=>{if(w&&!out.includes(w))out.push(w)};
  const rot=a=>a.length?a.map((_,i)=>a[(i+seed)%a.length]):a;
@@ -870,7 +875,7 @@ function vProfil(){
   <details><summary class="small" style="cursor:pointer;font-weight:600">Übungsdatenbank ansehen (${LIB.filter(x=>x.p!=="rec").length})</summary>${dbView()}</details></div>
  <div class="card"><h3>Orte und Equipment</h3>
   <div class="small muted">Lege einmal fest, was du wo hast. Auf der Startseite tippst du dann nur den Ort an. Eigengewicht geht immer.</div>
-  ${Object.entries(p.places).map(([k,v])=>`<div class="scale"><div class="lbl"><b>${esc(v.n)}</b></div><div class="chips">${["mach","barbell","db"].map(t=>`<button class="chip" data-peq="${k}:${t}" aria-pressed="${!!v.eq[t]}">${GT[t]}</button>`).join("")}<span class="chip" style="opacity:.6">Eigengewicht</span></div></div>`).join("")}
+  ${Object.entries(p.places).map(([k,v])=>`<div class="scale"><div class="lbl"><b>${esc(v.n)}</b></div><div class="chips">${["mach","plate","smith","barbell","db","roller","pplate"].map(t=>`<button class="chip" data-peq="${k}:${t}" aria-pressed="${!!v.eq[t]}">${GT[t]}</button>`).join("")}<span class="chip" style="opacity:.6">Eigengewicht</span></div></div>`).join("")}
  </div>
  <div class="card"><h3>Rahmen</h3>
   <div class="scale"><div class="lbl"><b>Trainingstage pro Woche</b></div>${segBtns("p:days",[2,3,4,5,6].map(n=>[n,n]),p.days)}</div>
