@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 28.11.2026 · Version 29: Tagesform direkt unter „Wie geht's dir heute?“
+
+- **Problem/Auslöser:** Martin: Der Tagesform-Bereich (Quick-Slider bzw. Detail mit Energie/Schlaf/Muskelkater/Stress und Quick/Detail-Umschalter) steht zu weit unten, nach Worauf-hast-du-Lust, Wo-trainierst-du und den anderen Auswahlen. Er will ihn direkt unter der Überschrift.
+- **Entscheidung:** Der Block wird unverändert an den Anfang der Karte verschoben, direkt unter die Überschrift. Danach folgen Worauf hast du Lust, Wo trainierst du, Heute bevorzugt, Warm-up, Plan zeigt, Zeit und Gesundheit. Funktion, Texte und Design bleiben gleich.
+- **Begründung:** Die Tagesform ist die erste Eingabe, die man am Morgen macht. Weiter oben steht sie, bevor man sich über Trainingsziel und Ort Gedanken macht.
+- **Ergebnis:** Headless-Test (390 px): Reihenfolge stimmt, keine JavaScript-Fehler. Screenshot unter docs/screens/tagesform-oben-v29.png. Version 29.
+
 ## 28.11.2026 · Version 28: Tausch ohne Springen, Zurück-Verlauf
 
 - **Problem/Auslöser:** Martin: Beim Tippen auf ↻ springt die Seite, am stärksten beim ersten Eintrag (mehrere Pixel), bei den folgenden subtiler. Er will, dass die Scrollposition exakt gleich bleibt, und dass ↶ so lange da ist, bis man wieder bei der Anfangsübung des ersten Vorschlags angekommen ist.

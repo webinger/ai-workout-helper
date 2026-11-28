@@ -154,7 +154,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="28";const APP_BUILD="2026-11-28T19:30:00Z";
+const APP_VERSION="29";const APP_BUILD="2026-11-28T20:00:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -761,13 +761,6 @@ function vHeute(){
  <section>
   <div class="row between"><h2>Wie geht's dir heute?</h2><div style="width:150px">${segBtns("detail",[[0,"Quick"],[1,"Detail"]],c.detail?1:0)}</div></div>
   <div class="card">
-   <div class="scale"><div class="lbl"><b>Worauf hast du Lust?</b></div>${c.focus==="auto"?`<div class="small muted" style="display:flex;align-items:center;gap:6px"><button class="btn ghost sm" data-act="skip" data-d="-1" aria-label="Vorheriger Vorschlag" style="padding:2px 10px">‹</button><span style="flex:1;text-align:center">${S.profile.gluteSystem?"Glute-Sätze 7 Tage: "+gluteSets(true)+" ("+gluteLevel(gluteSets(true))+" fürs Ziel) · ":""}${DAY[autoDay()].t}${autoDay()===suggestDay().dt?" (Vorschlag)":""}</span><button class="btn ghost sm" data-act="skip" data-d="1" aria-label="Nächster Vorschlag" style="padding:2px 10px">›</button></div>`:""}<div class="chips">${[["auto",suggestDay().label?"Auto · "+suggestDay().label:"Auto"],["lower","Lower"],["upper","Upper"],["full","Ganzkörper"],["hybU","Hybrid · Upper"],["hybL","Hybrid · Lower"]].map(([v,l])=>`<button class="chip" data-set="focus" data-val="${v}" aria-pressed="${c.focus===v}">${l}</button>`).join("")}</div></div>
-   <div class="scale"><div class="lbl"><b>Wo trainierst du?</b></div><div class="chips">${Object.entries(S.profile.places).map(([k,v])=>`<button class="chip" data-pset="place" data-val="${k}" aria-pressed="${S.profile.place===k}">${esc(v.n)}</button>`).join("")}</div>
-   <div class="small muted">${Object.keys(placeEq()).filter(k=>placeEq()[k]).map(k=>GT[k]).concat([GT.bw]).join(", ")}</div></div>
-   <div class="scale"><div class="lbl"><b>Heute bevorzugt</b></div>${segBtns("gearDay",[["egal","Egal"],["frei","Freihantel"],["geraete","Geräte"]],c.gearDay||"egal")}</div>
-   <div class="scale"><div class="lbl"><b>Warm-up</b><span class="muted">Mobility und Aufwärmsätze vor dem Training</span></div>${segBtns("p:warmup",[[0,"Aus"],[1,"An"]],S.profile.warmup?1:0)}</div>
-    <div class="scale"><div class="lbl"><b>Plan zeigt</b><span class="muted">Übungen oder nur Bewegungsmuster</span></div>${segBtns("p:patternMode",[[0,"Übungen"],[1,"Nur Muster"]],S.profile.patternMode?1:0)}</div>
-   <hr>
    ${c.detail?`<div class="gauge"><div class="big num" style="color:${col}">${r}</div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="row between"><span class="small muted">Readiness</span><span class="pill ${modeLbl[1]}">${modeLbl[0]}${c.mode==="auto"?" · auto":""}</span></div><div class="bar"><i style="width:${r}%;background:${col}"></i></div></div></div>
    ${scale("energy","Energie","leer","voll",c.energy)}
    ${scale("sleep","Schlaf","schlecht","super",c.sleep)}
@@ -777,6 +770,13 @@ function vHeute(){
    <div class="scale"><div class="lbl"><b>Modus</b></div>${segBtns("mode",[["auto","Auto"],["normal","Normal"],["easy","Easy"]],c.mode)}</div>`:`
    <div class="gauge"><div class="big num" id="rdNum" style="color:${col}">${r}</div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="row between"><span class="small muted">Tagesform</span><span class="pill ${modeLbl[1]}" id="rdPill">${modeLbl[0]}</span></div><input id="ready" data-ready="1" type="range" min="0" max="100" step="5" value="${r}" aria-label="Tagesform 0 bis 100" style="padding:0;accent-color:var(--accent)"></div></div>
    <div class="small muted" style="display:flex;justify-content:space-between"><span>platt</span><span>topfit</span></div>`}
+   <hr>
+   <div class="scale"><div class="lbl"><b>Worauf hast du Lust?</b></div>${c.focus==="auto"?`<div class="small muted" style="display:flex;align-items:center;gap:6px"><button class="btn ghost sm" data-act="skip" data-d="-1" aria-label="Vorheriger Vorschlag" style="padding:2px 10px">‹</button><span style="flex:1;text-align:center">${S.profile.gluteSystem?"Glute-Sätze 7 Tage: "+gluteSets(true)+" ("+gluteLevel(gluteSets(true))+" fürs Ziel) · ":""}${DAY[autoDay()].t}${autoDay()===suggestDay().dt?" (Vorschlag)":""}</span><button class="btn ghost sm" data-act="skip" data-d="1" aria-label="Nächster Vorschlag" style="padding:2px 10px">›</button></div>`:""}<div class="chips">${[["auto",suggestDay().label?"Auto · "+suggestDay().label:"Auto"],["lower","Lower"],["upper","Upper"],["full","Ganzkörper"],["hybU","Hybrid · Upper"],["hybL","Hybrid · Lower"]].map(([v,l])=>`<button class="chip" data-set="focus" data-val="${v}" aria-pressed="${c.focus===v}">${l}</button>`).join("")}</div></div>
+   <div class="scale"><div class="lbl"><b>Wo trainierst du?</b></div><div class="chips">${Object.entries(S.profile.places).map(([k,v])=>`<button class="chip" data-pset="place" data-val="${k}" aria-pressed="${S.profile.place===k}">${esc(v.n)}</button>`).join("")}</div>
+   <div class="small muted">${Object.keys(placeEq()).filter(k=>placeEq()[k]).map(k=>GT[k]).concat([GT.bw]).join(", ")}</div></div>
+   <div class="scale"><div class="lbl"><b>Heute bevorzugt</b></div>${segBtns("gearDay",[["egal","Egal"],["frei","Freihantel"],["geraete","Geräte"]],c.gearDay||"egal")}</div>
+   <div class="scale"><div class="lbl"><b>Warm-up</b><span class="muted">Mobility und Aufwärmsätze vor dem Training</span></div>${segBtns("p:warmup",[[0,"Aus"],[1,"An"]],S.profile.warmup?1:0)}</div>
+    <div class="scale"><div class="lbl"><b>Plan zeigt</b><span class="muted">Übungen oder nur Bewegungsmuster</span></div>${segBtns("p:patternMode",[[0,"Übungen"],[1,"Nur Muster"]],S.profile.patternMode?1:0)}</div>
    <div class="scale"><div class="lbl"><b>Zeit</b><span class="muted">bestimmt die Übungsanzahl</span></div>${segBtns("p:minutes",[30,45,60,75,90].map(n=>[n,n+" min"]),S.profile.minutes)}</div>
    <div class="scale"><div class="lbl"><b>Gesundheit</b></div>${segBtns("health",[["gesund","Gesund"],["krank","Krank"],["wieder","Wiedereinstieg"]],c.health)}</div>
    ${c.health==="krank"?`<div class="chips">${Object.entries(SICK).map(([k,v])=>`<button class="chip" data-set="sick" data-val="${k}" aria-pressed="${c.sick===k}">${v.t}</button>`).join("")}</div><div class="small muted">${SICK[c.sick].d}</div>`:""}
