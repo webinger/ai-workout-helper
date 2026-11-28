@@ -545,10 +545,10 @@ function vHeute(){
   <div class="row between"><h2>${esc(P.title)}</h2><span class="pill num">ca. ${P.minutes} Min</span></div>
   ${P.completed?`<div class="note good">Heute erledigt. Stark!</div>`:""}
   ${planStarted()&&!P.completed?`<div class="note acc">Training läuft. Änderungen an der Tagesform wirken erst nach „Neu würfeln“.</div>`:""}
-  ${P.notes.map(n=>`<div class="note ${n.k}">${esc(n.t)}</div>`).join("")}
   <div class="card"><div class="exlist">${P.exercises.map((e,i)=>`
    <div class="exrow"><div class="idx">${i+1}</div><div style="min-width:0"><div style="font-weight:600">${esc(e.name)}</div>${e.why.length?`<div class="why">${esc(e.why.join(" · "))}</div>`:""}</div>
    <div class="dose">${dose(e)}${e.time?"":`<div class="why">RPE ${String(e.rpe).replace(".",",")}</div>`}</div></div>`).join("")}</div></div>
+  ${P.notes.map(n=>`<div class="note ${n.k}">${esc(n.t)}</div>`).join("")}
   ${P.completed?"":`<button class="btn block" data-act="start">${planStarted()?"Weiter trainieren":"Training starten"}</button>`}
   <button class="btn ghost block" data-act="regen">Neu würfeln</button>
  </section>`;
