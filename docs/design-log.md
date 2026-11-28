@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 28.11.2026 · Version 23: Bikini-Ziel und Glute-Satzvolumen statt „X von 3 Tagen“
+
+- **Problem/Auslöser:** Martin wollte für das Bikini-Model-Ziel optimieren (Glutes Priorität, V-Form, Schulter-Cap, wenig Brust und Trapez). Außerdem fand er feste „X von 3 Glute-Tagen“ unpassend: Glute-Einheiten werden über die Zeit gewählt, und die Info soll sich ändern, wenn er mehr Zeit wählt und dadurch Übungen dazukommen.
+- **Entscheidung (Bikini):** Der Hybrid-Tag beginnt mit Schrägbank oder Überkopfdrücken (im Wechsel) statt Flachbank und enthält Rudern, Latzug und Seitheben. Der Pump-Tag lässt Flachbank und Überkopfdrücken weg und nimmt Seitheben auf. Neues Bewegungsmuster Seitheben mit Kabel, Maschine und Kurzhantel, 12–20 Wdh.
+- **Entscheidung (Volumen):** Die Auto-Infozeile zeigt die harten Glute-Sätze der letzten 7 Tage inklusive heutigem Plan, mit Einordnung wenig, moderat, gut oder viel. Zählweise: Thrust, Abduktion und Glute-Isolation zählen voll, Squat, Lunge und Hinge halb. Richtwerte: unter 10 wenig, 10–14 moderat, 14–25 gut, über 25 viel. Bei der Spezialisierung Glutes werden die Schwellen mit 1,25 multipliziert.
+- **Begründung:** Das Volumen ist die eigentliche Steuergröße, nicht die Anzahl der Tage, damit 5–6 Trainingstage sauber funktionieren. Die Zahl wird bei jedem Neuaufbau des Plans neu berechnet und reagiert deshalb live auf die Zeitwahl. Der Auto-Vorschlag bevorzugt Glute-Tage, solange die bisherigen Sätze unter der Marke „gut“ liegen, und meidet sie über der Obergrenze.
+- **Ergebnis:** Die Richtwerte sind Annahmen und sollten nach Martins Erfahrung angepasst werden.
+
 ## 28.11.2026 · Version 22: Tagesprofile korrigiert: Bein & Po, Hybrid, Pump
 
 - **Problem/Auslöser:** Martin korrigierte die Profile aus Version 21. Tag 1 ist ein klassischer Bein-Po-Tag mit „von allem etwas“, kein reiner Kraft-Tag. Tag 2 ist ein klassischer Hybrid-Tag wie bei Cody, kein reiner Oberkörper-Tag. Tag 3 bleibt der Definitions- bzw. Pump-Tag.
