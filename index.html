@@ -140,7 +140,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="16";const APP_BUILD="2026-11-28T16:53:00Z";
+const APP_VERSION="17";const APP_BUILD="2026-11-28T16:54:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -689,7 +689,7 @@ function vHeute(){
  <section>
   <div class="row between"><h2>Wie geht's dir heute?</h2><div style="width:150px">${segBtns("detail",[[0,"Quick"],[1,"Detail"]],c.detail?1:0)}</div></div>
   <div class="card">
-   <div class="scale"><div class="lbl"><b>Worauf hast du Lust?</b></div><div class="chips">${[["auto",suggestDay().label?"Auto · "+suggestDay().label:"Auto"],["lower","Lower"],["upper","Upper"],["full","Ganzkörper"],["hybU","Hybrid · Upper"],["hybL","Hybrid · Lower"]].map(([v,l])=>`<button class="chip" data-set="focus" data-val="${v}" aria-pressed="${c.focus===v}">${l}</button>`).join("")}</div></div>
+   <div class="scale"><div class="lbl"><b>Worauf hast du Lust?</b></div>${c.focus==="auto"&&S.profile.gluteSystem?`<div class="small muted">Glute-System an · ${gluteWeek()} von 3 Glute-Einheiten in den letzten 7 Tagen · Vorschlag: ${DAY[suggestDay().dt].t}</div>`:""}<div class="chips">${[["auto",suggestDay().label?"Auto · "+suggestDay().label:"Auto"],["lower","Lower"],["upper","Upper"],["full","Ganzkörper"],["hybU","Hybrid · Upper"],["hybL","Hybrid · Lower"]].map(([v,l])=>`<button class="chip" data-set="focus" data-val="${v}" aria-pressed="${c.focus===v}">${l}</button>`).join("")}</div></div>
    <div class="scale"><div class="lbl"><b>Wo trainierst du?</b></div><div class="chips">${Object.entries(S.profile.places).map(([k,v])=>`<button class="chip" data-pset="place" data-val="${k}" aria-pressed="${S.profile.place===k}">${esc(v.n)}</button>`).join("")}</div>
    <div class="small muted">${Object.keys(placeEq()).filter(k=>placeEq()[k]).map(k=>GT[k]).concat([GT.bw]).join(", ")}</div></div>
    <div class="scale"><div class="lbl"><b>Heute bevorzugt</b></div>${segBtns("gearDay",[["egal","Egal"],["frei","Freihantel"],["geraete","Geräte"]],c.gearDay||"egal")}</div>

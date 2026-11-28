@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 28.11.2026 · Version 17: Glute-System-Hinweis bei Auto
+
+- **Problem/Auslöser:** Martin wollte bei Auto sehen, dass das Glute-System an ist und wo man in der Rotation steht.
+- **Entscheidung:** Über den Chips steht bei Auto und aktivem Glute-System eine dezente Infozeile mit Glute-Einheiten der letzten 7 Tage und dem Tagesvorschlag. Kein neues Bedienelement.
+- **Begründung:** Information, ohne den ersten Bildschirm zu überladen.
+- **Ergebnis:** Zeile erscheint nur bei Auto und aktivem Glute-System.
+
 ## 28.11.2026 · Version 16: Glute-Zähler als rollendes 7-Tage-Fenster benannt
 
 - **Problem/Auslöser:** Martin fragte, ob „Glute-Tag X von 3 diese Woche“ ab Montag zählt oder die vergangenen Tage. Rollend fand er besser.
