@@ -266,7 +266,7 @@ const KEY="tagesform.v1";
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 function defaults(){return{
  profile:{name:"Martin",goal:"hypertrophie",focusEx:"g_ht",focusTarget:"",focusDate:"",weak:["glutes"],gluteSystem:true,days:4,minutes:60,equip:"gym",swaps:{},partGoals:{glutes:"hypertrophie"}},
- checkin:{date:todayISO(),detail:0,energy:4,sleep:3,sore:2,stress:2,mode:"normal",focus:"auto",focusDate:todayISO(),health:"gesund",sick:"hals",returnDays:7,returnWhat:"erkaeltung"},
+ checkin:{date:todayISO(),detail:0,ready:70,energy:4,sleep:3,sore:2,stress:2,mode:"normal",focus:"auto",focusDate:todayISO(),health:"gesund",sick:"hals",returnDays:7,returnWhat:"erkaeltung"},
  returnSessions:0,plan:null,history:[]}}
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){S=defaults()}
@@ -284,8 +284,8 @@ function partOf(pt){if(pt.startsWith("g:"))return pt==="g:squat"?"quads":"glutes
 function goalFor(pt){const part=partOf(pt),c=S.profile.partGoals&&S.profile.partGoals[part];return{part,custom:!!c,goal:c||S.profile.goal}}
 
 /* ---------- Logik ---------- */
-function readiness(c){return Math.round(((c.energy-1)+(c.sleep-1)+(5-c.sore)+(5-c.stress))/16*100)}
-function effMode(c){if(!c.detail)return c.mode==="easy"?"easy":"normal";if(c.mode!=="auto")return c.mode;const r=readiness(c);return r<45?"easy":r<65?"moderat":"normal"}
+function readiness(c){if(!c.detail)return Math.max(0,Math.min(100,+c.ready));return Math.round(((c.energy-1)+(c.sleep-1)+(5-c.sore)+(5-c.stress))/16*100)}
+function effMode(c){if(c.detail&&c.mode!=="auto")return c.mode;const r=readiness(c);return r<45?"easy":r<65?"moderat":"normal"}
 const RET_MULT={erkaeltung:1,grippe:.85,corona:.75,magen:.9,verletzung:.8,pause:1.1};
 const RET_STEP={corona:.1};
 const RET_DAYS={3:"1–3",7:"4–7",14:"8–14",28:"15–28",35:"28+"};
@@ -531,7 +531,8 @@ function vHeute(){
    ${scale("stress","Stress","entspannt","hoch",c.stress)}
    <hr>
    <div class="scale"><div class="lbl"><b>Modus</b></div>${segBtns("mode",[["auto","Auto"],["normal","Normal"],["easy","Easy"]],c.mode)}</div>`:`
-   <div class="scale"><div class="lbl"><b>Tagesform</b></div>${segBtns("mode",[["easy","Easy"],["normal","Normal"]],c.mode==="easy"?"easy":"normal")}</div>`}
+   <div class="gauge"><div class="big num" id="rdNum" style="color:${col}">${r}</div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="row between"><span class="small muted">Tagesform</span><span class="pill ${modeLbl[1]}" id="rdPill">${modeLbl[0]}</span></div><input id="ready" data-ready="1" type="range" min="0" max="100" step="5" value="${r}" aria-label="Tagesform 0 bis 100" style="padding:0;accent-color:var(--accent)"></div></div>
+   <div class="small muted" style="display:flex;justify-content:space-between"><span>platt</span><span>topfit</span></div>`}
    <div class="scale"><div class="lbl"><b>Zeit</b><span class="muted">bestimmt die Übungsanzahl</span></div>${segBtns("p:minutes",[30,45,60,75,90].map(n=>[n,n+" min"]),S.profile.minutes)}</div>
    <div class="scale"><div class="lbl"><b>Gesundheit</b></div>${segBtns("health",[["gesund","Gesund"],["krank","Krank"],["wieder","Wiedereinstieg"]],c.health)}</div>
    ${c.health==="krank"?`<div class="chips">${Object.entries(SICK).map(([k,v])=>`<button class="chip" data-set="sick" data-val="${k}" aria-pressed="${c.sick===k}">${v.t}</button>`).join("")}</div><div class="small muted">${SICK[c.sick].d}</div>`:""}
@@ -696,6 +697,8 @@ document.addEventListener("change",ev=>{
  else if(t.dataset.pfield){S.profile[t.dataset.pfield]=t.value;if(!planStarted())S.plan=null;save();if(t.dataset.pfield!=="name")render()}
  else if(t.dataset.log){S.plan.exercises[+t.dataset.i].logs[+t.dataset.j][t.dataset.log]=t.value;save()}
 });
+document.addEventListener("input",ev=>{const t=ev.target;if(!t.dataset||!t.dataset.ready)return;const v=+t.value;S.checkin.ready=v;const m=v<45?["Easy","bad"]:v<65?["Moderat","warn"]:["Normal","good"];const n=$("#rdNum");n.textContent=v;n.style.color=v>=65?"var(--good)":v>=45?"var(--warn)":"var(--bad)";const pl=$("#rdPill");pl.textContent=m[0];pl.className="pill "+m[1]});
+document.addEventListener("change",ev=>{const t=ev.target;if(t.dataset&&t.dataset.ready){S.checkin.ready=+t.value;save();render()}});
 document.addEventListener("keydown",ev=>{const t=ev.target;if((ev.key==="Enter"||ev.key===" ")&&t.dataset&&t.dataset.part){ev.preventDefault();selPart=t.dataset.part;render()}});
 document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset.log){S.plan.exercises[+t.dataset.i].logs[+t.dataset.j][t.dataset.log]=t.value;save()}else if(t.dataset.pfield==="name"){S.profile.name=t.value;save()}});
 try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}
