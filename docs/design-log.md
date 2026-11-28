@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 28.11.2026 · Version 26: Übung tauschen statt „Besetzt“
+
+- **Problem/Auslöser:** Martin: Der Button „Besetzt“ passt nicht zu dem, was er tut. Der Wechsel wirkt abrupt, die Liste springt, und der Toast oben lenkt ab. Er wünscht sich ein Zurück. Zusätzlich: Übergänge zwischen Auto und den Tagestyp-Chips auf der Heute-Seite wirken hakelig.
+- **Entscheidung:** Kreispfeil-Icon mit Tooltip und aria-label „Übung tauschen“. Kein Toast mehr beim Tausch, stattdessen ein kurzes Highlight am Listenelement. Scrollposition bleibt beim Neuaufbau erhalten. Nach jedem Tausch erscheint ein ↶ „Tausch rückgängig“ am Element, bis zum nächsten Tausch. Es stellt die vorherige Übung und ihre Gewichte wieder her. Gilt für Planliste und Trainingsansicht. Chips, Segmente und Hinweisboxen bekommen kurze Übergänge (0,2 s). Der Karten-Einblendeffekt bei jedem Neuaufbau ist entfernt, weil er bei jedem Tippen ruckelte.
+- **Begründung:** Das Icon sagt, was passiert. Das Highlight an der Zeile zeigt, was sich geändert hat, ohne die Aufmerksamkeit auf den Kopf der Seite zu ziehen. Das Undo macht den Tausch gefahrlos.
+- **Offen:** Die Zeilenhöhe ändert sich weiter, wenn ein Ersatzname länger oder kürzer ist. Die Scrollposition bleibt aber stabil.
+- **Ergebnis:** Im Browsertest: Tausch wechselt die Übung (z. B. Hip Thrust (Langhantel) → Hip-Thrust-Maschine), kein Toast, Undo stellt die alte Übung wieder her, keine Fehler in der Konsole.
+
 ## 28.11.2026 · Version 25: Abgleich von Repo und Artifact
 
 - **Problem/Auslöser:** Nach dem Merge von Version 24 (Studio-Equipment, PR #3) meldete ein anderer Thread, auf `main` fehlten Nur-Muster-Ansicht, Blättern bei Auto, Update-Hinweis und das Bein-&-Po-Profil.
