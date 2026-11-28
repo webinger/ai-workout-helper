@@ -1,0 +1,136 @@
+# Design-Log: Ai Workout Helper
+
+Dieses Log dokumentiert, wie die App aus Martins Feedback entstanden ist. Es ist die Grundlage für eine Portfolio-Case-Study.
+
+Format pro Eintrag, neueste oben: Datum, Version, Problem/Auslöser (Martins Feedback), Entscheidung und Begründung, Ergebnis.
+
+Zeitangaben sind UTC, wie in der Git-Historie. Commit-Hashes verweisen auf `main`, außer es steht etwas anderes dabei.
+
+Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den Commit-Nachrichten. Wo etwas nur abgeleitet ist, sollte Martin es vor einer Veröffentlichung gegenlesen.
+
+---
+
+## 28.11.2026 · Version 15: „Letztes Mal“-Block in der Trainingsansicht
+
+- **Commit:** `d192736` (Branch `claude/project-thread-c292w6`, 16:14 UTC, noch nicht auf `main`)
+- **Problem/Auslöser:** Im Training fehlte der Vergleich mit der letzten Einheit.
+- **Entscheidung:** Pro Übung ein Block mit Datum, Sätzen × Wdh × kg und Gesamtvolumen. Dazu ein Indikator, ob das heutige Volumen bisher über oder unter dem letzten Mal liegt. Ohne Historie wird nichts angezeigt.
+- **Begründung:** Der letzte abgeschlossene Stand dient als direkter Maßstab im Training. Der Block ist rein informativ und ändert die Planlogik nicht.
+- **Ergebnis:** Ausgeliefert als Version 15.
+
+## 28.11.2026 · Version 14: Ziele-Drill-down am Männchen, Schwachstellen als eigenes Plugin
+
+- **Commit:** `c251f66` (15:47 UTC)
+- **Problem/Auslöser:** Ziele waren nicht nach Körperregion aufgeschlüsselt. Schwachstellen sollten separat berücksichtigt werden können.
+- **Entscheidung:** Ziele werden nach Region und Partie am Körper-Männchen gesetzt, mit Drill-down. Schwachstellen laufen als separates Plugin.
+- **Begründung:** Getrennt bleiben Ziele (Priorität über Körperregionen) und Schwachstellen (Zusatz) unabhängig voneinander.
+- **Ergebnis:** Ziele sind nach Region und Partie einstellbar. Schwachstellen sind ein optionaler Zusatz.
+
+## 28.11.2026 · Kopfzeile mit Version, Build-Zeit und Neu-laden (ohne eigene Versionsnummer)
+
+- **Commits:** `fcca0b9` und `35bae4b` (beide 15:36 UTC)
+- **Problem/Auslöser:** Der Vollbild-Schalter sollte weg. Es war nicht erkennbar, welcher Stand läuft.
+- **Entscheidung:** Vollbild-Schalter entfernt. Die Kopfzeile zeigt Version und Build-Zeit sowie einen Neu-laden-Button. Ein Update-Hinweis erscheint bei neuer Version.
+- **Begründung:** Sichtbare Version und Neu-laden geben Kontrolle über den installierten Stand.
+- **Ergebnis:** Versionsstand ist sichtbar, Updates lassen sich direkt holen.
+
+## 28.11.2026 · Muster-Ansicht, Tagesfilter Freihantel/Geräte, Besetzt-Button (ohne eigene Versionsnummer)
+
+- **Commit:** `5c2d105` (15:33 UTC)
+- **Problem/Auslöser:** Die Übungsauswahl passte nicht zu Ausrüstung und Verfügbarkeit im Studio.
+- **Entscheidung:** Muster-Ansicht, Tagesfilter Freihantel oder Geräte, Equipment-Umschalter. Besetzt-Button pro Übung.
+- **Begründung:** Filter nach Ausrüstung und ein Besetzt-Markierung halten die Auswahl im Studio praktikabel.
+- **Ergebnis:** Die Tagesauswahl berücksichtigt die verfügbare Ausrüstung.
+
+## 28.11.2026 · Orte: Studio, Zu Hause, Unterwegs (ohne eigene Versionsnummer)
+
+- **Commit:** `6f63608` (15:29 UTC)
+- **Problem/Auslöser:** Nicht jede Übung ist an jedem Ort machbar.
+- **Entscheidung:** Drei Orte mit eigenen Equipment-Profilen.
+- **Begründung:** Ein Ort-Profil filtert vorab, was an dem Ort machbar ist.
+- **Ergebnis:** Ort und Equipment sind Teil der Planlogik.
+
+## 28.11.2026 · Übungsdatenbank 60 → 146, Brets Basic-Ganzkörpertag, Tiers T1 bis T3 (ohne eigene Versionsnummer)
+
+- **Commit:** `71c2a69` (15:26 UTC)
+- **Problem/Auslöser:** Die Übungsdatenbank war zu klein. Martin wollte Brets Basic-Template abbilden.
+- **Entscheidung:** Datenbank auf 146 Übungen erweitert, darunter Brets Basic-Template und GZCL-Tiers. Tiers T1 bis T3 werden als Rollen eingeführt.
+- **Begründung:** Die Rolle einer Übung im Tag (Hauptlift, Carry-over, Plugin) ist wichtiger als ihr Wiederholungsbereich.
+- **Ergebnis:** Mehr Übungen und ein Ganzkörpertag nach Bret Contreras.
+
+## 28.11.2026 · „Neu würfeln“-Fehler behoben (ohne eigene Versionsnummer)
+
+- **Commit:** `932fd6d` (15:22 UTC)
+- **Problem/Auslöser:** Beim Neu-Würfeln passierte sichtbar nichts. Das wirkte wie ein Bug.
+- **Entscheidung:** Die Auswahl bleibt erhalten und wechselt sichtbar.
+- **Begründung:** Der Fehler war, dass der Klick ohne sichtbare Wirkung blieb.
+- **Ergebnis:** Der Button reagiert sichtbar.
+
+## 28.11.2026 · Smart-Vorschlag aus der letzten Einheit (ohne eigene Versionsnummer)
+
+- **Commit:** `13c0756` (14:06 UTC)
+- **Problem/Auslöser:** Der Auto-Modus wählte den Tag ohne Blick auf die letzte Belastung.
+- **Entscheidung:** Der Auto-Modus wählt den Tag nach der Restbelastung pro Körperpartie der letzten Einheit.
+- **Begründung:** Der Auto-Modus soll ohne viel Nachdenken funktionieren, die Auswahl muss deshalb automatisch sein.
+- **Ergebnis:** Der Vorschlag richtet sich nach der letzten Belastung.
+
+## 28.11.2026 · Hinweistext unter dem Plan (ohne eigene Versionsnummer)
+
+- **Commit:** `eaf7b45` (13:23 UTC)
+- **Problem/Auslöser:** Beim Umschalten sprang die Übungsliste.
+- **Entscheidung:** Hinweistext unter den Plan verschoben.
+- **Begründung:** Die Liste bleibt beim Umschalten stabil.
+- **Ergebnis:** Die Liste springt nicht mehr.
+
+## 28.11.2026 · Readiness-Slider im Quick-Modus (ohne eigene Versionsnummer)
+
+- **Commit:** `d99e359` (12:42 UTC)
+- **Problem/Auslöser:** Der Tagescheck war zu aufwendig.
+- **Entscheidung:** Readiness-Slider von 0 bis 100 im Quick-Modus.
+- **Begründung:** Ein Wert ist schneller als eine Reihe von Fragen.
+- **Ergebnis:** Der Check besteht aus einem Schieber.
+
+## 28.11.2026 · Wiedereinstieg wirksam, Lust-Auswahl, Körper-Ziele, Meilenstein, Wochenvolumen (ohne eigene Versionsnummer)
+
+- **Commit:** `9dfc10a` (12:41 UTC)
+- **Problem/Auslöser:** Der Wiedereinstieg wirkte nicht. Die Ursache war ein Zahlenfeld.
+- **Entscheidung:** Zahlenfeld korrigiert. Lust-Auswahl Upper, Lower, Ganzkörper oder Hybrid. Ziele am Körper-Männchen. Kurz- und Langzeitziel getrennt.
+- **Begründung:** Ein Wiedereinstieg, der nicht greift, macht die Krankheitsfunktion wertlos.
+- **Ergebnis:** Wiedereinstieg wirkt, Ziele sind getrennt und am Körper sichtbar.
+
+## 28.11.2026 · Quick/Detail-Schalter, Zeit steuert Übungsanzahl (ohne eigene Versionsnummer)
+
+- **Commit:** `d515624` (12:28 UTC)
+- **Problem/Auslöser:** Der Tagescheck war zu aufwendig.
+- **Entscheidung:** Schalter zwischen Quick und Detail. Der Zeit-Picker auf der Startseite steuert die Übungsanzahl.
+- **Begründung:** Wer wenig Zeit hat, bekommt weniger Übungen.
+- **Ergebnis:** Der Check passt sich der Zeit an.
+
+## 28.11.2026 · Glute-System nach Bret Contreras (ohne eigene Versionsnummer)
+
+- **Commit:** `736473f` (12:13 UTC)
+- **Problem/Auslöser:** Martin wollte Glutes dreimal pro Woche nach Bret Contreras trainieren.
+- **Entscheidung:** Pro Tag je eine Übung aus vier Kategorien: Thrust oder Bridge, Squat oder Lunge, Hinge oder Pull, Abduction. Die Variante wechselt, die Auswahl richtet sich nach der Tagesform.
+- **Begründung:** Vier Kategorien decken die Glute-Funktionen ab.
+- **Ergebnis:** Der Tagesplan erzeugt Glute-Einheiten aus den vier Kategorien.
+
+## 28.11.2026 · Version 1: Mini-Beta als installierbare PWA
+
+- **Commit:** `5b4eba4` (11:48 UTC), früheste Commit-Nachricht in der Historie
+- **Problem/Auslöser:** Die Idee: ein Tagesplan nach Zielen und Tagesform, mit Easy-Modus, Krankheit und Wiedereinstieg sowie Satz-Tracking.
+- **Entscheidung:** Mini-Beta mit Tagesplan, Tagesform-Check, Krankheit und Wiedereinstieg sowie Satz-Tracking. Danach als installierbare PWA mit Vollbild.
+- **Begründung:** Eine installierbare PWA ist der direkte Weg zum Tracking am Handy.
+- **Ergebnis:** Installierbare PWA als Basis für alle weiteren Schritte.
+
+---
+
+## Geplante Richtung
+
+Stand 28.11.2026, noch nicht gebaut.
+
+- **Tiers als Rollen mit Wochen-Rotation:** T1 ist der schwere Hauptlift, T2 die Carry-over-Variante eines Hauptmusters, T3 Plugins und Pumper. Tiers rotieren über die Woche, zum Beispiel Mo Squat T1 und Bench T2, Di Bench T1 und Pause-Squat T2. Männchen-Ziele setzen Priorität und Gewichtung, nicht die Wiederholungen. Die Dosierung kommt aus dem Progressionssystem.
+- **Progression pro Übung wählbar:** lp, dp, GZCLP, P-Zero, 5/3/1 oder Blockplan. Martins 10-Wochen-Blockplan im Liftoscript-artigen Format soll importierbar werden.
+- **Editor nach Vorbild der alten App:** Drei Ebenen. Erstens das Programm als Tagesliste mit Drag and Drop. Zweitens der Tag mit Übungen per Drag and Drop und der Progression als antippbarem Label. Drittens der Progressions-Raster-Editor mit Workouts als Spalten, Sätzen als Zeilen und Wdh × % TM, plus AMRAP als „+“. Anders als in der alten App darf die Tagesform feste Schemata anpassen.
+- **Freestyle und Plan ohne Fortschrittsverlust:** Auto- und Easy-Modus bleiben Standard. Jederzeit wechselbar, der Plan pausiert nur. Im gemeinsamen Verlauf steht ein geschätztes 1RM aus Gewicht, Wiederholungen und RIR. Beim Zurückwechseln in den Plan gleicht die App das Schätz-1RM mit dem Training Max ab, entweder als Anhebung oder als Re-Entry-Woche.
+- **RIR als Standard statt RPE:** Umschalter RIR und RPE in den Einstellungen.
+- **T1-Kraftmessung:** Kommt mit dem Progressionssystem, zum Beispiel über AMRAP oder Tests.
