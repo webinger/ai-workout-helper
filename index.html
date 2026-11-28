@@ -113,6 +113,12 @@ nav.tabs button[aria-current="page"]{color:var(--accent)}
 .hist{display:flex;flex-direction:column;gap:4px;padding-block:12px;border-top:1px solid var(--line)}
 .hist:first-child{border-top:0}
 .toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px}
+.part{cursor:pointer;stroke:var(--line);stroke-width:1.5;fill:var(--sunk);transition:fill .15s}
+.part.sel{stroke:var(--ink);stroke-width:3}
+.part:focus-visible{outline:2px solid var(--accent)}
+.body-fig{fill:var(--sunk);stroke:var(--line);stroke-width:1.5}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.vol{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:14px}
 .empty{padding:24px 8px;text-align:center;color:var(--muted)}
 hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 @media (prefers-reduced-motion:no-preference){.card,.msg{animation:in .25s ease both}@keyframes in{from{transform:translateY(4px)}to{transform:none}}}
@@ -227,12 +233,15 @@ const DAY={
  GKB:{t:"Ganzkörper B",s:["hinge","vpush","vpull","lunge","core"]},
  GL:{t:"Glute & Beine",s:[]},
  GLG:{t:"Ganzkörper Glute",s:[]},
+ HU:{t:"Hybrid · Fokus Oberkörper",s:["hpush","hpull","vpull","squat","core"]},
+ HL:{t:"Hybrid · Fokus Unterkörper",s:["squat","hinge","lunge","hpush","hpull"]},
 };
 const GOALS={
  hypertrophie:{t:"Muskelaufbau",main:[3,6,10,8],acc:[3,10,15,8.5]},
  kraft:{t:"Maximalkraft",main:[4,3,5,8],acc:[3,6,10,8]},
  athletik:{t:"Athletik",main:[4,3,6,7.5],acc:[3,8,12,8]},
  fitness:{t:"Fitness & Körperfett",main:[3,8,12,7],acc:[2,12,15,7.5]},
+ definition:{t:"Definition",main:[3,6,10,8],acc:[2,10,15,8]},
 };
 const WEAK={
  glutes:{t:"Glutes",p:"gluteIso",low:1},
@@ -256,20 +265,33 @@ const RETURN_WHAT={erkaeltung:"Erkältung",grippe:"Grippe / Fieber",corona:"Coro
 const KEY="tagesform.v1";
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 function defaults(){return{
- profile:{name:"Martin",goal:"hypertrophie",focusEx:"g_ht",focusTarget:"",focusDate:"",weak:["glutes"],gluteSystem:true,days:4,minutes:60,equip:"gym",swaps:{}},
- checkin:{date:todayISO(),detail:0,energy:4,sleep:3,sore:2,stress:2,mode:"normal",health:"gesund",sick:"hals",returnDays:6,returnWhat:"erkaeltung"},
+ profile:{name:"Martin",goal:"hypertrophie",focusEx:"g_ht",focusTarget:"",focusDate:"",weak:["glutes"],gluteSystem:true,days:4,minutes:60,equip:"gym",swaps:{},partGoals:{glutes:"hypertrophie"}},
+ checkin:{date:todayISO(),detail:0,energy:4,sleep:3,sore:2,stress:2,mode:"normal",focus:"auto",focusDate:todayISO(),health:"gesund",sick:"hals",returnDays:7,returnWhat:"erkaeltung"},
  returnSessions:0,plan:null,history:[]}}
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){S=defaults()}
 S=Object.assign(defaults(),S);S.profile=Object.assign(defaults().profile,S.profile);S.checkin=Object.assign(defaults().checkin,S.checkin);
 if(S.profile.focusEx==="ht")S.profile.focusEx="g_ht";
+if(S.checkin.focusDate!==todayISO()){S.checkin.focus="auto";S.checkin.focusDate=todayISO()}
+S.checkin.returnDays=[3,7,14,28,35].find(x=>(+S.checkin.returnDays||0)<=x)||35;
+if(!S.profile.partGoals)S.profile.partGoals={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-let tab="heute";
+let tab="heute",selPart="glutes",bodyView="back";
+const PARTS={glutes:"Po",quads:"Oberschenkel vorn",hams:"Beinbeuger",calves:"Waden",core:"Rumpf",chest:"Brust",back:"Rücken",shoulders:"Schultern",arms:"Arme"};
+const GOALN={hypertrophie:"Hypertrophie",kraft:"Kraft",definition:"Definition"};
+function partOf(pt){if(pt.startsWith("g:"))return pt==="g:squat"?"quads":"glutes";
+ return{squat:"quads",lunge:"quads",plyo:"quads",hinge:"hams",hamIso:"hams",thrust:"glutes",gluteIso:"glutes",calf:"calves",core:"core",hpush:"chest",hpull:"back",vpull:"back",vpush:"shoulders",rear:"shoulders",arms:"arms"}[pt]}
+function goalFor(pt){const part=partOf(pt),c=S.profile.partGoals&&S.profile.partGoals[part];return{part,custom:!!c,goal:c||S.profile.goal}}
 
 /* ---------- Logik ---------- */
 function readiness(c){return Math.round(((c.energy-1)+(c.sleep-1)+(5-c.sore)+(5-c.stress))/16*100)}
 function effMode(c){if(!c.detail)return c.mode==="easy"?"easy":"normal";if(c.mode!=="auto")return c.mode;const r=readiness(c);return r<45?"easy":r<65?"moderat":"normal"}
-function returnFactor(){const d=+S.checkin.returnDays||0;const base=d<=3?.8:d<=10?.6:.5;return Math.min(1,base+.15*S.returnSessions)}
+const RET_MULT={erkaeltung:1,grippe:.85,corona:.75,magen:.9,verletzung:.8,pause:1.1};
+const RET_STEP={corona:.1};
+const RET_DAYS={3:"1–3",7:"4–7",14:"8–14",28:"15–28",35:"28+"};
+function returnBase(){const d=+S.checkin.returnDays||7;const b=d<=3?.9:d<=7?.8:d<=14?.7:d<=28?.6:.5;return Math.min(1,Math.max(.4,b*(RET_MULT[S.checkin.returnWhat]||1)))}
+function returnFactor(){return Math.min(1,returnBase()+(RET_STEP[S.checkin.returnWhat]||.15)*S.returnSessions)}
+function returnRpeCap(f){return f<.6?6:f<.8?7:f<1?7.5:8}
 function pick(pattern){
  const sw=S.profile.swaps[pattern];const r=EQ_RANK[S.profile.equip];
  if(sw&&BYID[sw]&&EQ_RANK[BYID[sw].e]<=r)return BYID[sw];
@@ -294,10 +316,17 @@ function suggest(ex,lib){
  return{w:top,base:top,note:last+" → gleiches Gewicht, 1 Wdh. mehr anpeilen"};
 }
 const fmtKg=w=>(Math.round(w*100)/100).toString().replace(".",",")+" kg";
+function chooseDay(f){const gs=S.profile.gluteSystem;
+ if(f==="lower")return gs?"GL":"UK";
+ if(f==="upper")return"OK";
+ if(f==="full"){if(gs)return"GLG";const l=S.history[0]&&S.history[0].dayType;return l==="GKA"?"GKB":"GKA"}
+ if(f==="hybU")return"HU";
+ if(f==="hybL")return"HL";
+ return nextDayType()}
 function nextDayType(){const gs=S.profile.gluteSystem;const rot=gs?(S.profile.days>=4?["GL","OK","GLG"]:["GLG"]):S.profile.days>=4?["UK","OK"]:["GKA","GKB"];const last=S.history[0]&&S.history[0].dayType;const i=rot.indexOf(last);return rot[(i+1)%2]}
 
 function lastVariant(cat){for(const h of S.history){const e=h.exercises.find(x=>x.cat===cat);if(e)return e.v}return null}
-function gluteWeek(){const t=Date.now()-7*864e5;return S.history.filter(h=>(h.dayType==="GL"||h.dayType==="GLG")&&new Date(h.date).getTime()>t).length}
+function gluteWeek(){const t=Date.now()-7*864e5;return S.history.filter(h=>(h.dayType==="GL"||h.dayType==="GLG"||h.dayType==="HL")&&new Date(h.date).getTime()>t).length}
 function gluteCandidates(cat,v){const r=EQ_RANK[S.profile.equip];return LIB.filter(x=>x.g===cat&&x.v===v&&EQ_RANK[x.e]<=r).sort((a,b)=>EQ_RANK[b.e]-EQ_RANK[a.e])}
 function pickGlute(cat,v,mode,shuffle){
  let c=gluteCandidates(cat,v);if(!c.length)return null;
@@ -322,16 +351,17 @@ function generate(){
   if(c.sick==="koerper")plan.exercises=["walk","breath"].map(id=>mkRec(id));else plan.exercises=["breath"].map(id=>mkRec(id));
   return plan;
  }
- const dt=nextDayType();plan.dayType=dt;plan.title=DAY[dt].t;
- const isLow=dt==="UK",isUp=dt==="OK";
- const glute=dt==="GL"||dt==="GLG";
+ const dt=chooseDay(c.focus);plan.dayType=dt;plan.title=DAY[dt].t;
+ const isLow=dt==="UK"||dt==="GL",isUp=dt==="OK";
+ const GC={GL:["thrust","squat","hinge","abd"],GLG:["thrust","squat","hinge","abd"],HL:["thrust","squat","hinge"],HU:["thrust","abd"]};const glute=!!GC[dt]&&(S.profile.gluteSystem||dt==="GL"||dt==="GLG");
  let slots=DAY[dt].s.map(s=>({p:s,role:"acc",why:[]}));
  if(glute){
   const wk=gluteWeek();
   plan.notes.push({k:"acc",t:`Glute-System: je eine Übung aus Thrust/Bridge, Squat/Lunge, Hinge/Pull und Abduktion, Varianten im Wechsel zur letzten Einheit. Glute-Tag ${wk+1} von 3 diese Woche.`});
-  slots=["thrust","squat","hinge","abd"].map((cat,k)=>{const vs=Object.keys(GCAT[cat].v);const lv=lastVariant(cat);const v=lv?vs[(vs.indexOf(lv)+1)%2]:vs[0];
-   return{p:"g:"+cat,cat,v,role:k<2?"main":cat==="abd"?"abd":"acc",why:[GCAT[cat].t+" · "+GCAT[cat].v[v]]}});
-  if(dt==="GLG")slots.push({p:"hpush",role:"acc",why:[]},{p:"hpull",role:"acc",why:[]});
+  slots=GC[dt].map((cat,k)=>{const vs=Object.keys(GCAT[cat].v);const lv=lastVariant(cat);const v=lv?vs[(vs.indexOf(lv)+1)%2]:vs[0];
+   return{p:"g:"+cat,cat,v,role:k<2&&dt!=="HU"?"main":cat==="abd"?"abd":"acc",why:[GCAT[cat].t+" · "+GCAT[cat].v[v]]}});
+  if(dt==="GLG"||dt==="HL")slots.push({p:"hpush",role:"acc",why:[]},{p:"hpull",role:"acc",why:[]});
+  if(dt==="HU")slots.unshift({p:"hpush",role:"main",why:[]},{p:"hpull",role:"main",why:[]},{p:"vpull",role:"acc",why:[]});
  }else{slots[0].role="main";slots[1].role="main";}
  // Kurzfristiges Ziel: Fokus-Übung zuerst
  const fx=BYID[p.focusEx];
@@ -354,7 +384,9 @@ function generate(){
  let ex=slots.map(s=>{
   const lib=s.cat?pickGlute(s.cat,s.v,mode,SHUFFLE):s.focus?BYID[s.focus]:pick(s.p);
   if(!lib)return null;
-  let [sets,lo,hi,rpe]=s.role==="plyo"?[3,3,5,7]:s.role==="abd"?[3,15,30,8.5]:s.role==="main"?g.main:g.acc;
+  const gf=goalFor(s.p),gg=GOALS[gf.goal]||g;
+  if(gf.custom&&gf.goal!==p.goal)s.why.push("Ziel "+PARTS[gf.part]+": "+GOALN[gf.goal]);
+  let [sets,lo,hi,rpe]=s.role==="plyo"?[3,3,5,7]:s.role==="abd"?[3,15,30,8.5]:s.role==="main"?gg.main:gg.acc;
   if(s.cat==="thrust"&&s.v==="lockout"&&s.role==="main"){lo=Math.max(lo,10);hi=Math.max(hi,20)}
   if(lib.bw&&s.role!=="plyo"){lo=Math.max(lo,10);hi=Math.max(hi,20)}
   if(s.weak)sets+=1;
@@ -382,17 +414,19 @@ function generate(){
   plan.notes.push({k:"bad",t:"Leichte Erkältung (nur oberhalb vom Hals): ca. 60 % der Sätze, RPE max. 6, 15 % leichter, max. 40 Min. Bei Fieber oder Husten sofort abbrechen."});
  }
  if(c.health==="wieder"){
-  const f=returnFactor(),d=+c.returnDays||0;
+  const f=returnFactor(),cap2=returnRpeCap(f);
   ex=ex.filter(e=>f>=.8||e.role!=="plyo");
-  ex.forEach(e=>{e.sets=Math.max(1,Math.round(e.sets*f));e.rpe=Math.min(e.rpe,f<.7?6:7);e.load=Math.min(e.load||1,d>10?.8+.2*f:.9+.1*f)});
-  plan.notes.push({k:"acc",t:`Wiedereinstieg nach ${d} Tagen (${RETURN_WHAT[c.returnWhat]}), Einheit ${S.returnSessions+1}: ${Math.round(f*100)} % Volumen, RPE max. ${f<.7?6:7}. Jede abgeschlossene Einheit steigert um 15 %.`});
+  ex.forEach(e=>{e.sets=Math.max(1,Math.round(e.sets*f));e.rpe=Math.min(e.rpe,cap2);e.load=Math.min(e.load||1,.7+.3*f)});
+  cap=Math.min(cap,Math.round(p.minutes*Math.max(.6,f)));
+  plan.notes.push({k:"acc",t:`Wiedereinstieg (${RETURN_WHAT[c.returnWhat]}, ${RET_DAYS[c.returnDays]||c.returnDays} Tage Pause), Einheit ${S.returnSessions+1}: ${Math.round(f*100)} % Volumen, RPE max. ${String(cap2).replace(".",",")}, Gewichte ca. ${Math.round((1-(.7+.3*f))*100)} % leichter. Jede abgeschlossene Einheit steigert dich stufenweise bis zum vollen Programm.`});
  }
  if(glute&&c.health==="gesund"&&mode!=="easy"){
   const pool=dt==="GL"?["hamIso","calf","core","rear"]:["hamIso","calf","core","rear"];
   for(const pt of pool){
-   if(est(ex)+g.acc[0]*2.3>cap-3)break;
+   const ga=(GOALS[goalFor(pt).goal]||g).acc;
+   if(est(ex)+ga[0]*2.3>cap-3)break;
    const lib=pick(pt);if(!lib)continue;
-   ex.push({key:Math.random().toString(36).slice(2,8),exId:lib.id,name:lib.n,pattern:pt,role:"acc",sets:g.acc[0],repLo:g.acc[1],repHi:g.acc[2],rpe:g.acc[3]-(mode==="moderat"?1:0),bw:!!lib.bw,why:["Extra bei "+cap+" Min"]});
+   ex.push({key:Math.random().toString(36).slice(2,8),exId:lib.id,name:lib.n,pattern:pt,role:"acc",sets:ga[0],repLo:ga[1],repHi:ga[2],rpe:ga[3]-(mode==="moderat"?1:0),bw:!!lib.bw,why:["Extra bei "+cap+" Min"]});
   }
  }
  if(glute){
@@ -446,6 +480,35 @@ function render(){
  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===tab?"page":"false"));
  $("#view").innerHTML={heute:vHeute,training:vTraining,verlauf:vVerlauf,profil:vProfil}[tab]();
 }
+const GCOL={hypertrophie:"var(--accent)",kraft:"var(--warn)",definition:"var(--good)"};
+function bodyMap(){
+ const pg=S.profile.partGoals||{};
+ const P=(part,shape)=>{const g=pg[part];return shape.replace("<","<").replace(/^<(\w+)/,`<$1 class="part${selPart===part?" sel":""}" data-part="${part}" role="button" tabindex="0" aria-label="${PARTS[part]}"${g?` style="fill:${GCOL[g]};fill-opacity:.85"`:""}`)};
+ const E=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`;
+ const R=(x,y,w,h,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+ const head=`<circle class="body-fig" cx="100" cy="26" r="16"/><rect class="body-fig" x="92" y="40" width="16" height="14" rx="5"/>`;
+ const legs=`${P("calves",E(82,296,11,28))}${P("calves",E(118,296,11,28))}`;
+ const arms=`${P("arms",E(46,108,11,30))}${P("arms",E(154,108,11,30))}<ellipse class="body-fig" cx="38" cy="164" rx="8" ry="24"/><ellipse class="body-fig" cx="162" cy="164" rx="8" ry="24"/>`;
+ const sh=`${P("shoulders",E(62,70,16,11))}${P("shoulders",E(138,70,16,11))}`;
+ const front=`${head}${sh}${P("chest",R(74,60,52,38,14))}${arms}${P("core",R(80,102,40,52,10))}${P("quads",E(84,218,17,46))}${P("quads",E(116,218,17,46))}${legs}`;
+ const back=`${head}${sh}${P("back",R(72,60,56,62,14))}${arms}${P("glutes",E(86,148,18,19))}${P("glutes",E(114,148,18,19))}${P("hams",E(84,222,17,42))}${P("hams",E(116,222,17,42))}${legs}`;
+ const g=pg[selPart],gg=GOALS[g||S.profile.goal];
+ return`<svg viewBox="0 0 200 330" style="width:min(100%,220px);height:auto;align-self:center" role="group" aria-label="Körper-Auswahl">${bodyView==="front"?front:back}</svg>
+ <div class="small muted" style="text-align:center">Tippe auf eine Körperpartie.</div>
+ <div class="row between"><b>${PARTS[selPart]}</b><span class="small muted">${g?GOALN[g]:"Standard: "+(GOALN[S.profile.goal]||GOALS[S.profile.goal].t)}</span></div>
+ <div class="chips"><button class="chip" data-pgoal="" aria-pressed="${!g}">Standard</button>${Object.entries(GOALN).map(([k,v])=>`<button class="chip" data-pgoal="${k}" aria-pressed="${g===k}"><span class="dot" style="background:${GCOL[k]}"></span>${v}</button>`).join("")}</div>
+ <div class="small muted">Hauptübungen ${gg.main[0]}×${gg.main[1]}–${gg.main[2]} bei RPE ${String(gg.main[3]).replace(".",",")}, Zubehör ${gg.acc[0]}×${gg.acc[1]}–${gg.acc[2]}.</div>`
+}
+function milestone(){
+ const p=S.profile,lib=BYID[p.focusEx],t=+p.focusTarget;if(!lib||!(t>0))return"";
+ let best=0;for(const h of S.history)for(const e of h.exercises){if(e.exId!==lib.id&&e.name!==lib.n)continue;for(const l of e.logs)if(l.done&&+l.r>=5&&+l.w>best)best=+l.w}
+ const pct=Math.min(100,Math.round(best/t*100));
+ const days=p.focusDate?Math.ceil((new Date(p.focusDate)-new Date(todayISO()))/864e5):null;
+ return`<div class="row between small"><span>Bestwert: <b class="num">${best?fmtKg(best):"–"}</b> (≥5 Wdh.)</span><span class="muted num">${pct} %</span></div><div class="bar"><i style="width:${pct}%;background:var(--accent)"></i></div>${days!==null?`<div class="small muted">${days>0?"Noch "+days+" Tage":"Frist abgelaufen"}</div>`:""}`
+}
+function weekVolume(){const t=Date.now()-7*864e5,v={};for(const h of S.history){if(new Date(h.date).getTime()<t)continue;for(const e of h.exercises){const l=BYID[e.exId];if(!l)continue;const part=partOf(l.g?"g:"+l.g:l.p);if(!part)continue;v[part]=(v[part]||0)+e.logs.filter(x=>x.done).length}}return v}
+function volCard(){const v=weekVolume();if(!Object.keys(v).length)return"";
+ return`<div class="card"><div class="row between"><h3>Wochenvolumen</h3><span class="small muted">Sätze, letzte 7 Tage</span></div>${Object.entries(PARTS).filter(([k])=>v[k]).sort((a,b)=>v[b[0]]-v[a[0]]).map(([k,n])=>{const col=n<10?"var(--warn)":n<=20?"var(--good)":"var(--bad)";return`<div class="vol"><span>${n&&PARTS[k]}</span><div class="bar"><i style="width:${Math.min(100,n/20*100)}%;background:${col}"></i></div><span class="num">${v[k]} Sätze</span></div>`}).join("")}<div class="small muted">Für Wachstum gelten ca. 10–20 harte Sätze pro Partie und Woche als Sweetspot.</div></div>`}
 function vHeute(){
  ensurePlan();const c=S.checkin,r=readiness(c),m=effMode(c),P=S.plan;
  const col=r>=65?"var(--good)":r>=45?"var(--warn)":"var(--bad)";
@@ -459,6 +522,8 @@ function vHeute(){
  <section>
   <div class="row between"><h2>Wie geht's dir heute?</h2><div style="width:150px">${segBtns("detail",[[0,"Quick"],[1,"Detail"]],c.detail?1:0)}</div></div>
   <div class="card">
+   <div class="scale"><div class="lbl"><b>Worauf hast du Lust?</b></div><div class="chips">${[["auto","Auto"],["lower","Lower"],["upper","Upper"],["full","Ganzkörper"],["hybU","Hybrid · Upper"],["hybL","Hybrid · Lower"]].map(([v,l])=>`<button class="chip" data-set="focus" data-val="${v}" aria-pressed="${c.focus===v}">${l}</button>`).join("")}</div></div>
+   <hr>
    ${c.detail?`<div class="gauge"><div class="big num" style="color:${col}">${r}</div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="row between"><span class="small muted">Readiness</span><span class="pill ${modeLbl[1]}">${modeLbl[0]}${c.mode==="auto"?" · auto":""}</span></div><div class="bar"><i style="width:${r}%;background:${col}"></i></div></div></div>
    ${scale("energy","Energie","leer","voll",c.energy)}
    ${scale("sleep","Schlaf","schlecht","super",c.sleep)}
@@ -470,7 +535,9 @@ function vHeute(){
    <div class="scale"><div class="lbl"><b>Zeit</b><span class="muted">bestimmt die Übungsanzahl</span></div>${segBtns("p:minutes",[30,45,60,75,90].map(n=>[n,n+" min"]),S.profile.minutes)}</div>
    <div class="scale"><div class="lbl"><b>Gesundheit</b></div>${segBtns("health",[["gesund","Gesund"],["krank","Krank"],["wieder","Wiedereinstieg"]],c.health)}</div>
    ${c.health==="krank"?`<div class="chips">${Object.entries(SICK).map(([k,v])=>`<button class="chip" data-set="sick" data-val="${k}" aria-pressed="${c.sick===k}">${v.t}</button>`).join("")}</div><div class="small muted">${SICK[c.sick].d}</div>`:""}
-   ${c.health==="wieder"?`<div class="grid2"><label class="f">Was war's?<select id="returnWhat" data-field="returnWhat">${Object.entries(RETURN_WHAT).map(([k,v])=>`<option value="${k}" ${c.returnWhat===k?"selected":""}>${v}</option>`).join("")}</select></label><label class="f">Tage Pause<input id="returnDays" data-field="returnDays" type="number" inputmode="numeric" min="1" max="90" value="${c.returnDays}"></label></div><div class="small muted">Einheiten seit Rückkehr: <span class="num">${S.returnSessions}</span> · Volumen heute ${Math.round(returnFactor()*100)} %</div>`:""}
+   ${c.health==="wieder"?`<div class="scale"><div class="lbl"><b>Was war's?</b></div><div class="chips">${Object.entries(RETURN_WHAT).map(([k,v])=>`<button class="chip" data-set="returnWhat" data-val="${k}" aria-pressed="${c.returnWhat===k}">${v}</button>`).join("")}</div></div>
+   <div class="scale"><div class="lbl"><b>Wie lange Pause?</b><span class="muted">Tage</span></div>${segBtns("returnDays",Object.entries(RET_DAYS).map(([k,v])=>[k,v]),c.returnDays)}</div>
+   <div class="note acc">Heute: ${Math.round(returnFactor()*100)} % Volumen, RPE max. ${String(returnRpeCap(returnFactor())).replace(".",",")}, Gewichte ca. ${Math.round((1-(.7+.3*returnFactor()))*100)} % leichter, max. ${Math.round(S.profile.minutes*Math.max(.6,returnFactor()))} Min. Das ist Einheit ${S.returnSessions+1}, danach geht es stufenweise nach oben.</div>`:""}
   </div>
  </section>
  <section>
@@ -514,7 +581,7 @@ function vVerlauf(){
    focusHtml=`<div class="card"><div class="row between"><h3>${esc(fx.n)}</h3><span class="pill acc num">e1RM ${fmtKg(Math.round(pts[pts.length-1].v))}</span></div>
    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Geschätztes 1RM Verlauf"><polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${pts.map((p,i)=>x(i)+","+y(p.v)).join(" ")}"/>${pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.v)}" r="${i===pts.length-1?4.5:3}" fill="var(--accent)"/>`).join("")}</svg>
    <div class="small muted">Geschätztes 1RM (Epley) aus deinem besten Satz pro Einheit${S.profile.focusTarget?` · Ziel ${esc(S.profile.focusTarget)} kg`:""}</div></div>`}}
- return`<section><h2>Verlauf</h2>${focusHtml}<div class="card">${S.history.map((h,i)=>{const sets=h.exercises.reduce((a,e)=>a+e.logs.filter(l=>l.done).length,0);const vol=h.exercises.reduce((a,e)=>a+e.logs.filter(l=>l.done).reduce((b,l)=>b+(+l.w||0)*(+l.r||0),0),0);
+ return`<section><h2>Verlauf</h2>${focusHtml}${volCard()}<div class="card">${S.history.map((h,i)=>{const sets=h.exercises.reduce((a,e)=>a+e.logs.filter(l=>l.done).length,0);const vol=h.exercises.reduce((a,e)=>a+e.logs.filter(l=>l.done).reduce((b,l)=>b+(+l.w||0)*(+l.r||0),0),0);
   return`<div class="hist"><div class="row between"><b>${esc(h.title)}</b><span class="small muted">${new Date(h.date).toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"short"})}</span></div>
   <div class="row small"><span class="num">${sets} Sätze</span><span class="num muted">${Math.round(vol).toLocaleString("de-DE")} kg Volumen</span>${h.mode!=="normal"?`<span class="pill warn">${h.mode==="easy"?"Easy":"Moderat"}</span>`:""}${h.health!=="gesund"?`<span class="pill bad">${h.health==="krank"?"Erkältet":"Wiedereinstieg"}</span>`:""}${h.example?`<span class="pill">Beispiel</span>`:""}</div>
   <div class="small muted">${h.exercises.filter(e=>e.logs.some(l=>l.done)).map(e=>esc(e.name)+" "+e.logs.filter(l=>l.done).map(l=>(l.w?l.w+"×":"")+(l.r||"✓")).join(", ")).join(" · ")}</div>
@@ -526,12 +593,16 @@ function vProfil(){
  return`<section><h2>Ziele & Profil</h2>
  <div class="card">
   <label class="f">Name<input id="name" data-pfield="name" value="${esc(p.name)}"></label>
-  <div class="scale"><div class="lbl"><b>Langzeit-Ziel</b></div><div class="chips">${Object.entries(GOALS).map(([k,v])=>`<button class="chip" data-pset="goal" data-val="${k}" aria-pressed="${p.goal===k}">${v.t}</button>`).join("")}</div></div>
-  <div class="small muted">${{hypertrophie:"Hauptübungen 3×6–10, Zubehör 3×10–15, RPE 8–8,5. Doppelte Progression.",kraft:"Hauptübungen 4×3–5 bei RPE 8, Zubehör 3×6–10.",athletik:"Sprünge zuerst, Hauptübungen 4×3–6 bei RPE 7,5, schnelle Ausführung.",fitness:"Moderates Volumen, 8–15 Wdh., RPE 7–7,5."}[p.goal]}</div>
+  <div class="scale"><div class="lbl"><b>Langzeit-Ziel (Standard für alle Partien)</b></div><div class="chips">${Object.entries(GOALS).filter(([k])=>GOALN[k]).map(([k,v])=>`<button class="chip" data-pset="goal" data-val="${k}" aria-pressed="${p.goal===k}">${v.t}</button>`).join("")}</div></div>
+  <div class="small muted">${{definition:"Muskeln und Kraft halten bei weniger Volumen: Hauptübungen 3×6–10, Zubehör 2×10–15, RPE 8.",hypertrophie:"Hauptübungen 3×6–10, Zubehör 3×10–15, RPE 8–8,5. Doppelte Progression.",kraft:"Hauptübungen 4×3–5 bei RPE 8, Zubehör 3×6–10.",athletik:"Sprünge zuerst, Hauptübungen 4×3–6 bei RPE 7,5, schnelle Ausführung.",fitness:"Moderates Volumen, 8–15 Wdh., RPE 7–7,5."}[p.goal]}</div>
  </div>
- <div class="card"><h3>Kurzzeit-Ziel</h3>
+ <div class="card"><div class="row between"><h3>Ziel pro Körperpartie</h3><div style="width:150px">${segBtns("bv",[["front","Vorne"],["back","Hinten"]],bodyView)}</div></div>
+  ${bodyMap()}
+ </div>
+ <div class="card"><h3>Nächster Meilenstein</h3><div class="small muted">Das kurzfristige Ziel für die nächsten 4–8 Wochen. Das Langzeit-Ziel oben bestimmt dagegen die Dosierung.</div>
   <label class="f">Fokus-Übung<select id="focusEx" data-pfield="focusEx"><option value="">keine</option>${LIB.filter(x=>!x.bw&&x.p!=="rec"&&(x.g||!LIB.some(y=>y.g&&y.n===x.n))).map(x=>`<option value="${x.id}" ${p.focusEx===x.id?"selected":""}>${esc(x.n)}</option>`).join("")}</select></label>
-  <div class="grid2"><label class="f">Zielgewicht kg<input id="focusTarget" data-pfield="focusTarget" type="number" inputmode="decimal" value="${esc(p.focusTarget)}" placeholder="z. B. 140"></label><label class="f">Bis<input id="focusDate" data-pfield="focusDate" type="date" value="${esc(p.focusDate)}"></label></div>
+  <div class="grid2"><label class="f">Zielgewicht (5+ Wdh.) kg<input id="focusTarget" data-pfield="focusTarget" type="number" inputmode="decimal" value="${esc(p.focusTarget)}" placeholder="z. B. 140"></label><label class="f">Bis<input id="focusDate" data-pfield="focusDate" type="date" value="${esc(p.focusDate)}"></label></div>
+  ${milestone()}
   <div class="small muted">Die Fokus-Übung kommt an passenden Tagen immer als erste Übung, wenn du am frischesten bist.</div>
  </div>
  <div class="card"><h3>Schwachstellen</h3><div class="chips">${Object.entries(WEAK).map(([k,v])=>`<button class="chip" data-weak="${k}" aria-pressed="${p.weak.includes(k)}">${v.t}</button>`).join("")}</div>
@@ -576,9 +647,12 @@ function demo(){
  S.plan=null;save();toast("Beispieldaten geladen");render();
 }
 document.addEventListener("click",ev=>{
+ const pt=ev.target.closest("[data-part]");if(pt){selPart=pt.dataset.part;render();return}
  const b=ev.target.closest("button");if(!b)return;
  if(b.dataset.tab){tab=b.dataset.tab;render();scrollTo(0,0);return}
  if(b.dataset.tabGo){tab=b.dataset.tabGo;render();return}
+ if(b.dataset.set==="bv"){bodyView=b.dataset.val;selPart=bodyView==="front"?"quads":"glutes";render();return}
+ if(b.dataset.pgoal!==undefined){const k=b.dataset.pgoal;if(k)S.profile.partGoals[selPart]=k;else delete S.profile.partGoals[selPart];if(!planStarted())S.plan=null;save();render();return}
  if(b.dataset.set){const k=b.dataset.set,v=b.dataset.val;
   if(k.startsWith("p:")){S.profile[k.slice(2)]=isNaN(+v)?v:+v;S.plan=planStarted()?S.plan:null}
   else{S.checkin[k]=isNaN(+v)?v:+v;S.checkin.date=todayISO();if(k==="health"&&v==="wieder"&&!planStarted())S.returnSessions=S.returnSessions||0}
@@ -622,6 +696,7 @@ document.addEventListener("change",ev=>{
  else if(t.dataset.pfield){S.profile[t.dataset.pfield]=t.value;if(!planStarted())S.plan=null;save();if(t.dataset.pfield!=="name")render()}
  else if(t.dataset.log){S.plan.exercises[+t.dataset.i].logs[+t.dataset.j][t.dataset.log]=t.value;save()}
 });
+document.addEventListener("keydown",ev=>{const t=ev.target;if((ev.key==="Enter"||ev.key===" ")&&t.dataset&&t.dataset.part){ev.preventDefault();selPart=t.dataset.part;render()}});
 document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset.log){S.plan.exercises[+t.dataset.i].logs[+t.dataset.j][t.dataset.log]=t.value;save()}else if(t.dataset.pfield==="name"){S.profile.name=t.value;save()}});
 try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}
 try{if(document.fullscreenEnabled&&!matchMedia("(display-mode: standalone)").matches)$("#fsBtn").hidden=false}catch(e){}
