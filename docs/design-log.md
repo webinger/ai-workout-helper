@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 28.11.2026 · Version 25: Abgleich von Repo und Artifact
+
+- **Problem/Auslöser:** Nach dem Merge von Version 24 (Studio-Equipment, PR #3) meldete ein anderer Thread, auf `main` fehlten Nur-Muster-Ansicht, Blättern bei Auto, Update-Hinweis und das Bein-&-Po-Profil.
+- **Befund:** `main` war vollständig. Die Historie ist linear, Version 24 setzt auf Version 23 auf und ändert nur die Studio-Ausrüstung und die Warm-up-Geräte. Nur-Muster-Ansicht, Blättern, Update-Hinweis und alle Tagesprofile sind vorhanden. Wahrscheinlich hat der Thread einen veralteten Stand gelesen.
+- **Entscheidung:** `main` bleibt die Quelle. Das Artifact wird künftig aus der `index.html` von `main` erzeugt (ohne Service Worker und ohne Head), damit beide Stände identisch sind. Version 25 bringt beides auf denselben Stand.
+- **Ergebnis:** Keine Funktionen verloren. Repo und Artifact zeigen Version 25.
+
 ## 28.11.2026 · Version 24: Studio-Equipment nach echtem Studio
 
 - **Problem/Auslöser:** Martin beschrieb sein Studio: Hammer-Strength-Racks, Matrix-Steckgeräte inklusive Smith-Maschine, Hammer-Strength-Scheibengeräte, alle Lang- und Kurzhanteln, ein Freibereich mit Turm (Klimmzug, Dip, Bänder), ein Stretching-Raum, Power Plate und Faszienrolle. Im Profil gab es nur Maschinen/Kabel, Langhantel, Kurzhantel und Eigengewicht.
