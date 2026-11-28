@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 28.11.2026 · Version 20: „(Vorschlag)“ statt „(übersprungen)“ beim Durchblättern
+
+- **Problem/Auslöser:** Martin fand „(übersprungen)“ in der Auto-Zeile überflüssig, und der Hinweis stand offenbar doppelt da. Er wollte stattdessen sehen, welcher Tag der heutige Vorschlag ist.
+- **Entscheidung:** Beim Blättern trägt nur der Tag, den Auto heute vorschlägt, den Zusatz „(Vorschlag)“. Er ist per Default gewählt. Der Vorschlag leitet sich aus der letzten abgeschlossenen Einheit ab, die mit dem tatsächlich trainierten Tagestyp im Verlauf steht. Trainiert Martin heute einen anderen Tag als vorgeschlagen, zählt die Rotation morgen von diesem Tag weiter.
+- **Begründung:** Eine Markierung am Vorschlag ist klarer als ein Hinweis auf Abweichung. Die Rotation hängt nur an abgeschlossenen Einheiten, nicht an der Auswahl im Blätter-Schalter.
+- **Ergebnis:** Zeile zeigt „Glute & Beine (Vorschlag)“, beim Blättern ohne Zusatz.
+
 ## 28.11.2026 · Version 19: Warm-up-Schalter
 
 - **Problem/Auslöser:** Martin wollte vor dem Training passende Mobility- und Aufwärmübungen, zum Beispiel Overhead Pause Squat, Butcher Block Stretch und World's Greatest Stretch.

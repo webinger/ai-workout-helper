@@ -140,7 +140,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="19";const APP_BUILD="2026-11-28T17:04:00Z";
+const APP_VERSION="20";const APP_BUILD="2026-11-28T17:09:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -691,7 +691,7 @@ function vHeute(){
  <section>
   <div class="row between"><h2>Wie geht's dir heute?</h2><div style="width:150px">${segBtns("detail",[[0,"Quick"],[1,"Detail"]],c.detail?1:0)}</div></div>
   <div class="card">
-   <div class="scale"><div class="lbl"><b>Worauf hast du Lust?</b></div>${c.focus==="auto"?`<div class="small muted" style="display:flex;align-items:center;gap:6px"><button class="btn ghost sm" data-act="skip" data-d="-1" aria-label="Vorheriger Vorschlag" style="padding:2px 10px">‹</button><span style="flex:1;text-align:center">${S.profile.gluteSystem?"Glute-System an · "+gluteWeek()+" von 3 Glute-Einheiten in den letzten 7 Tagen · ":""}Vorschlag: ${DAY[autoDay()].t}${c.skip?" (übersprungen)":""}</span><button class="btn ghost sm" data-act="skip" data-d="1" aria-label="Nächster Vorschlag" style="padding:2px 10px">›</button></div>`:""}<div class="chips">${[["auto",suggestDay().label?"Auto · "+suggestDay().label:"Auto"],["lower","Lower"],["upper","Upper"],["full","Ganzkörper"],["hybU","Hybrid · Upper"],["hybL","Hybrid · Lower"]].map(([v,l])=>`<button class="chip" data-set="focus" data-val="${v}" aria-pressed="${c.focus===v}">${l}</button>`).join("")}</div></div>
+   <div class="scale"><div class="lbl"><b>Worauf hast du Lust?</b></div>${c.focus==="auto"?`<div class="small muted" style="display:flex;align-items:center;gap:6px"><button class="btn ghost sm" data-act="skip" data-d="-1" aria-label="Vorheriger Vorschlag" style="padding:2px 10px">‹</button><span style="flex:1;text-align:center">${S.profile.gluteSystem?"Glute-System an · "+gluteWeek()+" von 3 Glute-Einheiten in den letzten 7 Tagen · ":""}${DAY[autoDay()].t}${autoDay()===suggestDay().dt?" (Vorschlag)":""}</span><button class="btn ghost sm" data-act="skip" data-d="1" aria-label="Nächster Vorschlag" style="padding:2px 10px">›</button></div>`:""}<div class="chips">${[["auto",suggestDay().label?"Auto · "+suggestDay().label:"Auto"],["lower","Lower"],["upper","Upper"],["full","Ganzkörper"],["hybU","Hybrid · Upper"],["hybL","Hybrid · Lower"]].map(([v,l])=>`<button class="chip" data-set="focus" data-val="${v}" aria-pressed="${c.focus===v}">${l}</button>`).join("")}</div></div>
    <div class="scale"><div class="lbl"><b>Wo trainierst du?</b></div><div class="chips">${Object.entries(S.profile.places).map(([k,v])=>`<button class="chip" data-pset="place" data-val="${k}" aria-pressed="${S.profile.place===k}">${esc(v.n)}</button>`).join("")}</div>
    <div class="small muted">${Object.keys(placeEq()).filter(k=>placeEq()[k]).map(k=>GT[k]).concat([GT.bw]).join(", ")}</div></div>
    <div class="scale"><div class="lbl"><b>Heute bevorzugt</b></div>${segBtns("gearDay",[["egal","Egal"],["frei","Freihantel"],["geraete","Geräte"]],c.gearDay||"egal")}</div>
