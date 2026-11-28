@@ -140,7 +140,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="21";const APP_BUILD="2026-11-28T17:13:00Z";
+const APP_VERSION="22";const APP_BUILD="2026-11-28T17:16:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -412,7 +412,7 @@ function suggestDay(){
   let sc=num/den;if(k===lastFam)sc+=2;if(S.profile.gluteSystem&&gluteWeek()<3&&c.w.glutes>=1)sc-=1;
   if(!best||sc<best.sc)best={k,sc,c}}
  const gs=S.profile.gluteSystem;
- const dt={lower:gs?"GL":"UK",upper:"OK",full:gs?"GLG":"GK",hybU:"HU",hybL:"HL"}[best.k];
+ const dt={lower:gs?"GL":"UK",upper:gs?"HU":"OK",full:gs?"GLG":"GK",hybU:"HU",hybL:"HL"}[best.k];
  const ago=Math.max(1,Math.round((Date.now()-new Date(last.date).getTime())/864e5));
  const fresh=Object.keys(best.c.w).filter(pt=>(L[pt]||0)<1.5).map(pt=>PARTS[pt]);
  return{dt,label:best.c.t,why:`Smart-Vorschlag ${best.c.t}: Letzte Einheit „${last.title}“ vor ${ago===1?"1 Tag":ago+" Tagen"}${fresh.length?", deshalb sind "+fresh.join(", ")+" frisch":""}.`}
@@ -425,8 +425,8 @@ function chooseDay(f){const gs=S.profile.gluteSystem;
  if(f==="hybL")return"HL";
  return autoDay()}
 function autoDay(){const base=suggestDay().dt,sk=S.checkin.skip||0;if(!sk)return base;
- const rot=S.profile.gluteSystem?["GL","OK","GLG"]:["UK","OK","GK"];let i=rot.indexOf(base);if(i<0)i=0;return rot[((i+sk)%3+3)%3]}
-function nextDayType(){const gs=S.profile.gluteSystem;const rot=gs?(S.profile.days>=4?["GL","OK","GLG"]:["GLG"]):S.profile.days>=4?["UK","OK"]:["GK"];const last=S.history[0]&&S.history[0].dayType;const i=rot.indexOf(last);return rot[(i+1)%rot.length]}
+ const rot=S.profile.gluteSystem?["GL","HU","GLG"]:["UK","OK","GK"];let i=rot.indexOf(base);if(i<0)i=0;return rot[((i+sk)%3+3)%3]}
+function nextDayType(){const gs=S.profile.gluteSystem;const rot=gs?(S.profile.days>=4?["GL","HU","GLG"]:["GLG"]):S.profile.days>=4?["UK","OK"]:["GK"];const last=S.history[0]&&S.history[0].dayType;const i=rot.indexOf(last);return rot[(i+1)%rot.length]}
 
 function lastVariant(cat){for(const h of S.history){const e=h.exercises.find(x=>x.cat===cat);if(e)return e.v}return null}
 function gluteWeek(){const t=Date.now()-7*864e5;return S.history.filter(h=>(h.dayType==="GL"||h.dayType==="GLG"||h.dayType==="HL")&&new Date(h.date).getTime()>t).length}
@@ -457,16 +457,16 @@ function generate(){
  if(S.profile.place!=="studio"){const pl=S.profile.places[S.profile.place];plan.notes.push({k:"acc",t:`Ort: ${pl.n}. Verfügbar: ${Object.keys(pl.eq).filter(k=>pl.eq[k]).map(k=>GT[k]).concat([GT.bw]).join(", ")}. Der Plan nutzt nur diese Übungen.`})}
  if(c.focus==="auto"){const sg=suggestDay();if(sg.why)plan.notes.push({k:"acc",t:sg.why})}
  const isLow=dt==="UK"||dt==="GL",isUp=dt==="OK";
- const GC={GL:["thrust","squat","hinge","abd"],GLG:["thrust","squat","hinge","abd"],HL:["thrust","squat","hinge"],HU:["thrust","abd"]};const glute=!!GC[dt]&&(S.profile.gluteSystem||dt==="GL"||dt==="GLG");
+ const GC={GL:["thrust","squat","hinge","abd"],GLG:["thrust","squat","hinge","abd"],HL:["thrust","squat","hinge"],HU:["squat","thrust","abd"]};const glute=!!GC[dt]&&(S.profile.gluteSystem||dt==="GL"||dt==="GLG");
  let slots=DAY[dt].s.map(s=>({p:s,role:"acc",why:[]}));
  if(glute){
   const wk=gluteWeek();
   plan.notes.push({k:"acc",t:`Glute-System: je eine Übung aus Thrust/Bridge, Squat/Lunge, Hinge/Pull und Abduktion, Varianten im Wechsel zur letzten Einheit. Glute-Tag ${wk+1} von 3 in den letzten 7 Tagen.`});
   slots=GC[dt].map((cat,k)=>{const vs=Object.keys(GCAT[cat].v);const lv=lastVariant(cat);const v=lv?vs[(vs.indexOf(lv)+1)%2]:vs[0];
-   return{p:"g:"+cat,cat,v,role:k<2&&dt!=="HU"?"main":cat==="abd"?"abd":"acc",why:[GCAT[cat].t+" · "+GCAT[cat].v[v]]}});
+   return{p:"g:"+cat,cat,v,role:(dt==="HU"?k===0:k<2)?"main":cat==="abd"?"abd":"acc",why:[GCAT[cat].t+" · "+GCAT[cat].v[v]]}});
   if(dt==="GLG")slots.push({p:"hpush",role:"acc",why:[]},{p:"hpull",role:"acc",why:[]},{p:"vpull",role:"acc",why:[]},{p:"vpush",role:"acc",why:[]},{p:"core",role:"acc",why:[]});
   if(dt==="HL")slots.push({p:"hpush",role:"acc",why:[]},{p:"hpull",role:"acc",why:[]});
-  if(dt==="HU")slots.unshift({p:"hpush",role:"main",why:[]},{p:"hpull",role:"main",why:[]},{p:"vpull",role:"acc",why:[]});
+  if(dt==="HU"){const [sq,th,ab]=slots;slots=[{p:"hpush",role:"main",why:[]},sq,{p:"hpull",role:"acc",why:[]},{p:"vpull",role:"acc",why:[]},th,ab]}
  }else{slots[0].role="main";slots[1].role="main";}
  // Kurzfristiges Ziel: Fokus-Übung zuerst
  const fx=BYID[p.focusEx];
@@ -504,20 +504,28 @@ function generate(){
  {let m=0;ex.forEach(e=>{if(e.role==="weak"){e.tier="Zusatz";return}if(e.role==="main"){e.tier=m===0?"T1":"T2";m++}else if(e.role==="plyo")e.tier="Power";else e.tier=(BYID[e.exId]&&BYID[e.exId].t<=2)?"T2":"T3";
   if(e.tier==="T1"&&(GOALS[goalFor(e.pattern).goal]||g)===GOALS.kraft){e.sets=5;e.repLo=2;e.repHi=4;e.rpe=8.5}
   if(dt==="GK"&&e.tier==="T3"){e.sets=2;e.repLo=Math.max(e.repLo,8);e.repHi=Math.min(Math.max(e.repHi,12),15)}})}
- // Tagesprofil in der Glute-Rotation (Daily Undulating): Tag 1 und 2 Kraft, Tag 3 Pump ohne T1
- if(S.profile.gluteSystem&&["GL","OK","GLG"].includes(dt)){
+ // Tagesprofil in der Glute-Rotation (Daily Undulating): Bein & Po, Hybrid, Pump
+ if(S.profile.gluteSystem&&["GL","HU","GLG"].includes(dt)){
+  const kr=e=>(GOALS[goalFor(e.pattern).goal]||g)===GOALS.kraft;
   if(dt==="GLG"){
    ex.forEach(e=>{if(e.role==="weak"||e.role==="plyo")return;
     if(e.role==="main"){e.tier="T2";e.sets=3;e.repLo=10;e.repHi=15;e.rpe=8}
     else{e.tier="T3";e.sets=3;e.repLo=15;e.repHi=25;e.rpe=8}});
-   plan.profile="Pump-Tag";plan.notes.push({k:"acc",t:"Pump-Tag: kein T1. T2 mit 10–15 Wdh., T3 mit 15–25 Wdh., kurze Pausen (45–60 s), gern als Supersatz. Ziel ist Durchblutung und Muskelermüdung statt schwerer Last."})
+   plan.profile="Pump-Tag";plan.title=DAY[dt].t+" · Pump-Tag";
+   plan.notes.push({k:"acc",t:"Pump-Tag: kein T1. T2 mit 10–15 Wdh., T3 mit 15–25 Wdh., kurze Pausen (45–60 s), gern als Supersatz. Ziel ist Durchblutung und Muskelermüdung statt schwerer Last."})
+  }else if(dt==="GL"){
+   ex.forEach(e=>{if(e.tier==="T1"&&!kr(e)){e.sets=4;e.repLo=5;e.repHi=8;e.rpe=8}
+    else if(e.tier==="T2"){e.sets=3;e.repLo=8;e.repHi=12;e.rpe=8}
+    else if(e.tier==="T3"){e.sets=3;e.repLo=12;e.repHi=20;e.rpe=8.5}});
+   plan.profile="Bein & Po";
+   plan.notes.push({k:"acc",t:"Bein-&-Po-Tag: von allem etwas. T1 schwer mit 5–8 Wdh., T2 mit 8–12 Wdh., T3 als Pumper mit 12–20 Wdh. (GZCL)."})
   }else{
-   ex.forEach(e=>{
-    if(e.tier==="T1"&&(GOALS[goalFor(e.pattern).goal]||g)!==GOALS.kraft){e.sets=4;e.repLo=3;e.repHi=6;e.rpe=8.5}
-    else if(e.tier==="T2"){e.sets=3;e.repLo=6;e.repHi=10;e.rpe=8}});
-   plan.profile="Kraft-Tag";plan.notes.push({k:"acc",t:"Kraft-Tag: T1 schwer mit 3–6 Wdh., T2 mit 6–10 Wdh., T3 als Zubehör. Längere Pausen bei den Hauptübungen (2–3 Min)."})
+   ex.forEach(e=>{if(e.tier==="T1"&&!kr(e)){e.sets=4;e.repLo=3;e.repHi=6;e.rpe=8.5}
+    else if(e.role==="main"){e.sets=3;e.repLo=6;e.repHi=10;e.rpe=8}
+    else if(e.role!=="weak"&&e.role!=="plyo"){e.tier="T3";e.sets=3;e.repLo=e.role==="abd"?12:8;e.repHi=e.role==="abd"?20:12;e.rpe=8.5}});
+   plan.profile="Hybrid";
+   plan.notes.push({k:"acc",t:"Hybrid-Tag (GZCL): T1 ist der schwere Oberkörper-Lift (3–6 Wdh.), T2 die Carry-over-Variante für Unterkörper und Glutes (6–10 Wdh.), T3 Zubehör und Pumper."})
   }
-  plan.title=DAY[dt].t+" · "+plan.profile;
  }
  if(dt==="GK")plan.notes.push({k:"acc",t:"Bret Basic: je eine Übung aus 8 Kategorien (Quad, Hüfte, Drücken und Ziehen horizontal und vertikal, Rumpf vorn und seitlich). T1 bleibt stabil für die Progression, T2 und T3 wechseln auf die am längsten nicht gemachte Übung."})
  if(glute)plan.notes.push({k:"acc",t:"Tiers: T1 ist die schwere Hauptübung, T2 die Variation, T3 die Isolation (nach GZCL). T2 und T3 wechseln automatisch."})
@@ -846,7 +854,7 @@ function vProfil(){
   <div class="small muted">Jede gewählte Schwachstelle kommt als Extra-Übung ans Ende jeder Einheit (3 Sätze), egal welche Region oder welches Ziel gerade gilt. Bei knapper Zeit wird sie zuletzt gestrichen. Bei Easy, Krankheit und Wiedereinstieg wird sie wie alles andere reduziert.</div></div>
  <div class="card"><div class="row between"><h3>Glute-System</h3><button class="chip" data-act="gs" aria-pressed="${!!p.gluteSystem}">${p.gluteSystem?"An":"Aus"}</button></div>
   <div class="small muted">Nach Bret Contreras: 3 Glute-Tage pro Woche, jeweils eine Übung aus jeder Kategorie. Die Variante wechselt jedes Mal. An Easy-Tagen und bei Erkältung wählt die App die Variante mit der geringsten Ermüdung.</div>
-  ${p.gluteSystem?`<div class="small muted">${p.days>=4?"Rotation: Glute & Beine → Oberkörper → Ganzkörper Glute.":"Jede Einheit ist ein Ganzkörper-Glute-Tag."}</div>`:""}
+  ${p.gluteSystem?`<div class="small muted">${p.days>=4?"Rotation: Glute & Beine → Hybrid → Ganzkörper Glute.":"Jede Einheit ist ein Ganzkörper-Glute-Tag."}</div>`:""}
   <details><summary class="small" style="cursor:pointer;font-weight:600">Übungsdatenbank ansehen (${LIB.filter(x=>x.p!=="rec").length})</summary>${dbView()}</details></div>
  <div class="card"><h3>Orte und Equipment</h3>
   <div class="small muted">Lege einmal fest, was du wo hast. Auf der Startseite tippst du dann nur den Ort an. Eigengewicht geht immer.</div>

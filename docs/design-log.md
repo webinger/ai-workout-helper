@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 28.11.2026 · Version 22: Tagesprofile korrigiert: Bein & Po, Hybrid, Pump
+
+- **Problem/Auslöser:** Martin korrigierte die Profile aus Version 21. Tag 1 ist ein klassischer Bein-Po-Tag mit „von allem etwas“, kein reiner Kraft-Tag. Tag 2 ist ein klassischer Hybrid-Tag wie bei Cody, kein reiner Oberkörper-Tag. Tag 3 bleibt der Definitions- bzw. Pump-Tag.
+- **Entscheidung:** Rotation Glute & Beine, Hybrid, Ganzkörper Glute. Tag 1 (Bein & Po): T1 4×5–8, T2 3×8–12, T3 3×12–20 Wdh. Tag 2 (Hybrid, GZCL): T1 ist der schwere Oberkörper-Lift (Bankdrücken oder Schulterdrücken, 4×3–6), T2 die Carry-over-Variante eines Unterkörper- oder Glute-Lifts (Squat-Variante, 3×6–10), dazu Rudern und Vertikalzug sowie Thrust und Abduktion als T3. Tag 3 (Pump): kein T1, T2 mit 10–15, T3 mit 15–25 Wdh.
+- **Begründung:** Das Profil steuert den Tier-Mix des ganzen Tages. Der Hybrid-Tag verbindet Oberkörper-Kraft mit unterkörperbezogenem Carry-over, wie in GZCL-Hybridtagen üblich. Der manuelle Chip „Upper“ bleibt ein reiner Oberkörper-Tag, nur Auto und Rotation nutzen bei aktivem Glute-System den Hybrid.
+- **Ergebnis:** Hinweise im Plan benennen das Profil, der Pump-Tag steht zusätzlich im Titel.
+
 ## 28.11.2026 · Version 21: Tagesprofile in der Glute-Rotation (Kraft und Pump)
 
 - **Problem/Auslöser:** Martin vermutete, dass Brets dritter Tag ein Definitions- bzw. Pump-Tag war, während Glute & Beine und Oberkörper Kraft-Tage mit schweren Hauptübungen sind. Er betonte, dass das Tier-Prinzip für den ganzen Tag gilt, also dass an Tag 3 entweder die T1-Übung mehr Wiederholungen hat oder es nur T2 und T3 beziehungsweise nur T3 gibt.
