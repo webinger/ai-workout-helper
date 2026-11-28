@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 28.11.2026 · Version 30: Warm-up unter dem Tagesplan
+
+- **Problem/Auslöser:** Martin: Der Warm-up-Schalter steht im Auswahlbereich oben. Die Warm-up-Einträge sollen direkt unter der Überschrift des Tagesplans erscheinen, und zwar sanft, wenn man den Schalter einschaltet, und nicht als Sprung.
+- **Entscheidung:** Der Schalter wandert von der Heute-Karte unter die Planüberschrift, direkt vor die Warm-up-Karte. Beim Einschalten klappt die Karte sanft auf (Höhe und Einblenden, 0,3 s). Die Animation läuft nur beim Einschalten, nicht bei jedem Neuaufbau. Bei reduzierter Bewegung entfällt sie.
+- **Begründung:** Der Warm-up gehört zum Plan. Wer ihn einschaltet, sieht sofort, was dazukommt. Die Höhenanimation hält die Übungsliste sichtbar in Bewegung und springt nicht.
+- **Ergebnis:** Headless-Test (390 px): Schalter steht unter der Planüberschrift, Warm-up-Karte erscheint, keine JavaScript-Fehler. Version 30.
+
 ## 28.11.2026 · Version 29: Tagesform direkt unter „Wie geht's dir heute?“
 
 - **Problem/Auslöser:** Martin: Der Tagesform-Bereich (Quick-Slider bzw. Detail mit Energie/Schlaf/Muskelkater/Stress und Quick/Detail-Umschalter) steht zu weit unten, nach Worauf-hast-du-Lust, Wo-trainierst-du und den anderen Auswahlen. Er will ihn direkt unter der Überschrift.

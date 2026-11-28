@@ -104,6 +104,9 @@ textarea{min-height:90px;font-family:var(--mono);font-size:12px}
 .seg{transition:background-color .2s ease}
 .note{animation:fadeIn .2s ease both}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.warmwrap{display:grid;grid-template-rows:1fr}.warmwrap>.card{min-height:0;overflow:hidden}
+@media (prefers-reduced-motion:no-preference){.warmwrap.anim{animation:warmOpen .3s ease both}}
+@keyframes warmOpen{from{grid-template-rows:0fr;opacity:0}to{grid-template-rows:1fr;opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 .sets{display:flex;flex-direction:column;gap:6px}
 .set{display:grid;grid-template-columns:26px 1fr 1fr 1fr 44px;gap:6px;align-items:center}
@@ -154,7 +157,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="29";const APP_BUILD="2026-11-28T20:00:00Z";
+const APP_VERSION="30";const APP_BUILD="2026-11-28T20:30:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -775,7 +778,6 @@ function vHeute(){
    <div class="scale"><div class="lbl"><b>Wo trainierst du?</b></div><div class="chips">${Object.entries(S.profile.places).map(([k,v])=>`<button class="chip" data-pset="place" data-val="${k}" aria-pressed="${S.profile.place===k}">${esc(v.n)}</button>`).join("")}</div>
    <div class="small muted">${Object.keys(placeEq()).filter(k=>placeEq()[k]).map(k=>GT[k]).concat([GT.bw]).join(", ")}</div></div>
    <div class="scale"><div class="lbl"><b>Heute bevorzugt</b></div>${segBtns("gearDay",[["egal","Egal"],["frei","Freihantel"],["geraete","Geräte"]],c.gearDay||"egal")}</div>
-   <div class="scale"><div class="lbl"><b>Warm-up</b><span class="muted">Mobility und Aufwärmsätze vor dem Training</span></div>${segBtns("p:warmup",[[0,"Aus"],[1,"An"]],S.profile.warmup?1:0)}</div>
     <div class="scale"><div class="lbl"><b>Plan zeigt</b><span class="muted">Übungen oder nur Bewegungsmuster</span></div>${segBtns("p:patternMode",[[0,"Übungen"],[1,"Nur Muster"]],S.profile.patternMode?1:0)}</div>
    <div class="scale"><div class="lbl"><b>Zeit</b><span class="muted">bestimmt die Übungsanzahl</span></div>${segBtns("p:minutes",[30,45,60,75,90].map(n=>[n,n+" min"]),S.profile.minutes)}</div>
    <div class="scale"><div class="lbl"><b>Gesundheit</b></div>${segBtns("health",[["gesund","Gesund"],["krank","Krank"],["wieder","Wiedereinstieg"]],c.health)}</div>
@@ -788,6 +790,7 @@ function vHeute(){
  <section>
   <div class="row between"><h2>${esc(P.title)}</h2><span class="pill num">ca. ${P.minutes} Min</span></div>
   ${P.completed?`<div class="note good">Heute erledigt. Stark!</div>`:""}
+  <div class="scale"><div class="lbl"><b>Warm-up</b><span class="muted">Mobility und Aufwärmsätze vor dem Training</span></div>${segBtns("p:warmup",[[0,"Aus"],[1,"An"]],S.profile.warmup?1:0)}</div>
    ${warmHtml(P)}
    <div class="card"><div class="exlist">${P.exercises.map((e,i)=>rowHtml(e,i,P)).join("")}</div></div>
   ${P.notes.map(n=>`<div class="note ${n.k}">${esc(n.t)}</div>`).join("")}
@@ -835,10 +838,12 @@ function warmup(P){
  const ramp=m?[[.4,5],[.6,3],[.8,2]].map(([f,r])=>({w:roundTo(m.weight*f,lib.inc),r})):null;
  return{items:out.slice(0,3),ramp,rampName:m?shown(m):"",min:Math.min(8,Math.round(out.slice(0,3).length*1.7+(ramp?2:0)))}
 }
+let warmAnim=false;
 function warmHtml(P){const w=warmup(P);if(!w||(!w.items.length&&!w.ramp))return"";
- return`<div class="card"><div class="row between"><h3>Warm-up</h3><span class="pill num">ca. ${w.min} Min</span></div>
+ const anim=warmAnim;warmAnim=false;
+ return`<div class="warmwrap${anim?" anim":""}"><div class="card"><div class="row between"><h3>Warm-up</h3><span class="pill num">ca. ${w.min} Min</span></div>
  ${w.items.map(x=>`<div style="padding:4px 0"><b>${esc(x.n)}</b><div class="small muted">${esc(x.d)}</div></div>`).join("")}
- ${w.ramp?`<div style="padding:4px 0"><b>Aufwärmsätze ${esc(w.rampName)}</b><div class="small muted">${w.ramp.map(x=>`${fmtKg(x.w)} kg × ${x.r}`).join(" · ")} (40, 60, 80 %)</div></div>`:""}</div>`}
+ ${w.ramp?`<div style="padding:4px 0"><b>Aufwärmsätze ${esc(w.rampName)}</b><div class="small muted">${w.ramp.map(x=>`${fmtKg(x.w)} kg × ${x.r}`).join(" · ")} (40, 60, 80 %)</div></div>`:""}</div></div>`}
 function vTraining(){
  ensurePlan();const P=S.plan;
  if(P.completed)return`<section><h2>${esc(P.title)}</h2><div class="empty">Training für heute abgeschlossen. Morgen gibt's den nächsten Plan.</div><button class="btn ghost block" data-tab-go="verlauf">Zum Verlauf</button></section>`;
@@ -950,7 +955,7 @@ document.addEventListener("click",ev=>{
  if(b.dataset.jump){const k=b.dataset.jump;if(RN[k]){selTarget=k;zoom=null}else{selTarget=k;zoom=REGION[k]}render();return}
  if(b.dataset.pgoal!==undefined){const k=b.dataset.pgoal,t=selTarget;if(t==="body"){if(k)S.profile.goal=k}else if(RN[t]){if(k)S.profile.regionGoals[t]=k;else delete S.profile.regionGoals[t]}else{if(k)S.profile.partGoals[t]=k;else delete S.profile.partGoals[t]}if(!planStarted())S.plan=null;save();render();return}
  if(b.dataset.set){const k=b.dataset.set,v=b.dataset.val;
-  if(k.startsWith("p:")){S.profile[k.slice(2)]=isNaN(+v)?v:+v;S.plan=planStarted()?S.plan:null}
+  if(k.startsWith("p:")){S.profile[k.slice(2)]=isNaN(+v)?v:+v;S.plan=planStarted()?S.plan:null;if(k==="p:warmup"&&S.profile.warmup)warmAnim=true}
   else{S.checkin[k]=isNaN(+v)?v:+v;S.checkin.date=todayISO();if(k==="health"&&v==="wieder"&&!planStarted())S.returnSessions=S.returnSessions||0}
   save();render();return}
  if(b.dataset.peq){const [pl,t]=b.dataset.peq.split(":");const e=S.profile.places[pl].eq;if(e[t])delete e[t];else e[t]=1;if(!planStarted())S.plan=null;save();render();return}
