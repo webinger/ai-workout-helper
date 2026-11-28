@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 28.11.2026 · Version 18: Vorschlag bei Auto vor- und zurückblättern
+
+- **Problem/Auslöser:** Martin wollte den Auto-Vorschlag vor- und zurückskippen können.
+- **Entscheidung:** Kleine Pfeile links und rechts der Info-Zeile bei Auto. Sie blättern durch die Rotation (Glute & Beine, Oberkörper, Ganzkörper Glute, bei ausgeschaltetem Glute-System Unterkörper, Oberkörper, Ganzkörper). Gilt nur für heute und wird am nächsten Tag zurückgesetzt.
+- **Begründung:** Man bleibt bei Auto und muss keinen festen Tagestyp wählen. Die Rotation zählt vom tatsächlich trainierten Tag weiter, weil sie sich aus dem Verlauf ableitet.
+- **Ergebnis:** Auto-Zeile mit ‹ › und Hinweis „übersprungen“.
+
 ## 28.11.2026 · Version 17: Glute-System-Hinweis bei Auto
 
 - **Problem/Auslöser:** Martin wollte bei Auto sehen, dass das Glute-System an ist und wo man in der Rotation steht.

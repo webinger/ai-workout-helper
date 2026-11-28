@@ -140,7 +140,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="17";const APP_BUILD="2026-11-28T16:54:00Z";
+const APP_VERSION="18";const APP_BUILD="2026-11-28T16:58:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -336,7 +336,7 @@ let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){S=defaults()}
 S=Object.assign(defaults(),S);S.profile=Object.assign(defaults().profile,S.profile);S.checkin=Object.assign(defaults().checkin,S.checkin);
 if(S.profile.focusEx==="ht")S.profile.focusEx="g_ht";
-if(S.checkin.focusDate!==todayISO()){S.checkin.focus="auto";S.checkin.gearDay="egal";S.checkin.focusDate=todayISO()}
+if(S.checkin.focusDate!==todayISO()){S.checkin.focus="auto";S.checkin.skip=0;S.checkin.gearDay="egal";S.checkin.focusDate=todayISO()}
 S.checkin.returnDays=[3,7,14,28,35].find(x=>(+S.checkin.returnDays||0)<=x)||35;
 if(!S.profile.partGoals)S.profile.partGoals={};if(!S.profile.regionGoals)S.profile.regionGoals={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -423,7 +423,9 @@ function chooseDay(f){const gs=S.profile.gluteSystem;
  if(f==="full")return gs?"GLG":"GK";
  if(f==="hybU")return"HU";
  if(f==="hybL")return"HL";
- return suggestDay().dt}
+ return autoDay()}
+function autoDay(){const base=suggestDay().dt,sk=S.checkin.skip||0;if(!sk)return base;
+ const rot=S.profile.gluteSystem?["GL","OK","GLG"]:["UK","OK","GK"];let i=rot.indexOf(base);if(i<0)i=0;return rot[((i+sk)%3+3)%3]}
 function nextDayType(){const gs=S.profile.gluteSystem;const rot=gs?(S.profile.days>=4?["GL","OK","GLG"]:["GLG"]):S.profile.days>=4?["UK","OK"]:["GK"];const last=S.history[0]&&S.history[0].dayType;const i=rot.indexOf(last);return rot[(i+1)%rot.length]}
 
 function lastVariant(cat){for(const h of S.history){const e=h.exercises.find(x=>x.cat===cat);if(e)return e.v}return null}
@@ -689,7 +691,7 @@ function vHeute(){
  <section>
   <div class="row between"><h2>Wie geht's dir heute?</h2><div style="width:150px">${segBtns("detail",[[0,"Quick"],[1,"Detail"]],c.detail?1:0)}</div></div>
   <div class="card">
-   <div class="scale"><div class="lbl"><b>Worauf hast du Lust?</b></div>${c.focus==="auto"&&S.profile.gluteSystem?`<div class="small muted">Glute-System an · ${gluteWeek()} von 3 Glute-Einheiten in den letzten 7 Tagen · Vorschlag: ${DAY[suggestDay().dt].t}</div>`:""}<div class="chips">${[["auto",suggestDay().label?"Auto · "+suggestDay().label:"Auto"],["lower","Lower"],["upper","Upper"],["full","Ganzkörper"],["hybU","Hybrid · Upper"],["hybL","Hybrid · Lower"]].map(([v,l])=>`<button class="chip" data-set="focus" data-val="${v}" aria-pressed="${c.focus===v}">${l}</button>`).join("")}</div></div>
+   <div class="scale"><div class="lbl"><b>Worauf hast du Lust?</b></div>${c.focus==="auto"?`<div class="small muted" style="display:flex;align-items:center;gap:6px"><button class="btn ghost sm" data-act="skip" data-d="-1" aria-label="Vorheriger Vorschlag" style="padding:2px 10px">‹</button><span style="flex:1;text-align:center">${S.profile.gluteSystem?"Glute-System an · "+gluteWeek()+" von 3 Glute-Einheiten in den letzten 7 Tagen · ":""}Vorschlag: ${DAY[autoDay()].t}${c.skip?" (übersprungen)":""}</span><button class="btn ghost sm" data-act="skip" data-d="1" aria-label="Nächster Vorschlag" style="padding:2px 10px">›</button></div>`:""}<div class="chips">${[["auto",suggestDay().label?"Auto · "+suggestDay().label:"Auto"],["lower","Lower"],["upper","Upper"],["full","Ganzkörper"],["hybU","Hybrid · Upper"],["hybL","Hybrid · Lower"]].map(([v,l])=>`<button class="chip" data-set="focus" data-val="${v}" aria-pressed="${c.focus===v}">${l}</button>`).join("")}</div></div>
    <div class="scale"><div class="lbl"><b>Wo trainierst du?</b></div><div class="chips">${Object.entries(S.profile.places).map(([k,v])=>`<button class="chip" data-pset="place" data-val="${k}" aria-pressed="${S.profile.place===k}">${esc(v.n)}</button>`).join("")}</div>
    <div class="small muted">${Object.keys(placeEq()).filter(k=>placeEq()[k]).map(k=>GT[k]).concat([GT.bw]).join(", ")}</div></div>
    <div class="scale"><div class="lbl"><b>Heute bevorzugt</b></div>${segBtns("gearDay",[["egal","Egal"],["frei","Freihantel"],["geraete","Geräte"]],c.gearDay||"egal")}</div>
@@ -855,6 +857,7 @@ document.addEventListener("click",ev=>{
  switch(act){
   case"copy":{const t=message();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Kopiert"),()=>{const r=document.createRange();r.selectNodeContents($("#msg"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Text markiert")});break}
   case"start":tab="training";render();scrollTo(0,0);break;
+  case"skip":S.checkin.skip=(S.checkin.skip||0)+(+b.dataset.d);if(!planStarted())S.plan=null;save();render();break;
   case"regen":S.roll=(S.roll||0)+1;S.profile.swaps={};S.plan=generate();save();render();toast("Neu gewürfelt");break;
   case"done":{const l=P.exercises[i].logs[j],e=P.exercises[i];l.done=!l.done;
    if(l.done&&!e.time){if(l.w===""&&e.weight)l.w=e.weight;if(l.r==="")l.r=e.repHi;if(l.rpe==="")l.rpe=e.rpe;startTimer(e.role==="main"?150:e.role==="plyo"?60:90)}
