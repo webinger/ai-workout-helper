@@ -10,6 +10,15 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Recherche Periodisierung (keine App-Änderung)
+
+- **Problem/Auslöser:** Martin: Powerlifting und Powerbuilding arbeiten beide mit denselben Phasen, weil es um die Max-Lifts geht; Powerlifting hat nur weniger Zusatzübungen als Default. Der Bodybuilding-Plan läuft 12 Wochen und soll in der Wochenzahl anpassbar sein, wenn das wissenschaftlich sinnvoll ist.
+- **Entscheidung:** Recherche vor dem Bau von Schritt 4. Ergebnis in [docs/recherche-periodisierung.md](recherche-periodisierung.md), mit Kennzeichnung belegt, Praxis und Schätzung. Kernpunkte: Periodisierung hilft Maximalkraft, bei Hypertrophie nicht nachweisbar; Deload alle 4–6 Wochen und 5–7 Tage ist Praxis, nicht bewiesen; Taper 7–10 Tage. Vorschlag: Phasen als Anteile, Einstieg, Tests und Deload fix, nur Aufbau streckbar; Bodybuilder 12 Wochen mit Deload alle 5–6 Wochen, 6–16 Wochen anpassbar.
+- **Begründung:** Martins Einschätzung (gleiches Schema für Powerlifter und Powerbuilder) deckt sich mit der Evidenz zu Maximalkraft. Wochenzahl ist beim Wachstum zweitrangig, deshalb darf sie flexibel sein.
+- **Ergebnis:** Dokument im Repo. Zwei Primärquellen waren nicht lesbar und sind als offen markiert.
+
+---
+
 ## 30.11.2026 · Version 38: Ziele nur noch im Männchen
 
 - **Problem/Auslöser:** Martin: Unter „Ziele & Profil“ gab es ein Grundziel (Muskelaufbau, Maximalkraft, Definition) für den ganzen Körper und darunter „Ziele nach Region und Partie“, wo „Ganzer Körper“ dasselbe nochmal setzt. Das war doppelt und verwirrend.
