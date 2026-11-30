@@ -190,7 +190,7 @@ input.vr::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:v
 
 <script>
 "use strict";
-const APP_VERSION="46";const APP_BUILD="2026-11-30T23:30:00Z";
+const APP_VERSION="47";const APP_BUILD="2026-12-01T00:00:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -1094,11 +1094,12 @@ function recSplit(m){const t=m.type,f=m.sex==="f";const r={2:"gk2",3:"gk3",4:"ul
  return r[m.days]||""}
 const planAllowed=x=>{const t=gearType(x);return t==="bw"||!!placeEq()[t]};
 const planCands=sk=>{const seen=new Set(),out=[];LIB.filter(x=>x.p!=="rec"&&SLOT[sk].f(x)).forEach(x=>{if(seen.has(x.n))return;seen.add(x.n);out.push(x)});const a=out.filter(planAllowed);return a.length?a:out.filter(x=>x.bw)};
-function planPick(sk,tier,used,type){
+function planPick(sk,tier,used,type){const r=planPick0(sk,tier,used,type);if(r&&r.g&&r.v)(used.v=used.v||new Set()).add(r.g+":"+r.v);return r}
+function planPick0(sk,tier,used,type){
  const w=+tier[1],c=planCands(sk);if(!c.length)return null;
  if(w===1){const pf=(T1PREF[type]||{})[sk]||[];for(const id of pf){const x=c.find(y=>y.id===id);if(x)return x}}
  const E=EMGR[SLOT[sk].m]||{};
- return c.map((x,i)=>({x,k:[used.has(x.n)?1:0,Math.abs((x.t||2)-w),-(E[x.id]??.6),i]})).sort((a,b)=>{for(let j=0;j<4;j++)if(a.k[j]!==b.k[j])return a.k[j]-b.k[j];return 0})[0].x}
+ return c.map((x,i)=>({x,k:[used.has(x.n)?1:0,x.g&&used.v&&used.v.has(x.g+":"+x.v)?1:0,Math.abs((x.t||2)-w),-(E[x.id]??.6),i]})).sort((a,b)=>{for(let j=0;j<5;j++)if(a.k[j]!==b.k[j])return a.k[j]-b.k[j];return 0})[0].x}
 function planPrio(m){const pr={},aes=m.type==="aesthetic",f=m.sex==="f",src=[];
  if(f)pr.glutes=1;
  if(aes&&f)Object.assign(pr,{glutes:1,shoulders:1,back:1,chest:-1,arms:-1});
@@ -1129,6 +1130,13 @@ function buildPlan(m){
    if(tier!=="T1"){if(p>0&&part!=="glutes")sets=Math.min(sets+1,c.s[1]+1);if(p<0)sets=Math.max(2,sets-1);if(m.def&&tier==="T3")sets=Math.min(5,sets+(m.days<=3?1:2))}
    return{si,tier,sk,id:lib.id,name:lib.n,sets,lo:c.r[0]+(m.def&&tier==="T3"?2:0),hi:c.r[1]+(m.def&&tier==="T3"?5:0),rir:sch.rir,prio:p>0,max:capOf(tier,c.s[1])}}).filter(Boolean);
   return{key:dk,name:d.n,items}});
+ /* Glute-Muster-Check: an jedem Glute-Tag (Bein & Po) kommen alle vier Muster vor: Thrust/Bridge, Squat/Lunge, Hinge, Abduktion. Fehlt eines, kommt es als T3 dazu (leicht, Burn). */
+ days.forEach(d=>{const gl=/^GLU_/.test(d.key);if(!gl&&d.key!=="HYB")return;
+  const has=ks=>d.items.some(e=>ks.includes(e.sk));
+  /* Hybrid-Tag (Oberkörper & Po): dritter Glute-Reiz der Woche, dort genügt Abduktion zusätzlich zum Thrust */
+  [[["thrust"],"thrust"],[["squat","lunge"],"lunge"],[["hinge","hingeH"],"hingeH"],[["abd"],"abd"]].filter((_,i)=>gl||i===3).forEach(([ks,sk])=>{if(has(ks))return;
+   const lib=planPick(sk,"T3",used,m.type);if(!lib)return;used.add(lib.n);const sc=schemeFor(m,"T3",sk),c3=sc.c;
+   d.items.push({si:200+d.items.length,tier:"T3",sk,id:lib.id,name:lib.n,sets:c3.s[0],lo:c3.r[0],hi:c3.r[1],rir:sc.rir,prio:true,max:capOf("T3",c3.s[1]),keep:true})})});
  const vol=()=>{const v={};days.forEach(d=>d.items.forEach(e=>{const s=SLOT[e.sk];if(s.part==="glutes")v.glutes=(v.glutes||0)+e.sets;else{v[s.part]=(v[s.part]||0)+e.sets;if(s.gl)v.glutes=(v.glutes||0)+e.sets*s.gl}}));return v};
  /* Volumenziele (Slider, Sätze pro Woche): auffüllen oder senken. Ohne eigenes Ziel gilt nur das Po-Ziel aus der Priorität. */
  const VT=m.vol||{},tgt={};
@@ -1157,7 +1165,7 @@ function buildPlan(m){
    const c=[];days.forEach(d=>d.items.forEach(e=>{if(SLOT[e.sk].part===k){const mn=e.tier==="T1"?3:e.tier==="T2"?2:1;if(e.sets>mn)c.push(e)}}));
    c.sort((a,b)=>(b.tier>a.tier?1:b.tier<a.tier?-1:0)||b.sets-a.sets);
    if(c.length){c[0].sets--;continue}
-   let rem=null,rd=null;days.forEach(d=>d.items.forEach(e=>{if(!rem&&SLOT[e.sk].part===k&&e.tier==="T3"&&d.items.length>3){rem=e;rd=d}}));
+   let rem=null,rd=null;days.forEach(d=>d.items.forEach(e=>{if(!rem&&!e.keep&&SLOT[e.sk].part===k&&e.tier==="T3"&&d.items.length>3){rem=e;rd=d}}));
    if(rem){rd.items.splice(rd.items.indexOf(rem),1);continue}
    break}}
  /* Zeit-Limit: schrittweise entfallen zuerst T3, dann T2 (jeweils ohne Priorität zuerst), T1 bleibt immer */
@@ -1166,7 +1174,7 @@ function buildPlan(m){
   let rem=null;for(const f of[e=>e.tier==="T3"&&!e.prio,e=>e.tier==="T3",e=>e.tier==="T2"&&!e.prio,e=>e.tier==="T2"]){const c=d.items.filter(f);if(c.length){rem=c[c.length-1];break}}
   if(!rem)break;d.items.splice(d.items.indexOf(rem),1);(d.dropped=d.dropped||[]).push(rem);trimmed=true}});
  days.forEach(d=>d.min=estMin(d.items));
- return{name:sp.n,days,vol:vol(),gT,tgt,src,trimmed,avg:Math.round(days.reduce((a,d)=>a+d.min,0)/days.length)};
+ return{name:sp.n,days,vol:vol(),gdays:days.filter(d=>/^GLU_/.test(d.key)).length,gT,tgt,src,trimmed,avg:Math.round(days.reduce((a,d)=>a+d.min,0)/days.length)};
 }
 function charSvg(t,sex){
  const c='fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"',f=sex==="f";
@@ -1225,6 +1233,12 @@ function gluteSplit(P){
  let up=0,lo=0;const raw={H:0,V:0,L:0};
  its.forEach(({e,c})=>{const k=GCATS[c];up+=e.sets*k.h*k.u;lo+=e.sets*k.h*k.l;raw[c==="F"||c==="T"?"L":c]+=e.sets});
  const tot=raw.H+raw.V+raw.L,pc=k=>Math.round(raw[k]/tot*100);
+ const tr={T1:0,T2:0,T3:0};its.forEach(({e})=>{tr[e.tier]+=e.sets});const tt=tr.T1+tr.T2+tr.T3||1,tp=k=>Math.round(tr[k]/tt*100);
+ const three=(items)=>{const seg=([k,l,bg])=>`<div style="width:${tr[k]/tt*100}%;background:${bg};display:flex;align-items:center;justify-content:center;font:600 11px var(--mono);color:var(--accent-ink);white-space:nowrap;overflow:hidden">${tr[k]?l+" "+tp(k)+" %":""}</div>`;
+  const low=items.filter(([k])=>tp(k)<20).map(x=>x[3]);
+  return`<div style="display:flex;height:30px;border-radius:7px;overflow:hidden;position:relative;margin-top:6px">${items.map(seg).join("")}<div style="position:absolute;top:0;bottom:0;left:33.3%;border-left:2px dashed var(--ink)"></div><div style="position:absolute;top:0;bottom:0;left:66.7%;border-left:2px dashed var(--ink)"></div></div>
+  <div class="small" style="margin-top:6px">${low.length?`Hinweis: ${low.join(" und ")} kommen in diesem Plan zu kurz. Die App ändert nichts.`:"Ausgewogen."}</div>`};
+ const hasAbd=P.days.some(d=>d.items.some(e=>e.sk==="abd"));
  const bar=(l,u)=>{const z=vzi(u);return`<div class="row between" style="margin-top:8px"><b>${l}</b><span class="small num">${n1(u)} Sätze · ${VZN[z]}</span></div><div class="vslide" style="height:18px"><div class="vzbg" style="background:${VZBG};top:5px"></div><div style="position:absolute;left:0;top:5px;height:8px;width:${Math.min(100,u/36*100)}%;background:var(--ink);opacity:.85;border-radius:4px"></div></div>`};
  const seg=(k,bg,l)=>`<div style="width:${raw[k]/tot*100}%;background:${bg};display:flex;align-items:center;justify-content:center;font:600 11px var(--mono);color:var(--accent-ink);white-space:nowrap;overflow:hidden">${raw[k]?l+" "+pc(k)+" %":""}</div>`;
  const low=[["H","horizontal"],["V","vertikal"],["L","lateral oder rotierend"]].filter(([k])=>pc(k)<20).map(x=>x[1]);
@@ -1234,6 +1248,11 @@ function gluteSplit(P){
  <div style="margin-top:12px"><b>Rule of Thirds: Richtung der Last</b><div class="small muted">Ideal ist je ein Drittel horizontal, vertikal und lateral. Gezählt werden alle Glute-Sätze der Woche ohne Gewichtung.</div></div>
  <div style="display:flex;height:30px;border-radius:7px;overflow:hidden;position:relative;margin-top:6px">${seg("H","var(--accent)","Horiz.")}${seg("V","color-mix(in srgb,var(--accent) 60%,var(--surface))","Vert.")}${seg("L","color-mix(in srgb,var(--good) 80%,var(--surface))","Lateral")}<div style="position:absolute;top:0;bottom:0;left:33.3%;border-left:2px dashed var(--ink)"></div><div style="position:absolute;top:0;bottom:0;left:66.7%;border-left:2px dashed var(--ink)"></div></div>
  ${low.length?`<div class="small" style="margin-top:6px">Hinweis: ${low.join(" und ")} kommt in diesem Plan zu kurz. Die App ändert nichts.</div>`:`<div class="small" style="margin-top:6px">Die Richtungen sind ausgewogen.</div>`}
+ ${hasAbd?"":`<div class="small" style="margin-top:6px"><b>Hinweis:</b> Abduktion fehlt diese Woche (seitlicher Po, Hüfte). Das Buch ordnet keine Übung dem Glute medius zu, deshalb gibt es dafür keinen eigenen Balken.</div>`}
+ <div style="margin-top:12px"><b>Rule of Thirds: Last</b><div class="small muted">Aus dem Tier abgeleitet: T1 schwer, T2 mittel, T3 leicht (Burn, Abduktion ist immer T3).</div></div>
+ ${three([["T1","Schwer","var(--accent)","schwere Sätze"],["T2","Mittel","color-mix(in srgb,var(--accent) 60%,var(--surface))","mittlere Sätze"],["T3","Leicht","color-mix(in srgb,var(--good) 80%,var(--surface))","leichte Sätze"]])}
+ <div style="margin-top:12px"><b>Rule of Thirds: Anstrengung</b><div class="small muted">Grobe Näherung aus dem Tier: T1 nah am Versagen, T2 ein bis zwei Wiederholungen davor, T3 weit weg vom Versagen (Pump). Echte Anstrengung steuerst du über RIR.</div></div>
+ ${three([["T1","Versagen","var(--accent)","Sätze nahe am Versagen"],["T2","1–2 davor","color-mix(in srgb,var(--accent) 60%,var(--surface))","Sätze 1–2 vor dem Versagen"],["T3","weit weg","color-mix(in srgb,var(--good) 80%,var(--surface))","Sätze weit vor dem Versagen"]])}
  <div class="stack small" style="margin-top:8px">${its.map(({e,c,di})=>`<div class="row between"><span>T${di+1} · ${esc(e.name)}</span><span class="muted">${GCATS[c].n} · ${GCATS[c].t} · ${e.sets}×</span></div>`).join("")}</div></div>`}
 function volCtx(){const m=S.pm,cfg=Object.assign({},m,{type:m.type||"bodybuilder"}),spl=SPLITS.filter(x=>x.d===m.days),rs=m.days?recSplit(cfg):"";
  return{m,cfg,sid:m.split&&m.split!=="custom"?m.split:(rs||(spl[0]||{}).id)}}

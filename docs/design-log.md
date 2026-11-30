@@ -10,6 +10,15 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 01.12.2026 · Version 47: Glute-Muster-Check und Rule of Thirds mit Last und Anstrengung
+
+- **Problem/Auslöser:** Nach Contreras (Glute Lab) gehören an jeden Glute-Tag alle vier Muster: Thrust/Bridge, Squat/Lunge, Hinge, Abduktion. Thrust und Abduktion sollen über die Woche in verschiedenen Varianten laufen. Die Rule-of-Thirds-Anzeige kannte nur die Richtung der Last.
+- **Entscheidung:** Der Planbau prüft jeden Bein-&-Po-Tag und ergänzt ein fehlendes Muster als T3. Der Hybrid-Tag bekommt zusätzlich eine Abduktion, damit es drei Abduktions-Reize pro Woche gibt. Bei der Übungswahl wird eine bisher noch nicht gewählte Variante (frontal/transversal, voller Weg/Lockout, beidbeinig/einbeinig, vertikal/horizontal) vorgezogen. Last und Anstrengung leitet die Anzeige aus dem Tier ab, ohne Einzel-Ausnahmen: T1 schwer und nahe am Versagen, T2 mittel und 1–2 davor, T3 leicht und weit weg (Abduktion ist immer T3). Zwei neue Dreier-Balken mit Hinweis unter 20 %, dazu der Hinweis „Abduktion fehlt diese Woche“ statt eines eigenen Medius-Balkens (das Buch ordnet keine Übung dem Medius zu).
+- **Begründung:** Regel auf Muster-Ebene statt Ausnahmen je Übung hält die Logik einfach. Die Anstrengungs-Zuordnung ist eine grobe Näherung und so benannt, denn die echte Anstrengung steuert RIR. Die App greift nirgends ein, alles sind Hinweise.
+- **Ergebnis:** Für Bikini mit 3, 4 und 5 Tagen enthält jeder Glute-Tag alle vier Muster, bei 4 und 5 Tagen laufen 3 Thrust- und 3 Abduktions-Varianten. Screen: [Rule of Thirds](screens/plan-thirds-v47.png). Per Skript geprüft, nicht auf dem Handy.
+
+---
+
 ## 30.11.2026 · Version 46: Migration von Spezialisierung in Slider
 
 - **Problem/Auslöser:** Mit den Presets entfällt „Spezialisierung“ als Schalter im Plan. Wer sie vorher für eine Partie gesetzt hatte, soll nichts verlieren.
