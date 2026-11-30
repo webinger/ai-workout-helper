@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Recherche (keine App-Version): Volumen und EMG
+
+- **Problem/Auslöser:** Martin wollte die Zahlen der Glute-Volumen-Ampel prüfen lassen und für die Übungs-Kategorisierung die gemessene Muskelaktivität (EMG) nutzen, wie in Tabellen von Bret Contreras und T-Nation.
+- **Entscheidung:** Erst recherchieren und dokumentieren, nichts an der App ändern. Belegte Zahlen und Schätzungen sind im Dokument getrennt gekennzeichnet, weil PubMed und PMC zum Teil den Abruf blockierten.
+- **Ergebnis:** [docs/recherche-volumen-emg.md](recherche-volumen-emg.md). Vorschlag: Ampel in fünf Stufen (<8 / 8–13 / 13–22 / 22–30 / >30 „sehr viel“) und ein Aktivierungs-Score `gmax`/`gmed` pro Übung, der Kategorisierung und gewichtete Satzzählung trägt. Offen: Contreras-Tabellen aus T-Nation, die nicht abrufbar waren.
+
+---
+
 ## 28.11.2026 · Version 30: Warm-up unter dem Tagesplan
 
 - **Problem/Auslöser:** Martin: Der Warm-up-Schalter steht im Auswahlbereich oben. Die Warm-up-Einträge sollen direkt unter der Überschrift des Tagesplans erscheinen, und zwar sanft, wenn man den Schalter einschaltet, und nicht als Sprung.
