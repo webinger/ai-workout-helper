@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Version 42: Rule of Thirds am Po-Slider
+
+- **Problem/Auslöser:** Martin sah, dass der Slider das Tool vom Statistik- zum Eingabetool macht. Der Po-Slider sollte sich als Spezial aufklappen lassen und die Rule of Thirds zeigen.
+- **Entscheidung:** Unter dem Po-Slider im Plan-Modus ein Aufklapp-Chip „Aufteilung: Rule of Thirds“. Er zeigt oberen und unteren Glute max als Sätze pro Woche mit den Volumen-Zonen und einen Dreier-Balken horizontal, vertikal und lateral mit Markierungen bei einem Drittel. Darunter steht je Glute-Übung die Zuordnung. Die Zuordnung folgt dem Designentwurf (Contreras, Glute Lab, Kap. 10): vertikal belastete Übungen fordern mehr den unteren Glute max, horizontale oberen und unteren, frontale Abduktion den oberen, transversale beide.
+- **Begründung:** Das Volumen allein sagt nicht, welche Anteile des Glutes trainiert werden. Die Darstellung bleibt reine Anzeige mit Hinweis, wenn eine Richtung unter 20 % liegt. Die App greift nicht ein.
+- **Ergebnis:** Ein-/Ausklappen per Tipp, Standard zugeklappt. Die Gewichte sind eine grobe Annahme, vertikale Übungen zählen halb.
+
 ## 30.11.2026 · Version 41: Volumen-Slider im Plan-Modus und Reparatur des Service Workers
 
 - **Problem/Auslöser:** Martin wollte den Slider aus dem Volumen-Designentwurf als Eingabe nehmen. Das Bewegen soll das Volumen festlegen und den Plan mit Sätzen und Übungen füllen. Deshalb gehört er im Ablauf nach oben, vor die Plan-Erzeugung.

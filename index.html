@@ -190,7 +190,7 @@ input.vr::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:v
 
 <script>
 "use strict";
-const APP_VERSION="41";const APP_BUILD="2026-11-30T19:58:00Z";
+const APP_VERSION="42";const APP_BUILD="2026-11-30T20:00:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -1170,13 +1170,32 @@ function timeCard(m,cfg,spl,rs){
 const VZ=[4,10,20,30],VZN=["Zu wenig","Erhalt","Aufbau","Viel","Junk-Gefahr"],VZC=["var(--bad) 20%","var(--warn) 22%","var(--good) 24%","var(--accent) 16%","var(--spec) 22%"];
 const vzi=u=>VZ.filter(t=>u>=t).length;
 const VZBG="linear-gradient(to right,"+VZC.map((c,i)=>{const e=[0,...VZ,36],col="color-mix(in srgb,"+c+",var(--surface))";return col+" "+(e[i]/36*100)+"%,"+col+" "+(e[i+1]/36*100)+"%"}).join(",")+")";
+/* Glute-Aufteilung nach Contreras (Glute Lab, Kap. 10): Last-Richtung und oberer/unterer Glute max. Nur Anzeige. */
+const GCATS={H:{n:"horizontal",h:1,u:1,l:1,t:"oben + unten"},V:{n:"vertikal",h:.5,u:.5,l:1,t:"mehr unten"},F:{n:"frontal",h:1,u:1,l:0,t:"oben"},T:{n:"transversal",h:1,u:1,l:1,t:"oben + unten"}};
+function gluteCat(e){const sk=e.sk;if(["thrust","hingeH","gluteIso"].includes(sk))return"H";if(["squat","lunge","hinge"].includes(sk))return"V";if(sk==="abd"){const l=BYID[e.id];return l&&l.v==="trans"?"T":"F"}return null}
+function gluteSplit(P){
+ const its=[];P.days.forEach((d,di)=>d.items.forEach(e=>{const c=gluteCat(e);if(c)its.push({e,c,di})}));
+ if(!its.length)return"";
+ let up=0,lo=0;const raw={H:0,V:0,L:0};
+ its.forEach(({e,c})=>{const k=GCATS[c];up+=e.sets*k.h*k.u;lo+=e.sets*k.h*k.l;raw[c==="F"||c==="T"?"L":c]+=e.sets});
+ const tot=raw.H+raw.V+raw.L,pc=k=>Math.round(raw[k]/tot*100);
+ const bar=(l,u)=>{const z=vzi(u);return`<div class="row between" style="margin-top:8px"><b>${l}</b><span class="small num">${n1(u)} Sätze · ${VZN[z]}</span></div><div class="vslide" style="height:18px"><div class="vzbg" style="background:${VZBG};top:5px"></div><div style="position:absolute;left:0;top:5px;height:8px;width:${Math.min(100,u/36*100)}%;background:var(--ink);opacity:.85;border-radius:4px"></div></div>`};
+ const seg=(k,bg,l)=>`<div style="width:${raw[k]/tot*100}%;background:${bg};display:flex;align-items:center;justify-content:center;font:600 11px var(--mono);color:var(--accent-ink);white-space:nowrap;overflow:hidden">${raw[k]?l+" "+pc(k)+" %":""}</div>`;
+ const low=[["H","horizontal"],["V","vertikal"],["L","lateral oder rotierend"]].filter(([k])=>pc(k)<20).map(x=>x[1]);
+ return`<div class="note acc small" style="margin-top:8px"><b>Aufteilung nach Contreras</b>
+ <div class="small muted">Vertikal belastete Übungen (Kniebeuge, Kreuzheben, Ausfallschritt) fordern vor allem den unteren Glute max. Horizontale (Hip Thrust, Bridge) fordern oberen und unteren. Frontale Abduktion zielt auf den oberen Anteil, transversale auf beide. Die Gewichte sind eine grobe Annahme, vertikale Übungen zählen halb.</div>
+ ${bar("Oberer Glute max",up)}${bar("Unterer Glute max",lo)}
+ <div style="margin-top:12px"><b>Rule of Thirds: Richtung der Last</b><div class="small muted">Ideal ist je ein Drittel horizontal, vertikal und lateral. Gezählt werden alle Glute-Sätze der Woche ohne Gewichtung.</div></div>
+ <div style="display:flex;height:30px;border-radius:7px;overflow:hidden;position:relative;margin-top:6px">${seg("H","var(--accent)","Horiz.")}${seg("V","color-mix(in srgb,var(--accent) 60%,var(--surface))","Vert.")}${seg("L","color-mix(in srgb,var(--good) 80%,var(--surface))","Lateral")}<div style="position:absolute;top:0;bottom:0;left:33.3%;border-left:2px dashed var(--ink)"></div><div style="position:absolute;top:0;bottom:0;left:66.7%;border-left:2px dashed var(--ink)"></div></div>
+ ${low.length?`<div class="small" style="margin-top:6px">Hinweis: ${low.join(" und ")} kommt in diesem Plan zu kurz. Die App ändert nichts.</div>`:`<div class="small" style="margin-top:6px">Die Richtungen sind ausgewogen.</div>`}
+ <div class="stack small" style="margin-top:8px">${its.map(({e,c,di})=>`<div class="row between"><span>T${di+1} · ${esc(e.name)}</span><span class="muted">${GCATS[c].n} · ${GCATS[c].t} · ${e.sets}×</span></div>`).join("")}</div></div>`}
 function volSliders(m,cfg,sid){
  const c2=Object.assign({},cfg,{split:sid}),P=buildPlan(c2),N=buildPlan(Object.assign({},c2,{vol:{}}));if(!P||!N)return"";
  const VT=m.vol||{},any=Object.keys(VT).some(k=>VT[k]!=null&&VT[k]!=="");
  const rows=PM_PARTS.map(([k,l])=>{const ex=VT[k]!=null&&VT[k]!=="",v=ex?+VT[k]:Math.max(0,Math.min(36,Math.round(N.vol[k]||0))),got=P.vol[k]||0;
   return`<div class="vrow" data-vrow="${k}"><div class="row between"><b>${l}</b><span class="small num"><span class="vval">${v}</span> Sätze · <span class="vz">${VZN[vzi(v)]}</span></span></div>
   <div class="vslide"><div class="vzbg" style="background:${VZBG}"></div><input class="vr" type="range" min="0" max="36" step="1" value="${v}" data-vol="${k}" aria-label="${l}: Sätze pro Woche"></div>
-  <div class="small muted">Plan: ${n1(got)} Sätze · ${ex?`<button class="chip" data-pl="volreset" data-val="${k}" style="padding:1px 8px;font-size:12px">zurück auf Auto</button>`:"Auto"}${ex&&got<v-.5?" · mit deiner Zeit und deinem Split nicht ganz erreichbar":""}${ex&&got>v+.5?" · weniger geht hier nicht, T1 und T2 bleiben":""}${v>30?"<br>Hinweis: Über 30 Sätze pro Woche bringen laut Studien kaum Zusatznutzen, nur mehr Ermüdung. Die App kürzt nichts.":""}</div></div>`}).join("");
+  <div class="small muted">Plan: ${n1(got)} Sätze · ${ex?`<button class="chip" data-pl="volreset" data-val="${k}" style="padding:1px 8px;font-size:12px">zurück auf Auto</button>`:"Auto"}${ex&&got<v-.5?" · mit deiner Zeit und deinem Split nicht ganz erreichbar":""}${ex&&got>v+.5?" · weniger geht hier nicht, T1 und T2 bleiben":""}${v>30?"<br>Hinweis: Über 30 Sätze pro Woche bringen laut Studien kaum Zusatznutzen, nur mehr Ermüdung. Die App kürzt nichts.":""}</div>${k==="glutes"?`<button class="chip" data-pl="open" data-val="vglute" aria-expanded="${m.open==="vglute"}" style="margin-top:4px">${m.open==="vglute"?"Aufteilung ausblenden ▴":"Aufteilung: Rule of Thirds ▾"}</button>${m.open==="vglute"?gluteSplit(P):""}`:""}</div>`}).join("");
  return`<div class="card"><div class="row between"><h3>Dein Volumen pro Woche</h3>${any?`<button class="btn ghost sm" data-pl="volauto">Alles auf Auto</button>`:""}</div>
  <div class="small muted">Stelle pro Partie ein, wie viele Sätze du pro Woche willst. Die Farben zeigen die Forschungs-Richtwerte, 10–20 ist der Sweetspot für Muskelaufbau. Beim Bewegen füllt die App den Plan darunter mit Sätzen und Übungen. „Auto“ nimmt den Standard für deinen Typ.</div>
  <div class="stack">${rows}</div>
