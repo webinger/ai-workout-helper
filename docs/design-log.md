@@ -10,11 +10,11 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
-## 30.11.2026 · Version 33: Zeit-Preset pro Trainingstage
+## 30.11.2026 · Version 33: Dauer aus Übungszahl berechnet
 
-- **Problem/Auslöser:** Martin: Bei weniger Trainingstagen sind die Einheiten länger, bei mehr Tagen kürzer, das Wochenvolumen soll etwa gleich bleiben. Das soll automatisch passen („bau das mal ein“).
-- **Entscheidung:** Jede Wahl der Tage setzt ein Zeit-Preset: 2 Tage 105, 3 Tage 90, 4 Tage 75, 5 Tage 60 Min. Bei 2 und 3 Tagen bekommt jeder Tag Zusatzübungen und mehr Sätze (T1 und T3 am oberen Ende des Satzbereichs), damit das Volumen pro Muskel bei weniger Tagen nicht einbricht. Das Zeitlimit im Onboarding überschreibt das Preset, bis man die Tage wieder ändert und es nicht selbst gesetzt hat. Der Prio-Filter (Alle / T1 + T2 / Nur T1) bleibt der Regler bei zu wenig Zeit.
-- **Ergebnis:** Einheiten real etwa 80–105 Min (2 Tage), 65–85 (3), 45–65 (4 und 5). Das Wochenvolumen liegt über die Splits bei etwa 12–17 Glute-Sätzen und ähnlichen Werten für die übrigen Partien. 4 und 5 Tage bleiben unter dem Preset, weil die Vorlagen dort schon voll sind.
+- **Problem/Auslöser:** Martin: Bei weniger Trainingstagen sind die Einheiten länger, bei mehr kürzer, das Wochenvolumen soll etwa gleich bleiben. Die Dauer soll nicht als Tabelle vorgegeben, sondern aus der Übungszahl abgeleitet werden. Aus der Vorbild-App ist grob bekannt: 2 Tage etwa 95–110 Min bei 10–11 Übungen, 3 Tage etwa 70–90 Min bei 8–10 Übungen.
+- **Entscheidung:** Schätzformel pro Einheit: 6 Min Aufwärmen plus Sätze × Minuten je Tier inkl. Pause (T1 4,0, T2 3,0, T3 2,2). Die Konstanten sind so gewählt, dass unsere 2- und 3-Tage-Pläne in den bekannten Spannen landen; 4 und 5 Tage ergeben sich daraus ohne eigene Werte. Bei 2 und 3 Tagen bekommt jeder Tag Zusatzübungen und mehr Sätze, damit das Volumen pro Muskel nicht einbricht. Das Zeitlimit im Onboarding ist standardmäßig „Kein Limit“, die Dauer wird berechnet und angezeigt; ein selbst gesetztes Limit kürzt zuerst Ergänzungen. Der Prio-Filter bleibt der Regler bei zu wenig Zeit.
+- **Ergebnis:** Plausibilitätscheck gegen die Spannen bestanden, 4 und 5 Tage liegen bei etwa 50–70 Min je Einheit.
 
 ---
 
