@@ -10,6 +10,15 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Version 39: Phasen und Periodisierung (Plan Schritt 4)
+
+- **Problem/Auslöser:** Martin: Powerlifter und Powerbuilder arbeiten beide an den Max-Lifts und teilen dasselbe Phasenschema (sein 10-Wochen-Template); Bodybuilder läuft 12 Wochen, anpassbar, mit Deload. Die Ja/Nein-Frage nach jeder Übung war ihm zu viel Handarbeit.
+- **Entscheidung:** Phasen als Anteile der Gesamtdauer ([Recherche](recherche-periodisierung.md)): Einstieg, AMRAP-Test, Deload und Max-Test je 1 Woche fix, nur Aufbau, Intensivierung, Peak und Top Singles wachsen oder schrumpfen. 10 Wochen ergibt exakt Martins Vorlage; wählbar sind 6, 8, 10, 12 Wochen. Hauptlifts (T1) laufen in Prozent vom Max, AMRAP und Max-Test entscheiden, ob das Max steigt (nur nach oben, manuell korrigierbar). Bodybuilder und Ästhetik: 12 Wochen (6–16), Deload alle 4–6 Wochen, optional voller Mesozyklus (RIR 3–4 Richtung 0–1, +1 Satz alle zwei Wochen). Deload überspringbar, Vorschlag für früheren Deload bei Stagnation. Vergleich mit dem letzten Mal läuft automatisch („Super, gesteigert“ mit nächster Stufe, z. B. 70 → 72,5 kg); nach der zweiten Einheit ohne Steigerung fragt die App nur noch, ob der Setback (−10 %, +1 Satz) gemacht werden soll. Beim Powerlifter/Powerbuilder gilt der Vergleich nur fürs Zubehör. Deload-Einheiten fließen nicht in den Vergleich ein. Zahlen im UI als Richtwerte und teils Schätzung gekennzeichnet.
+- **Begründung:** Periodisierung hilft nachweisbar der Maximalkraft, bei Hypertrophie nicht; deshalb Prozent-Schema nur für Power-Typen, einfache Blöcke mit Deload für den Rest. Eine Woche = ein Durchgang, passend zum bestehenden Modell ohne Kalenderwochen.
+- **Ergebnis:** Version 39. Migration verlustfrei: neues Feld `pm.ph`, bestehende Pläne starten in Woche 1 beim aktuellen Durchgang, Verlauf und Gewichte bleiben. Geprüft im Browser (Chromium, Skript-gesteuert) über einen vollen 10-Wochen-Zyklus und einen Bodybuilder-Block inkl. Setback-Bestätigung; Screens: [Onboarding](screens/phasen-onboarding-v39.png), [AMRAP-Woche](screens/phasen-amrap-v39.png). Nicht auf echtem Handy getestet.
+
+---
+
 ## 30.11.2026 · Recherche Periodisierung (keine App-Änderung)
 
 - **Problem/Auslöser:** Martin: Powerlifting und Powerbuilding arbeiten beide mit denselben Phasen, weil es um die Max-Lifts geht; Powerlifting hat nur weniger Zusatzübungen als Default. Der Bodybuilding-Plan läuft 12 Wochen und soll in der Wochenzahl anpassbar sein, wenn das wissenschaftlich sinnvoll ist.

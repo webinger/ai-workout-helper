@@ -65,6 +65,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px 4px;font-size:15px;font-weight:500;color:var(--muted);min-width:0}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0 / .12)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.phband{display:flex;gap:3px}.phw{flex:1;min-width:0;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-family:var(--mono);background:var(--sunk);color:var(--muted)}.phw.k-aufbau,.phw.k-ein{background:var(--accent-soft);color:var(--ink)}.phw.k-amrap,.phw.k-test{background:var(--spec);color:#fff}.phw.k-intens,.phw.k-peak,.phw.k-singles{background:var(--accent);color:var(--accent-ink)}.phw.k-deload{background:var(--sunk);color:var(--warn);border:1px dashed var(--warn)}.phw.cur{outline:2px solid var(--ink);outline-offset:1px;font-weight:700}.phw.past{opacity:.55}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:15px}
 .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:600}
 .scale{display:flex;flex-direction:column;gap:6px}
@@ -183,7 +184,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="38";const APP_BUILD="2026-11-30T17:00:00Z";
+const APP_VERSION="39";const APP_BUILD="2026-11-30T19:00:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -393,6 +394,7 @@ if(!S.profile.goalV){S.profile.goalV=2;const P=S.profile;
 S.pm=Object.assign({sex:"m",type:"",days:0,split:"",minutes:120,def:false,custom:[],open:"",chosen:null,prio:"all",tab:"T1",swaps:{},sel:null,session:null,run:{n:0,last:{},cnt:{}},cyc:1,total:0,wk:{n:0,key:""},help:false,summary:null},S.pm||{});
 if(!S.pm.total&&S.pm.run&&S.pm.run.n)S.pm.total=S.pm.run.n;
 if(!S.pprog)S.pprog={};
+S.pm.ph=Object.assign({on:true,weeks:0,meso:false,base:S.pm.cyc||1,ov:{},max:{}},S.pm.ph||{});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let tab="heute",selTarget="body",bodyView="back",zoom=null;
 const PARTS={glutes:"Po",quads:"Oberschenkel vorn",hams:"Beinbeuger",calves:"Waden",core:"Rumpf",chest:"Brust",back:"Rücken",shoulders:"Schultern",arms:"Arme"};
@@ -1166,6 +1168,7 @@ function vPlan(){
  ${m.days?timeCard(m,cfg,spl,rs):""}
  ${m.days?`<div class="card"><h3>Split</h3><div class="small muted">Tippe auf das Info-Symbol, um die Übungen je Tag zu sehen.</div>${spl.map(splitCard).join("")}${custom()}</div>`:""}
  <div class="card"><div class="row between"><div><h3>Definitionsphase</h3><div class="small muted">Optional. Du nimmst leichtere Gewichte und machst bei T3 mehr Sätze mit mehr Wiederholungen. Das Gewichtsvolumen sinkt, die Satzzahl steigt. T1 bleibt schwer, damit du Muskeln hältst.</div></div><button class="chip" data-pl="def" aria-pressed="${!!m.def}">${m.def?"An":"Aus"}</button></div></div>
+ ${m.type?phSettings(m.type):""}
  ${cur?`<div class="card"><h3>Wochenvolumen (Sätze)</h3>${volBars(cur)}<div class="small muted">Glute-Sätze: Hip Thrust, Bridge, Abduktion zählen voll, Kniebeuge und Hüftbeuge halb.${cur.gT?` Ziel ${cur.gT}${cur.vol.glutes>=cur.gT?" erreicht.":" mit deiner Zeit nicht ganz erreicht."}`:""}${cur.trimmed?" Wegen der Zeit gekürzt.":""}</div></div>`:""}
  <div class="cta"><button class="btn block" data-pl="choose" ${selOk?"":"disabled"}>Plan wählen</button>${selOk?"":`<div class="small muted" style="text-align:center">${!m.type?"Wähle noch einen Typ.":!m.days?"Wähle noch die Trainingstage.":"Wähle noch einen Split."}</div>`}</div>
  </section>`}
@@ -1185,50 +1188,178 @@ function lastTxt(id){const L=lastLog(id);if(!L)return"";const d=L.e.logs.filter(
  const days=Math.round((Date.now()-new Date(L.date).getTime())/864e5),ago=days<=0?"heute":days===1?"gestern":"vor "+days+" Tagen";
  const body=ws.length===1?(ws[0]?fmtKg(+ws[0])+" × ":"")+d.map(l=>l.r||"✓").join(", "):d.map(l=>(l.w?fmtKg(+l.w)+" × ":"")+(l.r||"✓")).join(" · ");
  return"Letztes Mal ("+ago+"): "+body}
-function mkSessEx(it){const lib=BYID[it.id]||{},p=S.pprog[it.id],L=lastLog(it.id);
+/* ---------- Plan-Modus Schritt 4: Phasen und Periodisierung ---------- */
+/* Wochenzahlen und Prozente sind Praxis-Richtwerte, teils eigene Schätzung (docs/recherche-periodisierung.md). */
+const PH_DEF={on:true,weeks:0,meso:false,base:1,ov:{},max:{}};
+const phObj=()=>S.pm.ph=Object.assign({},PH_DEF,{ov:{},max:{}},S.pm.ph||{});
+const phKind=t=>t==="powerlifter"||t==="powerbuilder"?"power":"bb";
+const PH_LEN={power:[[6,"Kurz"],[8,"Mittel"],[10,"Standard"],[12,"Lang"]],bb:[[6,""],[8,""],[10,""],[12,"Standard"],[14,""],[16,""]]};
+const phTotal=(t,w)=>{const k=phKind(t),v=w==null?phObj().weeks:w;return PH_LEN[k].some(x=>x[0]===v)?v:(k==="power"?10:12)};
+const PH_NAME={ein:"Einstieg",aufbau:"Aufbau",amrap:"AMRAP-Test",intens:"Intensivierung",peak:"Peak",singles:"Top Singles",deload:"Deload",test:"Max-Test"};
+const PH_DESC={ein:"Low Intensity / High Volume: leichter als gewohnt, viele Sätze. Du kommst in die Lifts rein.",aufbau:"Build: das Gewicht steigt Woche für Woche leicht, die Wiederholungen sinken.",amrap:"Standortbestimmung: der letzte Satz ist AMRAP (so viele saubere Wiederholungen wie möglich). Daraus schätzt die App dein Max neu.",intens:"Heavy Intensification: schwer, wenige Wiederholungen, die Technik muss sitzen.",peak:"Peak: schwere Doppler nahe am Limit.",singles:"Top Singles: einzelne schwere Wiederholungen bis nahe ans Max.",deload:"Deload: Sätze etwa halbiert, Gewicht etwa 10 % leichter, mehr Reserve. Du erholst dich, damit der nächste Block läuft.",test:"Max-Test: Aufwärmen und dann zwei Versuche am Max. Gelingt ein neues Max, wird es übernommen."};
+const PH_RIR={ein:"4–5",aufbau:"2–3",amrap:"0–1",intens:"1–2",peak:"1–2",singles:"1–2",deload:"4–5",test:"0–1"};
+/* Wochenliste: Einstieg, Tests, Deload sind fix 1 Woche, nur Aufbau, Intensivierung, Peak und Top Singles wachsen als Anteile. */
+function phList(kind,T){
+ const L=[],add=(k,n)=>{for(let j=0;j<n;j++)L.push({k,j,c:n})};
+ if(kind==="power"){
+  const am=T>=7?1:0,F=T-3-am,w={aufbau:3,intens:1,peak:1,singles:1};
+  if(F<6)delete w.intens;if(F<4)delete w.singles;
+  const keys=Object.keys(w),sum=keys.reduce((a,k)=>a+w[k],0),n={},q=keys.map(k=>({k,v:F*w[k]/sum}));
+  q.forEach(x=>n[x.k]=Math.floor(x.v));
+  let rest=F-keys.reduce((a,k)=>a+n[k],0);
+  q.slice().sort((a,b)=>(b.v-Math.floor(b.v))-(a.v-Math.floor(a.v))).forEach(x=>{if(rest>0){n[x.k]++;rest--}});
+  add("ein",1);add("aufbau",n.aufbau||0);add("amrap",am);add("intens",n.intens||0);add("peak",n.peak||0);add("singles",n.singles||0);add("deload",1);add("test",1);
+ }else{
+  const k=Math.max(1,Math.ceil(T/6.5)),b=Math.floor(T/k),ex=T-b*k;
+  for(let i=0;i<k;i++){const len=b+(i<ex?1:0);add("aufbau",len-1);add("deload",1)}
+ }
+ return L}
+/* Hauptlift (T1) bei Powerlifter und Powerbuilder: Sätze in Prozent vom Max */
+function phPow(w){const{k,j,c}=w,rep=(p,r,n,o)=>Array.from({length:n},()=>Object.assign({p,r},o||{}));
+ switch(k){
+  case"ein":return rep(70,8,4);
+  case"aufbau":{const f=c>1?j/(c-1):.5,p=Math.round((72.5+10*f)/2.5)*2.5;return rep(p,p<=75?6:p<=80?5:4,p>=82.5?3:4)}
+  case"amrap":return[{p:70,r:5},{p:80,r:3},{p:85,r:5,t:"amrap"}];
+  case"intens":return rep(87.5+2.5*j,3,3);
+  case"peak":return rep(90,2,3);
+  case"singles":return[{p:90,r:1},{p:95,r:1},{p:97.5,r:1},{p:80,r:4}];
+  case"deload":return rep(60,5,2);
+  case"test":return[{p:60,r:5},{p:75,r:3},{p:85,r:1},{p:95,r:1},{p:100,r:1,t:"try"},{p:102.5,r:1,t:"try"}]}
+ return[]}
+const specTxt=sp=>{const o=[];sp.forEach(s=>{const l=o[o.length-1];if(l&&l.p===s.p&&l.r===s.r&&l.t===s.t)l.n++;else o.push({p:s.p,r:s.r,t:s.t,n:1})});return o.map(x=>`${x.n}×${x.r}${x.t==="amrap"?"+":""} @ ${String(x.p).replace(".",",")} %`).join(" · ")};
+/* Zubehör und Bodybuilder: Sätze, RIR, Gewichtsfaktor je Woche */
+function phAdj(w,tier,sets,rir,kind,meso){
+ const o={sets,rir,wf:1,np:false};if(!w)return o;
+ if(w.k==="deload"){o.sets=Math.max(1,Math.ceil(sets/2));o.rir="3–4";o.wf=.9;o.np=true;return o}
+ if(kind==="power"&&["peak","singles","test"].includes(w.k)&&tier!=="T1")o.sets=Math.max(2,sets-1);
+ if(kind==="bb"&&meso){const st=w.c>1?w.j/(w.c-1):1;o.rir=["3–4","2–3","1–2","0–1"][Math.round(st*3)];o.sets=sets+Math.min(2,Math.floor(w.j/2))}
+ return o}
+function phCur(){const o=phObj(),c=S.pm.chosen;if(!o.on||!c)return null;
+ const kind=phKind(c.type),tot=phTotal(c.type),list=phList(kind,tot),abs=Math.max(0,(S.pm.cyc||1)-o.base),idx=abs%tot;
+ let w=list[idx];const ov=kind==="bb"?o.ov[abs]:null;
+ if(ov==="deload")w={k:"deload",j:0,c:1};else if(ov==="aufbau"&&w.k==="deload")w={k:"aufbau",j:0,c:1};
+ return{n:idx+1,tot,cn:Math.floor(abs/tot)+1,abs,w,kind,list,meso:!!o.meso&&kind==="bb"}}
+const e1rm=(w,r)=>r<=1?w:w*(1+r/30);
+function phMaxFor(id,inc){const m=phObj().max[id];if(m&&m.v>0)return{v:m.v,src:m.src};
+ const L=lastLog(id);if(!L)return null;let b=0;L.e.logs.forEach(l=>{if(l.done&&+l.w>0&&+l.r>=1&&+l.r<=12)b=Math.max(b,e1rm(+l.w,+l.r))});
+ return b?{v:Math.floor(b/inc)*inc,src:"est"}:null}
+const PH_SRC={est:"geschätzt aus dem Verlauf",amrap:"aus AMRAP-Test",test:"aus Max-Test",manual:"von dir eingetragen"};
+function phFinish(x){const P=phObj();if(!x.ph||!x.ph.spec)return"";const inc=x.inc||2.5,D=x.logs.filter(l=>l.done&&+l.w>0&&+l.r>0),k=x.ph.k,cur=x.ph.max||0;
+ const best=a=>a.reduce((m,l)=>Math.max(m,e1rm(+l.w,+l.r)),0);
+ if(k==="amrap"||k==="test"){const b=best(k==="amrap"?D.filter(l=>l.t==="amrap"):D),nv=Math.floor(b/inc)*inc;
+  if(!b)return"";
+  if(nv>cur){P.max[x.id]={v:nv,src:k==="amrap"?"amrap":"test",at:todayISO(),prev:cur};return cur?`${x.name}: Max gestiegen von ${fmtKg(cur)} auf ${fmtKg(nv)}.`:`${x.name}: Max auf ${fmtKg(nv)} geschätzt.`}
+  return`${x.name}: Max bleibt bei ${fmtKg(cur)} (Test ergab ${fmtKg(nv)}).`}
+ if(!cur){const b=best(D.filter(l=>+l.r<=12)),nv=Math.floor(b/inc)*inc;if(nv>0){P.max[x.id]={v:nv,src:"est",at:todayISO()};return`${x.name}: Max auf ${fmtKg(nv)} geschätzt. Der nächste Test schärft den Wert.`}}
+ return""}
+function lastLogC(exId){const n=BYID[exId]&&BYID[exId].n;for(const h of S.history){const e=h.exercises.find(x=>(x.exId===exId||x.name===n)&&!x.dl&&x.logs.some(l=>l.done));if(e)return{e,date:h.date}}return null}
+function verdict(x){if(x.intro||x.np||x.sb||(x.ph&&x.ph.spec))return null;const c=cmpRes(x);return c?(c.s>0?"yes":"no"):null}
+const effAns=x=>x.ov||x.ans||verdict(x)||"";
+function nextTxt(x){const L=x.logs.filter(l=>l.done),topW=Math.max(0,...L.map(l=>+l.w||0)),allTop=L.length>=x.sets&&L.filter(l=>(+l.w||0)===topW).every(l=>(+l.r||0)>=x.hi);
+ if(allTop)return topW?`Nächstes Mal: ${fmtKg(topW)} → ${fmtKg(topW+(x.inc||2.5))}.`:"Nächstes Mal: mit 2,5 kg Zusatzgewicht.";
+ return`Nächstes Mal: ${fmtKg(topW)}, Ziel ${x.hi} Wdh. in allen Sätzen, dann mehr Gewicht.`}
+function ansBlock(x,i){
+ if(x.np)return`<div class="note acc small">Deload-Woche: weniger Sätze, leichteres Gewicht, kein Vergleich und keine Progression.</div>`;
+ if(x.ph&&x.ph.spec){const k=x.ph.k,D=x.logs.filter(l=>l.done&&+l.w>0&&+l.r>0);
+  if(k==="amrap"||k==="test"){const b=D.filter(l=>k==="test"||l.t==="amrap").reduce((m,l)=>Math.max(m,e1rm(+l.w,+l.r)),0),inc=x.inc||2.5;
+   return`<div class="note acc small"><b>${k==="amrap"?"AMRAP":"Max-Test"} fertig.</b> ${b?`Geschätztes Max aus diesem Training: ${fmtKg(Math.floor(b/inc)*inc)}${x.ph.max?` (bisher ${fmtKg(x.ph.max)}). Beim Abschließen übernehme ich es, wenn es höher ist.`:". Beim Abschließen speichere ich es als dein Max."}`:"Trag Gewicht und Wiederholungen ein, dann schätze ich dein Max."}</div>`}
+  return`<div class="note acc small">${x.ph.max?"Diese Woche bestimmt der Plan das Gewicht, ein Vergleich mit dem letzten Mal entfällt. Das Max ändert sich erst im AMRAP- oder Max-Test.":"Beim Abschließen schätze ich daraus dein Max."}</div>`}
+ if(x.intro)return`<div class="note acc small">Basis gespeichert. Ab dem nächsten Mal vergleiche ich mit diesem Training.</div>`;
+ if(x.sb)return`<div class="note acc small">Nach dem Setback startet der Vergleich erst beim nächsten Mal.</div>`;
+ const a=effAns(x);if(!a)return"";const ct=cmpTxt(x),f=(S.pprog[x.id]||{}).fails||0;
+ if(a==="yes")return`<div class="note good small"><b>Super, gesteigert.</b>${ct?` ${esc(ct)}`:""}<div>${esc(nextTxt(x))}</div><div class="row" style="margin-top:6px"><button class="btn ghost sm" data-pl="ansflip" data-i="${i}">Stimmt nicht</button></div></div>`;
+ const L=x.logs.filter(l=>l.done),topW=Math.max(0,...L.map(l=>+l.w||0)),nw=roundTo(topW*.9,x.inc);
+ return`<div class="note warn small"><b>Nicht gesteigert.</b>${ct?` ${esc(ct)}`:""}${f>=1?`<div style="margin-top:6px"><b>Das ist die zweite Einheit ohne Steigerung. Setback machen?</b> Gewicht −10 % (auf ${fmtKg(nw)}) und +1 Satz.</div><div class="seg" role="group" style="margin-top:6px"><button data-pl="sbq" data-i="${i}" data-val="yes" aria-pressed="${x.sbq==="yes"}">Ja, Setback</button><button data-pl="sbq" data-i="${i}" data-val="no" aria-pressed="${x.sbq==="no"}">Nein, weiter so</button></div>`:`<div>Nächstes Mal gleiches Gewicht, versuche mehr Wiederholungen.</div>`}<div class="row" style="margin-top:6px"><button class="btn ghost sm" data-pl="ansflip" data-i="${i}">Doch gesteigert</button></div></div>`}
+/* Anzeige: Phasen-Karte, Einstellungen, Max */
+const phBand=(list,cur)=>`<div class="phband" role="img" aria-label="Wochenplan">${list.map((w,i)=>`<div class="phw k-${w.k} ${i===cur?"cur":""} ${cur>=0&&i<cur?"past":""}" title="Woche ${i+1}: ${PH_NAME[w.k]}">${i+1}</div>`).join("")}</div>`;
+const phLegend=list=>{const o=[];list.forEach(w=>{const l=o[o.length-1];if(l&&l.k===w.k)l.n++;else o.push({k:w.k,n:1})});return o.map(x=>`${x.n}× ${PH_NAME[x.k]}`).join(" · ")};
+const PH_NOTE="Wochenzahlen und Prozente sind Praxis-Richtwerte, zum Teil meine Schätzung, keine bewiesenen Werte. Belegt ist: Periodisierung hilft der Maximalkraft, bei Muskelwachstum ist kein Vorteil nachweisbar. Deload alle 4–6 Wochen ist übliche Praxis, kein Beweis.";
+function phSettings(type){
+ const o=phObj(),kind=phKind(type||"bodybuilder"),tot=phTotal(type||"bodybuilder"),list=phList(kind,tot),c=S.pm.chosen;
+ const cur=c?(phCur()||{}).n-1:-1;
+ return`<div class="card"><div class="row between"><div><h3>Phasen</h3><div class="small muted">${kind==="power"?"Dein Zyklus läuft über mehrere Wochen: Aufbau, Tests, schwere Phase, Deload und Max-Test.":"Dein Block läuft über mehrere Wochen mit Deload alle 4–6 Wochen."} Eine Woche ist ein Durchgang durch alle Tage.</div></div><button class="chip" data-pl="phon" aria-pressed="${o.on}">${o.on?"An":"Aus"}</button></div>
+ ${o.on?`<div class="chips">${PH_LEN[kind].map(([n,l])=>`<button class="chip" data-pl="phw" data-val="${n}" aria-pressed="${tot===n}">${n} Wochen${l?" · "+l:""}</button>`).join("")}</div>
+ ${kind==="power"?`<div class="small muted">Einsteiger nehmen eher kurze Zyklen, Fortgeschrittene bis 10–12 Wochen. Kürzer als 6 Wochen geht nicht, weil Einstieg, Test und Deload je eine feste Woche brauchen. Beim Dehnen wachsen nur Aufbau und Intensiv-Phasen.</div>`:`<div class="small muted">Standard sind 12 Wochen, anpassbar von 6 bis 16. Beim Ändern bleiben die Deload-Abstände bei 4–6 Wochen.</div>`}
+ ${phBand(list,cur)}<div class="small muted">${phLegend(list)}</div>
+ ${kind==="bb"?`<div class="row between"><div><b>Voller Mesozyklus</b><div class="small muted">Optional: In jedem Block sinkt die Reserve von RIR 3–4 Richtung RIR 0–1, alle zwei Wochen kommt ein Satz dazu, am Ende steht der Deload.</div></div><button class="chip" data-pl="phmeso" aria-pressed="${!!o.meso}">${o.meso?"An":"Aus"}</button></div>`:""}
+ <div class="small muted">${PH_NOTE}</div>`:`<div class="small muted">Aus: Du trainierst ohne festen Wochenplan, die Gewichte steigen nur über Ja/Nein-Vergleich.</div>`}</div>`}
+function phWeekInfo(cur,P){
+ const w=cur.w,k=w.k;let line="";
+ if(cur.kind==="power"){const t1=phPow(w);line=`T1: ${specTxt(t1)} vom Max (Ziel RIR ${PH_RIR[k]}). Zubehör: ${k==="deload"?"Sätze halbiert, Gewicht −10 %":["peak","singles","test"].includes(k)?"je 1 Satz weniger, Vergleich mit dem letzten Mal":"wie geplant, Vergleich mit dem letzten Mal"}.`}
+ else{const a=phAdj(w,"T2",3,"1–2","bb",cur.meso);line=k==="deload"?"Alle Übungen: Sätze etwa halbiert, Gewicht −10 %, Ziel RIR 3–4.":cur.meso?`Ziel RIR ${a.rir}${w.j>=2?`, ${Math.min(2,Math.floor(w.j/2))} Satz mehr pro Übung`:""}. Gewicht über Ja/Nein-Vergleich.`:"Ziel RIR 1–2. Gewicht über Ja/Nein-Vergleich: Steigerung gegenüber dem letzten Mal."}
+ return line}
+function phCard(P){
+ const o=phObj(),cur=phCur();if(!cur)return phSettings(S.pm.chosen.type);
+ const w=cur.w,nd=cur.list.filter(x=>x.k==="deload").length||1,grp=cur.kind==="power"?(["ein","aufbau","amrap"].includes(w.k)?"Phase 1":"Phase 2"):"Block "+(cur.list.slice(0,cur.n).filter(x=>x.k==="deload").length+(w.k==="deload"?0:1)),
+  rirS=cur.kind==="power"?PH_RIR[w.k]:w.k==="deload"?"3–4":cur.meso?phAdj(w,"T2",3,"1–2","bb",true).rir:"1–2";
+ const stag=Object.keys(S.pprog).filter(id=>(S.pprog[id].fails||0)>=2).length;
+ let max="";
+ if(cur.kind==="power"){const ids=[],seen=new Set();P.days.forEach(d=>d.items.forEach(e=>{if(e.tier==="T1"&&!(BYID[e.id]||{}).bw&&!seen.has(e.id)){seen.add(e.id);ids.push(e)}}));
+  max=ids.length?`<div class="stack"><b>Dein Max (1RM, geschätzt)</b>${ids.map(e=>{const inc=(BYID[e.id]||{}).inc||2.5,m=phMaxFor(e.id,inc);return`<label class="f" style="flex-direction:row;align-items:center;justify-content:space-between;gap:10px"><span style="color:var(--ink)">${esc(e.name)}<span class="small muted" style="display:block">${m?PH_SRC[m.src]:"noch unbekannt, wird nach der ersten Einheit geschätzt"}</span></span><input data-phmax="${e.id}" type="number" inputmode="decimal" step="${inc}" min="0" placeholder="kg" value="${m?m.v:""}" style="width:90px"></label>`}).join("")}<div class="small muted">Nur AMRAP- und Max-Test ändern das Max automatisch, und nur nach oben. Du kannst es jederzeit selbst korrigieren.</div></div>`:""}
+ return`<div class="card"><div class="row between"><div><div class="eyebrow">${grp} · Zyklus ${cur.cn}</div><h3>Woche ${cur.n} von ${cur.tot} · ${PH_NAME[w.k]}${w.c>1?` (${w.j+1}/${w.c})`:""}</h3></div><span class="pill ${w.k==="deload"?"warn":"acc"}">RIR ${rirS}</span></div>
+  ${phBand(cur.list,cur.n-1)}<div class="small muted">${phLegend(cur.list)}</div>
+  <div class="small">${esc(PH_DESC[w.k]||"")}</div><div class="small"><b>Diese Woche:</b> ${esc(phWeekInfo(cur,P))}</div>
+  ${cur.kind==="bb"&&w.k==="deload"?`<div class="row"><button class="btn ghost sm" data-pl="phskip">Deload überspringen</button></div>`:""}
+  ${cur.kind==="bb"&&w.k!=="deload"&&stag>=2?`<div class="note warn small">Bei ${stag} Übungen ging es zweimal nicht voran. Ein früher Deload kann helfen. <button class="btn ghost sm" data-pl="phnow" style="margin-left:6px">Diese Woche Deload</button></div>`:""}
+  ${max}<div class="small muted">${PH_NOTE}</div></div>`}
+
+function mkSessEx(it,W){W=W===undefined?phCur():W;
+ const lib=BYID[it.id]||{},p=S.pprog[it.id],L=lastLog(it.id),inc=lib.inc||2.5,ptype=S.pm.chosen&&S.pm.chosen.type;
  let w="";if(p&&p.nw!=null)w=p.nw;else if(L){const ws=L.e.logs.filter(l=>l.done&&+l.w>0).map(l=>+l.w);if(ws.length)w=Math.max(...ws)}
- const intro=!p&&!L,sets=Math.max(1,it.sets+((p&&p.xs)||0));
- return{si:it.si,sk:it.sk,id:it.id,name:it.name,tier:it.tier,lo:it.lo,hi:it.hi,sets,intro,bw:!!lib.bw,inc:lib.inc||2.5,note:(p&&p.note)||"",ans:"",rir:it.rir,sb:!!(p&&p.setback),
+ const intro=!p&&!L,sb=!!(p&&p.setback);
+ let sets=Math.max(1,it.sets+((p&&p.xs)||0)),rir=it.rir,np=false;
+ if(W&&phKind(ptype)==="power"&&it.tier==="T1"&&!lib.bw){
+  const spec=phPow(W.w),mx=phMaxFor(it.id,inc);
+  return{si:it.si,sk:it.sk,id:it.id,name:it.name,tier:it.tier,lo:spec[0].r,hi:spec[0].r,sets:spec.length,intro:false,bw:false,inc,note:(p&&p.note)||"",ans:"",rir:PH_RIR[W.w.k],sb:false,
+   ph:{k:W.w.k,spec,max:mx?mx.v:0,src:mx?mx.src:""},
+   logs:spec.map(s=>({w:mx?roundTo(mx.v*s.p/100,inc):"",r:"",rpe:"",done:false,tr:s.r,tp:s.p,t:s.t||""}))}}
+ if(W){const a=phAdj(W.w,it.tier,sets,rir,W.kind,W.meso);sets=a.sets;rir=a.rir;np=a.np;if(a.wf!==1&&w!=="")w=roundTo(w*a.wf,inc)}
+ return{si:it.si,sk:it.sk,id:it.id,name:it.name,tier:it.tier,lo:it.lo,hi:it.hi,sets,intro,bw:!!lib.bw,inc,note:(p&&p.note)||"",ans:"",rir,sb,np,
   logs:Array.from({length:sets},()=>({w,r:"",rpe:"",done:false}))}}
 function wuTxt(x){const w=+x.logs[0].w;if(!(w>=30))return"";const o=[[.5,8],[.7,5],[.85,2]].map(([f,r])=>[roundTo(w*f,x.inc),r]);
  return"Aufwärmen: "+o.filter((a,i)=>a[0]>0&&(i===0||a[0]!==o[i-1][0])).map(([k,r])=>fmtKg(k)+" × "+r).join(" · ")}
-const sstat=logs=>{const d=logs.filter(l=>l.done&&l.r!==""&&l.r!=null);if(!d.length)return null;const w=Math.max(...d.map(l=>+l.w||0));return{w,r:d.filter(l=>(+l.w||0)===w).reduce((a,l)=>a+(+l.r||0),0)}};
-function cmpTxt(x){const L=lastLog(x.id);if(!L)return"";const a=sstat(L.e.logs),b=sstat(x.logs);if(!a||!b)return"";
- if(b.w>a.w)return`Mehr Gewicht als letztes Mal (${fmtKg(b.w)} statt ${fmtKg(a.w)}).`;if(b.w<a.w)return`Weniger Gewicht als letztes Mal (${fmtKg(b.w)} statt ${fmtKg(a.w)}).`;
- return b.r>a.r?`Mehr Wiederholungen als letztes Mal (${b.r} statt ${a.r}).`:b.r<a.r?`Weniger Wiederholungen als letztes Mal (${b.r} statt ${a.r}).`:"Genauso viel wie letztes Mal."}
+const sstat=logs=>{const d=logs.filter(l=>l.done&&l.r!==""&&l.r!=null);if(!d.length)return null;const w=Math.max(...d.map(l=>+l.w||0)),t=d.filter(l=>(+l.w||0)===w);return{w,r:t.reduce((a,l)=>a+(+l.r||0),0),n:t.length}};
+/* Vergleich mit dem letzten Mal: s = +1 gesteigert, 0 gleich, −1 weniger. Bei unterschiedlicher Satzzahl zählen Wiederholungen pro Satz. */
+function cmpRes(x){const L=lastLogC(x.id);if(!L)return null;const a=sstat(L.e.logs),b=sstat(x.logs);if(!a||!b)return null;
+ if(b.w!==a.w)return b.w>a.w?{s:1,t:`Mehr Gewicht als letztes Mal (${fmtKg(b.w)} statt ${fmtKg(a.w)}).`}:{s:-1,t:`Weniger Gewicht als letztes Mal (${fmtKg(b.w)} statt ${fmtKg(a.w)}).`};
+ const same=a.n===b.n,A=same?a.r:a.r/a.n,B=same?b.r:b.r/b.n,f=v=>String(Math.round(v*10)/10).replace(".",","),u=same?"":" pro Satz";
+ if(B>A+1e-9)return{s:1,t:`Mehr Wiederholungen${u} als letztes Mal (${f(B)} statt ${f(A)}).`};
+ if(B<A-1e-9)return{s:-1,t:`Weniger Wiederholungen${u} als letztes Mal (${f(B)} statt ${f(A)}).`};
+ return{s:0,t:"Genauso viel wie letztes Mal."}}
+const cmpTxt=x=>{const c=cmpRes(x);return c?c.t:""};
 function applyProg(x){const st=S.pprog[x.id]||(S.pprog[x.id]={fails:0,xs:0,n:0});const L=x.logs.filter(l=>l.done);const topW=Math.max(0,...L.map(l=>+l.w||0));
- const allTop=L.length>=x.sets&&L.filter(l=>(+l.w||0)===topW).every(l=>(+l.r||0)>=x.hi);
+ const allTop=L.length>=x.sets&&L.filter(l=>(+l.w||0)===topW).every(l=>(+l.r||0)>=x.hi),ans=effAns(x);
+ if(x.np){st.note=x.note||"";return}
  st.setback=false;
  if(x.intro){st.nw=topW||""}
- else if(x.ans==="yes"){st.fails=0;st.nw=allTop?(topW+(x.inc||2.5)):topW}
- else if(x.ans==="no"){st.fails++;if(st.fails>=2){st.nw=roundTo(topW*.9,x.inc);st.xs=Math.min(2,(st.xs||0)+1);st.fails=0;st.setback=true}else st.nw=topW}
+ else if(ans==="yes"){st.fails=0;st.nw=allTop?(topW+(x.inc||2.5)):topW}
+ else if(ans==="no"){st.fails=Math.min(2,(st.fails||0)+1);if(st.fails>=2&&x.sbq==="yes"){st.nw=roundTo(topW*.9,x.inc);st.xs=Math.min(2,(st.xs||0)+1);st.fails=0;st.setback=true}else st.nw=topW}
  else st.nw=topW;
- if(x.bw&&!topW&&x.ans==="yes"&&allTop)st.nw=2.5;
+ if(x.bw&&!topW&&ans==="yes"&&allTop)st.nw=2.5;
  st.n=(st.n||0)+1;st.note=x.note||""}
 function plSessCard(x,i){
  const done=x.logs.filter(l=>l.done).length,all=done===x.logs.length&&done>0,lt=lastTxt(x.id),wu=x.tier==="T1"?wuTxt(x):"",none=!done;
- const tgt=x.intro?`Intro: ${x.sets}×${x.lo}–${x.hi}, ${rirOn()?"RIR 3 / 2 / 2":"RPE 7 / 8 / 8"} bei gleichem Gewicht. Wähle ein Arbeitsgewicht, das im 1. Satz RIR 3 lässt.`:`${x.sets}×${x.lo}–${x.hi} · Ziel-${rirTxt(x.rir)}`;
- const ct=all&&!x.intro?cmpTxt(x):"";
- return`<div class="card" data-ex="${i}"><div class="row between" style="align-items:flex-start"><div style="min-width:0;flex:1"><h3>${esc(x.name)} <span class="pill acc tierp" style="vertical-align:middle">${x.tier}</span></h3><div class="why">${esc(exDesc(x.sk))}</div></div>
+ const tgt=x.ph?(x.ph.max?`${PH_NAME[x.ph.k]}: ${specTxt(x.ph.spec)} vom Max (${fmtKg(x.ph.max)}, ${PH_SRC[x.ph.src]}) · Ziel-${rirTxt(x.rir)}`:`${PH_NAME[x.ph.k]}: ${specTxt(x.ph.spec)}. Dein Max ist noch unbekannt: Wähle ein Gewicht, das sauber geht (Reserve RIR 3). Daraus schätze ich es.`):x.intro?`Intro: ${x.sets}×${x.lo}–${x.hi}, ${rirOn()?"RIR 3 / 2 / 2":"RPE 7 / 8 / 8"} bei gleichem Gewicht. Wähle ein Arbeitsgewicht, das im 1. Satz RIR 3 lässt.`:`${x.sets}×${x.lo}–${x.hi} · Ziel-${rirTxt(x.rir)}`;
+  return`<div class="card" data-ex="${i}"><div class="row between" style="align-items:flex-start"><div style="min-width:0;flex:1"><h3>${esc(x.name)} <span class="pill acc tierp" style="vertical-align:middle">${x.tier}</span></h3><div class="why">${esc(exDesc(x.sk))}</div></div>
   ${none?`<button class="btn ghost sm iconbtn" data-pl="swap" data-i="${i}" aria-label="Übung tauschen" title="Übung tauschen">${SWAP_ICON}</button>`:""}</div>
   <div class="small">${esc(tgt)}</div>
-  ${x.sb?`<div class="note warn small">Setback: Gewicht 10 % leichter und +1 Satz, weil du zweimal nicht steigern konntest.</div>`:""}
+  ${x.sb?`<div class="note warn small">Setback: Gewicht 10 % leichter und +1 Satz, weil du zweimal nicht steigern konntest.</div>`:""}${x.np?`<div class="note acc small">Deload: ${x.sets} statt der üblichen Sätze, Gewicht etwa 10 % leichter, Ziel-${rirTxt(x.rir)}.</div>`:""}
   ${lt?`<div class="small muted" style="padding:6px 10px;border-radius:10px;background:rgba(127,127,127,.12)">${esc(lt)}</div>`:`<div class="small muted">Noch keine Daten zu dieser Übung.</div>`}
   ${wu?`<div class="small muted">${esc(wu)}</div>`:""}
   <div class="sets"><div class="set head"><span></span><span style="text-align:center">${x.bw?"Zusatz kg":"kg"}</span><span style="text-align:center">Wdh.</span><span style="text-align:center">${rirOn()?"RIR":"RPE"}</span><span></span></div>
   ${x.logs.map((l,j)=>`<div class="set ${l.done?"done":""}"><span class="n">${j+1}</span>
    <input data-plog="w" data-i="${i}" data-j="${j}" type="number" inputmode="decimal" step="0.5" placeholder="${x.bw?"0":"–"}" value="${l.w}">
-   <input data-plog="r" data-i="${i}" data-j="${j}" type="number" inputmode="numeric" placeholder="${x.lo}–${x.hi}" value="${l.r}">
+   <input data-plog="r" data-i="${i}" data-j="${j}" type="number" inputmode="numeric" placeholder="${l.t==="amrap"?"max":l.tr!=null?l.tr:x.lo+"–"+x.hi}" value="${l.r}">
    <select data-plog="rpe" data-i="${i}" data-j="${j}"><option value="">${x.intro?(rirOn()?"Ziel "+(j===0?3:2):"Ziel "+(j===0?7:8)):"–"}</option>${[6,6.5,7,7.5,8,8.5,9,9.5,10].map(v=>`<option ${+l.rpe===v?"selected":""} value="${v}">${rirOn()?rir(v):String(v).replace(".",",")}</option>`).join("")}</select>
    <button class="check" data-pl="sdone" data-i="${i}" data-j="${j}" aria-pressed="${l.done}" aria-label="Satz erledigt">✓</button></div>`).join("")}</div>
   <div class="row"><button class="btn ghost sm" data-pl="addset" data-i="${i}">+ Satz</button>${x.logs.length>1?`<button class="btn ghost sm" data-pl="rmset" data-i="${i}">− Satz</button>`:""}</div>
   <input data-plnote="${i}" placeholder="Notiz (z. B. Sitzhöhe, Griff, Gefühl)" value="${esc(x.note)}">
-  ${all?(x.intro?`<div class="note acc small">Basis gespeichert. Ab dem nächsten Mal vergleiche ich mit diesem Training.</div>`:`<div class="note acc small"><b>Konntest du dich steigern?</b>${ct?`<div class="muted">${esc(ct)}</div>`:""}<div class="seg" role="group" style="margin-top:6px"><button data-pl="ans" data-i="${i}" data-val="yes" aria-pressed="${x.ans==="yes"}">Ja</button><button data-pl="ans" data-i="${i}" data-val="no" aria-pressed="${x.ans==="no"}">Nein</button></div><div class="why">Ja = mehr kg oder mehr Wdh. als letztes Mal. Zweimal Nein in Folge: Gewicht −10 % und +1 Satz.</div></div>`):""}
+  ${all?ansBlock(x,i):""}
  </div>`}
 function plSession(){
  const m=S.pm,ss=m.session,tiers=[...new Set(ss.exercises.map(x=>x.tier))];if(!tiers.includes(m.tab))m.tab=tiers[0]||"T1";
  const tot=ss.exercises.reduce((a,x)=>a+x.logs.length,0),dn=ss.exercises.reduce((a,x)=>a+x.logs.filter(l=>l.done).length,0);
- return`<section><div class="eyebrow">Durchgang ${ss.cycle} · Einheit ${ss.n}</div><div class="row between"><h2>${esc(ss.dayName)}</h2><span class="pill num">${dn}/${tot} Sätze · <span id="pelapsed">${fmtDur((Date.now()-ss.start)/1000)}</span></span></div>
+ return`<section><div class="eyebrow">Durchgang ${ss.cycle} · Einheit ${ss.n}${ss.pw?` · Woche ${ss.pw.n}/${ss.pw.tot} ${PH_NAME[ss.pw.k]}`:""}</div><div class="row between"><h2>${esc(ss.dayName)}</h2><span class="pill num">${dn}/${tot} Sätze · <span id="pelapsed">${fmtDur((Date.now()-ss.start)/1000)}</span></span></div>
  <div class="seg" role="group">${tiers.map(t=>{const ex=ss.exercises.filter(x=>x.tier===t),d=ex.reduce((a,x)=>a+x.logs.filter(l=>l.done).length,0),n=ex.reduce((a,x)=>a+x.logs.length,0);return`<button data-pl="tier" data-val="${t}" aria-pressed="${m.tab===t}">${t} <span class="small num">${d}/${n}</span></button>`}).join("")}</div>
  <div class="small muted">${{T1:"T1 · Hauptübung: schwer, volle Pausen.",T2:"T2 · Carry-over: ähnliche Bewegung, mehr Wiederholungen.",T3:"T3 · Ergänzung: Pump und Feinschliff."}[m.tab]} Pause ca. ${Math.round(REST[m.tab]/30)/2} Min.</div>
  ${ss.exercises.map((x,i)=>x.tier===m.tab?plSessCard(x,i):"").join("")}
@@ -1238,39 +1369,48 @@ let planCancel=false;
 function planHome(){
  const m=S.pm,c=m.chosen,P=buildPlan(c);if(!P){S.pm.chosen=null;save();return vPlan()}
  if(m.session)return plSession();
- const ty=PTYPES[c.type],ri=runInfo(P.days.length),sel=m.sel!=null&&m.sel<P.days.length?m.sel:ri.sug,day=P.days[sel];
+ const ty=PTYPES[c.type],ri=runInfo(P.days.length),pc=phCur(),sel=m.sel!=null&&m.sel<P.days.length?m.sel:ri.sug,day=P.days[sel];
  const items=day.items.filter(e=>prioTiers().includes(e.tier));
- return`<section><div class="eyebrow">Durchgang ${ri.cycle} · Woche ${(m.wk&&m.wk.n)||0} · ${ri.total} ${ri.total===1?"Einheit":"Einheiten"}</div><h2>${esc(ty.t)} · ${c.days} Tage</h2>
+ const rp=e=>{if(!pc)return rep(e);const pw=phKind(c.type)==="power"&&e.tier==="T1"&&!(BYID[e.id]||{}).bw;if(pw)return specTxt(phPow(pc.w));
+  const a=phAdj(pc.w,e.tier,e.sets,e.rir,pc.kind,pc.meso);return`${a.sets}×${e.lo}–${e.hi}`};
+ return`<section><div class="eyebrow">Durchgang ${ri.cycle} · ${pc?`Woche ${pc.n} von ${pc.tot} · ${PH_NAME[pc.w.k]}`:`Woche ${(m.wk&&m.wk.n)||0}`} · ${ri.total} ${ri.total===1?"Einheit":"Einheiten"}</div><h2>${esc(ty.t)} · ${c.days} Tage</h2>
  <div class="row"><span class="pill acc">${esc(P.name)}</span><span class="pill">${c.sex==="f"?"Frau":"Mann"}</span>${c.def?`<span class="pill warn">Definition</span>`:""}</div>
- ${m.summary?sumCard(m.summary):""}${bkNote()}${ri.done?`<div class="note good small"><b>Durchgang ${ri.cycle} geschafft.</b> Jeder Tag war mindestens einmal dran. <button class="btn ghost sm" data-pl="newcycle" style="margin-left:6px">Neuen Durchgang starten</button></div>`:""}
+ ${m.summary?sumCard(m.summary):""}${phCard(P)}${bkNote()}${ri.done?`<div class="note good small"><b>${pc?`Woche ${pc.n} geschafft`:`Durchgang ${ri.cycle} geschafft`}.</b> Jeder Tag war mindestens einmal dran. <button class="btn ghost sm" data-pl="newcycle" style="margin-left:6px">${pc?"Nächste Woche starten":"Neuen Durchgang starten"}</button></div>`:""}
  <div class="card"><h3>Welcher Tag?</h3><div class="chips">${P.days.map((d,i)=>`<button class="chip" data-pl="sel" data-val="${i}" aria-pressed="${i===sel}">Tag ${i+1}${i===ri.sug?" · dran":""}</button>`).join("")}</div>
   <div class="small muted">Der Vorschlag ist der Tag, der am längsten her ist. Du kannst jederzeit einen anderen wählen, der Durchgang zählt flexibel weiter.</div>
   <div class="scale"><div class="lbl"><b>Umfang</b></div><div class="chips">${PRIOS.map(([k,l,t])=>`<button class="chip" data-pl="prio" data-val="${k}" aria-pressed="${m.prio===k}">${l} · ${estMin(day.items.filter(e=>t.includes(e.tier)))} Min</button>`).join("")}</div></div>
   <div class="pday"><div class="row between"><b>${esc(day.name)}</b><span class="small muted num">ca. ${estMin(items)} Min</span></div>
-  ${items.map(e=>{const lt=lastTxt(e.id);return`<div class="pex"><span class="pill acc tierp">${e.tier}</span><span class="pexn">${esc(e.name)}${lt?`<div class="why">${esc(lt)}</div>`:""}</span><span class="num small">${rep(e)}</span></div>`}).join("")}</div>
+  ${items.map(e=>{const lt=lastTxt(e.id),r=rp(e),lg=r.length>12;return`<div class="pex"><span class="pill acc tierp">${e.tier}</span><span class="pexn">${esc(e.name)}${lg?`<div class="why num">${esc(r)}</div>`:""}${lt?`<div class="why">${esc(lt)}</div>`:""}</span>${lg?"":`<span class="num small">${r}</span>`}</div>`}).join("")}</div>
   <button class="btn block" data-pl="start">Training starten</button></div>
  <div class="card"><h3>Deine Woche</h3>${P.days.map(dayDetail).join("")}<div class="small muted">T1 Hauptübung · T2 Carry-over · T3 Ergänzung. Ziel-RIR 1–2.</div></div>
  ${volTable(P)}${planHelp()}
- <div class="row"><button class="btn ghost" data-pl="change">Plan ändern</button>${!ri.done&&ri.total>0?`<button class="btn ghost" data-pl="newcycle">Neuer Durchgang</button>`:""}<button class="btn ghost" data-tab-go="heute">Zum Freestyle</button></div></section>`}
+ <div class="row"><button class="btn ghost" data-pl="change">Plan ändern</button>${!ri.done&&ri.total>0?`<button class="btn ghost" data-pl="newcycle">${pc?"Nächste Woche":"Neuer Durchgang"}</button>`:""}<button class="btn ghost" data-tab-go="heute">Zum Freestyle</button></div></section>`}
 function planAct(k,v,ds){ds=ds||{};const m=S.pm,i=+ds.i,j=+ds.j,ss=m.session;
  switch(k){
   case"sex":m.sex=v;break;
-  case"type":m.type=v;if(TYPE_GOAL[v]){S.profile.goal=TYPE_GOAL[v];if(!planStarted())S.plan=null}break;
+  case"type":m.type=v;{const o=phObj();if(!PH_LEN[phKind(v)].some(x=>x[0]===o.weeks))o.weeks=0}if(TYPE_GOAL[v]){S.profile.goal=TYPE_GOAL[v];if(!planStarted())S.plan=null}break;
   case"po":{const pg=S.profile.partGoals=S.profile.partGoals||{};if(pg.glutes==="spezial")delete pg.glutes;else pg.glutes="spezial";if(!planStarted())S.plan=null;break}
   case"days":{m.days=+v;m.open="";if(!m.minCustom)m.minutes=PRESET_MIN[m.days];if(m.split!=="custom"){const s=SPLITS.find(x=>x.id===m.split);if(!s||s.d!==m.days)m.split=""}else{const def=["UP_A","LO_A","UP_B","LO_B","SHA"];m.custom=m.custom||[];while(m.custom.length<m.days)m.custom.push(def[m.custom.length]||"GK_A")}break}
   case"split":m.split=v;if(v==="custom"){m.custom=(m.custom&&m.custom.length?m.custom:[]).slice();const def=["UP_A","LO_A","UP_B","LO_B","SHA"];while(m.custom.length<m.days)m.custom.push(def[m.custom.length]||"GK_A")}break;
   case"open":m.open=m.open===v?"":v;break;
   case"minutes":m.minutes=+v;m.minCustom=m.days?+v!==PRESET_MIN[m.days]:true;break;
   case"def":m.def=!m.def;break;
-  case"choose":if(!(m.type&&m.days&&m.split))return;m.chosen={type:m.type,sex:m.sex,days:m.days,split:m.split,minutes:m.minutes,def:m.def,custom:(m.custom||[]).slice(0,m.days),at:todayISO()};m.swaps={};m.sel=null;m.session=null;m.run={n:0,last:{},cnt:{}};if(m.total>0){m.cyc=(m.cyc||1)+1;toast("Neuer Plan, neuer Durchgang. Dein Fortschritt bleibt erhalten.")}else toast("Plan gewählt");scrollTo(0,0);break;
+  case"phon":{const o=phObj();o.on=!o.on;if(o.on&&m.chosen){o.base=m.cyc||1;o.ov={}}break}
+  case"phw":{const o=phObj(),cur=m.chosen?phCur():null;o.weeks=+v;if(m.chosen&&cur){o.base=Math.max(0,(m.cyc||1)-Math.min(cur.n-1,+v-1))}break}
+  case"phmeso":{const o=phObj();o.meso=!o.meso;break}
+  case"phskip":{const o=phObj(),cur=phCur();if(cur){o.ov[cur.abs]="aufbau";toast("Deload übersprungen. Diese Woche läuft als Aufbau.")}break}
+  case"phnow":{const o=phObj(),cur=phCur();if(cur){o.ov[cur.abs]="deload";toast("Diese Woche ist Deload.")}break}
+  case"ansflip":{const x=ss.exercises[i];x.ov=effAns(x)==="yes"?"no":"yes";break}
+  case"sbq":{const x=ss.exercises[i];x.sbq=x.sbq===v?"":v;break}
+  case"choose":if(!(m.type&&m.days&&m.split))return;m.chosen={type:m.type,sex:m.sex,days:m.days,split:m.split,minutes:m.minutes,def:m.def,custom:(m.custom||[]).slice(0,m.days),at:todayISO()};m.swaps={};m.sel=null;m.session=null;m.run={n:0,last:{},cnt:{}};if(m.total>0){m.cyc=(m.cyc||1)+1;toast("Neuer Plan, neuer Durchgang. Dein Fortschritt bleibt erhalten.")}else toast("Plan gewählt");{const o=phObj();o.base=m.cyc||1;o.ov={}}scrollTo(0,0);break;
   case"change":m.chosen=null;m.open="";m.session=null;break;
   case"view":S.profile.rirView=v;break;
   case"sel":m.sel=+v;break;
   case"prio":m.prio=v;break;
   case"tier":m.tab=v;break;
   case"start":{const P=buildPlan(m.chosen);if(!P)return;const ri=runInfo(P.days.length),di=m.sel!=null&&m.sel<P.days.length?m.sel:ri.sug,d=P.days[di];
-   const ex=d.items.filter(e=>prioTiers().includes(e.tier)).map(mkSessEx);if(!ex.length)return;
-   m.session={di,dayName:`Tag ${di+1} · ${d.name}`,cycle:ri.cycle,n:ri.total+1,prio:m.prio,start:Date.now(),exercises:ex};m.summary=null;m.tab=ex[0].tier;planCancel=false;scrollTo(0,0);break}
+   const ex=d.items.filter(e=>prioTiers().includes(e.tier)).map(e=>mkSessEx(e));if(!ex.length)return;
+   const pc=phCur();m.session={di,dayName:`Tag ${di+1} · ${d.name}`,cycle:ri.cycle,n:ri.total+1,prio:m.prio,start:Date.now(),exercises:ex,pw:pc?{n:pc.n,tot:pc.tot,k:pc.w.k,cn:pc.cn}:null};m.summary=null;m.tab=ex[0].tier;planCancel=false;scrollTo(0,0);break}
   case"swap":{const x=ss.exercises[i];if(x.logs.some(l=>l.done)){toast("Es sind schon Sätze abgehakt");return}
    const c=planCands(x.sk),k0=c.findIndex(y=>y.id===x.id),n=c[(k0+1)%c.length];if(!n||n.id===x.id){toast("Keine Alternative mit deinem Equipment");return}
    const nx=mkSessEx({si:x.si,sk:x.sk,id:n.id,name:n.n,tier:x.tier,lo:x.lo,hi:x.hi,sets:x.sets-((S.pprog[x.id]&&S.pprog[x.id].xs)||0),rir:x.rir});ss.exercises[i]=nx;
@@ -1287,13 +1427,13 @@ function planAct(k,v,ds){ds=ds||{};const m=S.pm,i=+ds.i,j=+ds.j,ss=m.session;
   case"cancel0":planCancel=false;break;
   case"cancel2":planCancel=false;m.session=null;clearInterval(timerH);$("#timer").hidden=true;break;
   case"finish":{if(!ss)return;const did=ss.exercises.filter(x=>x.logs.some(l=>l.done));if(!did.length){toast("Hake mindestens einen Satz ab");return}
-   did.forEach(applyProg);
+   const phm=did.map(phFinish).filter(Boolean);did.forEach(applyProg);
    const end=Date.now(),dur=Math.max(1,Math.round((end-ss.start)/1000)),dl=ss.exercises.flatMap(x=>x.logs.filter(l=>l.done));
    const reps=dl.reduce((a,l)=>a+(+l.r||0),0),vol=Math.round(dl.reduce((a,l)=>a+(+l.w||0)*(+l.r||0),0)),setSec=Math.min(dur,Math.round(reps*3.5)),wkKey=isoWeek(new Date());
    if(!m.wk||m.wk.key!==wkKey)m.wk={n:((m.wk&&m.wk.n)||0)+1,key:wkKey};
    const rec={start:ss.start,end,durSec:dur,setSec,restSec:dur-setSec,sets:dl.length,reps,vol,cycle:ss.cycle,week:m.wk.n,n:ss.n};
-   S.history.unshift(Object.assign({date:new Date(end).toISOString(),dayType:"PLAN",title:"Plan · "+ss.dayName,mode:"normal",health:"gesund",planDay:ss.di,exercises:ss.exercises.map(x=>({exId:x.id,name:x.name,pat:x.sk,logs:x.logs}))},rec));
-   m.summary=Object.assign({title:ss.dayName},rec);
+   S.history.unshift(Object.assign({date:new Date(end).toISOString(),dayType:"PLAN",title:"Plan · "+ss.dayName,mode:"normal",health:"gesund",planDay:ss.di,exercises:ss.exercises.map(x=>({exId:x.id,name:x.name,pat:x.sk,logs:x.logs,dl:x.np?1:0}))},rec,ss.pw?{phase:ss.pw}:{}));
+   m.summary=Object.assign({title:ss.dayName},rec,{ph:phm});
    const r=m.run;m.total=(m.total||0)+1;r.n=(r.n||0)+1;r.cnt[ss.di]=(r.cnt[ss.di]||0)+1;r.last[ss.di]=r.n;m.session=null;m.sel=null;m.tab="T1";clearInterval(timerH);$("#timer").hidden=true;toast("Einheit gespeichert");scrollTo(0,0);break}
   case"newcycle":m.cyc=(m.cyc||1)+1;m.run={n:0,last:{},cnt:{}};m.sel=null;toast("Durchgang "+m.cyc+" gestartet");break;
   case"sumok":m.summary=null;break;
@@ -1309,7 +1449,7 @@ const fmtMin=s=>{const m=Math.round(s/60);return m>=60?Math.floor(m/60)+" h "+St
 function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=t.getUTCFullYear();return y+"-"+Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7)}
 function sumCard(s){return`<div class="card"><div class="row between"><h3>Zusammenfassung</h3><button class="btn ghost sm" data-pl="sumok">OK</button></div><div class="small muted">${esc(s.title)}</div>
  <div class="grid2"><div><div class="eyebrow">Dauer</div><b class="num">${fmtMin(s.durSec)}</b></div><div><div class="eyebrow">Gesamtvolumen</div><b class="num">${s.vol.toLocaleString("de-DE")} kg</b></div><div><div class="eyebrow">Sätze · Wdh.</div><b class="num">${s.sets} · ${s.reps}</b></div><div><div class="eyebrow">Satz / Pause</div><b class="num">${fmtMin(s.setSec)} / ${fmtMin(s.restSec)}</b></div></div>
- <div class="small muted">Satzzeit ist geschätzt (ca. 3,5 s pro Wiederholung), der Rest ist Pause, Wechsel und Aufbau.</div></div>`}
+ <div class="small muted">Satzzeit ist geschätzt (ca. 3,5 s pro Wiederholung), der Rest ist Pause, Wechsel und Aufbau.</div>${(s.ph||[]).map(t=>`<div class="note acc small">${esc(t)}</div>`).join("")}</div>`}
 const GAMP=[[8,"wenig","warn","Unter 8 Sätze pro Woche reizen den Po nur wenig."],[13,"moderat","acc","8–13 Sätze: solide Basis."],[22,"gut","good","13–22 Sätze: der Bereich, in dem die meisten gut wachsen."],[30.01,"viel","warn","22–30 Sätze: viel. Achte auf Erholung und Schlaf."],[Infinity,"sehr viel","bad","Über 30 Sätze: sehr viel. Nur ein Hinweis, die App kürzt nichts."]];
 const gAmpel=n=>GAMP.find(x=>n<x[0]);
 const glW=l=>!l?0:l.g?(l.g==="thrust"||l.g==="abd"||(l.g==="hinge"&&l.v==="hor")?1:.5):(l.p==="thrust"||l.p==="gluteIso")?1:(l.p==="squat"||l.p==="lunge"||l.p==="hinge")?.5:0;
@@ -1326,8 +1466,9 @@ function planHelp(){return`<div class="card"><div class="row between"><h3>So fun
  <div><b>T1, T2, T3.</b> T1 ist deine Hauptübung (schwer, lange Pause). T2 ist eine Variante mit ähnlicher Bewegung. T3 sind Ergänzungen für Pump und Feinschliff.</div>
  <div><b>RIR.</b> Wiederholungen, die noch im Tank sind. RIR 2 heißt: Du könntest noch 2 schaffen. Ziel ist meist 1–2. Unter Ziele schaltest du auf RPE um.</div>
  <div><b>Intro.</b> Bei einer neuen Übung wählst du ein Arbeitsgewicht und gehst die ersten Sätze mit mehr Reserve (RIR 3 / 2 / 2).</div>
- <div><b>Steigern.</b> Nach jeder Übung fragt die App, ob du dich gegenüber dem letzten Mal steigern konntest. Ja und das obere Wdh.-Ende erreicht: nächstes Mal mehr Gewicht.</div>
- <div><b>Setback.</b> Zweimal Nein in Folge: Gewicht −10 % und +1 Satz bei dieser Übung, damit du sauber wieder hochkommst.</div>
+ <div><b>Steigern.</b> Die App vergleicht Gewicht und Wiederholungen automatisch mit dem letzten Mal. Gesteigert und das obere Wdh.-Ende erreicht: nächstes Mal mehr Gewicht (z. B. 70 → 72,5 kg), sonst mehr Wiederholungen. Stimmt die Bewertung nicht, drehst du sie mit einem Tipp um.</div>
+ <div><b>Setback.</b> Nach der zweiten Einheit ohne Steigerung fragt die App, ob du einen Setback machen willst: Gewicht −10 % und +1 Satz bei dieser Übung. Du entscheidest.</div>
+ <div><b>Phasen.</b> Eine Woche ist ein Durchgang durch alle Tage. Powerlifter und Powerbuilder trainieren die Hauptlifts nach Prozent vom Max (Aufbau, AMRAP-Test, Intensivierung, Peak, Top Singles, Deload, Max-Test). AMRAP und Max-Test entscheiden, ob das Max steigt. Bodybuilder und Ästhetik haben Blöcke mit Deload alle 4–6 Wochen. Beim Zubehör gilt weiter der Vergleich mit dem letzten Mal. Wochenzahlen und Prozente sind Richtwerte.</div>
  <div><b>Umfang.</b> „Nur T1“ oder „T1 + T2“ kürzt die Einheit, wenn die Zeit knapp ist. Das Wochenvolumen sinkt dann entsprechend.</div>
  <div><b>Durchgang.</b> Ein Durchgang ist einmal alle Tage. Fortschritt zählt pro Übung und Einheit, nicht pro Kalenderwoche. Bei Pausen geht es einfach weiter, ein Planwechsel behält deine Gewichte.</div></div>`:`<div class="small muted">Tiers, RIR, Intro, Steigern, Setback und Umfang kurz erklärt.</div>`}</div>`}
 function bkNote(){const l=S.lastBackup;if(!l)return`<div class="note small">Noch kein Backup gemacht. Alles liegt nur in diesem Browser. <button class="btn ghost sm" data-pl="bkfile" style="margin-left:6px">Backup speichern</button></div>`;
@@ -1342,6 +1483,7 @@ document.addEventListener("change",ev=>{const t=ev.target;if(!t.dataset||!t.data
 document.addEventListener("input",ev=>{const t=ev.target,ss=S.pm&&S.pm.session;if(!ss||!t.dataset)return;
  if(t.dataset.plog){ss.exercises[+t.dataset.i].logs[+t.dataset.j][t.dataset.plog]=t.value;save()}
  else if(t.dataset.plnote!==undefined){ss.exercises[+t.dataset.plnote].note=t.value;save()}});
+document.addEventListener("change",ev=>{const t=ev.target;if(!t.dataset||t.dataset.phmax===undefined)return;const v=+String(t.value).replace(",","."),o=phObj();if(v>0)o.max[t.dataset.phmax]={v,src:"manual",at:todayISO()};else delete o.max[t.dataset.phmax];save();render()});
 document.addEventListener("change",ev=>{const t=ev.target,ss=S.pm&&S.pm.session;if(!ss||!t.dataset||!t.dataset.plog)return;
  const x=ss.exercises[+t.dataset.i],j=+t.dataset.j,f=t.dataset.plog;
  if(f==="w"){const old=x.logs[j].w;x.logs[j].w=t.value;for(let k=j+1;k<x.logs.length;k++){const l=x.logs[k];if(!l.done&&(l.w===""||String(l.w)===String(old))){l.w=t.value;const inp=document.querySelector(`[data-plog="w"][data-i="${t.dataset.i}"][data-j="${k}"]`);if(inp)inp.value=t.value}}save()}});
