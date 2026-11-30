@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Version 43: Slider steuern Plan und Dauer, Tagesfilter im Training
+
+- **Problem/Auslöser:** Martin bemerkte, dass die Slider noch nicht mit dem Plan darunter verbunden waren und die Zeitwahl damit überflüssig wird. Er will einmal im Slider festlegen, was er will, und die Zeit steht dran. Bei wenig Zeit am Trainingstag soll er heute nur T1 oder T1 und T2 machen können.
+- **Entscheidung:** Die Zeitwahl im Onboarding entfällt. Der Planbau kennt keine Zeitgrenze mehr, die Dauer pro Einheit ergibt sich aus dem Volumen und steht als Ø-Dauer an der neuen Karte „Dein Wochenplan“ direkt unter den Slidern. Die Karte und die Zeilen „Plan: X Sätze“ aktualisieren sich live beim Ziehen, der Rest der Seite beim Loslassen. Im Training steht oben die neue Karte „Heute“ mit „Alles“, „Heute T1 + T2“ und „Heute nur T1“ samt Minuten. Der Filter gilt nur für den laufenden Tag und springt am nächsten Tag auf „Alles“.
+- **Begründung:** Die Slider sind die einzige Stellgröße für Umfang. Dass Übungen bei knapper Zeit entfallen, ist eine Tagesentscheidung und keine Planentscheidung, deshalb ändert sie den Plan nicht.
+- **Zeit-Chips:** Die alte Zeit-Karte (45 bis Voll) ist aus dem Onboarding entfernt. Der alte Zeit-Trimm in `buildPlan` ist abgeschaltet. Bestehende gewählte Pläne bekommen dadurch ihre zuvor gekürzten Übungen zurück. Der Wert `minutes` bleibt im Zustand, wirkt aber nicht mehr.
+
 ## 30.11.2026 · Version 42: Rule of Thirds am Po-Slider
 
 - **Problem/Auslöser:** Martin sah, dass der Slider das Tool vom Statistik- zum Eingabetool macht. Der Po-Slider sollte sich als Spezial aufklappen lassen und die Rule of Thirds zeigen.
