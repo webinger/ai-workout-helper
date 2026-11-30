@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Version 35: Plan-Modus Schritt 3 (Durchgänge, Zeit, Signal, Volumen, Backup, Erklärung)
+
+- **Problem/Auslöser:** Martin: „Okay, los.“ für den dritten Block des Plan-Modus.
+- **Entscheidung:** (1) Der Fortschritt hängt an der Übung (Gewicht, Setback-Zähler) und an der Einheitenzählung, nicht am Kalender. Ein Planwechsel behält Gewichte und Zähler und startet einen neuen Durchgang, einen neuen Durchgang gibt es auch auf Knopfdruck. Der Wochenzähler zählt Trainingswochen planübergreifend. (2) Jede Einheit hat Startzeit, Ende, Gesamtdauer, Volumen, Sätze und Wiederholungen, im Verlauf gespeichert und nach dem Abschluss als Zusammenfassung angezeigt. Die Satzzeit ist mit 3,5 s pro Wiederholung geschätzt, der Rest zählt als Pause. Das ist ehrlich als „geschätzt“ markiert, weil die App Satzanfang und -ende nicht misst. (3) Pausenende: kurzer Doppel-Ton über Web Audio (Audio-Sitzung auf „ambient“, damit Musik weiterlaufen kann) und Vibration, beides in den Ziele-Einstellungen schaltbar. In einer PWA gehen Vibration nur auf Android und Signale nur bei offener App, Uhr oder Push brauchen eine native App. (4) Tabelle „Sätze pro Muskel und Woche“ je Tag mit Glute-Ampel (unter 8 / 8–13 / 13–22 / 22–30 / über 30), nur als Hinweis ohne Deckelung, dazu die tatsächlichen Po-Sätze der letzten 7 Tage. (5) Backup als Datei (Download) und Laden aus Datei, dazu „Noch kein Backup gemacht“ im Plan-Tab und in den Daten. (6) Aufklappbare Kurz-Erklärung zu Tiers, RIR, Intro, Steigern, Setback, Umfang und Durchgang.
+- **Ergebnis:** Im Browser-Test durchgespielt (Einheit mit Summary, Planwechsel mit erhaltenem Fortschritt, Backup-Download, Signal ohne Fehler). Ton und Vibration selbst sind nur auf einem echten Gerät prüfbar. Offen: Auswertung und Graphen (Schritt 3b). Screens: [Zusammenfassung](screens/plan-summary-v35.png), [Volumen](screens/plan-volumen-v35.png), [Signal und Backup](screens/ziele-signal-backup-v35.png).
+
+---
+
 ## 30.11.2026 · Version 34: Typ-Verhalten der Tiers und Gegenprobe der Dauer
 
 - **Problem/Auslöser:** Martin legte die Referenz-Screenshots der Vorbild-App für 2 und 3 Tage nochmals vor: pro Tag 8–11 Übungen, davon beim Bodybuilding mehrere Hauptübungen (P1), beim Powerbuilding eher nur eine. Die Dauer sollte damit gegengeprüft und für 4 und 5 Tage heruntergebrochen werden.
