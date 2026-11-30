@@ -10,6 +10,15 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 01.12.2026 · Version 48: Preset Glute-Fokus mit 3, 4 und 5 Tagen
+
+- **Problem/Auslöser:** Martin wollte Brets 3- und 5-Tage-Pläne mit etwa 36 Glute-Sätzen pro Woche als Preset im Plan-Modus.
+- **Entscheidung:** Neues Preset „Glute-Fokus“ mit drei Splits. 3 Tage: drei reine Glute-Tage (Thrust, Squat/Lunge, Hinge als Schwerpunkt), je vier Muster, Oberkörper nur als kleiner T3-Zusatz. 5 Tage: dieselben Glute-Tage, dazu zwei Oberkörper-Tage (Rücken/Schultern für V-Form), Glute-Tage nie direkt hintereinander. 4 Tage: drei Glute-Tage plus ein Oberkörper-Tag. Startwerte der Slider hängen an der Tageszahl (Po 36, Oberschenkel 12, Beinbeuger 10, Rücken/Schultern 6–14) und folgen einem Tageswechsel, solange du nichts selbst verstellt hast. Neue Übung Beinstrecker (Maschine) für den Abschluss; Beinbeuger kommen als T3 dazu. Wiederholungsschema für Po-Muster nach Bret: T1 3×5–12, T2 3×8–20, T3 3×30–50. Ab 30 Sätzen der übliche Hinweis, bei 36 im Glute-Fokus der Hinweis auf Brets Hochvolumen als bewusste Wahl. Keine Deckelung.
+- **Begründung:** Last und Anstrengung kommen weiter aus den Tiers (Abduktion T3), die Rotation der Varianten aus dem bestehenden Muster-Check. Der Beinstrecker wird nur im Glute-Fokus automatisch gewählt, damit bestehende Pläne gleich bleiben.
+- **Ergebnis:** Bikini, Physique, Bodybuilding, Powerbuilding, Powerlifting und Eigener Plan bauen für 3, 4, 5 Tage identische Pläne wie in v47 (per Skript verglichen). Screen: [Glute-Plan](screens/plan-glute-v48.png). Per Playwright geprüft, nicht auf dem Handy.
+
+---
+
 ## 01.12.2026 · Version 47: Glute-Muster-Check und Rule of Thirds mit Last und Anstrengung
 
 - **Problem/Auslöser:** Nach Contreras (Glute Lab) gehören an jeden Glute-Tag alle vier Muster: Thrust/Bridge, Squat/Lunge, Hinge, Abduktion. Thrust und Abduktion sollen über die Woche in verschiedenen Varianten laufen. Die Rule-of-Thirds-Anzeige kannte nur die Richtung der Last.

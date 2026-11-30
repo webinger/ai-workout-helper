@@ -190,7 +190,7 @@ input.vr::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:v
 
 <script>
 "use strict";
-const APP_VERSION="47";const APP_BUILD="2026-12-01T00:00:00Z";
+const APP_VERSION="48";const APP_BUILD="2026-12-01T00:00:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -210,6 +210,7 @@ const LIB=[
  {id:"bstance",n:"B-Stance Hip Thrust (KH)",p:"gluteIso",e:"kh",inc:2},
  {id:"frog",n:"Frog Pumps",p:"gluteIso",e:"kg",bw:1},
  {id:"legcurl",n:"Beinbeuger liegend",p:"hamIso",e:"gym",inc:2.5},
+ {id:"legext",n:"Beinstrecker (Maschine)",p:"quadIso",e:"gym",inc:2.5,t:3,fat:1},
  {id:"nordic",n:"Nordic Curl (exzentrisch)",p:"hamIso",e:"kg",bw:1},
  {id:"calf",n:"Wadenheben stehend",p:"calf",e:"gym",inc:5},
  {id:"slcalf",n:"Einbeiniges Wadenheben",p:"calf",e:"kg",bw:1},
@@ -411,7 +412,7 @@ const REGION={chest:"upper",back:"upper",shoulders:"upper",arms:"upper",glutes:"
 const RN={upper:"Oberkörper",lower:"Unterkörper",core:"Rumpf"};
 function resolveGoal(part){const p=S.profile,pg=p.partGoals&&p.partGoals[part];if(pg)return{goal:pg,src:"part"};const rg=p.regionGoals&&p.regionGoals[REGION[part]];if(rg)return{goal:rg,src:"region"};return{goal:p.goal,src:"base"}}
 function partOf(pt){if(pt.startsWith("g:"))return pt==="g:squat"?"quads":"glutes";
- return{carry:"core",squat:"quads",lunge:"quads",plyo:"quads",coreLat:"core",hinge:"hams",hamIso:"hams",thrust:"glutes",gluteIso:"glutes",calf:"calves",core:"core",hpush:"chest",hpull:"back",vpull:"back",vpush:"shoulders",rear:"shoulders",side:"shoulders",arms:"arms"}[pt]}
+ return{carry:"core",squat:"quads",quadIso:"quads",lunge:"quads",plyo:"quads",coreLat:"core",hinge:"hams",hamIso:"hams",thrust:"glutes",gluteIso:"glutes",calf:"calves",core:"core",hpush:"chest",hpull:"back",vpull:"back",vpush:"shoulders",rear:"shoulders",side:"shoulders",arms:"arms"}[pt]}
 function goalFor(pt){const part=partOf(pt),r=resolveGoal(part);return{part,custom:r.src!=="base",goal:r.goal}}
 
 /* ---------- Logik ---------- */
@@ -668,7 +669,7 @@ function ensurePlan(force){
  if(S.plan&&S.plan.date!==todayISO())S.roll=0;
  if(force||!S.plan||S.plan.date!==todayISO()||(!planStarted()&&!S.plan.completed)){S.plan=generate();save()}
 }
-const PL={squat:"Kniebeuge",lunge:"Ausfallschritt / einbeinig",hinge:"Hüftbeuge (Hinge)",thrust:"Hip Thrust / Bridge",gluteIso:"Glute-Isolation",hamIso:"Beinbeuger",calf:"Waden",core:"Rumpf vorn",coreLat:"Rumpf seitlich",plyo:"Sprung",hpush:"Drücken horizontal",hpull:"Ziehen horizontal",vpush:"Drücken vertikal",vpull:"Ziehen vertikal",rear:"Hintere Schulter",side:"Seitheben",arms:"Arme",carry:"Tragen",rec:"Erholung"};
+const PL={squat:"Kniebeuge",lunge:"Ausfallschritt / einbeinig",hinge:"Hüftbeuge (Hinge)",thrust:"Hip Thrust / Bridge",gluteIso:"Glute-Isolation",hamIso:"Beinbeuger",quadIso:"Beinstrecker",calf:"Waden",core:"Rumpf vorn",coreLat:"Rumpf seitlich",plyo:"Sprung",hpush:"Drücken horizontal",hpull:"Ziehen horizontal",vpush:"Drücken vertikal",vpull:"Ziehen vertikal",rear:"Hintere Schulter",side:"Seitheben",arms:"Arme",carry:"Tragen",rec:"Erholung"};
 function plabel(e){return e.cat&&GCAT[e.cat]?GCAT[e.cat].t+" · "+GCAT[e.cat].v[e.v]:(PL[e.pattern]||e.pattern)}
 function pview(e){return !!(S.profile.patternMode&&e.free)}
 function shown(e){return pview(e)?plabel(e):e.name}
@@ -1003,6 +1004,10 @@ const PRESETS={
  physique:{t:"Ästhetik",type:"aesthetic",sex:"m",sub:"Men's Physique",d:"Breite Schultern und Rücken (V-Form), obere Brust, schmale Taille, Beine nur mit Maß.",vol:{glutes:10,quads:12,hams:8,calves:10,chest:14,back:18,shoulders:18,arms:14,core:6}},
  kraftdef:{t:"Kraft + Definition",type:"powerbuilder",def:true,sub:"Definitionsphase",d:"Wie Powerbuilding, aber mit Definitions-Schalter: leichteres Zubehör, mehr T3-Sätze und Wiederholungen.",vol:{glutes:12,quads:12,hams:10,calves:4,chest:10,back:14,shoulders:8,arms:8,core:4}},
 };
+/* Glute-Fokus nach Contreras (Glute Lab): Startwerte hängen an der Tageszahl, solange du sie nicht selbst änderst. Zahlen sind Richtwerte, teils Schätzung. */
+PRESETS.glute={t:"Glute-Fokus",type:"aesthetic",sex:"f",sub:"3 oder 5 Tage",d:"Drei Glute-Tage mit je vier Mustern (Thrust/Bridge, Squat/Lunge, Hinge, Abduktion) nach Bret Contreras, ca. 36 Glute-Sätze pro Woche. Oberschenkel und Beinbeuger nur mit Maß, am Ende Beinstrecker und Beinbeuger. Bei 5 Tagen kommen zwei Oberkörper-Tage für Rücken und Schultern dazu.",
+ vol:{glutes:36,quads:12,hams:10,calves:0,chest:0,back:6,shoulders:8,arms:0,core:0},
+ volBy:{3:{glutes:36,quads:12,hams:10,calves:0,chest:0,back:6,shoulders:8,arms:0,core:0},4:{glutes:36,quads:12,hams:10,calves:0,chest:0,back:10,shoulders:10,arms:0,core:0},5:{glutes:36,quads:12,hams:10,calves:0,chest:0,back:14,shoulders:14,arms:0,core:0}}};
 PRESETS.custom={t:"Eigener Plan",type:"custom",sub:"Männchen",d:"Du tippst im Männchen eine Partie an und wählst Prinzip (Kraft, Ästhetik, Definition) und Sätze pro Woche. Keine Phasen. Startwerte wie Bodybuilding.",vol:Object.assign({},PRESETS.bodybuilder.vol)};
 /* Prinzip pro Körperbereich im Eigenen Plan: Wiederholungen, Sätze und Reserve (RIR) je Tier. Richtwerte, teils Schätzung. */
 const PRIN={
@@ -1024,6 +1029,7 @@ const SLOT={
  gluteIso:{n:"Glute-Isolation",f:x=>x.p==="gluteIso",part:"glutes",gl:1,m:"g"},
  abd:{n:"Abduktion",f:x=>x.g==="abd",part:"glutes",gl:1,m:"g"},
  hamIso:{n:"Beinbeuger",f:x=>x.p==="hamIso",part:"hams",gl:0,m:"h"},
+ quadIso:{n:"Beinstrecker",f:x=>x.p==="quadIso",part:"quads",gl:0,m:"q"},
  calf:{n:"Waden",f:x=>x.p==="calf",part:"calves",gl:0,m:"c"},
  core:{n:"Rumpf",f:x=>x.p==="core"||x.p==="coreLat",part:"core",gl:0,m:"o"},
  hpush:{n:"Drücken horizontal",f:x=>x.p==="hpush",part:"chest",gl:0,m:"p"},
@@ -1067,6 +1073,11 @@ const DAYT={
  GLU_A:{n:"Bein & Po A",s:["T1:thrust","T2:squat","T2:hinge","T3:abd","T3:hamIso","T3:calf"]},
  GLU_B:{n:"Bein & Po B",s:["T1:lunge","T2:hingeH","T3:abd","T3:hamIso","T3:calf","T3:core"]},
  HYB:{n:"Hybrid Oberkörper & Po",s:["T1:hpushInc","T2:vpull","T2:thrust","T3:side","T3:rear","T3:core"]},
+ GF_A:{n:"Glute A · Thrust",s:["T1:thrust","T2:squat","T2:hinge","T3:abd","T3:hamIso"]},
+ GF_B:{n:"Glute B · Squat/Lunge",s:["T1:lunge","T2:thrust","T2:hingeH","T3:abd","T3:quadIso"]},
+ GF_C:{n:"Glute C · Hinge",s:["T1:hinge","T2:squat","T2:thrust","T3:abd","T3:hamIso"]},
+ UPV_A:{n:"Rücken & Schultern",s:["T1:vpull","T2:hpull","T2:vpush","T3:side","T3:rear"]},
+ UPV_B:{n:"Schultern & Rücken",s:["T1:vpush","T2:vpull","T2:hpull","T3:side","T3:rear"]},
  SHA:{n:"Schultern & Arme",s:["T1:vpush","T2:vpull","T3:side","T3:rear","T3:arms","T3:arms"]},
 };
 const SPLITS=[
@@ -1080,13 +1091,16 @@ const SPLITS=[
  {id:"po4",d:4,n:"Po-Fokus",days:["GLU_A","UP_A","GLU_B","HYB"],note:"Der Po bekommt drei Reize pro Woche."},
  {id:"ppl4",d:4,n:"Push / Pull / Beine + Schultern & Arme",days:["PUSH","PULL","LO_A","SHA"],note:"Klassisch, mit Extra-Tag für Schultern und Arme."},
  {id:"pplul5",d:5,n:"Push / Pull / Beine + Oben / Unten",days:["PUSH","PULL","LO_A","UP_B","LO_B"],note:"Viel Volumen, viele Reize pro Partie."},
+ {id:"gf3",d:3,gf:1,n:"Glute-Fokus",days:["GF_A","GF_B","GF_C"],note:"Drei Glute-Tage (Thrust, Squat/Lunge, Hinge), je vier Muster. Oberkörper nur als Zusatz."},
+ {id:"gf4",d:4,gf:1,n:"Glute-Fokus + Oberkörper",days:["GF_A","UPV_A","GF_B","GF_C"],note:"Drei Glute-Tage und ein Oberkörper-Tag. Leg zwischen Glute B und C einen Ruhetag."},
+ {id:"gf5",d:5,gf:1,n:"Glute-Fokus + V-Form",days:["GF_A","UPV_A","GF_B","UPV_B","GF_C"],note:"Drei Glute-Tage, nie direkt hintereinander, dazu zwei Oberkörper-Tage für Rücken und Schultern."},
  {id:"po5",d:5,n:"Po-Fokus",days:["GLU_A","UP_A","GLU_B","SHA","HYB"],note:"Fünf Tage mit Schwerpunkt Po, Schultern und Rücken."},
 ];
-const EXTRA={GK_A:["T2:vpush","T3:calf","T3:arms","T3:rear"],GK_B:["T2:hpull","T3:side","T3:core","T3:abd"],GK_C:["T2:vpull","T3:side","T3:calf","T3:arms"],UP_A:["T2:hpushInc","T3:rear","T3:arms"],UP_B:["T2:vpush","T3:side","T3:core"],LO_A:["T2:thrust","T3:abd","T3:calf"],LO_B:["T2:lunge","T3:core","T3:gluteIso"],PUSH:["T2:hpush","T3:arms"],PULL:["T2:hpull","T3:core"],GLU_A:["T3:gluteIso","T3:core"],GLU_B:["T3:thrust"],HYB:["T3:arms"],SHA:["T3:arms"]};
+const EXTRA={GK_A:["T2:vpush","T3:calf","T3:arms","T3:rear"],GK_B:["T2:hpull","T3:side","T3:core","T3:abd"],GK_C:["T2:vpull","T3:side","T3:calf","T3:arms"],UP_A:["T2:hpushInc","T3:rear","T3:arms"],UP_B:["T2:vpush","T3:side","T3:core"],LO_A:["T2:thrust","T3:abd","T3:calf"],LO_B:["T2:lunge","T3:core","T3:gluteIso"],PUSH:["T2:hpush","T3:arms"],PULL:["T2:hpull","T3:core"],GF_A:["T3:side","T3:rear"],GF_B:["T3:hpull","T3:side"],GF_C:["T3:rear","T3:core"],UPV_A:["T3:core"],UPV_B:["T3:core"],GLU_A:["T3:gluteIso","T3:core"],GLU_B:["T3:thrust"],HYB:["T3:arms"],SHA:["T3:arms"]};
 const PRESET_MIN={2:105,3:90,4:75,5:60};
 const FREQ=[[2,"2 Tage","Minimal, Ganzkörper"],[3,"3 Tage","Guter Start"],[4,"4 Tage","Sweet Spot"],[5,"5 Tage","Fortgeschritten"]];
-function recDays(m){return m.type==="aesthetic"&&m.sex==="f"?[3,4]:m.type==="powerlifter"?[3,4]:m.type==="powerbuilder"?[4]:m.type==="bodybuilder"?[4,5]:m.type==="aesthetic"?[4]:[]}
-function recSplit(m){const t=m.type,f=m.sex==="f";const r={2:"gk2",3:"gk3",4:"ul4",5:"pplul5"};
+function recDays(m){if(presetOf(m)==="glute")return[3,5];return m.type==="aesthetic"&&m.sex==="f"?[3,4]:m.type==="powerlifter"?[3,4]:m.type==="powerbuilder"?[4]:m.type==="bodybuilder"?[4,5]:m.type==="aesthetic"?[4]:[]}
+function recSplit(m){const t=m.type,f=m.sex==="f";if(presetOf(m)==="glute")return{3:"gf3",4:"gf4",5:"gf5"}[m.days]||"";const r={2:"gk2",3:"gk3",4:"ul4",5:"pplul5"};
  if(t==="aesthetic"&&f)Object.assign(r,{3:"po3",4:"po4",5:"po5"});
  if(t==="powerbuilder")Object.assign(r,{2:"ul2",3:"ul3"});
  if(t==="bodybuilder")Object.assign(r,{3:"ppl3"});
@@ -1105,9 +1119,12 @@ function planPrio(m){const pr={},aes=m.type==="aesthetic",f=m.sex==="f",src=[];
  if(aes&&f)Object.assign(pr,{glutes:1,shoulders:1,back:1,chest:-1,arms:-1});
  if(aes&&!f)Object.assign(pr,{shoulders:1,back:1});
  return{pr,src}}
+/* Glute-Fokus nach Bret: schwerer Compound 3×5–12 bis nahe Versagen, mittlere Sätze 3×8–20 nach Gefühl, Burnout 3×30–50. Übrige Partien normal. */
+const GLSC={T1:{s:[3,3],r:[5,12]},T2:{s:[3,3],r:[8,20]},T3:{s:[3,3],r:[30,50]}},GLSC_O={T1:{s:[3,4],r:[6,10]},T2:{s:[3,3],r:[8,12]},T3:{s:[3,3],r:[12,20]}},GLRIR={T1:"0–1",T2:"1–2",T3:"0–1"};
 /* Wiederholungs-Schema je Übung: Presets nach Tier, Eigener Plan nach Prinzip des Körperbereichs (Hauptlifts immer Kraft). */
 function schemeFor(m,tier,sk){
  if(m.type==="custom"){const part=SLOT[sk].part,pr=tier==="T1"&&MAINLIFT.includes(sk)?"kraft":((m.pp||{})[part]||"aesthetik"),R=PRIN[pr]||PRIN.aesthetik;return{c:R.sc[tier],rir:R.rir[tier]}}
+ if(presetOf(m)==="glute"){const gp=SLOT[sk].part==="glutes"||SLOT[sk].gl>0,G=gp?GLSC:GLSC_O;return{c:G[tier],rir:gp?GLRIR[tier]:"1–2"}}
  return{c:(PTYPES[m.type]||PTYPES.bodybuilder).sc[tier],rir:"1–2"}}
 const estMin=its=>Math.round(6+its.reduce((a,e)=>a+e.sets*(e.tier==="T1"?4:e.tier==="T2"?3:2.2),0));
 function buildPlan(m){
@@ -1131,7 +1148,7 @@ function buildPlan(m){
    return{si,tier,sk,id:lib.id,name:lib.n,sets,lo:c.r[0]+(m.def&&tier==="T3"?2:0),hi:c.r[1]+(m.def&&tier==="T3"?5:0),rir:sch.rir,prio:p>0,max:capOf(tier,c.s[1])}}).filter(Boolean);
   return{key:dk,name:d.n,items}});
  /* Glute-Muster-Check: an jedem Glute-Tag (Bein & Po) kommen alle vier Muster vor: Thrust/Bridge, Squat/Lunge, Hinge, Abduktion. Fehlt eines, kommt es als T3 dazu (leicht, Burn). */
- days.forEach(d=>{const gl=/^GLU_/.test(d.key);if(!gl&&d.key!=="HYB")return;
+ days.forEach(d=>{const gl=/^(GLU|GF)_/.test(d.key);if(!gl&&d.key!=="HYB")return;
   const has=ks=>d.items.some(e=>ks.includes(e.sk));
   /* Hybrid-Tag (Oberkörper & Po): dritter Glute-Reiz der Woche, dort genügt Abduktion zusätzlich zum Thrust */
   [[["thrust"],"thrust"],[["squat","lunge"],"lunge"],[["hinge","hingeH"],"hingeH"],[["abd"],"abd"]].filter((_,i)=>gl||i===3).forEach(([ks,sk])=>{if(has(ks))return;
@@ -1155,7 +1172,7 @@ function buildPlan(m){
    const day=pool.slice().sort((a,b)=>a.items.length-b.items.length)[0];
    let sk;
    if(k==="glutes")sk=day.items.some(e=>e.sk==="abd")?"gluteIso":"abd";
-   else{const ks=Object.keys(SLOT).filter(x=>SLOT[x].part===k&&!(x==="hpush"&&aes&&f)&&!(x==="hpushInc"&&!(aes&&f)&&false));
+   else{const ks=Object.keys(SLOT).filter(x=>SLOT[x].part===k&&!(x==="hpush"&&aes&&f)&&!(x==="quadIso"&&presetOf(m)!=="glute")&&!(x==="hpushInc"&&!(aes&&f)&&false));
     const cnt=x=>days.reduce((a,d)=>a+d.items.filter(e=>e.sk===x).length,0);
     sk=ks.slice().sort((a,b)=>cnt(a)-cnt(b))[0]}
    if(!sk)break;
@@ -1174,7 +1191,7 @@ function buildPlan(m){
   let rem=null;for(const f of[e=>e.tier==="T3"&&!e.prio,e=>e.tier==="T3",e=>e.tier==="T2"&&!e.prio,e=>e.tier==="T2"]){const c=d.items.filter(f);if(c.length){rem=c[c.length-1];break}}
   if(!rem)break;d.items.splice(d.items.indexOf(rem),1);(d.dropped=d.dropped||[]).push(rem);trimmed=true}});
  days.forEach(d=>d.min=estMin(d.items));
- return{name:sp.n,days,vol:vol(),gdays:days.filter(d=>/^GLU_/.test(d.key)).length,gT,tgt,src,trimmed,avg:Math.round(days.reduce((a,d)=>a+d.min,0)/days.length)};
+ return{name:sp.n,days,vol:vol(),gdays:days.filter(d=>/^(GLU|GF)_/.test(d.key)).length,gT,tgt,src,trimmed,avg:Math.round(days.reduce((a,d)=>a+d.min,0)/days.length)};
 }
 function charSvg(t,sex){
  const c='fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"',f=sex==="f";
@@ -1205,7 +1222,7 @@ function pmMap(m){
  <div class="small muted">${schemeLine(pp[sel]||"aesthetik")}. Die Hauptlifts Kniebeuge, Kreuzheben, Bankdrücken und Schulterdrücken laufen immer im Kraft-Schema (${schemeTxt(PRIN.kraft.sc.T1)}). Das Prinzip bestimmt Wiederholungen, Reserve und Progression der übrigen Übungen dieser Partie. Das Gewicht steigt wie überall über den Vergleich mit dem letzten Mal.</div>
  <div class="row"><span class="small muted">Alle Partien:</span>${Object.entries(PRIN).map(([k,v])=>`<button class="chip" data-pl="ppall" data-val="${k}" style="padding:2px 9px;font-size:13px">${v.n}</button>`).join("")}</div>
  <div class="small muted">Keine Phasen und keine Max-Tests im Eigenen Plan. Der Definitions-Schalter weiter unten wirkt zusätzlich auf alle T3-Übungen.</div></div>`}
-const presetVol=m=>{const P=PRESETS[presetOf(m)];return P?P.vol:null};
+const presetVol=m=>{const P=PRESETS[presetOf(m)];return P?(P.volBy&&P.volBy[m.days]||P.vol):null};
 const rep=(e)=>`${e.sets}×${e.lo}–${e.hi}`;
 function dayDetail(d,i){return`<div class="pday"><div class="row between"><b>Tag ${i+1} · ${esc(d.name)}</b><span class="small muted num">ca. ${d.min} Min</span></div>
  ${d.items.map(e=>`<div class="pex"><span class="pill acc tierp">${e.tier}</span><span class="pexn">${esc(e.name)}${e.prio&&SLOT[e.sk].part==="glutes"?` <span class="muted">· Po-Priorität</span>`:""}</span><span class="num small">${rep(e)}</span></div>`).join("")}</div>`}
@@ -1254,10 +1271,10 @@ function gluteSplit(P){
  <div style="margin-top:12px"><b>Rule of Thirds: Anstrengung</b><div class="small muted">Grobe Näherung aus dem Tier: T1 nah am Versagen, T2 ein bis zwei Wiederholungen davor, T3 weit weg vom Versagen (Pump). Echte Anstrengung steuerst du über RIR.</div></div>
  ${three([["T1","Versagen","var(--accent)","Sätze nahe am Versagen"],["T2","1–2 davor","color-mix(in srgb,var(--accent) 60%,var(--surface))","Sätze 1–2 vor dem Versagen"],["T3","weit weg","color-mix(in srgb,var(--good) 80%,var(--surface))","Sätze weit vor dem Versagen"]])}
  <div class="stack small" style="margin-top:8px">${its.map(({e,c,di})=>`<div class="row between"><span>T${di+1} · ${esc(e.name)}</span><span class="muted">${GCATS[c].n} · ${GCATS[c].t} · ${e.sets}×</span></div>`).join("")}</div></div>`}
-function volCtx(){const m=S.pm,cfg=Object.assign({},m,{type:m.type||"bodybuilder"}),spl=SPLITS.filter(x=>x.d===m.days),rs=m.days?recSplit(cfg):"";
+function volCtx(){const m=S.pm,cfg=Object.assign({},m,{type:m.type||"bodybuilder"}),spl=SPLITS.filter(x=>x.d===m.days&&(!x.gf||presetOf(m)==="glute")),rs=m.days?recSplit(cfg):"";
  return{m,cfg,sid:m.split&&m.split!=="custom"?m.split:(rs||(spl[0]||{}).id)}}
 function volLine(m,P,k){const VT=m.vol||{},ex=VT[k]!=null&&VT[k]!=="",v=ex?+VT[k]:0,got=P.vol[k]||0,pv=presetVol(m),pk=pv?pv[k]:null,isPre=ex&&pk!=null&&v===pk;
- return`Plan: ${n1(got)} Sätze · ${isPre?"Richtwert vom Preset":ex?`<button class="chip" data-pl="volreset" data-val="${k}" style="padding:1px 8px;font-size:12px">${pv?"zurück auf Richtwert":"zurück auf Auto"}</button>`:"Auto"}${ex&&got<v-.5?" · mit diesem Split nicht ganz erreichbar":""}${ex&&got>v+.5?" · weniger geht hier nicht, T1 und T2 bleiben":""}${ex&&v>30?"<br>Hinweis: Über 30 Sätze pro Woche bringen laut Studien kaum Zusatznutzen, nur mehr Ermüdung. Die App kürzt nichts.":""}`}
+ return`Plan: ${n1(got)} Sätze · ${isPre?"Richtwert vom Preset":ex?`<button class="chip" data-pl="volreset" data-val="${k}" style="padding:1px 8px;font-size:12px">${pv?"zurück auf Richtwert":"zurück auf Auto"}</button>`:"Auto"}${ex&&got<v-.5?" · mit diesem Split nicht ganz erreichbar":""}${ex&&got>v+.5?" · weniger geht hier nicht, T1 und T2 bleiben":""}${ex&&v>30&&k==="glutes"&&presetOf(m)==="glute"&&v<=36?"<br>Bewusstes Hochvolumen: Contreras nennt im Glute Lab etwa 36 Glute-Sätze pro Woche bei Fortgeschrittenen, verteilt auf drei Tage. Über 30 Sätze bringen im Schnitt kaum Zusatznutzen, nur mehr Ermüdung. Beobachte deine Erholung. Die App kürzt nichts.":ex&&v>30?"<br>Hinweis: Über 30 Sätze pro Woche bringen laut Studien kaum Zusatznutzen, nur mehr Ermüdung. Die App kürzt nichts.":""}`}
 function volSliders(m,cfg,sid){
  const c2=Object.assign({},cfg,{split:sid}),P=buildPlan(c2),N=buildPlan(Object.assign({},c2,{vol:{}}));if(!P||!N)return"";
  const VT=m.vol||{},pv=presetVol(m),any=pv?PM_PARTS.some(([k])=>VT[k]!=null&&VT[k]!==""&&+VT[k]!==pv[k]):Object.keys(VT).some(k=>VT[k]!=null&&VT[k]!=="");
@@ -1283,7 +1300,7 @@ function vLive(m,cfg,sid){
 function vPlan(){
  const m=S.pm,ty=PTYPES[m.type],pk=presetOf(m);
  if(m.chosen){return planHome()}
- const spl=SPLITS.filter(s=>s.d===m.days);
+ const spl=SPLITS.filter(s=>s.d===m.days&&(!s.gf||pk==="glute"));
  const cfg=Object.assign({},m,{type:m.type||"bodybuilder"});
  const selOk=m.type&&m.days&&m.split;
  const cur=selOk?buildPlan(cfg):null;
@@ -1301,8 +1318,9 @@ function vPlan(){
   <div class="ptypes">${Object.entries(PRESETS).map(([k,v])=>`<button class="ptype" data-pl="preset" data-val="${k}" aria-pressed="${pk===k}">${charSvg(v.type,v.sex||m.sex)}<span class="ptn">${v.t}</span><span class="small muted">${v.sub}</span></button>`).join("")}</div>
   <div class="small muted">${PRESETS[pk]?esc(PRESETS[pk].d):"Wähle, was am besten zu deinem Ziel passt. Das Preset setzt Wiederholungen, Reserve (RIR), Progression, Phasen und die Startwerte der Slider."}</div>
   ${ty&&TYPE_GOAL[m.type]?`<div class="small muted">Setzt das Grundziel im Männchen auf <b>${GOALN[TYPE_GOAL[m.type]]}</b>. Dort jederzeit änderbar.</div>`:""}
-  ${ty?`<div class="small"><b>Satz-Schema:</b> T1 ${schemeTxt(ty.sc.T1)} · T2 ${schemeTxt(ty.sc.T2)} · T3 ${schemeTxt(ty.sc.T3)} · Ziel-RIR 1–2</div>`:""}
-  ${pk==="bikini"?`<div class="note acc small">Bikini: Po als Schwerpunkt (Richtwert 30 Sätze pro Woche, frei verschiebbar), Schrägbank statt Flachbank, Brust und Trapez knapp, Schultern und Rücken betont. Empfohlen: 3–4 Tage.</div>`:pk==="physique"?`<div class="note acc small">Men's-Physique-Regeln: Schultern und Rücken betont (V-Form), Schrägbank für den oberen Brustanteil.</div>`:""}
+  ${pk==="glute"?`<div class="small"><b>Satz-Schema Po:</b> T1 ${schemeTxt(GLSC.T1)} · T2 ${schemeTxt(GLSC.T2)} · T3 ${schemeTxt(GLSC.T3)}</div>`:""}
+  ${ty&&pk!=="glute"?`<div class="small"><b>Satz-Schema:</b> T1 ${schemeTxt(ty.sc.T1)} · T2 ${schemeTxt(ty.sc.T2)} · T3 ${schemeTxt(ty.sc.T3)} · Ziel-RIR 1–2</div>`:""}
+  ${pk==="glute"?`<div class="note acc small">Glute-Fokus: Wähle 3 oder 5 Tage (4 geht auch, mit einem Oberkörper-Tag). Jeder Glute-Tag hat einen schweren Compound (T1), mittlere Übungen (T2) und eine Burnout-Übung (T3), die Schwerpunkte wechseln: Thrust, Squat/Lunge, Hinge. Die Startwerte der Slider hängen an der Tageszahl. Richtwerte, teils Schätzung, frei verschiebbar.</div>`:pk==="bikini"?`<div class="note acc small">Bikini: Po als Schwerpunkt (Richtwert 30 Sätze pro Woche, frei verschiebbar), Schrägbank statt Flachbank, Brust und Trapez knapp, Schultern und Rücken betont. Empfohlen: 3–4 Tage.</div>`:pk==="physique"?`<div class="note acc small">Men's-Physique-Regeln: Schultern und Rücken betont (V-Form), Schrägbank für den oberen Brustanteil.</div>`:""}
  </div>
  <div class="card"><h3>Trainingstage pro Woche</h3>
   <div class="freq">${FREQ.map(([n,l,s])=>`<button class="fq" data-pl="days" data-val="${n}" aria-pressed="${m.days===n}"><b>${l}</b><span class="small muted">${rd.includes(n)?"empfohlen":s}</span></button>`).join("")}</div></div>
@@ -1317,7 +1335,7 @@ function vPlan(){
 const schemeTxt=c=>`${c.s[0]===c.s[1]?c.s[0]:c.s[0]+"–"+c.s[1]}×${c.r[0]}–${c.r[1]}`;
 const segBtns2=(name,opts,val)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button data-pl="${name}" data-val="${v}" aria-pressed="${String(val)===String(v)}">${l}</button>`).join("")}</div>`;
 /* ---------- Plan-Modus Schritt 2: Training im Plan ---------- */
-const SLOTM={squat:"Oberschenkel vorn, Po",lunge:"Oberschenkel vorn, Po (einbeinig)",hinge:"Beinbeuger, Po, unterer Rücken",hingeH:"Po, Beinbeuger",thrust:"Po",gluteIso:"Po",abd:"Po seitlich, Hüfte",hamIso:"Beinbeuger",calf:"Waden",core:"Rumpf",hpush:"Brust, Trizeps, vordere Schulter",hpushInc:"obere Brust, Schulter, Trizeps",hpull:"Rücken, hintere Schulter, Bizeps",vpull:"Latissimus, Bizeps",vpush:"Schultern, Trizeps",side:"seitliche Schulter",rear:"hintere Schulter, oberer Rücken",arms:"Arme"};
+const SLOTM={squat:"Oberschenkel vorn, Po",lunge:"Oberschenkel vorn, Po (einbeinig)",hinge:"Beinbeuger, Po, unterer Rücken",hingeH:"Po, Beinbeuger",thrust:"Po",gluteIso:"Po",abd:"Po seitlich, Hüfte",hamIso:"Beinbeuger",quadIso:"Oberschenkel vorn",calf:"Waden",core:"Rumpf",hpush:"Brust, Trizeps, vordere Schulter",hpushInc:"obere Brust, Schulter, Trizeps",hpull:"Rücken, hintere Schulter, Bizeps",vpull:"Latissimus, Bizeps",vpush:"Schultern, Trizeps",side:"seitliche Schulter",rear:"hintere Schulter, oberer Rücken",arms:"Arme"};
 const COMPOUND=["squat","lunge","hinge","thrust","hpush","hpushInc","hpull","vpull","vpush"];
 const exDesc=sk=>(COMPOUND.includes(sk)?"Mehrgelenkübung":"Isolationsübung")+" · "+SLOTM[sk];
 const PRIOS=[["all","Alle",["T1","T2","T3"]],["t12","T1 + T2",["T1","T2"]],["t1","Nur T1",["T1"]]];
@@ -1536,9 +1554,9 @@ function planAct(k,v,ds){ds=ds||{};const m=S.pm,i=+ds.i,j=+ds.j,ss=m.session;
   case"psel":m.psel=v;break;
   case"pp":{m.pp=m.pp||{};m.pp[m.psel||"glutes"]=v;break}
   case"ppall":{m.pp={};PM_PARTS.forEach(([k])=>m.pp[k]=v);break}
-  case"preset":{const P=PRESETS[v];if(!P)break;m.preset=v;if(v==="custom"&&!m.psel)m.psel="glutes";m.type=P.type;if(P.sex)m.sex=P.sex;m.def=!!P.def;m.vol=Object.assign({},P.vol);
+  case"preset":{const P=PRESETS[v];if(!P)break;m.preset=v;if(v==="custom"&&!m.psel)m.psel="glutes";m.type=P.type;if(P.sex)m.sex=P.sex;m.def=!!P.def;if(v!=="glute"&&/^gf/.test(m.split||""))m.split="";m.vol=Object.assign({},(P.volBy&&P.volBy[m.days])||P.vol);
    {const o=phObj();if(!PH_LEN[phKind(P.type)].some(x=>x[0]===o.weeks))o.weeks=0}if(TYPE_GOAL[P.type]){S.profile.goal=TYPE_GOAL[P.type];if(!planStarted())S.plan=null}break}
-  case"days":{m.days=+v;m.open="";if(!m.minCustom)m.minutes=PRESET_MIN[m.days];if(m.split!=="custom"){const s=SPLITS.find(x=>x.id===m.split);if(!s||s.d!==m.days)m.split=""}else{const def=["UP_A","LO_A","UP_B","LO_B","SHA"];m.custom=m.custom||[];while(m.custom.length<m.days)m.custom.push(def[m.custom.length]||"GK_A")}break}
+  case"days":{{const o=presetVol(m),same=o&&PM_PARTS.every(([k])=>(m.vol&&m.vol[k]!=null&&m.vol[k]!==""?+m.vol[k]:null)===(o[k]!=null?o[k]:null));m.days=+v;if(same&&PRESETS[presetOf(m)].volBy)m.vol=Object.assign({},presetVol(m))}m.open="";if(!m.minCustom)m.minutes=PRESET_MIN[m.days];if(m.split!=="custom"){const s=SPLITS.find(x=>x.id===m.split);if(!s||s.d!==m.days)m.split=""}else{const def=["UP_A","LO_A","UP_B","LO_B","SHA"];m.custom=m.custom||[];while(m.custom.length<m.days)m.custom.push(def[m.custom.length]||"GK_A")}break}
   case"split":m.split=v;if(v==="custom"){m.custom=(m.custom&&m.custom.length?m.custom:[]).slice();const def=["UP_A","LO_A","UP_B","LO_B","SHA"];while(m.custom.length<m.days)m.custom.push(def[m.custom.length]||"GK_A")}break;
   case"open":m.open=m.open===v?"":v;break;
   case"volreset":{m.vol=m.vol||{};const pv=presetVol(m);if(pv&&pv[v]!=null)m.vol[v]=pv[v];else delete m.vol[v];break}
