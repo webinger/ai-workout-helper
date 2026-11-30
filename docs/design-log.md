@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Version 36: Dauer-Stufen im Onboarding, Definition umgedreht
+
+- **Problem/Auslöser:** Martin nach dem Test von v35: Der Definitions-Schalter ist unklar und kürzt nur Volumen, fachlich ist es umgekehrt. Wichtiger: Die Zeitwahl soll direkt unter die Tageswahl, je Tagezahl vorgewählt, und die Zeit soll die Anzahl der Zusatzübungen bestimmen.
+- **Entscheidung:** Die Dauer steht jetzt als Chips (45 / 60 / 75 / 90 / 105 Min / Voll) direkt unter den Tagen. Die Empfehlung ist je Tagezahl vorgewählt (2 Tage 105, 3 Tage 90, 4 Tage 75, 5 Tage 60) und als „empfohlen“ markiert. Bei weniger Zeit entfallen schrittweise zuerst T3, dann T2 (jeweils erst ohne Priorität), T1 bleibt immer. Statt Sätze zu kürzen wird also die Übungszahl gesenkt. Die Karte zeigt die Wirkung: Ø Dauer und Übungen pro Tag voll gegen mit gewählter Zeit, dazu „Dadurch entfallen: …“ je Tag. Die Definitionsphase steht ans Ende, heißt klar erklärt „leichter, mehr Sätze und Wiederholungen bei T3, T1 bleibt schwer“ und ist jetzt umgekehrt: T3 bekommt +1 (bei bis zu 3 Tagen) oder +2 Sätze und höhere Wiederholungen (z. B. 12–25 statt 10–20), T1 bleibt unverändert.
+- **Ergebnis:** Beispiel Bodybuilder 2 Tage: Voll ca. 105/107 Min, bei 90 Min 87/89 Min mit je zwei T3 weniger, bei 60 Min nur noch die T1. Screen: [Dauer-Stufen](screens/plan-zeit-v36.png).
+
+---
+
 ## 30.11.2026 · Version 35: Plan-Modus Schritt 3 (Durchgänge, Zeit, Signal, Volumen, Backup, Erklärung)
 
 - **Problem/Auslöser:** Martin: „Okay, los.“ für den dritten Block des Plan-Modus.
