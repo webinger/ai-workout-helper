@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Version 41: Volumen-Slider im Plan-Modus und Reparatur des Service Workers
+
+- **Problem/Auslöser:** Martin wollte den Slider aus dem Volumen-Designentwurf als Eingabe nehmen. Das Bewegen soll das Volumen festlegen und den Plan mit Sätzen und Übungen füllen. Deshalb gehört er im Ablauf nach oben, vor die Plan-Erzeugung.
+- **Entscheidung:** Im Plan-Modus, Schritt 1, steht direkt nach den Trainingstagen die Karte „Dein Volumen pro Woche“. Pro Partie ein Slider für Sätze pro Woche (0–36) mit den Forschungszonen als Hintergrund (Zu wenig unter 4, Erhalt 4–10, Aufbau 10–20, Viel 20–30, Junk-Gefahr über 30). Beim Loslassen baut `buildPlan` den Plan neu: Fehlende Sätze kommen zuerst auf vorhandene Übungen der Partie (T3 vor T2), danach als Zusatzübung. Sinkt das Ziel, entfallen zuerst Sätze, dann T3-Übungen, T1 und T2 bleiben immer. Ohne eigenes Ziel gilt „Auto“ (Standard des Typs, Po-Ziel aus der Priorität). Die Ziele werden mit „Plan wählen“ in den Plan übernommen. Die alte Wochenvolumen-Karte ist darin aufgegangen.
+- **Begründung:** Eine Stellgröße für Volumen statt fester Satzschemata. Es gibt keine automatische Deckelung, nur Hinweise (über 30 Sätze, mit deiner Zeit nicht erreichbar, T1 und T2 bleiben). Die Zeitgrenze gilt weiter, gekürzt wird zuerst bei Partien ohne eigenes Ziel.
+- **Nicht enthalten:** Der Auto-Modus (Freestyle) nutzt die Slider noch nicht.
+- **Reparatur:** Der Service Worker `sw.js` war seit Version 20 leer, weil mein Skript die Datei beim Schreiben vor dem Lesen leerte. Damit gab es keinen Offline-Cache und keinen Update-Hinweis. Wiederhergestellt aus Version 19, Cache-Name `smartlift-v41`.
+
 ## 30.11.2026 · Version 40: Sprünge ins Warm-up
 
 - **Problem/Auslöser:** Beim Nachdenken über das Athletik-Ziel meinte Martin, Sprünge seien eher etwas fürs Warm-up, zum Beispiel TRX Squat Jumps oder Box Jumps.
