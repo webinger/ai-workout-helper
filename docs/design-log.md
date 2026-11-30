@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Version 33: Zeit-Preset pro Trainingstage
+
+- **Problem/Auslöser:** Martin: Bei weniger Trainingstagen sind die Einheiten länger, bei mehr Tagen kürzer, das Wochenvolumen soll etwa gleich bleiben. Das soll automatisch passen („bau das mal ein“).
+- **Entscheidung:** Jede Wahl der Tage setzt ein Zeit-Preset: 2 Tage 105, 3 Tage 90, 4 Tage 75, 5 Tage 60 Min. Bei 2 und 3 Tagen bekommt jeder Tag Zusatzübungen und mehr Sätze (T1 und T3 am oberen Ende des Satzbereichs), damit das Volumen pro Muskel bei weniger Tagen nicht einbricht. Das Zeitlimit im Onboarding überschreibt das Preset, bis man die Tage wieder ändert und es nicht selbst gesetzt hat. Der Prio-Filter (Alle / T1 + T2 / Nur T1) bleibt der Regler bei zu wenig Zeit.
+- **Ergebnis:** Einheiten real etwa 80–105 Min (2 Tage), 65–85 (3), 45–65 (4 und 5). Das Wochenvolumen liegt über die Splits bei etwa 12–17 Glute-Sätzen und ähnlichen Werten für die übrigen Partien. 4 und 5 Tage bleiben unter dem Preset, weil die Vorlagen dort schon voll sind.
+
+---
+
 ## 30.11.2026 · Version 32: Plan-Modus Schritt 2, Training im Plan
 
 - **Problem/Auslöser:** Martin: „Jetzt an den Punkt umsetzen“. Der gewählte Plan sollte nicht nur angezeigt, sondern trainiert werden können, mit Fortschritt je Übung statt je Kalenderwoche.
