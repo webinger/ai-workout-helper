@@ -10,6 +10,15 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Version 45: Eigener Plan mit Männchen und Prinzip pro Bereich
+
+- **Problem/Auslöser:** Martin wollte neben den Presets einen Eigenen Plan, in dem das Männchen der Hauptbildschirm ist und jede Partie ihr eigenes Prinzip (Kraft, Ästhetik, Definition) plus Volumen bekommt.
+- **Entscheidung:** Siebte Kachel „Eigener Plan“. Oben steht das Männchen (vorne und hinten, eigene Farben je Prinzip), Antippen wählt die Partie, darunter die drei Prinzip-Chips und „Alle Partien“. Die Slider-Liste zeigt die gewählte Partie als echten Slider, die anderen als kompakte Zeilen mit Prinzip und Sätzen, Antippen wechselt die Auswahl. Das Prinzip setzt Sätze, Wiederholungen und Reserve der Tiers dieser Partie (Kraft T1 4–5×3–6, Ästhetik T1 3×6–10, Definition T3 3–5×15–25). Die vier Hauptlifts (Kniebeuge, Kreuzheben, Bankdrücken, Schulterdrücken) laufen als T1 immer im Kraft-Schema. Keine Phasen und keine Max-Tests im Eigenen Plan. Der Definitions-Schalter bleibt zusätzlich.
+- **Begründung:** Die Entscheidung „was will ich pro Körperbereich“ gehört in die Körperansicht, nicht in Einstellungen. Die Schemata sind Richtwerte, teils Schätzung. Die Gewichts-Progression läuft wie überall über den Vergleich mit dem letzten Mal.
+- **Ergebnis:** Alte Pläne und Fortschritt unverändert (`pp` und `preset` sind zusätzliche Felder). Das Profil-Männchen für den Freestyle bleibt unberührt, der Eigene Plan hat eigene Werte. Screens: [Männchen](screens/plan-eigener-v45.png), [Slider](screens/plan-eigener-slider-v45.png). Per Playwright geprüft inkl. Trainingsstart, nicht auf dem Handy.
+
+---
+
 ## 30.11.2026 · Version 44: Plan-Modus mit Presets und Abschnitten im Volumen
 
 - **Problem/Auslöser:** Martin wollte den Plan-Modus als Presets mit Typ (Powerlifting, Powerbuilding, Bodybuilding, Ästhetik mit Bikini und Men's Physique, Kraft + Definition), deren Startwerte die Volumen-Slider setzen. Schwachstelle und Spezialisierung sollten als eigene Schalter entfallen, weil ein höherer Slider dasselbe sagt.
