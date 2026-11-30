@@ -10,6 +10,15 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Version 44: Plan-Modus mit Presets und Abschnitten im Volumen
+
+- **Problem/Auslöser:** Martin wollte den Plan-Modus als Presets mit Typ (Powerlifting, Powerbuilding, Bodybuilding, Ästhetik mit Bikini und Men's Physique, Kraft + Definition), deren Startwerte die Volumen-Slider setzen. Schwachstelle und Spezialisierung sollten als eigene Schalter entfallen, weil ein höherer Slider dasselbe sagt.
+- **Entscheidung:** Sechs Preset-Kacheln. Ein Preset setzt Typ, Reserve, Progression und Phasen wie bisher und zusätzlich alle neun Slider auf Richtwerte (zum Beispiel Bikini: Po 30, Rücken 14, Schultern 14). Die Slider bleiben frei, der Plan baut sich live neu. „Alles auf Richtwerte“ und „zurück auf Richtwert“ pro Partie ersetzen „Auto“. Slider stehen in zwei Abschnitten mit Summe, Unterkörper (Po, Oberschenkel, Beinbeuger, Waden) und Oberkörper (Rücken, Brust, Schultern, Arme, Bauch/Rumpf), „Rumpf“ heißt jetzt „Bauch/Rumpf“. Der Po-Fokus-Schalter im Plan entfällt. Kraft + Definition ist Powerbuilding mit eingeschaltetem Definitions-Schalter.
+- **Begründung:** Ein Preset ist nur ein Startpunkt, keine Grenze. Die Zahlen sind Richtwerte und teils meine Schätzung und im UI so benannt. Hintere Schulter bleibt Teil von Schultern, weil sie klein ist.
+- **Ergebnis:** Bestehende gewählte Pläne laufen unverändert weiter (neues Feld `preset` nur zusätzlich, bei alten Plänen wird es aus Typ und Geschlecht abgeleitet). Bekannte Grenze: T1 und T2 bleiben immer, deshalb liegt der Po bei Powerlifting und Powerbuilding etwas über dem Richtwert, die App zeigt „weniger geht hier nicht“. Geprüft per Playwright-Skript über alle Presets und 2–5 Tage, nicht auf dem Handy.
+
+---
+
 ## 30.11.2026 · Version 43: Slider steuern Plan und Dauer, Tagesfilter im Training
 
 - **Problem/Auslöser:** Martin bemerkte, dass die Slider noch nicht mit dem Plan darunter verbunden waren und die Zeitwahl damit überflüssig wird. Er will einmal im Slider festlegen, was er will, und die Zeit steht dran. Bei wenig Zeit am Trainingstag soll er heute nur T1 oder T1 und T2 machen können.

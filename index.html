@@ -160,7 +160,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 .pexn{min-width:0}
 .tierp{font-size:11px;padding:1px 7px;justify-content:center}
 .stack{display:flex;flex-direction:column;gap:8px}
-.vrow{padding-block:6px;border-top:1px solid var(--line)}.vrow:first-child{border-top:0}
+.vsect+.vsect{margin-top:14px}.vsect h4{margin:0;font-size:15px}.vrow{padding-block:6px;border-top:1px solid var(--line)}.vrow:first-child{border-top:0}
 .vslide{position:relative;height:30px;margin-block:2px}.vzbg{position:absolute;left:0;right:0;top:11px;height:8px;border-radius:4px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
 input.vr{position:absolute;inset:0;width:100%;height:30px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;touch-action:pan-y}
 input.vr::-webkit-slider-runnable-track{background:transparent;height:30px}input.vr::-moz-range-track{background:transparent;height:30px}
@@ -190,7 +190,7 @@ input.vr::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:v
 
 <script>
 "use strict";
-const APP_VERSION="43";const APP_BUILD="2026-11-30T20:14:00Z";
+const APP_VERSION="44";const APP_BUILD="2026-11-30T22:40:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -404,7 +404,7 @@ if(!S.pprog)S.pprog={};
 S.pm.ph=Object.assign({on:true,weeks:0,meso:false,base:S.pm.cyc||1,ov:{},max:{}},S.pm.ph||{});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let tab="heute",selTarget="body",bodyView="back",zoom=null;
-const PARTS={glutes:"Po",quads:"Oberschenkel vorn",hams:"Beinbeuger",calves:"Waden",core:"Rumpf",chest:"Brust",back:"Rücken",shoulders:"Schultern",arms:"Arme"};
+const PARTS={glutes:"Po",quads:"Oberschenkel vorn",hams:"Beinbeuger",calves:"Waden",core:"Bauch/Rumpf",chest:"Brust",back:"Rücken",shoulders:"Schultern",arms:"Arme"};
 const GOALN={hypertrophie:"Hypertrophie",kombi:"Kraft + Hypertrophie",kraft:"Kraft",spezial:"Spezialisierung"};
 const TYPE_GOAL={powerlifter:"kraft",powerbuilder:"kombi",bodybuilder:"hypertrophie",aesthetic:"hypertrophie"};
 const REGION={chest:"upper",back:"upper",shoulders:"upper",arms:"upper",glutes:"lower",quads:"lower",hams:"lower",calves:"lower",core:"core"};
@@ -985,11 +985,22 @@ function vProfil(){
 
 /* ---------- Plan-Modus (Schritt 1): Pläne als Regeln, nicht als feste Listen ---------- */
 const PTYPES={
- powerlifter:{t:"Powerlifter",sub:"Kraft",d:"Schwere Grundübungen, wenige Wiederholungen, lange Pausen.",sc:{T1:{s:[4,5],r:[2,5]},T2:{s:[3,3],r:[5,8]},T3:{s:[2,3],r:[8,12]}}},
- powerbuilder:{t:"Powerbuilder",sub:"Kraft + Hypertrophie",d:"Schwere Hauptlifts, danach Muskelaufbau in mittleren Wiederholungen.",sc:{T1:{s:[4,4],r:[4,6]},T2:{s:[3,3],r:[6,10]},T3:{s:[3,3],r:[10,15]}}},
- bodybuilder:{t:"Bodybuilder",sub:"Hypertrophie",d:"Muskelaufbau mit viel Volumen, Pump und sauberer Ausführung.",sc:{T1:{s:[3,3],r:[6,10]},T2:{s:[3,3],r:[8,12]},T3:{s:[3,4],r:[10,20]}}},
+ powerlifter:{t:"Powerlifting",sub:"Kraft",d:"Schwere Grundübungen, wenige Wiederholungen, lange Pausen.",sc:{T1:{s:[4,5],r:[2,5]},T2:{s:[3,3],r:[5,8]},T3:{s:[2,3],r:[8,12]}}},
+ powerbuilder:{t:"Powerbuilding",sub:"Kraft + Hypertrophie",d:"Schwere Hauptlifts, danach Muskelaufbau in mittleren Wiederholungen.",sc:{T1:{s:[4,4],r:[4,6]},T2:{s:[3,3],r:[6,10]},T3:{s:[3,3],r:[10,15]}}},
+ bodybuilder:{t:"Bodybuilding",sub:"Hypertrophie",d:"Muskelaufbau mit viel Volumen, Pump und sauberer Ausführung.",sc:{T1:{s:[3,3],r:[6,10]},T2:{s:[3,3],r:[8,12]},T3:{s:[3,4],r:[10,20]}}},
  aesthetic:{t:"Ästhetik",sub:"Bikini / Men's Physique",d:"Proportionen formen: Schultern, Rücken, Taille und je nach Ziel Po oder Brust.",sc:{T1:{s:[3,4],r:[6,10]},T2:{s:[3,3],r:[8,12]},T3:{s:[3,4],r:[12,20]}}},
 };
+/* Presets: Typ plus Startwerte der Volumen-Slider (Sätze pro Woche). Die Zahlen sind Richtwerte und teils meine Schätzung (Contreras, Schoenfeld-Zonen), keine bewiesenen Werte. */
+const PRESETS={
+ powerlifter:{t:"Powerlifting",type:"powerlifter",sub:"Kraft",d:"Squat, Bench, Deadlift als Hauptlifts, dazu wenig Zubehör.",vol:{glutes:8,quads:10,hams:8,calves:2,chest:8,back:10,shoulders:6,arms:4,core:4}},
+ powerbuilder:{t:"Powerbuilding",type:"powerbuilder",sub:"Kraft + Hypertrophie",d:"Schwere Hauptlifts, danach Zubehör für Muskelaufbau.",vol:{glutes:12,quads:12,hams:10,calves:4,chest:10,back:14,shoulders:8,arms:8,core:4}},
+ bodybuilder:{t:"Bodybuilding",type:"bodybuilder",sub:"Hypertrophie",d:"Muskelaufbau allround mit viel Volumen und sauberer Ausführung.",vol:{glutes:12,quads:14,hams:12,calves:10,chest:14,back:16,shoulders:14,arms:14,core:6}},
+ bikini:{t:"Ästhetik",type:"aesthetic",sex:"f",sub:"Bikini",d:"Po vorn, Schultern und Rücken betont (V-Form), Brust und Trapez knapp, Taille schlank.",vol:{glutes:30,quads:12,hams:10,calves:6,chest:6,back:14,shoulders:14,arms:8,core:6}},
+ physique:{t:"Ästhetik",type:"aesthetic",sex:"m",sub:"Men's Physique",d:"Breite Schultern und Rücken (V-Form), obere Brust, schmale Taille, Beine nur mit Maß.",vol:{glutes:10,quads:12,hams:8,calves:10,chest:14,back:18,shoulders:18,arms:14,core:6}},
+ kraftdef:{t:"Kraft + Definition",type:"powerbuilder",def:true,sub:"Definitionsphase",d:"Wie Powerbuilding, aber mit Definitions-Schalter: leichteres Zubehör, mehr T3-Sätze und Wiederholungen.",vol:{glutes:12,quads:12,hams:10,calves:4,chest:10,back:14,shoulders:8,arms:8,core:4}},
+};
+const presetOf=m=>m.preset&&PRESETS[m.preset]?m.preset:m.type==="aesthetic"?(m.sex==="f"?"bikini":"physique"):PRESETS[m.type]?m.type:"";
+const presetName=m=>{const k=presetOf(m),P=PRESETS[k];return P?(k==="bikini"||k==="physique"?"Ästhetik · "+P.sub:P.t):(PTYPES[m.type]||{}).t||""};
 const TIERN={T1:"Hauptübung",T2:"Carry-over",T3:"Ergänzung"};
 /* Slots: welche Bewegungsmuster eine Übung abdeckt. part = Hauptpartie, gl = Anteil, der als Glute-Satz zählt */
 const SLOT={
@@ -1077,9 +1088,8 @@ function planPick(sk,tier,used,type){
  return c.map((x,i)=>({x,k:[used.has(x.n)?1:0,Math.abs((x.t||2)-w),-(E[x.id]??.6),i]})).sort((a,b)=>{for(let j=0;j<4;j++)if(a.k[j]!==b.k[j])return a.k[j]-b.k[j];return 0})[0].x}
 function planPrio(m){const pr={},aes=m.type==="aesthetic",f=m.sex==="f",src=[];
  if(f)pr.glutes=1;
- if(aes&&f)Object.assign(pr,{glutes:(S.profile.partGoals||{}).glutes==="spezial"?2:1,shoulders:1,back:1,chest:-1,arms:-1});
+ if(aes&&f)Object.assign(pr,{glutes:1,shoulders:1,back:1,chest:-1,arms:-1});
  if(aes&&!f)Object.assign(pr,{shoulders:1,back:1});
- const pg=S.profile.partGoals||{};for(const k in pg)if(pg[k]==="spezial"){pr[k]=Math.max(pr[k]||0,1);src.push(k)}
  return{pr,src}}
 const estMin=its=>Math.round(6+its.reduce((a,e)=>a+e.sets*(e.tier==="T1"?4:e.tier==="T2"?3:2.2),0));
 function buildPlan(m){
@@ -1151,7 +1161,10 @@ function charSvg(t,sex){
  else if(f)b=`<path d="M22 22H42L38 36L46 50H18L26 36z" ${c}/><path d="M20 50h11l-1 27H22zM33 50h11l-2 27H34z" ${c}/><path d="M22 23l-6 22 4 1 6-20zM42 23l6 22-4 1-6-20z" ${c}/><path d="M21 12Q32 2 43 12L45 26" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>`;
  else b=`<path d="M14 22H50L41 48H23z" ${c}/><path d="M22 48h10l-1 29H21zM34 48h10l1 29H35z" ${c}/><path d="M14 22l-5 23 5 1 6-21zM50 22l5 23-5 1-6-21z" ${c}/><path d="M22 48h20v7H22z" fill="var(--accent)" opacity=".35"/>`;
  return`<svg viewBox="0 0 64 80" width="64" height="80" aria-hidden="true" focusable="false">${head}${b}</svg>`}
-const PM_PARTS=[["glutes","Po"],["quads","Oberschenkel vorn"],["hams","Beinbeuger"],["calves","Waden"],["chest","Brust"],["back","Rücken"],["shoulders","Schultern"],["arms","Arme"],["core","Rumpf"]];
+const PM_PARTS=[["glutes","Po"],["quads","Oberschenkel"],["hams","Beinbeuger"],["calves","Waden"],["back","Rücken"],["chest","Brust"],["shoulders","Schultern"],["arms","Arme"],["core","Bauch/Rumpf"]];
+/* Slider-Abschnitte, innerhalb nach Muskelgröße sortiert. Hintere Schulter bleibt Teil von Schultern (klein, kein eigener Slider). */
+const PM_SECT=[["Unterkörper",["glutes","quads","hams","calves"]],["Oberkörper",["back","chest","shoulders","arms","core"]]];
+const presetVol=m=>{const P=PRESETS[presetOf(m)];return P?P.vol:null};
 const rep=(e)=>`${e.sets}×${e.lo}–${e.hi}`;
 function dayDetail(d,i){return`<div class="pday"><div class="row between"><b>Tag ${i+1} · ${esc(d.name)}</b><span class="small muted num">ca. ${d.min} Min</span></div>
  ${d.items.map(e=>`<div class="pex"><span class="pill acc tierp">${e.tier}</span><span class="pexn">${esc(e.name)}${e.prio&&SLOT[e.sk].part==="glutes"?` <span class="muted">· Po-Priorität</span>`:""}</span><span class="num small">${rep(e)}</span></div>`).join("")}</div>`}
@@ -1191,18 +1204,21 @@ function gluteSplit(P){
  <div class="stack small" style="margin-top:8px">${its.map(({e,c,di})=>`<div class="row between"><span>T${di+1} · ${esc(e.name)}</span><span class="muted">${GCATS[c].n} · ${GCATS[c].t} · ${e.sets}×</span></div>`).join("")}</div></div>`}
 function volCtx(){const m=S.pm,cfg=Object.assign({},m,{type:m.type||"bodybuilder"}),spl=SPLITS.filter(x=>x.d===m.days),rs=m.days?recSplit(cfg):"";
  return{m,cfg,sid:m.split&&m.split!=="custom"?m.split:(rs||(spl[0]||{}).id)}}
-function volLine(m,P,k){const VT=m.vol||{},ex=VT[k]!=null&&VT[k]!=="",v=ex?+VT[k]:0,got=P.vol[k]||0;
- return`Plan: ${n1(got)} Sätze · ${ex?`<button class="chip" data-pl="volreset" data-val="${k}" style="padding:1px 8px;font-size:12px">zurück auf Auto</button>`:"Auto"}${ex&&got<v-.5?" · mit diesem Split nicht ganz erreichbar":""}${ex&&got>v+.5?" · weniger geht hier nicht, T1 und T2 bleiben":""}${ex&&v>30?"<br>Hinweis: Über 30 Sätze pro Woche bringen laut Studien kaum Zusatznutzen, nur mehr Ermüdung. Die App kürzt nichts.":""}`}
+function volLine(m,P,k){const VT=m.vol||{},ex=VT[k]!=null&&VT[k]!=="",v=ex?+VT[k]:0,got=P.vol[k]||0,pv=presetVol(m),pk=pv?pv[k]:null,isPre=ex&&pk!=null&&v===pk;
+ return`Plan: ${n1(got)} Sätze · ${isPre?"Richtwert vom Preset":ex?`<button class="chip" data-pl="volreset" data-val="${k}" style="padding:1px 8px;font-size:12px">${pv?"zurück auf Richtwert":"zurück auf Auto"}</button>`:"Auto"}${ex&&got<v-.5?" · mit diesem Split nicht ganz erreichbar":""}${ex&&got>v+.5?" · weniger geht hier nicht, T1 und T2 bleiben":""}${ex&&v>30?"<br>Hinweis: Über 30 Sätze pro Woche bringen laut Studien kaum Zusatznutzen, nur mehr Ermüdung. Die App kürzt nichts.":""}`}
 function volSliders(m,cfg,sid){
  const c2=Object.assign({},cfg,{split:sid}),P=buildPlan(c2),N=buildPlan(Object.assign({},c2,{vol:{}}));if(!P||!N)return"";
- const VT=m.vol||{},any=Object.keys(VT).some(k=>VT[k]!=null&&VT[k]!=="");
- const rows=PM_PARTS.map(([k,l])=>{const ex=VT[k]!=null&&VT[k]!=="",v=ex?+VT[k]:Math.max(0,Math.min(36,Math.round(N.vol[k]||0)));
+ const VT=m.vol||{},pv=presetVol(m),any=pv?PM_PARTS.some(([k])=>VT[k]!=null&&VT[k]!==""&&+VT[k]!==pv[k]):Object.keys(VT).some(k=>VT[k]!=null&&VT[k]!=="");
+ const PL=Object.fromEntries(PM_PARTS);
+ const row=k=>{const l=PL[k],ex=VT[k]!=null&&VT[k]!=="",v=ex?+VT[k]:Math.max(0,Math.min(36,Math.round(N.vol[k]||0)));
   return`<div class="vrow" data-vrow="${k}"><div class="row between"><b>${l}</b><span class="small num"><span class="vval">${v}</span> Sätze · <span class="vz">${VZN[vzi(v)]}</span></span></div>
   <div class="vslide"><div class="vzbg" style="background:${VZBG}"></div><input class="vr" type="range" min="0" max="36" step="1" value="${v}" data-vol="${k}" aria-label="${l}: Sätze pro Woche"></div>
-  <div class="small muted vline">${volLine(m,P,k)}</div>${k==="glutes"?`<button class="chip" data-pl="open" data-val="vglute" aria-expanded="${m.open==="vglute"}" style="margin-top:4px">${m.open==="vglute"?"Aufteilung ausblenden ▴":"Aufteilung: Rule of Thirds ▾"}</button>${m.open==="vglute"?gluteSplit(P):""}`:""}</div>`}).join("");
- return`<div class="card"><div class="row between"><h3>Dein Volumen pro Woche</h3>${any?`<button class="btn ghost sm" data-pl="volauto">Alles auf Auto</button>`:""}</div>
- <div class="small muted">Stelle pro Partie ein, wie viele Sätze du pro Woche willst. Die Farben zeigen die Forschungs-Richtwerte, 10–20 ist der Sweetspot für Muskelaufbau. Der Wochenplan darunter passt sich sofort an, die Dauer pro Einheit ergibt sich daraus. „Auto“ nimmt den Standard für deinen Typ.</div>
- <div class="stack">${rows}</div>
+  <div class="small muted vline">${volLine(m,P,k)}</div>${k==="glutes"?`<button class="chip" data-pl="open" data-val="vglute" aria-expanded="${m.open==="vglute"}" style="margin-top:4px">${m.open==="vglute"?"Aufteilung ausblenden ▴":"Aufteilung: Rule of Thirds ▾"}</button>${m.open==="vglute"?gluteSplit(P):""}`:""}</div>`};
+ const sect=PM_SECT.map(([n,ks])=>{const sum=ks.reduce((a,k)=>a+(P.vol[k]||0),0);return`<div class="vsect"><div class="row between"><h4>${n}</h4><span class="small num muted" data-vsum="${n}">Summe ${n1(sum)} Sätze pro Woche</span></div><div class="stack">${ks.map(row).join("")}</div></div>`}).join("");
+ const pn=PRESETS[presetOf(m)];
+ return`<div class="card"><div class="row between"><h3>Dein Volumen pro Woche</h3>${any?`<button class="btn ghost sm" data-pl="volauto">${pv?"Alles auf Richtwerte":"Alles auf Auto"}</button>`:""}</div>
+ <div class="small muted">Stelle pro Partie ein, wie viele Sätze du pro Woche willst. Die Farben zeigen die Forschungs-Richtwerte, 10–20 ist der Sweetspot für Muskelaufbau. Der Wochenplan darunter passt sich sofort an, die Dauer pro Einheit ergibt sich daraus.${pn?` Startwerte kommen vom Preset „${esc(presetName(m))}“, sie sind Richtwerte und teils meine Schätzung. Du kannst alles frei verschieben.`:" „Auto“ nimmt den Standard für deinen Typ."}</div>
+ ${sect}
  <div class="small muted">Po: Thrust, Bridge und Abduktion zählen voll, Kniebeuge und Hüftbeuge halb. Die Zonen sind Hinweise, die App deckelt dein Volumen nie.</div></div>`}
 function vLive(m,cfg,sid){
  const P=buildPlan(Object.assign({},cfg,{split:sid}));if(!P)return"";
@@ -1211,7 +1227,7 @@ function vLive(m,cfg,sid){
  <div class="small muted">${esc(P.name)} · ${P.days.length} Tage · ${setsAll} Sätze pro Woche · ${tot} Min insgesamt. Die Dauer ergibt sich aus deinen Slidern, es gibt keine Zeitwahl mehr. Hast du an einem Tag weniger Zeit, wählst du im Training oben „Heute nur T1“ oder „T1 + T2“, der Plan bleibt dabei unverändert.</div>
  ${P.days.map(dayDetail).join("")}</div>`}
 function vPlan(){
- const m=S.pm,ty=PTYPES[m.type];
+ const m=S.pm,ty=PTYPES[m.type],pk=presetOf(m);
  if(m.chosen){return planHome()}
  const spl=SPLITS.filter(s=>s.d===m.days);
  const cfg=Object.assign({},m,{type:m.type||"bodybuilder"});
@@ -1226,15 +1242,13 @@ function vPlan(){
   return`<div class="srow ${m.split==="custom"?"on":""}"><button class="smain" data-pl="split" data-val="custom" aria-pressed="${m.split==="custom"}"><span class="sn">Eigener Split</span><span class="small muted">Du legst für jeden Tag fest, was drankommt.</span>${P?`<span class="small num muted">${n} Tage · Ø ${P.avg} Min</span>`:""}</button>
   ${m.split==="custom"?`<div class="sdet">${arr.slice(0,n).map((d,i)=>`<label class="f">Tag ${i+1}<select data-plday="${i}">${Object.entries(DAYT).map(([k,v])=>`<option value="${k}" ${d===k?"selected":""}>${esc(v.n)}</option>`).join("")}</select></label>`).join("")}${P?`<div>${P.days.map(dayDetail).join("")}</div>`:""}</div>`:""}</div>`};
  return`<section><div class="eyebrow">Plan · Schritt 1 von 3</div><h2>Wie oft trainierst du?</h2>
- <div class="small muted">Du wählst Typ und Rhythmus, die App baut daraus deinen Wochenplan aus Regeln: Sätze, Wiederholungen und Übungen passen sich an Typ, Geschlecht, deine Körper-Ziele und dein Equipment an.</div>
- <div class="card"><div class="row between"><h3>Dein Typ</h3><div style="width:150px">${segBtns2("sex",[["m","Mann"],["f","Frau"]],m.sex)}</div></div>
-  <div class="ptypes">${Object.entries(PTYPES).map(([k,v])=>`<button class="ptype" data-pl="type" data-val="${k}" aria-pressed="${m.type===k}">${charSvg(k,m.sex)}<span class="ptn">${v.t}</span><span class="small muted">${k==="aesthetic"?(m.sex==="f"?"Bikini":"Men's Physique"):v.sub}</span></button>`).join("")}</div>
-  <div class="small muted">${ty?esc(ty.d):"Wähle, was am besten zu deinem Ziel passt."}</div>
+ <div class="small muted">Du wählst ein Preset und den Rhythmus, die App baut daraus deinen Wochenplan aus Regeln: Sätze, Wiederholungen und Übungen passen sich an Typ, Geschlecht, deine Körper-Ziele und dein Equipment an.</div>
+ <div class="card"><div class="row between"><h3>Dein Typ</h3>${pk==="bikini"||pk==="physique"?"":`<div style="width:150px">${segBtns2("sex",[["m","Mann"],["f","Frau"]],m.sex)}</div>`}</div>
+  <div class="ptypes">${Object.entries(PRESETS).map(([k,v])=>`<button class="ptype" data-pl="preset" data-val="${k}" aria-pressed="${pk===k}">${charSvg(v.type,v.sex||m.sex)}<span class="ptn">${v.t}</span><span class="small muted">${v.sub}</span></button>`).join("")}</div>
+  <div class="small muted">${PRESETS[pk]?esc(PRESETS[pk].d):"Wähle, was am besten zu deinem Ziel passt. Das Preset setzt Wiederholungen, Reserve (RIR), Progression, Phasen und die Startwerte der Slider."}</div>
   ${ty&&TYPE_GOAL[m.type]?`<div class="small muted">Setzt das Grundziel im Männchen auf <b>${GOALN[TYPE_GOAL[m.type]]}</b>. Dort jederzeit änderbar.</div>`:""}
   ${ty?`<div class="small"><b>Satz-Schema:</b> T1 ${schemeTxt(ty.sc.T1)} · T2 ${schemeTxt(ty.sc.T2)} · T3 ${schemeTxt(ty.sc.T3)} · Ziel-RIR 1–2</div>`:""}
-  ${m.type==="aesthetic"&&m.sex==="f"?`<div class="note acc small">Bikini-Regeln: Po mit ${(S.profile.partGoals||{}).glutes==="spezial"?"ca. 14":"ca. 10"} gewichteten Sätzen pro Woche, Schrägbank statt Flachbank, Brust und Trapez knapp, Schultern und Rücken betont. Empfohlen: 3–4 Tage.</div>`:m.type==="aesthetic"?`<div class="note acc small">Men's-Physique-Regeln: Schultern und Rücken betont (V-Form), Schrägbank für den oberen Brustanteil.</div>`:""}
-  ${m.sex==="f"?`<div class="row between"><div><b>Po-Fokus</b><div class="small muted">Dasselbe wie „Po: Spezialisierung“ im Männchen unter Ziele, kein zweiter Wert.</div></div><button class="chip" data-pl="po" aria-pressed="${(S.profile.partGoals||{}).glutes==='spezial'}">${(S.profile.partGoals||{}).glutes==="spezial"?"An":"Aus"}</button></div>`:""}
-  ${src.length?`<div class="small muted">Aus deinen Körper-Zielen (Spezialisierung): ${src.map(k=>PARTS[k]).join(", ")} bekommen etwas mehr Volumen.</div>`:""}
+  ${pk==="bikini"?`<div class="note acc small">Bikini: Po als Schwerpunkt (Richtwert 30 Sätze pro Woche, frei verschiebbar), Schrägbank statt Flachbank, Brust und Trapez knapp, Schultern und Rücken betont. Empfohlen: 3–4 Tage.</div>`:pk==="physique"?`<div class="note acc small">Men's-Physique-Regeln: Schultern und Rücken betont (V-Form), Schrägbank für den oberen Brustanteil.</div>`:""}
  </div>
  <div class="card"><h3>Trainingstage pro Woche</h3>
   <div class="freq">${FREQ.map(([n,l,s])=>`<button class="fq" data-pl="days" data-val="${n}" aria-pressed="${m.days===n}"><b>${l}</b><span class="small muted">${rd.includes(n)?"empfohlen":s}</span></button>`).join("")}</div></div>
@@ -1447,7 +1461,7 @@ function planHome(){
  const items=day.items.filter(e=>prioTiers().includes(e.tier));
  const rp=e=>{if(!pc)return rep(e);const pw=phKind(c.type)==="power"&&e.tier==="T1"&&!(BYID[e.id]||{}).bw;if(pw)return specTxt(phPow(pc.w));
   const a=phAdj(pc.w,e.tier,e.sets,e.rir,pc.kind,pc.meso);return`${a.sets}×${e.lo}–${e.hi}`};
- return`<section><div class="eyebrow">Durchgang ${ri.cycle} · ${pc?`Woche ${pc.n} von ${pc.tot} · ${PH_NAME[pc.w.k]}`:`Woche ${(m.wk&&m.wk.n)||0}`} · ${ri.total} ${ri.total===1?"Einheit":"Einheiten"}</div><h2>${esc(ty.t)} · ${c.days} Tage</h2>
+ return`<section><div class="eyebrow">Durchgang ${ri.cycle} · ${pc?`Woche ${pc.n} von ${pc.tot} · ${PH_NAME[pc.w.k]}`:`Woche ${(m.wk&&m.wk.n)||0}`} · ${ri.total} ${ri.total===1?"Einheit":"Einheiten"}</div><h2>${esc(presetName(c))} · ${c.days} Tage</h2>
  <div class="row"><span class="pill acc">${esc(P.name)}</span><span class="pill">${c.sex==="f"?"Frau":"Mann"}</span>${c.def?`<span class="pill warn">Definition</span>`:""}</div>
  ${m.summary?sumCard(m.summary):""}${phCard(P)}${bkNote()}${ri.done?`<div class="note good small"><b>${pc?`Woche ${pc.n} geschafft`:`Durchgang ${ri.cycle} geschafft`}.</b> Jeder Tag war mindestens einmal dran. <button class="btn ghost sm" data-pl="newcycle" style="margin-left:6px">${pc?"Nächste Woche starten":"Neuen Durchgang starten"}</button></div>`:""}
  <div class="card"><h3>Heute</h3><div class="small muted">Wenig Zeit? Wähle, wie viel du heute machst. Das gilt nur für heute, der Plan bleibt unverändert.</div>
@@ -1463,13 +1477,13 @@ function planHome(){
 function planAct(k,v,ds){ds=ds||{};const m=S.pm,i=+ds.i,j=+ds.j,ss=m.session;
  switch(k){
   case"sex":m.sex=v;break;
-  case"type":m.type=v;{const o=phObj();if(!PH_LEN[phKind(v)].some(x=>x[0]===o.weeks))o.weeks=0}if(TYPE_GOAL[v]){S.profile.goal=TYPE_GOAL[v];if(!planStarted())S.plan=null}break;
-  case"po":{const pg=S.profile.partGoals=S.profile.partGoals||{};if(pg.glutes==="spezial")delete pg.glutes;else pg.glutes="spezial";if(!planStarted())S.plan=null;break}
+  case"preset":{const P=PRESETS[v];if(!P)break;m.preset=v;m.type=P.type;if(P.sex)m.sex=P.sex;m.def=!!P.def;m.vol=Object.assign({},P.vol);
+   {const o=phObj();if(!PH_LEN[phKind(P.type)].some(x=>x[0]===o.weeks))o.weeks=0}if(TYPE_GOAL[P.type]){S.profile.goal=TYPE_GOAL[P.type];if(!planStarted())S.plan=null}break}
   case"days":{m.days=+v;m.open="";if(!m.minCustom)m.minutes=PRESET_MIN[m.days];if(m.split!=="custom"){const s=SPLITS.find(x=>x.id===m.split);if(!s||s.d!==m.days)m.split=""}else{const def=["UP_A","LO_A","UP_B","LO_B","SHA"];m.custom=m.custom||[];while(m.custom.length<m.days)m.custom.push(def[m.custom.length]||"GK_A")}break}
   case"split":m.split=v;if(v==="custom"){m.custom=(m.custom&&m.custom.length?m.custom:[]).slice();const def=["UP_A","LO_A","UP_B","LO_B","SHA"];while(m.custom.length<m.days)m.custom.push(def[m.custom.length]||"GK_A")}break;
   case"open":m.open=m.open===v?"":v;break;
-  case"volreset":m.vol=m.vol||{};delete m.vol[v];break;
-  case"volauto":m.vol={};break;
+  case"volreset":{m.vol=m.vol||{};const pv=presetVol(m);if(pv&&pv[v]!=null)m.vol[v]=pv[v];else delete m.vol[v];break}
+  case"volauto":{const pv=presetVol(m);m.vol=pv?Object.assign({},pv):{};break}
   case"minutes":m.minutes=+v;m.minCustom=m.days?+v!==PRESET_MIN[m.days]:true;break;
   case"def":m.def=!m.def;break;
   case"phon":{const o=phObj();o.on=!o.on;if(o.on&&m.chosen){o.base=m.cyc||1;o.ov={}}break}
@@ -1479,7 +1493,7 @@ function planAct(k,v,ds){ds=ds||{};const m=S.pm,i=+ds.i,j=+ds.j,ss=m.session;
   case"phnow":{const o=phObj(),cur=phCur();if(cur){o.ov[cur.abs]="deload";toast("Diese Woche ist Deload.")}break}
   case"ansflip":{const x=ss.exercises[i];x.ov=effAns(x)==="yes"?"no":"yes";break}
   case"sbq":{const x=ss.exercises[i];x.sbq=x.sbq===v?"":v;break}
-  case"choose":if(!(m.type&&m.days&&m.split))return;m.chosen={type:m.type,sex:m.sex,days:m.days,split:m.split,minutes:m.minutes,def:m.def,vol:Object.assign({},m.vol||{}),custom:(m.custom||[]).slice(0,m.days),at:todayISO()};m.swaps={};m.sel=null;m.session=null;m.run={n:0,last:{},cnt:{}};if(m.total>0){m.cyc=(m.cyc||1)+1;toast("Neuer Plan, neuer Durchgang. Dein Fortschritt bleibt erhalten.")}else toast("Plan gewählt");{const o=phObj();o.base=m.cyc||1;o.ov={}}scrollTo(0,0);break;
+  case"choose":if(!(m.type&&m.days&&m.split))return;m.chosen={preset:presetOf(m),type:m.type,sex:m.sex,days:m.days,split:m.split,minutes:m.minutes,def:m.def,vol:Object.assign({},m.vol||{}),custom:(m.custom||[]).slice(0,m.days),at:todayISO()};m.swaps={};m.sel=null;m.session=null;m.run={n:0,last:{},cnt:{}};if(m.total>0){m.cyc=(m.cyc||1)+1;toast("Neuer Plan, neuer Durchgang. Dein Fortschritt bleibt erhalten.")}else toast("Plan gewählt");{const o=phObj();o.base=m.cyc||1;o.ov={}}scrollTo(0,0);break;
   case"change":m.chosen=null;m.open="";m.session=null;break;
   case"view":S.profile.rirView=v;break;
   case"sel":m.sel=+v;break;
@@ -1654,6 +1668,7 @@ let vlivePending=false;
 document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset&&t.dataset.vol){const v=+t.value,row=t.closest(".vrow");S.pm.vol=S.pm.vol||{};S.pm.vol[t.dataset.vol]=v;if(row){row.querySelector(".vval").textContent=v;row.querySelector(".vz").textContent=VZN[vzi(v)]}
  if(!vlivePending){vlivePending=true;requestAnimationFrame(()=>{vlivePending=false;const x=volCtx();if(!x.sid)return;const P=buildPlan(Object.assign({},x.cfg,{split:x.sid}));if(!P)return;
   document.querySelectorAll(".vrow").forEach(r=>{const l=r.querySelector(".vline");if(l)l.innerHTML=volLine(x.m,P,r.dataset.vrow)});
+  PM_SECT.forEach(([n,ks])=>{const el=document.querySelector(`[data-vsum="${n}"]`);if(el)el.textContent="Summe "+n1(ks.reduce((a,k)=>a+(P.vol[k]||0),0))+" Sätze pro Woche"});
   const L=document.getElementById("vlive");if(L)L.innerHTML=vLive(x.m,x.cfg,x.sid)})}
  return}});
 document.addEventListener("change",ev=>{const t=ev.target;if(t.dataset&&t.dataset.vol){save();render()}});
