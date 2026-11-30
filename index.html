@@ -182,7 +182,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="31";const APP_BUILD="2026-11-30T13:00:00Z";
+const APP_VERSION="32";const APP_BUILD="2026-11-30T14:30:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -384,7 +384,8 @@ if(S.profile.focusEx==="ht")S.profile.focusEx="g_ht";
 if(S.checkin.focusDate!==todayISO()){S.checkin.focus="auto";S.checkin.skip=0;S.checkin.gearDay="egal";S.checkin.focusDate=todayISO()}
 S.checkin.returnDays=[3,7,14,28,35].find(x=>(+S.checkin.returnDays||0)<=x)||35;
 if(!S.profile.partGoals)S.profile.partGoals={};if(!S.profile.regionGoals)S.profile.regionGoals={};
-S.pm=Object.assign({sex:"m",type:"",days:0,split:"",minutes:60,def:false,custom:[],open:"",chosen:null},S.pm||{});
+S.pm=Object.assign({sex:"m",type:"",days:0,split:"",minutes:60,def:false,custom:[],open:"",chosen:null,prio:"all",tab:"T1",swaps:{},sel:null,session:null,run:{n:0,last:{},cnt:{}}},S.pm||{});
+if(!S.pprog)S.pprog={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let tab="heute",selTarget="body",bodyView="back",zoom=null;
 const PARTS={glutes:"Po",quads:"Oberschenkel vorn",hams:"Beinbeuger",calves:"Waden",core:"Rumpf",chest:"Brust",back:"Rücken",shoulders:"Schultern",arms:"Arme"};
@@ -1051,7 +1052,7 @@ function planPick(sk,tier,used,type){
  return c.map((x,i)=>({x,k:[used.has(x.n)?1:0,Math.abs((x.t||2)-w),-(E[x.id]??.6),i]})).sort((a,b)=>{for(let j=0;j<4;j++)if(a.k[j]!==b.k[j])return a.k[j]-b.k[j];return 0})[0].x}
 function planPrio(m){const pr={},aes=m.type==="aesthetic",f=m.sex==="f",src=[];
  if(f)pr.glutes=1;
- if(aes&&f)Object.assign(pr,{glutes:2,shoulders:1,back:1,chest:-1,arms:-1});
+ if(aes&&f)Object.assign(pr,{glutes:(S.profile.partGoals||{}).glutes==="spezial"?2:1,shoulders:1,back:1,chest:-1,arms:-1});
  if(aes&&!f)Object.assign(pr,{shoulders:1,back:1});
  const pg=S.profile.partGoals||{};for(const k in pg)if(pg[k]==="spezial"){pr[k]=Math.max(pr[k]||0,1);src.push(k)}
  return{pr,src}}
@@ -1064,12 +1065,13 @@ function buildPlan(m){
  const capOf=(t,hi)=>Math.min(hi+1,4);
  const days=sp.days.map((dk,di)=>{
   const d=DAYT[dk];
-  const items=d.s.map(spec=>{let[tier,sk]=spec.split(":");if(aes&&f&&sk==="hpush")sk="hpushInc";
-   const lib=planPick(sk,tier,used,m.type);if(!lib)return null;used.add(lib.n);
+  const items=d.s.map((spec,si)=>{let[tier,sk]=spec.split(":");if(aes&&f&&sk==="hpush")sk="hpushInc";
+   const sw=BYID[((S.pm&&S.pm.swaps)||{})[di+":"+si]];
+   const lib=sw&&SLOT[sk].f(sw)?sw:planPick(sk,tier,used,m.type);if(!lib)return null;used.add(lib.n);
    const c=ty.sc[tier],part=SLOT[sk].part,p=pr[part]||0;
    let sets=c.s[0];
    if(tier!=="T1"){if(p>0&&part!=="glutes")sets=Math.min(sets+1,c.s[1]+1);if(p<0)sets=Math.max(2,sets-1);if(m.def&&tier==="T3")sets=Math.max(2,sets-1)}
-   return{tier,sk,id:lib.id,name:lib.n,sets,lo:c.r[0],hi:c.r[1],rir:m.def&&tier!=="T1"?"2–3":"1–2",prio:p>0,max:capOf(tier,c.s[1])}}).filter(Boolean);
+   return{si,tier,sk,id:lib.id,name:lib.n,sets,lo:c.r[0],hi:c.r[1],rir:m.def&&tier!=="T1"?"2–3":"1–2",prio:p>0,max:capOf(tier,c.s[1])}}).filter(Boolean);
   return{key:dk,name:d.n,items}});
  const vol=()=>{const v={};days.forEach(d=>d.items.forEach(e=>{const s=SLOT[e.sk];if(s.part==="glutes")v.glutes=(v.glutes||0)+e.sets;else{v[s.part]=(v[s.part]||0)+e.sets;if(s.gl)v.glutes=(v.glutes||0)+e.sets*s.gl}}));return v};
  /* Glute-Ziel auffüllen: erst Sätze der Glute-Übungen, dann ggf. eine Zusatzübung */
@@ -1082,7 +1084,7 @@ function buildPlan(m){
   const lowers=days.filter(d=>d.items.some(e=>SLOT[e.sk].part==="glutes"||SLOT[e.sk].part==="quads"||SLOT[e.sk].part==="hams"));
   const day=(lowers.length?lowers:days).slice().sort((a,b)=>a.items.length-b.items.length)[0];
   const sk=day.items.some(e=>e.sk==="abd")?"gluteIso":"abd",lib=planPick(sk,"T3",used,m.type);if(!lib)break;used.add(lib.n);
-  const c3=ty.sc.T3;day.items.push({tier:"T3",sk,id:lib.id,name:lib.n,sets:c3.s[0],lo:c3.r[0],hi:c3.r[1],rir:"1–2",prio:true,max:capOf("T3",c3.s[1]),added:true});added++}
+  const c3=ty.sc.T3;day.items.push({si:100+added,tier:"T3",sk,id:lib.id,name:lib.n,sets:c3.s[0],lo:c3.r[0],hi:c3.r[1],rir:"1–2",prio:true,max:capOf("T3",c3.s[1]),added:true});added++}
  /* Zeit-Limit: Ergänzungen ohne Priorität zuerst kürzen */
  let trimmed=false;
  days.forEach(d=>{let g=0;while(estMin(d.items)>m.minutes&&g++<40){
@@ -1134,7 +1136,8 @@ function vPlan(){
   <div class="ptypes">${Object.entries(PTYPES).map(([k,v])=>`<button class="ptype" data-pl="type" data-val="${k}" aria-pressed="${m.type===k}">${charSvg(k,m.sex)}<span class="ptn">${v.t}</span><span class="small muted">${k==="aesthetic"?(m.sex==="f"?"Bikini":"Men's Physique"):v.sub}</span></button>`).join("")}</div>
   <div class="small muted">${ty?esc(ty.d):"Wähle, was am besten zu deinem Ziel passt."}</div>
   ${ty?`<div class="small"><b>Satz-Schema:</b> T1 ${schemeTxt(ty.sc.T1)} · T2 ${schemeTxt(ty.sc.T2)} · T3 ${schemeTxt(ty.sc.T3)} · Ziel-RIR 1–2</div>`:""}
-  ${m.type==="aesthetic"&&m.sex==="f"?`<div class="note acc small">Bikini-Regeln: Po mit ca. 14 direkten Sätzen pro Woche, Schrägbank statt Flachbank, Brust und Trapez knapp, Schultern und Rücken betont. Empfohlen: 3–4 Tage.</div>`:m.type==="aesthetic"?`<div class="note acc small">Men's-Physique-Regeln: Schultern und Rücken betont (V-Form), Schrägbank für den oberen Brustanteil.</div>`:""}
+  ${m.type==="aesthetic"&&m.sex==="f"?`<div class="note acc small">Bikini-Regeln: Po mit ${(S.profile.partGoals||{}).glutes==="spezial"?"ca. 14":"ca. 10"} gewichteten Sätzen pro Woche, Schrägbank statt Flachbank, Brust und Trapez knapp, Schultern und Rücken betont. Empfohlen: 3–4 Tage.</div>`:m.type==="aesthetic"?`<div class="note acc small">Men's-Physique-Regeln: Schultern und Rücken betont (V-Form), Schrägbank für den oberen Brustanteil.</div>`:""}
+  ${m.sex==="f"?`<div class="row between"><div><b>Po-Fokus</b><div class="small muted">Dasselbe wie „Po: Spezialisierung“ im Männchen unter Ziele, kein zweiter Wert.</div></div><button class="chip" data-pl="po" aria-pressed="${(S.profile.partGoals||{}).glutes==='spezial'}">${(S.profile.partGoals||{}).glutes==="spezial"?"An":"Aus"}</button></div>`:""}
   ${src.length?`<div class="small muted">Aus deinen Körper-Zielen (Spezialisierung): ${src.map(k=>PARTS[k]).join(", ")} bekommen etwas mehr Volumen.</div>`:""}
  </div>
  <div class="card"><h3>Trainingstage pro Woche</h3>
@@ -1148,29 +1151,132 @@ function vPlan(){
  </section>`}
 const schemeTxt=c=>`${c.s[0]===c.s[1]?c.s[0]:c.s[0]+"–"+c.s[1]}×${c.r[0]}–${c.r[1]}`;
 const segBtns2=(name,opts,val)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button data-pl="${name}" data-val="${v}" aria-pressed="${String(val)===String(v)}">${l}</button>`).join("")}</div>`;
+/* ---------- Plan-Modus Schritt 2: Training im Plan ---------- */
+const SLOTM={squat:"Oberschenkel vorn, Po",lunge:"Oberschenkel vorn, Po (einbeinig)",hinge:"Beinbeuger, Po, unterer Rücken",hingeH:"Po, Beinbeuger",thrust:"Po",gluteIso:"Po",abd:"Po seitlich, Hüfte",hamIso:"Beinbeuger",calf:"Waden",core:"Rumpf",hpush:"Brust, Trizeps, vordere Schulter",hpushInc:"obere Brust, Schulter, Trizeps",hpull:"Rücken, hintere Schulter, Bizeps",vpull:"Latissimus, Bizeps",vpush:"Schultern, Trizeps",side:"seitliche Schulter",rear:"hintere Schulter, oberer Rücken",arms:"Arme"};
+const COMPOUND=["squat","lunge","hinge","thrust","hpush","hpushInc","hpull","vpull","vpush"];
+const exDesc=sk=>(COMPOUND.includes(sk)?"Mehrgelenkübung":"Isolationsübung")+" · "+SLOTM[sk];
+const PRIOS=[["all","Alle",["T1","T2","T3"]],["t12","T1 + T2",["T1","T2"]],["t1","Nur T1",["T1"]]];
+const prioTiers=()=>(PRIOS.find(x=>x[0]===S.pm.prio)||PRIOS[0])[2];
+const REST={T1:150,T2:105,T3:75};
+const rirTxt=s=>{const p=String(s).split("–").map(Number);return rirOn()?"RIR "+String(s):"RPE "+(p.length>1?(10-p[1])+"–"+(10-p[0]):10-p[0])};
+function runInfo(n){const r=S.pm.run,cnt=r.cnt||{};let min=Infinity;for(let i=0;i<n;i++)min=Math.min(min,cnt[i]||0);
+ const sug=[...Array(n).keys()].sort((a,b)=>((r.last[a]||0)-(r.last[b]||0))||a-b)[0];return{cycle:(min===Infinity?0:min)+1,sug,total:r.n||0}}
+function lastTxt(id){const L=lastLog(id);if(!L)return"";const d=L.e.logs.filter(l=>l.done);if(!d.length)return"";const ws=[...new Set(d.map(l=>l.w||""))];
+ const days=Math.round((Date.now()-new Date(L.date).getTime())/864e5),ago=days<=0?"heute":days===1?"gestern":"vor "+days+" Tagen";
+ const body=ws.length===1?(ws[0]?fmtKg(+ws[0])+" × ":"")+d.map(l=>l.r||"✓").join(", "):d.map(l=>(l.w?fmtKg(+l.w)+" × ":"")+(l.r||"✓")).join(" · ");
+ return"Letztes Mal ("+ago+"): "+body}
+function mkSessEx(it){const lib=BYID[it.id]||{},p=S.pprog[it.id],L=lastLog(it.id);
+ let w="";if(p&&p.nw!=null)w=p.nw;else if(L){const ws=L.e.logs.filter(l=>l.done&&+l.w>0).map(l=>+l.w);if(ws.length)w=Math.max(...ws)}
+ const intro=!p&&!L,sets=Math.max(1,it.sets+((p&&p.xs)||0));
+ return{si:it.si,sk:it.sk,id:it.id,name:it.name,tier:it.tier,lo:it.lo,hi:it.hi,sets,intro,bw:!!lib.bw,inc:lib.inc||2.5,note:(p&&p.note)||"",ans:"",rir:it.rir,sb:!!(p&&p.setback),
+  logs:Array.from({length:sets},()=>({w,r:"",rpe:"",done:false}))}}
+function wuTxt(x){const w=+x.logs[0].w;if(!(w>=30))return"";const o=[[.5,8],[.7,5],[.85,2]].map(([f,r])=>[roundTo(w*f,x.inc),r]);
+ return"Aufwärmen: "+o.filter((a,i)=>a[0]>0&&(i===0||a[0]!==o[i-1][0])).map(([k,r])=>fmtKg(k)+" × "+r).join(" · ")}
+const sstat=logs=>{const d=logs.filter(l=>l.done&&l.r!==""&&l.r!=null);if(!d.length)return null;const w=Math.max(...d.map(l=>+l.w||0));return{w,r:d.filter(l=>(+l.w||0)===w).reduce((a,l)=>a+(+l.r||0),0)}};
+function cmpTxt(x){const L=lastLog(x.id);if(!L)return"";const a=sstat(L.e.logs),b=sstat(x.logs);if(!a||!b)return"";
+ if(b.w>a.w)return`Mehr Gewicht als letztes Mal (${fmtKg(b.w)} statt ${fmtKg(a.w)}).`;if(b.w<a.w)return`Weniger Gewicht als letztes Mal (${fmtKg(b.w)} statt ${fmtKg(a.w)}).`;
+ return b.r>a.r?`Mehr Wiederholungen als letztes Mal (${b.r} statt ${a.r}).`:b.r<a.r?`Weniger Wiederholungen als letztes Mal (${b.r} statt ${a.r}).`:"Genauso viel wie letztes Mal."}
+function applyProg(x){const st=S.pprog[x.id]||(S.pprog[x.id]={fails:0,xs:0,n:0});const L=x.logs.filter(l=>l.done);const topW=Math.max(0,...L.map(l=>+l.w||0));
+ const allTop=L.length>=x.sets&&L.filter(l=>(+l.w||0)===topW).every(l=>(+l.r||0)>=x.hi);
+ st.setback=false;
+ if(x.intro){st.nw=topW||""}
+ else if(x.ans==="yes"){st.fails=0;st.nw=allTop?(topW+(x.inc||2.5)):topW}
+ else if(x.ans==="no"){st.fails++;if(st.fails>=2){st.nw=roundTo(topW*.9,x.inc);st.xs=Math.min(2,(st.xs||0)+1);st.fails=0;st.setback=true}else st.nw=topW}
+ else st.nw=topW;
+ if(x.bw&&!topW&&x.ans==="yes"&&allTop)st.nw=2.5;
+ st.n=(st.n||0)+1;st.note=x.note||""}
+function plSessCard(x,i){
+ const done=x.logs.filter(l=>l.done).length,all=done===x.logs.length&&done>0,lt=lastTxt(x.id),wu=x.tier==="T1"?wuTxt(x):"",none=!done;
+ const tgt=x.intro?`Intro: ${x.sets}×${x.lo}–${x.hi}, ${rirOn()?"RIR 3 / 2 / 2":"RPE 7 / 8 / 8"} bei gleichem Gewicht. Wähle ein Arbeitsgewicht, das im 1. Satz RIR 3 lässt.`:`${x.sets}×${x.lo}–${x.hi} · Ziel-${rirTxt(x.rir)}`;
+ const ct=all&&!x.intro?cmpTxt(x):"";
+ return`<div class="card" data-ex="${i}"><div class="row between" style="align-items:flex-start"><div style="min-width:0;flex:1"><h3>${esc(x.name)} <span class="pill acc tierp" style="vertical-align:middle">${x.tier}</span></h3><div class="why">${esc(exDesc(x.sk))}</div></div>
+  ${none?`<button class="btn ghost sm iconbtn" data-pl="swap" data-i="${i}" aria-label="Übung tauschen" title="Übung tauschen">${SWAP_ICON}</button>`:""}</div>
+  <div class="small">${esc(tgt)}</div>
+  ${x.sb?`<div class="note warn small">Setback: Gewicht 10 % leichter und +1 Satz, weil du zweimal nicht steigern konntest.</div>`:""}
+  ${lt?`<div class="small muted" style="padding:6px 10px;border-radius:10px;background:rgba(127,127,127,.12)">${esc(lt)}</div>`:`<div class="small muted">Noch keine Daten zu dieser Übung.</div>`}
+  ${wu?`<div class="small muted">${esc(wu)}</div>`:""}
+  <div class="sets"><div class="set head"><span></span><span style="text-align:center">${x.bw?"Zusatz kg":"kg"}</span><span style="text-align:center">Wdh.</span><span style="text-align:center">${rirOn()?"RIR":"RPE"}</span><span></span></div>
+  ${x.logs.map((l,j)=>`<div class="set ${l.done?"done":""}"><span class="n">${j+1}</span>
+   <input data-plog="w" data-i="${i}" data-j="${j}" type="number" inputmode="decimal" step="0.5" placeholder="${x.bw?"0":"–"}" value="${l.w}">
+   <input data-plog="r" data-i="${i}" data-j="${j}" type="number" inputmode="numeric" placeholder="${x.lo}–${x.hi}" value="${l.r}">
+   <select data-plog="rpe" data-i="${i}" data-j="${j}"><option value="">${x.intro?(rirOn()?"Ziel "+(j===0?3:2):"Ziel "+(j===0?7:8)):"–"}</option>${[6,6.5,7,7.5,8,8.5,9,9.5,10].map(v=>`<option ${+l.rpe===v?"selected":""} value="${v}">${rirOn()?rir(v):String(v).replace(".",",")}</option>`).join("")}</select>
+   <button class="check" data-pl="sdone" data-i="${i}" data-j="${j}" aria-pressed="${l.done}" aria-label="Satz erledigt">✓</button></div>`).join("")}</div>
+  <div class="row"><button class="btn ghost sm" data-pl="addset" data-i="${i}">+ Satz</button>${x.logs.length>1?`<button class="btn ghost sm" data-pl="rmset" data-i="${i}">− Satz</button>`:""}</div>
+  <input data-plnote="${i}" placeholder="Notiz (z. B. Sitzhöhe, Griff, Gefühl)" value="${esc(x.note)}">
+  ${all?(x.intro?`<div class="note acc small">Basis gespeichert. Ab dem nächsten Mal vergleiche ich mit diesem Training.</div>`:`<div class="note acc small"><b>Konntest du dich steigern?</b>${ct?`<div class="muted">${esc(ct)}</div>`:""}<div class="seg" role="group" style="margin-top:6px"><button data-pl="ans" data-i="${i}" data-val="yes" aria-pressed="${x.ans==="yes"}">Ja</button><button data-pl="ans" data-i="${i}" data-val="no" aria-pressed="${x.ans==="no"}">Nein</button></div><div class="why">Ja = mehr kg oder mehr Wdh. als letztes Mal. Zweimal Nein in Folge: Gewicht −10 % und +1 Satz.</div></div>`):""}
+ </div>`}
+function plSession(){
+ const m=S.pm,ss=m.session,tiers=[...new Set(ss.exercises.map(x=>x.tier))];if(!tiers.includes(m.tab))m.tab=tiers[0]||"T1";
+ const tot=ss.exercises.reduce((a,x)=>a+x.logs.length,0),dn=ss.exercises.reduce((a,x)=>a+x.logs.filter(l=>l.done).length,0);
+ return`<section><div class="eyebrow">Durchgang ${ss.cycle} · Einheit ${ss.n}</div><div class="row between"><h2>${esc(ss.dayName)}</h2><span class="pill num">${dn}/${tot} Sätze</span></div>
+ <div class="seg" role="group">${tiers.map(t=>{const ex=ss.exercises.filter(x=>x.tier===t),d=ex.reduce((a,x)=>a+x.logs.filter(l=>l.done).length,0),n=ex.reduce((a,x)=>a+x.logs.length,0);return`<button data-pl="tier" data-val="${t}" aria-pressed="${m.tab===t}">${t} <span class="small num">${d}/${n}</span></button>`}).join("")}</div>
+ <div class="small muted">${{T1:"T1 · Hauptübung: schwer, volle Pausen.",T2:"T2 · Carry-over: ähnliche Bewegung, mehr Wiederholungen.",T3:"T3 · Ergänzung: Pump und Feinschliff."}[m.tab]} Pause ca. ${Math.round(REST[m.tab]/30)/2} Min.</div>
+ ${ss.exercises.map((x,i)=>x.tier===m.tab?plSessCard(x,i):"").join("")}
+ <button class="btn block" data-pl="finish">Einheit abschließen</button>
+ ${planCancel?`<div class="row"><button class="btn danger sm" data-pl="cancel2">Wirklich abbrechen (Daten gehen verloren)</button><button class="btn ghost sm" data-pl="cancel0">Weiter trainieren</button></div>`:`<button class="btn ghost block" data-pl="cancel">Einheit abbrechen</button>`}</section>`}
+let planCancel=false;
 function planHome(){
  const m=S.pm,c=m.chosen,P=buildPlan(c);if(!P){S.pm.chosen=null;save();return vPlan()}
- const ty=PTYPES[c.type];
- return`<section><div class="eyebrow">Dein Plan</div><h2>${esc(ty.t)} · ${c.days} Tage</h2>
- <div class="row"><span class="pill acc">${esc(P.name)}</span><span class="pill">${c.sex==="f"?"Frau":"Mann"}</span>${c.def?`<span class="pill warn">Definition</span>`:""}<span class="pill num">Ø ${P.avg} Min</span></div>
- <div class="note acc small">Die Trainingsansicht für deinen Plan (Gewichte, Sätze abhaken, Fortschritt) folgt im nächsten Schritt. Bis dahin trainierst du im Freestyle, der Plan zeigt dir hier schon die Woche.</div>
- <div class="card"><h3>Deine Woche</h3>${P.days.map(dayDetail).join("")}<div class="small muted">T1 Hauptübung · T2 Carry-over · T3 Ergänzung. Ziel-RIR ${c.def?"1–3":"1–2"}: so viele Wiederholungen bleiben im Tank.</div></div>
+ if(m.session)return plSession();
+ const ty=PTYPES[c.type],ri=runInfo(P.days.length),sel=m.sel!=null&&m.sel<P.days.length?m.sel:ri.sug,day=P.days[sel];
+ const items=day.items.filter(e=>prioTiers().includes(e.tier));
+ return`<section><div class="eyebrow">Durchgang ${ri.cycle} · ${ri.total} Einheiten gemacht</div><h2>${esc(ty.t)} · ${c.days} Tage</h2>
+ <div class="row"><span class="pill acc">${esc(P.name)}</span><span class="pill">${c.sex==="f"?"Frau":"Mann"}</span>${c.def?`<span class="pill warn">Definition</span>`:""}</div>
+ <div class="card"><h3>Welcher Tag?</h3><div class="chips">${P.days.map((d,i)=>`<button class="chip" data-pl="sel" data-val="${i}" aria-pressed="${i===sel}">Tag ${i+1}${i===ri.sug?" · dran":""}</button>`).join("")}</div>
+  <div class="small muted">Der Vorschlag ist der Tag, der am längsten her ist. Du kannst jederzeit einen anderen wählen, der Durchgang zählt flexibel weiter.</div>
+  <div class="scale"><div class="lbl"><b>Umfang</b></div><div class="chips">${PRIOS.map(([k,l,t])=>`<button class="chip" data-pl="prio" data-val="${k}" aria-pressed="${m.prio===k}">${l} · ${estMin(day.items.filter(e=>t.includes(e.tier)))} Min</button>`).join("")}</div></div>
+  <div class="pday"><div class="row between"><b>${esc(day.name)}</b><span class="small muted num">ca. ${estMin(items)} Min</span></div>
+  ${items.map(e=>{const lt=lastTxt(e.id);return`<div class="pex"><span class="pill acc tierp">${e.tier}</span><span class="pexn">${esc(e.name)}${lt?`<div class="why">${esc(lt)}</div>`:""}</span><span class="num small">${rep(e)}</span></div>`}).join("")}</div>
+  <button class="btn block" data-pl="start">Training starten</button></div>
+ <div class="card"><h3>Deine Woche</h3>${P.days.map(dayDetail).join("")}<div class="small muted">T1 Hauptübung · T2 Carry-over · T3 Ergänzung. Ziel-RIR ${c.def?"1–3":"1–2"}.</div></div>
  <div class="card"><h3>Wochenvolumen (Sätze)</h3>${volBars(P)}</div>
  <div class="row"><button class="btn ghost" data-pl="change">Plan ändern</button><button class="btn ghost" data-tab-go="heute">Zum Freestyle</button></div></section>`}
-function planAct(k,v){const m=S.pm;
+function planAct(k,v,ds){ds=ds||{};const m=S.pm,i=+ds.i,j=+ds.j,ss=m.session;
  switch(k){
   case"sex":m.sex=v;break;
   case"type":m.type=v;break;
+  case"po":{const pg=S.profile.partGoals=S.profile.partGoals||{};if(pg.glutes==="spezial")delete pg.glutes;else pg.glutes="spezial";if(!planStarted())S.plan=null;break}
   case"days":{m.days=+v;m.open="";if(m.split!=="custom"){const s=SPLITS.find(x=>x.id===m.split);if(!s||s.d!==m.days)m.split=""}else{const def=["UP_A","LO_A","UP_B","LO_B","SHA"];m.custom=m.custom||[];while(m.custom.length<m.days)m.custom.push(def[m.custom.length]||"GK_A")}break}
   case"split":m.split=v;if(v==="custom"){m.custom=(m.custom&&m.custom.length?m.custom:[]).slice();const def=["UP_A","LO_A","UP_B","LO_B","SHA"];while(m.custom.length<m.days)m.custom.push(def[m.custom.length]||"GK_A")}break;
   case"open":m.open=m.open===v?"":v;break;
   case"minutes":m.minutes=+v;break;
   case"def":m.def=!m.def;break;
-  case"choose":if(!(m.type&&m.days&&m.split))return;m.chosen={type:m.type,sex:m.sex,days:m.days,split:m.split,minutes:m.minutes,def:m.def,custom:(m.custom||[]).slice(0,m.days),at:todayISO()};toast("Plan gewählt");scrollTo(0,0);break;
-  case"change":m.chosen=null;m.open="";break;
+  case"choose":if(!(m.type&&m.days&&m.split))return;m.chosen={type:m.type,sex:m.sex,days:m.days,split:m.split,minutes:m.minutes,def:m.def,custom:(m.custom||[]).slice(0,m.days),at:todayISO()};m.swaps={};m.sel=null;m.session=null;m.run={n:0,last:{},cnt:{}};toast("Plan gewählt");scrollTo(0,0);break;
+  case"change":m.chosen=null;m.open="";m.session=null;break;
   case"view":S.profile.rirView=v;break;
+  case"sel":m.sel=+v;break;
+  case"prio":m.prio=v;break;
+  case"tier":m.tab=v;break;
+  case"start":{const P=buildPlan(m.chosen);if(!P)return;const ri=runInfo(P.days.length),di=m.sel!=null&&m.sel<P.days.length?m.sel:ri.sug,d=P.days[di];
+   const ex=d.items.filter(e=>prioTiers().includes(e.tier)).map(mkSessEx);if(!ex.length)return;
+   m.session={di,dayName:`Tag ${di+1} · ${d.name}`,cycle:ri.cycle,n:ri.total+1,prio:m.prio,exercises:ex};m.tab=ex[0].tier;planCancel=false;scrollTo(0,0);break}
+  case"swap":{const x=ss.exercises[i];if(x.logs.some(l=>l.done)){toast("Es sind schon Sätze abgehakt");return}
+   const c=planCands(x.sk),k0=c.findIndex(y=>y.id===x.id),n=c[(k0+1)%c.length];if(!n||n.id===x.id){toast("Keine Alternative mit deinem Equipment");return}
+   const nx=mkSessEx({si:x.si,sk:x.sk,id:n.id,name:n.n,tier:x.tier,lo:x.lo,hi:x.hi,sets:x.sets-((S.pprog[x.id]&&S.pprog[x.id].xs)||0),rir:x.rir});ss.exercises[i]=nx;
+   (m.swaps=m.swaps||{})[ss.di+":"+x.si]=n.id;toast("Getauscht. Bleibt auch für künftige Einheiten.");break}
+  case"sdone":{const x=ss.exercises[i],l=x.logs[j];
+   if(!l.done){if(l.r===""){toast("Trag erst die Wiederholungen ein");return}
+    if(l.w===""&&j>0&&x.logs[j-1].w!=="")l.w=x.logs[j-1].w;
+    if(l.rpe==="")l.rpe=x.intro?(j===0?7:8):10-(+String(x.rir).split("–")[0]);
+    l.done=true;startTimer(REST[x.tier]||90)}else l.done=false;break}
+  case"addset":{const x=ss.exercises[i],last=x.logs[x.logs.length-1];x.logs.push({w:last?last.w:"",r:"",rpe:"",done:false});break}
+  case"rmset":ss.exercises[i].logs.pop();break;
+  case"ans":ss.exercises[i].ans=ss.exercises[i].ans===v?"":v;break;
+  case"cancel":planCancel=!ss.exercises.some(x=>x.logs.some(l=>l.done))?false:true;if(!planCancel){m.session=null}break;
+  case"cancel0":planCancel=false;break;
+  case"cancel2":planCancel=false;m.session=null;clearInterval(timerH);$("#timer").hidden=true;break;
+  case"finish":{if(!ss)return;const did=ss.exercises.filter(x=>x.logs.some(l=>l.done));if(!did.length){toast("Hake mindestens einen Satz ab");return}
+   did.forEach(applyProg);
+   S.history.unshift({date:new Date().toISOString(),dayType:"PLAN",title:"Plan · "+ss.dayName,mode:"normal",health:"gesund",planDay:ss.di,exercises:ss.exercises.map(x=>({exId:x.id,name:x.name,pat:x.sk,logs:x.logs}))});
+   const r=m.run;r.n=(r.n||0)+1;r.cnt[ss.di]=(r.cnt[ss.di]||0)+1;r.last[ss.di]=r.n;m.session=null;m.sel=null;m.tab="T1";clearInterval(timerH);$("#timer").hidden=true;toast("Einheit gespeichert");scrollTo(0,0);break}
  }
  save();render()}
+document.addEventListener("input",ev=>{const t=ev.target,ss=S.pm&&S.pm.session;if(!ss||!t.dataset)return;
+ if(t.dataset.plog){ss.exercises[+t.dataset.i].logs[+t.dataset.j][t.dataset.plog]=t.value;save()}
+ else if(t.dataset.plnote!==undefined){ss.exercises[+t.dataset.plnote].note=t.value;save()}});
+document.addEventListener("change",ev=>{const t=ev.target,ss=S.pm&&S.pm.session;if(!ss||!t.dataset||!t.dataset.plog)return;
+ const x=ss.exercises[+t.dataset.i],j=+t.dataset.j,f=t.dataset.plog;
+ if(f==="w"){const old=x.logs[j].w;x.logs[j].w=t.value;for(let k=j+1;k<x.logs.length;k++){const l=x.logs[k];if(!l.done&&(l.w===""||String(l.w)===String(old))){l.w=t.value;const inp=document.querySelector(`[data-plog="w"][data-i="${t.dataset.i}"][data-j="${k}"]`);if(inp)inp.value=t.value}}save()}});
 
 /* ---------- Interaktion ---------- */
 function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,1800)}
@@ -1191,7 +1297,7 @@ function demo(){
 document.addEventListener("click",ev=>{
  const pt=ev.target.closest("[data-part]");if(pt){partTap(pt.dataset.part);return}
  const b=ev.target.closest("button");if(!b)return;
- if(b.dataset.pl){if(b.disabled)return;planAct(b.dataset.pl,b.dataset.val);return}
+ if(b.dataset.pl){if(b.disabled)return;planAct(b.dataset.pl,b.dataset.val,b.dataset);return}
  if(b.dataset.tab){tab=b.dataset.tab;render();scrollTo(0,0);return}
  if(b.dataset.tabGo){tab=b.dataset.tabGo;render();return}
  if(b.dataset.set==="bv"){bodyView=b.dataset.val;if(!RN[selTarget]&&selTarget!=="body")selTarget=bodyView==="front"?"quads":"glutes";render();return}

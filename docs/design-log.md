@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Version 32: Plan-Modus Schritt 2, Training im Plan
+
+- **Problem/Auslöser:** Martin: „Jetzt an den Punkt umsetzen“. Der gewählte Plan sollte nicht nur angezeigt, sondern trainiert werden können, mit Fortschritt je Übung statt je Kalenderwoche.
+- **Entscheidung:** Plan-Tab mit Kopf „Durchgang X · Einheit N“. Der Durchgang zählt flexibel (kleinste Einheitenzahl über alle Tage), vorgeschlagen wird der Tag, der am längsten her ist. Prio-Filter „Alle / T1 + T2 / Nur T1“ zeigt die geschätzte Dauer. In der Einheit gibt es Tier-Tabs T1/T2/T3 mit Satzzähler. Die Übungskarte zeigt Art und Muskelgruppe, „Letztes Mal“ (gemeinsamer Verlauf mit Freestyle), vorbefülltes Gewicht, Aufwärmsätze bei T1, Tauschen (bleibt gespeichert), Notiz und Pausentimer je Tier. Beim ersten Mal einer Übung gilt Intro: Arbeitsgewicht frei wählen, Ziel-RIR 3/2/2 bei gleichem Gewicht, danach Basis. Danach fragt die App „Konntest du dich steigern?“ (Ja = mehr kg oder Wdh. als letztes Mal, die App zeigt den Vergleich). Ja und alle Sätze am oberen Wdh.-Ende: nächstes Mal mehr Gewicht. Zweimal Nein in Folge: Setback, Gewicht −10 % und +1 Satz, je Übung. Der Po-Schalter im Onboarding erscheint nur bei Frau und ist derselbe Zustand wie „Po: Spezialisierung“ im Männchen. Wiederholungen müssen eingetragen werden, damit Vergleich und Progression nicht auf Annahmen beruhen.
+- **Ergebnis:** [Plan-Start](screens/plan-home2-v32.png), [Einheit](screens/plan-session-v32.png), [nach Setback](screens/plan-session2-v32.png). Im Browser-Test durchgespielt: Intro, Vorbefüllung, 2× Nein mit Setback (60 → 55 kg, 4 Sätze), Tauschen. Offen: Powerlifter-Phasenschema (Schritt 4), Videos, Erklärung.
+
+---
+
 ## 30.11.2026 · Version 31: Plan-Modus Schritt 1 (Onboarding) und RIR als Standard
 
 - **Problem/Auslöser:** Martin: „Hauptmenü Punkt 2 dann umzusetzen nach Plan“. Die App sollte neben dem Auto-/Freestyle-Modus einen Plan-Modus bekommen, der mit wenig Fragen einen Wochenplan liefert. Struktur-Inspiration kam aus einer anderen App; Inhalte, Texte, Bilder und Namen werden bewusst nicht übernommen.
