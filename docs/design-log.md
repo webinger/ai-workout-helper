@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Version 31: Plan-Modus Schritt 1 (Onboarding) und RIR als Standard
+
+- **Problem/Auslöser:** Martin: „Hauptmenü Punkt 2 dann umzusetzen nach Plan“. Die App sollte neben dem Auto-/Freestyle-Modus einen Plan-Modus bekommen, der mit wenig Fragen einen Wochenplan liefert. Struktur-Inspiration kam aus einer anderen App; Inhalte, Texte, Bilder und Namen werden bewusst nicht übernommen.
+- **Entscheidung:** Der bisherige Tab „Heute“ heißt jetzt „Freestyle“, neu dazu kommt der Tab „Plan“. Onboarding in drei Fragen: Typ (Powerlifter, Powerbuilder, Bodybuilder, Ästhetik mit Mann/Frau-Schalter, eigene SVG-Platzhalterfiguren), Trainingstage (2–5) und Split mit Info-Symbol, das je Tag die Übungen mit Tier (T1–T3) aufklappt, dazu „Eigener Split“, Zeitlimit und ein Definitions-Schalter. Pläne sind Regeln, keine festen Listen: Der Typ setzt Sätze×Wdh. je Tier (z. B. Powerlifter T1 4–5×2–5, Bodybuilder T3 3–4×10–20), Geschlecht, Ästhetik-Typ und die Spezialisierungen im Männchen verschieben die Partien. Frau/Bikini: Schrägbank statt Flachbank, Brust knapp, Schultern und Rücken betont, Glutes werden auf ca. 14 gewichtete Sätze pro Woche aufgefüllt (Squat/Hinge zählen halb). Die Übungswahl für T2/T3 nutzt EMG-Rangwerte aus data/emg.json, wo gemessen, und beachtet das Equipment des gewählten Ortes. „Plan wählen“ ist erst nach Typ, Tagen und Split aktiv; danach zeigt der Plan-Tab die Woche als Platzhalter, die Trainingsansicht folgt in Schritt 2. Zusätzlich: Anstrengung wird standardmäßig als RIR angezeigt, Umschalter auf RPE unter Ziele.
+- **Ergebnis:** Neue Screens: [Onboarding](screens/plan-onboarding-v31.png), [Split mit Übungen](screens/plan-split-info-v31.png), [Plan-Übersicht](screens/plan-home-v31.png), [Eigener Split](screens/plan-custom-v31.png). Freestyle bleibt unverändert funktionsfähig. Offen: Training mit Gewichten im Plan, Progression, Erklärung, Videos, Durchgänge und Phasen.
+
+---
+
 ## 30.11.2026 · Datenbasis (keine App-Version): EMG-Datenbank aus T Nation
 
 - **Problem/Auslöser:** Martin lieferte fünf gespeicherte T-Nation-Seiten („Inside the Muscles“, Contreras) mit gemessenen EMG-Werten pro Übung und fragte, ob das als Datenbank taugt. Er wollte erst Essenz und Rauschen trennen, bevor etwas angelegt wird. Weiter: Die Beschreibungstexte widersprechen den Messungen teils, und Komplexübungen haben weniger EMG pro Muskel, sind aber ganzkörperlich effizienter. Außerdem sei das eher für T2 und T3 interessant.
