@@ -184,7 +184,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="39";const APP_BUILD="2026-11-30T19:00:00Z";
+const APP_VERSION="40";const APP_BUILD="2026-11-30T19:40:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -376,7 +376,7 @@ const RETURN_WHAT={erkaeltung:"Erkältung",grippe:"Grippe / Fieber",corona:"Coro
 const KEY="tagesform.v1";
 const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 function defaults(){return{
- profile:{name:"Martin",goal:"hypertrophie",focusEx:"g_ht",focusTarget:"",focusDate:"",weak:["glutes"],gluteSystem:true,warmup:false,warmFav:["ohps","butcher","wgs","bandbridge","wallslide","hipflex"],days:4,minutes:60,equip:"gym",place:"studio",places:{studio:{n:"Studio",eq:{mach:1,plate:1,smith:1,barbell:1,db:1,roller:1,pplate:1}},home:{n:"Zu Hause",eq:{barbell:1,db:1}},travel:{n:"Unterwegs",eq:{}}},swaps:{},partGoals:{glutes:"spezial"},regionGoals:{}},
+ profile:{name:"Martin",goal:"hypertrophie",focusEx:"g_ht",focusTarget:"",focusDate:"",weak:["glutes"],gluteSystem:true,warmup:false,warmFav:["ohps","butcher","wgs","bandbridge","wallslide","hipflex","trxjump","boxjump"],days:4,minutes:60,equip:"gym",place:"studio",places:{studio:{n:"Studio",eq:{mach:1,plate:1,smith:1,barbell:1,db:1,roller:1,pplate:1}},home:{n:"Zu Hause",eq:{barbell:1,db:1}},travel:{n:"Unterwegs",eq:{}}},swaps:{},partGoals:{glutes:"spezial"},regionGoals:{}},
  checkin:{date:todayISO(),detail:0,ready:70,energy:4,sleep:3,sore:2,stress:2,mode:"normal",focus:"auto",gearDay:"egal",focusDate:todayISO(),health:"gesund",sick:"hals",returnDays:7,returnWhat:"erkaeltung"},
  returnSessions:0,plan:null,history:[]}}
 let S;
@@ -384,6 +384,7 @@ try{S=JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){S=defaults()}
 S=Object.assign(defaults(),S);S.profile=Object.assign(defaults().profile,S.profile);S.checkin=Object.assign(defaults().checkin,S.checkin);
 if(!S.profile.eqV){S.profile.eqV=2;const st=S.profile.places&&S.profile.places.studio;if(st)Object.assign(st.eq,{plate:1,smith:1,roller:1,pplate:1})}
 if(S.profile.focusEx==="ht")S.profile.focusEx="g_ht";
+if(!S.profile.jumpV){S.profile.jumpV=1;S.profile.warmFav=(S.profile.warmFav||[]).concat(["trxjump","boxjump"].filter(x=>!(S.profile.warmFav||[]).includes(x)))}
 if(S.checkin.focusDate!==todayISO()){S.checkin.focus="auto";S.checkin.skip=0;S.checkin.gearDay="egal";S.checkin.focusDate=todayISO()}
 S.checkin.returnDays=[3,7,14,28,35].find(x=>(+S.checkin.returnDays||0)<=x)||35;
 if(!S.profile.partGoals)S.profile.partGoals={};if(!S.profile.regionGoals)S.profile.regionGoals={};
@@ -862,18 +863,22 @@ const WARM=[
  {id:"clam",n:"Clamshell oder Banded Walk",d:"2×12 pro Seite, Abduktoren aktivieren",t:"L",tag:"glute"},
  {id:"hipflex",n:"Hip-Flexor-Stretch",d:"2×30 s pro Seite im Halbkniestand",t:"L",tag:"hip"},
  {id:"wallslide",n:"Wall Slides",d:"2×10, Schulterblatt und Überkopf-Beweglichkeit",t:"U",tag:"shoulder"},
+ {id:"trxjump",n:"TRX Squat Jumps",d:"2×5, explosiv hochspringen, am TRX leicht unterstützt, weich landen",t:"L",tag:"jump"},
+ {id:"boxjump",n:"Box Jumps",d:"2×3–5, niedrige Box, explosiv hoch, weich landen, runtersteigen statt runterspringen",t:"L",tag:"jump"},
  {id:"roll",n:"Faszienrolle",d:"Oberschenkel, Wade und Gesäß je 30–60 s langsam rollen, auf schmerzhaften Stellen verweilen",t:"B",tag:"mob",eq:"roller"},
  {id:"pplate",n:"Power Plate",d:"2×30 s, niedrige Stufe, im Stand oder in leichter Kniebeuge",t:"B",tag:"mob",eq:"pplate"},
 ];
 function warmup(P){
  if(!S.profile.warmup||!P||P.dayType==="REC"||P.completed)return null;
  const dt=P.dayType,up=["OK","HU"].includes(dt),lo=["UK","GL","HL"].includes(dt),reg=up?"U":lo?"L":"B";
- const on=WARM.filter(w=>(S.profile.warmFav||[]).includes(w.id)&&(reg==="B"||w.t==="B"||w.t===reg)&&(!w.eq||placeEq()[w.eq]));
+ const jumpOk=["UK","GL","HL","HU","GLG"].includes(dt)&&P.mode!=="easy"&&P.health==="gesund";
+ const on=WARM.filter(w=>(S.profile.warmFav||[]).includes(w.id)&&(w.tag==="jump"?jumpOk:(reg==="B"||w.t==="B"||w.t===reg))&&(!w.eq||placeEq()[w.eq]));
  const seed=+todayISO().replace(/\D/g,"")%97+(S.roll||0),out=[];
  const take=w=>{if(w&&!out.includes(w))out.push(w)};
  const rot=a=>a.length?a.map((_,i)=>a[(i+seed)%a.length]):a;
- if(reg==="B"){take(rot(on.filter(w=>w.t==="B"))[0]);take(rot(on.filter(w=>w.t==="L"))[0]);take(rot(on.filter(w=>w.t==="U"))[0])}
- else{if(!lo||S.profile.gluteSystem||dt==="GL")take(rot(on.filter(w=>w.tag==="glute"))[0]);rot(on).forEach(w=>{if(out.length<3)take(w)})}
+ if(reg==="B"){take(rot(on.filter(w=>w.t==="B"))[0]);take(rot(on.filter(w=>w.tag==="jump"))[0]);take(rot(on.filter(w=>w.t==="L"&&w.tag!=="jump"))[0]);take(rot(on.filter(w=>w.t==="U"))[0])}
+ else{if(!lo||S.profile.gluteSystem||dt==="GL")take(rot(on.filter(w=>w.tag==="glute"))[0]);take(rot(on.filter(w=>w.tag==="jump"))[0]);rot(on).forEach(w=>{if(out.length<3)take(w)})}
+ out.length=Math.min(out.length,3);out.sort((a,b)=>(a.tag==="jump")-(b.tag==="jump"));
  const m=P.exercises.find(e=>e.role==="main"&&e.weight&&!e.bw&&!e.time),lib=m&&BYID[m.exId];
  const ramp=m?[[.4,5],[.6,3],[.8,2]].map(([f,r])=>({w:roundTo(m.weight*f,lib.inc),r})):null;
  return{items:out.slice(0,3),ramp,rampName:m?shown(m):"",min:Math.min(8,Math.round(out.slice(0,3).length*1.7+(ramp?2:0)))}

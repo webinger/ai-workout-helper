@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Version 40: Sprünge ins Warm-up
+
+- **Problem/Auslöser:** Beim Nachdenken über das Athletik-Ziel meinte Martin, Sprünge seien eher etwas fürs Warm-up, zum Beispiel TRX Squat Jumps oder Box Jumps.
+- **Entscheidung:** Zwei neue Warm-up-Übungen, TRX Squat Jumps und Box Jumps, als Favoriten voreingestellt, auch für bestehende Profile. Sie erscheinen an Beintagen, Hybrid- und Ganzkörpertagen als letzte Warm-up-Übung vor den Aufwärmsätzen und wechseln täglich. Bei Easy, Krankheit und Wiedereinstieg entfallen sie.
+- **Begründung:** Explosive Sprünge aktivieren das Nervensystem vor den schweren Sätzen, ohne Training zu belasten. Dort sind sie nützlicher als ein eigener Sprung-Block im Plan.
+- **Ergebnis:** Der Sprung-Block des alten Athletik-Ziels bleibt ungenutzt im Code und kann entfallen.
+
 ## 30.11.2026 · Version 39: Phasen und Periodisierung (Plan Schritt 4)
 
 - **Problem/Auslöser:** Martin: Powerlifter und Powerbuilder arbeiten beide an den Max-Lifts und teilen dasselbe Phasenschema (sein 10-Wochen-Template); Bodybuilder läuft 12 Wochen, anpassbar, mit Deload. Die Ja/Nein-Frage nach jeder Übung war ihm zu viel Handarbeit.
