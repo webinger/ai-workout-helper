@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Datenbasis (keine App-Version): EMG-Datenbank aus T Nation
+
+- **Problem/Auslöser:** Martin lieferte fünf gespeicherte T-Nation-Seiten („Inside the Muscles“, Contreras) mit gemessenen EMG-Werten pro Übung und fragte, ob das als Datenbank taugt. Er wollte erst Essenz und Rauschen trennen, bevor etwas angelegt wird. Weiter: Die Beschreibungstexte widersprechen den Messungen teils, und Komplexübungen haben weniger EMG pro Muskel, sind aber ganzkörperlich effizienter. Außerdem sei das eher für T2 und T3 interessant.
+- **Entscheidung:** Nicht die Rohwerte übernehmen. 233 Tabellenzeilen werden zu 173 Übungen (Lastvarianten und Duplikate zusammengelegt), Werte unter 20 % des Muskel-Referenzwerts entfallen, Spezialgerät steht außerhalb des Rankings. Je Muskel gibt es eine Essenz-Liste. Die Texte sind als 44 `insights` erfasst, sieben davon widersprechen den Zahlen (z. B. Kurzhantel- vs. Langhantelrudern, Bridge vs. Vierfüßler). Jede Übung trägt `complexity` und `efficiency`, damit Komplexübungen fair verglichen werden. EMG steuert Auswahl und Rotation in T2/T3, T1 bleibt bei Progression und Effizienz.
+- **Ergebnis:** [docs/emg-datenbank.md](emg-datenbank.md), `data/emg.json`, Bauskript `tools/build_emg.py`. Abgleich mit der Recherche: Die Halb-Regel für Squat/Hinge passt zu den Daten, der vorgeschlagene Faktor gmax/3 (0,66) wäre zu hoch. Noch nichts in die App eingebaut.
+
+---
+
 ## 30.11.2026 · Recherche (keine App-Version): Volumen und EMG
 
 - **Problem/Auslöser:** Martin wollte die Zahlen der Glute-Volumen-Ampel prüfen lassen und für die Übungs-Kategorisierung die gemessene Muskelaktivität (EMG) nutzen, wie in Tabellen von Bret Contreras und T-Nation.
