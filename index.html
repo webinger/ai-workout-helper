@@ -182,7 +182,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="33";const APP_BUILD="2026-11-30T15:20:00Z";
+const APP_VERSION="34";const APP_BUILD="2026-11-30T15:50:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -1066,7 +1066,11 @@ function buildPlan(m){
  const capOf=(t,hi)=>Math.min(hi+1,4);
  const days=sp.days.map((dk,di)=>{
   const d0=DAYT[dk],nx=m.days<=2?4:m.days===3?2:0,d={n:d0.n,s:d0.s.concat((EXTRA[dk]||[]).slice(0,nx))};
-  const items=d.s.map((spec,si)=>{let[tier,sk]=spec.split(":");if(aes&&f&&sk==="hpush")sk="hpushInc";
+  let ent=d.s.map((spec,si)=>({spec,si}));
+  /* Typ-Verhalten: Bodybuilder mehrere T1 pro Tag, Powerbuilder ein T1, Powerlifter 1–2 T1 mit wenig Zubehör */
+  if(m.type==="bodybuilder"||m.type==="powerlifter"){let n=0;const mx=m.type==="bodybuilder"?3:1;ent=ent.map(e=>{const[t,k]=e.spec.split(":");if(t==="T2"&&COMPOUND.includes(k)&&n<mx){n++;return{spec:"T1:"+k,si:e.si}}return e})}
+  if(m.type==="powerlifter"){let t2=0,t3=0;ent=ent.filter(e=>{const t=e.spec.split(":")[0];return t==="T2"?++t2<=2:t==="T3"?++t3<=2:true})}
+  const items=ent.map(({spec,si})=>{let[tier,sk]=spec.split(":");if(aes&&f&&sk==="hpush")sk="hpushInc";
    const sw=BYID[((S.pm&&S.pm.swaps)||{})[di+":"+si]];
    const lib=sw&&SLOT[sk].f(sw)?sw:planPick(sk,tier,used,m.type);if(!lib)return null;used.add(lib.n);
    const c=ty.sc[tier],part=SLOT[sk].part,p=pr[part]||0;

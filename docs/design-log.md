@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Version 34: Typ-Verhalten der Tiers und Gegenprobe der Dauer
+
+- **Problem/Auslöser:** Martin legte die Referenz-Screenshots der Vorbild-App für 2 und 3 Tage nochmals vor: pro Tag 8–11 Übungen, davon beim Bodybuilding mehrere Hauptübungen (P1), beim Powerbuilding eher nur eine. Die Dauer sollte damit gegengeprüft und für 4 und 5 Tage heruntergebrochen werden.
+- **Entscheidung:** Nur Struktur und Zahlen, keine Inhalte übernommen. Gegenprobe der Formel (6 Min + Sätze × 4,0 / 3,0 / 2,2 je Tier): 4 P1 à 3 Sätze, 3 P2, 4 P3 ergeben rechnerisch etwa 100 Min, passend zu „ca. 95–110“ bei 2 Tagen; 3 Tage mit etwa 8 Übungen ergeben etwa 85, passend zu „ca. 80–90“. Typ-Verhalten im Generator: Bodybuilder hebt pro Tag bis zu drei Mehrgelenk-Übungen von T2 auf T1 (also bis zu vier T1), Powerbuilder bleibt bei einem T1 plus T2/T3, Powerlifter bekommt zwei T1 und höchstens je zwei T2 und T3.
+- **Ergebnis:** Berechnet: Bodybuilder 2 Tage 10 Übungen ca. 105 Min, 3 Tage 7–8 Übungen ca. 80–90, 4 Tage 6 Übungen ca. 62–67, 5 Tage 5–6 Übungen ca. 55–67. Powerbuilder 2 Tage ca. 90, 3 Tage 70–78, 4 Tage 60–62. Powerlifter 2 Tage 77–86, 4 Tage 56–65. Obere Tage im 4-Tage-Split liegen mit ca. 67 Min leicht unter der Referenz (ca. 75).
+
+---
+
 ## 30.11.2026 · Version 33: Dauer aus Übungszahl berechnet
 
 - **Problem/Auslöser:** Martin: Bei weniger Trainingstagen sind die Einheiten länger, bei mehr kürzer, das Wochenvolumen soll etwa gleich bleiben. Die Dauer soll nicht als Tabelle vorgegeben, sondern aus der Übungszahl abgeleitet werden. Aus der Vorbild-App ist grob bekannt: 2 Tage etwa 95–110 Min bei 10–11 Übungen, 3 Tage etwa 70–90 Min bei 8–10 Übungen.
