@@ -1,6 +1,6 @@
-# Tagesform
+# SmartLift
 
-Mini-Beta einer Trainings-App: Tagesplan nach Lang-/Kurzzeitzielen und Schwachstellen, Tagesform-Check mit Easy-Modus, Krankheit und Wiedereinstieg mit automatischer Anpassung von Sätzen, Wiederholungen und RPE, Satz-Tracking fürs Handy.
+Smart Workout Planner (Mini-Beta): Trainingsplan nach Lang-/Kurzzeitzielen und Schwachstellen, Tagesform-Check Tagesplan nach Lang-/Kurzzeitzielen und Schwachstellen, mit Easy-Modus, Krankheit und Wiedereinstieg mit automatischer Anpassung von Sätzen, Wiederholungen und RPE, Satz-Tracking fürs Handy.
 
 Installierbare PWA (Vollbild, offline). Daten bleiben lokal im Browser.
 

@@ -1,6 +1,6 @@
 {
- "name": "Tagesform",
- "short_name": "Tagesform",
+ "name": "SmartLift – Smart Workout Planner",
+ "short_name": "SmartLift",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",

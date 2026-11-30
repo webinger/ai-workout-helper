@@ -10,6 +10,15 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Version 37: Umbenennung in SmartLift
+
+- **Problem/Auslöser:** Martin: Die App heißt bisher „Tagesform“, aber der Name passt nicht zur Funktion. Es gibt noch keine aktive KI im Einsatz, deshalb wollte er zuerst „Ai Lifting“ vermeiden und sich für einen ehrlichen Namen entscheiden. Gewählt wurde SmartLift mit dem Untertitel „Smart Workout Planner“.
+- **Entscheidung:** Sichtbare Namen geändert: Header-Logo, Seitentitel, Titel für Home-Bildschirm (iOS), manifest.json (name und short_name) und der Dateiname des Backups. „Tagesform“ bleibt als Begriff für den täglichen Check, weil er die Funktion beschreibt. Interne IDs und der localStorage-Schlüssel (`tagesform.v1`) bleiben gleich, damit keine Daten verloren gehen.
+- **Begründung:** Der Name soll zur tatsächlichen Funktion passen. Eine Umbenennung der Schlüssel hätte bestehende Daten im Browser unlesbar gemacht.
+- **Ergebnis:** Version 37. Nicht im Browser gegengeprüft. Die Daten bleiben über den unveränderten Schlüssel erhalten. Auf dem Handy erscheint der neue Name nach einer Neuinstallation der App auf dem Startbildschirm.
+
+---
+
 ## 30.11.2026 · Version 36: Dauer-Stufen im Onboarding, Definition umgedreht
 
 - **Problem/Auslöser:** Martin nach dem Test von v35: Der Definitions-Schalter ist unklar und kürzt nur Volumen, fachlich ist es umgekehrt. Wichtiger: Die Zeitwahl soll direkt unter die Tageswahl, je Tagezahl vorgewählt, und die Zeit soll die Anzahl der Zusatzübungen bestimmen.

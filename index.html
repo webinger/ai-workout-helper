@@ -6,12 +6,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Tagesform">
+<meta name="apple-mobile-web-app-title" content="SmartLift">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
-<title>Tagesform</title>
+<title>SmartLift – Smart Workout Planner</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -168,7 +168,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 </head><body>
 <div class="wrap">
-  <header class="top"><div class="brand">Tages<span>form</span></div><div class="row" style="gap:10px;flex-wrap:nowrap;flex-shrink:0"><div class="date" id="ver" style="text-align:right;line-height:1.25;font-size:12px"></div><button class="btn ghost sm" data-act="reload" aria-label="Neu laden">Neu laden</button></div></header>
+  <header class="top"><div class="brand">Smart<span>Lift</span></div><div class="row" style="gap:10px;flex-wrap:nowrap;flex-shrink:0"><div class="date" id="ver" style="text-align:right;line-height:1.25;font-size:12px"></div><button class="btn ghost sm" data-act="reload" aria-label="Neu laden">Neu laden</button></div></header>
   <main id="view"></main>
 </div>
 <div id="timer" class="timer" hidden></div>
@@ -183,7 +183,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="36";const APP_BUILD="2026-11-30T18:00:00Z";
+const APP_VERSION="37";const APP_BUILD="2026-11-30T16:00:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -1296,7 +1296,7 @@ function planAct(k,v,ds){ds=ds||{};const m=S.pm,i=+ds.i,j=+ds.j,ss=m.session;
   case"snd":S.profile.sound=S.profile.sound===false;break;
   case"vib":S.profile.vib=S.profile.vib===false;break;
   case"sigtest":unlockAudio();signal();return;
-  case"bkfile":{S.lastBackup=Date.now();save();const blob=new Blob([JSON.stringify(S)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="tagesform-backup-"+todayISO()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Backup gespeichert");break}
+  case"bkfile":{S.lastBackup=Date.now();save();const blob=new Blob([JSON.stringify(S)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="smartlift-backup-"+todayISO()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Backup gespeichert");break}
  }
  save();render()}
 const fmtDur=s=>{s=Math.max(0,Math.round(s));const hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;return hh?hh+":"+String(mm).padStart(2,"0")+":"+String(ss).padStart(2,"0"):mm+":"+String(ss).padStart(2,"0")};
