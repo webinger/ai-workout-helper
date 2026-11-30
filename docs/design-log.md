@@ -10,6 +10,16 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Version 46: Migration von Spezialisierung in Slider
+
+- **Problem/Auslöser:** Mit den Presets entfällt „Spezialisierung“ als Schalter im Plan. Wer sie vorher für eine Partie gesetzt hatte, soll nichts verlieren.
+- **Entscheidung:** Einmalige Migration beim Laden (`pm.migV`): Eine Partie mit Spezialisierung und ohne eigenen Slider-Wert bekommt einen Slider-Wert von etwa 130 % des bisherigen Auto-Volumens (mindestens +2 Sätze, bei Bikini-Po mindestens 14). Das gilt für den Plan in Bearbeitung und den gewählten Plan. Schon gesetzte Slider bleiben unangetastet.
+- **Begründung:** Derselbe Wunsch bleibt erhalten, nur als sichtbare Zahl statt versteckter Schalter. Das Spezialisierungs-Chip im Profil-Männchen gehört zum Freestyle und bleibt dort.
+- **Schwachstelle:** Die Schwachstellen-Auswahl wirkte nur im Freestyle, nicht im Plan. Dort ist nichts zu migrieren.
+- **Ergebnis:** Geprüft mit einem nachgestellten Alt-Profil (Spezialisierung, gewählter Plan, 3 Einheiten): Werte migriert, Fortschritt und Zähler unverändert, zweites Laden ändert nichts.
+
+---
+
 ## 30.11.2026 · Version 45: Eigener Plan mit Männchen und Prinzip pro Bereich
 
 - **Problem/Auslöser:** Martin wollte neben den Presets einen Eigenen Plan, in dem das Männchen der Hauptbildschirm ist und jede Partie ihr eigenes Prinzip (Kraft, Ästhetik, Definition) plus Volumen bekommt.

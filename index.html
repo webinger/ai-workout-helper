@@ -190,7 +190,7 @@ input.vr::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:v
 
 <script>
 "use strict";
-const APP_VERSION="45";const APP_BUILD="2026-11-30T23:10:00Z";
+const APP_VERSION="46";const APP_BUILD="2026-11-30T23:30:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -1715,6 +1715,16 @@ document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset&&t.dataset
  return}});
 document.addEventListener("change",ev=>{const t=ev.target;if(t.dataset&&t.dataset.vol){save();render()}});
 document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset.log){S.plan.exercises[+t.dataset.i].logs[+t.dataset.j][t.dataset.log]=t.value;save()}else if(t.dataset.pfield==="name"){S.profile.name=t.value;save()}});
+/* Migration v46: „Spezialisierung“ im Plan entfällt, ein höherer Slider ersetzt sie. Bestehende Profile behalten ihr Volumen. */
+(function(){const m=S.pm;if(m.migV>=46)return;
+ const sp=Object.keys(S.profile.partGoals||{}).filter(k=>S.profile.partGoals[k]==="spezial");
+ try{for(const cfg of [m,m.chosen]){if(!cfg||!cfg.type||!cfg.days||!cfg.split)continue;
+  const base=Object.assign({},cfg,{type:cfg.type,vol:Object.assign({},cfg.vol||{})});
+  const N=buildPlan(Object.assign({},base,{vol:{}}));if(!N)continue;
+  sp.forEach(k=>{if(cfg.vol&&cfg.vol[k]!=null&&cfg.vol[k]!=="")return;
+   const a=Math.round(N.vol[k]||0),old=k==="glutes"&&cfg.sex==="f"&&cfg.type==="aesthetic"?14:0;
+   cfg.vol=cfg.vol||{};cfg.vol[k]=Math.min(36,Math.max(old,Math.round(a*1.3),a+2))})}}catch(e){}
+ m.migV=46;save()})();
 try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}
 render();
 (function(){
