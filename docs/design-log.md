@@ -10,6 +10,15 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 30.11.2026 · Version 38: Ziele nur noch im Männchen
+
+- **Problem/Auslöser:** Martin: Unter „Ziele & Profil“ gab es ein Grundziel (Muskelaufbau, Maximalkraft, Definition) für den ganzen Körper und darunter „Ziele nach Region und Partie“, wo „Ganzer Körper“ dasselbe nochmal setzt. Das war doppelt und verwirrend.
+- **Entscheidung:** Die separate Grundziel-Chipreihe entfällt. Das Männchen ist der einzige Ort für Ziele; „Ganzer Körper“ ist das Grundziel, Regionen und Partien erben davon. Stufen vereinheitlicht: Kraft, Kraft + Hypertrophie (neu: Haupt 4×4–6, T2 3×6–10, Zubehör 3×8–12, RIR 1–2), Hypertrophie. Definition ist kein Ziel mehr, sondern der bestehende Schalter im Plan-Onboarding. Der Typ im Plan setzt das Grundziel (Powerlifter = Kraft, Powerbuilder = Kraft + Hypertrophie, Bodybuilder und Ästhetik = Hypertrophie), im Männchen weiter änderbar, also nur ein gemeinsamer Wert.
+- **Begründung:** Eine Quelle der Wahrheit statt zwei Wahlmöglichkeiten, die sich widersprechen können. Definition ist eine Phase, kein Ziel, und gehört deshalb zum Schalter.
+- **Ergebnis:** Version 38. Migration beim Laden (`profile.goalV`): gespeichertes Definition-Grundziel wird Hypertrophie und schaltet den Definitions-Schalter ein, Definition bei Regionen und Partien wird Hypertrophie, alles andere bleibt unverändert. Im Browser mit einem alten Profil getestet. T2 3×6–10 steht als Dosierung im Text, die Auto-Generierung kennt nur Haupt und Zubehör und nutzt sie noch nicht getrennt.
+
+---
+
 ## 30.11.2026 · Version 37: Umbenennung in SmartLift
 
 - **Problem/Auslöser:** Martin: Die App heißt bisher „Tagesform“, aber der Name passt nicht zur Funktion. Es gibt noch keine aktive KI im Einsatz, deshalb wollte er zuerst „Ai Lifting“ vermeiden und sich für einen ehrlichen Namen entscheiden. Gewählt wurde SmartLift mit dem Untertitel „Smart Workout Planner“.

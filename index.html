@@ -183,7 +183,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
 <script>
 "use strict";
-const APP_VERSION="37";const APP_BUILD="2026-11-30T16:00:00Z";
+const APP_VERSION="38";const APP_BUILD="2026-11-30T17:00:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -345,8 +345,9 @@ const DAY={
  HL:{t:"Hybrid · Fokus Unterkörper",s:["squat","hinge","lunge","hpush","hpull"]},
 };
 const GOALS={
- hypertrophie:{t:"Muskelaufbau",main:[3,6,10,8],acc:[3,10,15,8.5]},
- kraft:{t:"Maximalkraft",main:[4,3,5,8],acc:[3,6,10,8]},
+ hypertrophie:{t:"Hypertrophie",main:[3,6,10,8],acc:[3,10,15,8.5]},
+ kombi:{t:"Kraft + Hypertrophie",main:[4,4,6,8.5],acc:[3,8,12,8.5],t2:[3,6,10,8.5]},
+ kraft:{t:"Kraft",main:[4,3,5,8],acc:[3,6,10,8]},
  athletik:{t:"Athletik",main:[4,3,6,7.5],acc:[3,8,12,8]},
  fitness:{t:"Fitness & Körperfett",main:[3,8,12,7],acc:[2,12,15,7.5]},
  definition:{t:"Definition",main:[3,6,10,8],acc:[2,10,15,8]},
@@ -385,13 +386,18 @@ if(S.profile.focusEx==="ht")S.profile.focusEx="g_ht";
 if(S.checkin.focusDate!==todayISO()){S.checkin.focus="auto";S.checkin.skip=0;S.checkin.gearDay="egal";S.checkin.focusDate=todayISO()}
 S.checkin.returnDays=[3,7,14,28,35].find(x=>(+S.checkin.returnDays||0)<=x)||35;
 if(!S.profile.partGoals)S.profile.partGoals={};if(!S.profile.regionGoals)S.profile.regionGoals={};
+S.pm=S.pm||{};
+if(!S.profile.goalV){S.profile.goalV=2;const P=S.profile;
+ if(P.goal==="definition"){P.goal="hypertrophie";S.pm.def=true}
+ for(const o of [P.partGoals,P.regionGoals])for(const k in o)if(o[k]==="definition")o[k]="hypertrophie"}
 S.pm=Object.assign({sex:"m",type:"",days:0,split:"",minutes:120,def:false,custom:[],open:"",chosen:null,prio:"all",tab:"T1",swaps:{},sel:null,session:null,run:{n:0,last:{},cnt:{}},cyc:1,total:0,wk:{n:0,key:""},help:false,summary:null},S.pm||{});
 if(!S.pm.total&&S.pm.run&&S.pm.run.n)S.pm.total=S.pm.run.n;
 if(!S.pprog)S.pprog={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let tab="heute",selTarget="body",bodyView="back",zoom=null;
 const PARTS={glutes:"Po",quads:"Oberschenkel vorn",hams:"Beinbeuger",calves:"Waden",core:"Rumpf",chest:"Brust",back:"Rücken",shoulders:"Schultern",arms:"Arme"};
-const GOALN={hypertrophie:"Hypertrophie",kraft:"Kraft",definition:"Definition",spezial:"Spezialisierung"};
+const GOALN={hypertrophie:"Hypertrophie",kombi:"Kraft + Hypertrophie",kraft:"Kraft",spezial:"Spezialisierung"};
+const TYPE_GOAL={powerlifter:"kraft",powerbuilder:"kombi",bodybuilder:"hypertrophie",aesthetic:"hypertrophie"};
 const REGION={chest:"upper",back:"upper",shoulders:"upper",arms:"upper",glutes:"lower",quads:"lower",hams:"lower",calves:"lower",core:"core"};
 const RN={upper:"Oberkörper",lower:"Unterkörper",core:"Rumpf"};
 function resolveGoal(part){const p=S.profile,pg=p.partGoals&&p.partGoals[part];if(pg)return{goal:pg,src:"part"};const rg=p.regionGoals&&p.regionGoals[REGION[part]];if(rg)return{goal:rg,src:"region"};return{goal:p.goal,src:"base"}}
@@ -725,7 +731,7 @@ function render(){
  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===tab?"page":"false"));
  $("#view").innerHTML={heute:vHeute,plan:vPlan,training:vTraining,verlauf:vVerlauf,profil:vProfil}[tab]();
 }
-const GCOL={hypertrophie:"var(--accent)",kraft:"var(--warn)",definition:"var(--good)",spezial:"var(--spec)"};
+const GCOL={hypertrophie:"var(--accent)",kombi:"var(--good)",kraft:"var(--warn)",definition:"var(--good)",spezial:"var(--spec)"};
 function dbView(){
   const by=ps=>LIB.filter(x=>ps.includes(x.p));
  const groups=[].concat(Object.entries(GCAT).flatMap(([k,c])=>Object.entries(c.v).map(([v,vl])=>["Glute · "+c.t+" · "+vl,LIB.filter(x=>x.g===k&&x.v===v)])),
@@ -759,7 +765,7 @@ function bodyMap(){
  else{own=pg[selTarget]||null;if(!own){const r=rg[REGION[selTarget]];inh=r?"Erbt von "+RN[REGION[selTarget]]+": "+GOALN[r]:"Erbt vom Grundziel: "+GOALN[p.goal]}}
  const eff=isBody?p.goal:own||(isReg?p.goal:resolveGoal(selTarget).goal);
  const gg=GOALS[eff];
- const goals=isBody?["hypertrophie","kraft","definition"]:Object.keys(GOALN);
+ const goals=isBody?["kraft","kombi","hypertrophie"]:["kraft","kombi","hypertrophie","spezial"];
  const regionOfSel=isBody?null:isReg?selTarget:REGION[selTarget];
  const crumb=`<div class="chips"><button class="chip" data-tgt="body" aria-pressed="${isBody}">Ganzer Körper</button>${regionOfSel?`<button class="chip" data-tgt="${regionOfSel}" aria-pressed="${isReg}">${RN[regionOfSel]}</button>`:""}${!isBody&&!isReg?`<span class="chip" aria-pressed="true" style="background:var(--accent-soft);border-color:var(--accent);font-weight:600">${PARTS[selTarget]}</span>`:""}</div>`;
  const ov=Object.entries(rg).map(([k,g])=>[k,RN[k],g]).concat(Object.entries(pg).map(([k,g])=>[k,PARTS[k],g]));
@@ -770,7 +776,7 @@ function bodyMap(){
  ${zoom?`<button class="btn ghost sm" data-act="zoomout" style="align-self:flex-start">← Zurück zu den Regionen</button>`:""}
  <div class="row between"><b>${name}</b><span class="small muted">${own?GOALN[own]:inh}</span></div>
  <div class="chips">${isBody?"":`<button class="chip" data-pgoal="" aria-pressed="${!own}">Erben</button>`}${goals.map(k=>`<button class="chip" data-pgoal="${k}" aria-pressed="${own===k}"><span class="dot" style="background:${GCOL[k]}"></span>${GOALN[k]}</button>`).join("")}</div>
- <div class="small muted">${isBody?"Gilt für alle Partien ohne eigenes Ziel. ":""}Hauptübungen ${gg.main[0]}×${gg.main[1]}–${gg.main[2]} bei RPE ${String(gg.main[3]).replace(".",",")}, Zubehör ${gg.acc[0]}×${gg.acc[1]}–${gg.acc[2]}.</div>
+ <div class="small muted">${isBody?"Gilt für alle Partien ohne eigenes Ziel. ":""}Hauptübungen ${gg.main[0]}×${gg.main[1]}–${gg.main[2]} bei RPE ${String(gg.main[3]).replace(".",",")}, ${gg.t2?`T2 ${gg.t2[0]}×${gg.t2[1]}–${gg.t2[2]}, `:""}Zubehör ${gg.acc[0]}×${gg.acc[1]}–${gg.acc[2]}.</div>
  ${ov.length?`<div class="eyebrow">Eigene Ziele</div><div class="chips">${ov.map(([k,n,g])=>`<button class="chip" data-jump="${k}" style="padding:3px 9px;font-size:13px"><span class="dot" style="background:${GCOL[g]}"></span>${n}: ${GOALN[g]}</button>`).join("")}</div><button class="btn ghost sm" data-act="resetgoals" style="align-self:flex-start">Alle zurücksetzen</button>`:""}`
 }
 function milestone(){
@@ -921,13 +927,11 @@ function vProfil(){
  return`<section><h2>Ziele & Profil</h2>
  <div class="card">
   <label class="f">Name<input id="name" data-pfield="name" value="${esc(p.name)}"></label>
-  <div class="scale"><div class="lbl"><b>Grundziel (für den ganzen Körper)</b></div><div class="chips">${Object.entries(GOALS).filter(([k])=>GOALN[k]&&k!=="spezial").map(([k,v])=>`<button class="chip" data-pset="goal" data-val="${k}" aria-pressed="${p.goal===k}">${v.t}</button>`).join("")}</div></div>
-  <div class="small muted">${{definition:"Muskeln und Kraft halten bei weniger Volumen: Hauptübungen 3×6–10, Zubehör 2×10–15, RPE 8.",hypertrophie:"Hauptübungen 3×6–10, Zubehör 3×10–15, RPE 8–8,5. Doppelte Progression.",kraft:"Hauptübungen 4×3–5 bei RPE 8, Zubehör 3×6–10.",athletik:"Sprünge zuerst, Hauptübungen 4×3–6 bei RPE 7,5, schnelle Ausführung.",fitness:"Moderates Volumen, 8–15 Wdh., RPE 7–7,5."}[p.goal]}</div>
  </div>
  <div class="card"><div class="row between"><div><h3>Anstrengung anzeigen</h3><div class="small muted">RIR = Wiederholungen im Tank (Standard), RPE = Skala 1–10.</div></div><div style="width:130px">${segBtns2("view",[["rir","RIR"],["rpe","RPE"]],p.rirView==="rpe"?"rpe":"rir")}</div></div></div>
  <div class="card"><h3>Pausen-Signal</h3><div class="row"><button class="chip" data-pl="snd" aria-pressed="${p.sound!==false}">Ton ${p.sound!==false?"an":"aus"}</button><button class="chip" data-pl="vib" aria-pressed="${p.vib!==false}">Vibration ${p.vib!==false?"an":"aus"}</button><button class="btn ghost sm" data-pl="sigtest">Testen</button></div>
   <div class="small muted">Am Pausenende gibt es einen kurzen Klingelton, der laufende Musik nicht stoppen soll, und Vibration. Vibration geht nur auf Android, iPhones vibrieren in Web-Apps nicht. Signale kommen nur, solange die App offen ist. Eine Apple-Watch oder Push-Nachrichten aufs Handgelenk kann eine Web-App nicht auslösen, dafür bräuchte es eine native App.</div></div>
- <div class="card"><h3>Ziele nach Region und Partie</h3>
+ <div class="card"><h3>Ziele</h3><div class="small muted">Das Männchen ist der einzige Ort für Ziele. „Ganzer Körper“ ist das Grundziel, Regionen und Partien erben davon. Definition ist kein Ziel, sondern ein Schalter im Tab Plan.</div>
   ${bodyMap()}
  </div>
  <div class="card"><h3>Nächster Meilenstein</h3><div class="small muted">Das kurzfristige Ziel für die nächsten 4–8 Wochen. Das Langzeit-Ziel oben bestimmt dagegen die Dosierung.</div>
@@ -1151,6 +1155,7 @@ function vPlan(){
  <div class="card"><div class="row between"><h3>Dein Typ</h3><div style="width:150px">${segBtns2("sex",[["m","Mann"],["f","Frau"]],m.sex)}</div></div>
   <div class="ptypes">${Object.entries(PTYPES).map(([k,v])=>`<button class="ptype" data-pl="type" data-val="${k}" aria-pressed="${m.type===k}">${charSvg(k,m.sex)}<span class="ptn">${v.t}</span><span class="small muted">${k==="aesthetic"?(m.sex==="f"?"Bikini":"Men's Physique"):v.sub}</span></button>`).join("")}</div>
   <div class="small muted">${ty?esc(ty.d):"Wähle, was am besten zu deinem Ziel passt."}</div>
+  ${ty&&TYPE_GOAL[m.type]?`<div class="small muted">Setzt das Grundziel im Männchen auf <b>${GOALN[TYPE_GOAL[m.type]]}</b>. Dort jederzeit änderbar.</div>`:""}
   ${ty?`<div class="small"><b>Satz-Schema:</b> T1 ${schemeTxt(ty.sc.T1)} · T2 ${schemeTxt(ty.sc.T2)} · T3 ${schemeTxt(ty.sc.T3)} · Ziel-RIR 1–2</div>`:""}
   ${m.type==="aesthetic"&&m.sex==="f"?`<div class="note acc small">Bikini-Regeln: Po mit ${(S.profile.partGoals||{}).glutes==="spezial"?"ca. 14":"ca. 10"} gewichteten Sätzen pro Woche, Schrägbank statt Flachbank, Brust und Trapez knapp, Schultern und Rücken betont. Empfohlen: 3–4 Tage.</div>`:m.type==="aesthetic"?`<div class="note acc small">Men's-Physique-Regeln: Schultern und Rücken betont (V-Form), Schrägbank für den oberen Brustanteil.</div>`:""}
   ${m.sex==="f"?`<div class="row between"><div><b>Po-Fokus</b><div class="small muted">Dasselbe wie „Po: Spezialisierung“ im Männchen unter Ziele, kein zweiter Wert.</div></div><button class="chip" data-pl="po" aria-pressed="${(S.profile.partGoals||{}).glutes==='spezial'}">${(S.profile.partGoals||{}).glutes==="spezial"?"An":"Aus"}</button></div>`:""}
@@ -1250,7 +1255,7 @@ function planHome(){
 function planAct(k,v,ds){ds=ds||{};const m=S.pm,i=+ds.i,j=+ds.j,ss=m.session;
  switch(k){
   case"sex":m.sex=v;break;
-  case"type":m.type=v;break;
+  case"type":m.type=v;if(TYPE_GOAL[v]){S.profile.goal=TYPE_GOAL[v];if(!planStarted())S.plan=null}break;
   case"po":{const pg=S.profile.partGoals=S.profile.partGoals||{};if(pg.glutes==="spezial")delete pg.glutes;else pg.glutes="spezial";if(!planStarted())S.plan=null;break}
   case"days":{m.days=+v;m.open="";if(!m.minCustom)m.minutes=PRESET_MIN[m.days];if(m.split!=="custom"){const s=SPLITS.find(x=>x.id===m.split);if(!s||s.d!==m.days)m.split=""}else{const def=["UP_A","LO_A","UP_B","LO_B","SHA"];m.custom=m.custom||[];while(m.custom.length<m.days)m.custom.push(def[m.custom.length]||"GK_A")}break}
   case"split":m.split=v;if(v==="custom"){m.custom=(m.custom&&m.custom.length?m.custom:[]).slice();const def=["UP_A","LO_A","UP_B","LO_B","SHA"];while(m.custom.length<m.days)m.custom.push(def[m.custom.length]||"GK_A")}break;
