@@ -10,6 +10,15 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 01.12.2026 · Version 49: Preset-Icons folgen dem Mann/Frau-Schalter
+
+- **Problem/Auslöser:** Martin wollte, dass die Preset-Kacheln im Plan-Onboarding dem Schalter Mann/Frau folgen. Die Figuren für Powerlifting, Powerbuilding und Bodybuilding waren gleich, egal welcher Schalter aktiv war. Glute-Fokus war immer weiblich, weil das Preset fest auf Frau gesetzt war. Martin hat dazu einen Screenshot der gewünschten Frau-Figuren geschickt.
+- **Entscheidung:** Alle Kacheln außer Bikini und Men's Physique nehmen das Geschlecht aus dem Schalter. Bikini bleibt weiblich und Men's Physique bleibt männlich, weil der Untertitel das Geschlecht schon festlegt. Für Frau bekommen Powerlifting, Powerbuilding und Bodybuilding einen Haarknoten und eine schmalere Schulter mit breiterer Hüfte. Die Männer-Figuren bleiben wie bisher. Der Stil bleibt der blaue Outline-Stil.
+- **Begründung:** Ein Schalter, der nur einen Teil der Kacheln ändert, wirkt kaputt. Das Geschlecht der Ästhetik-Presets steckt im Untertitel, deshalb bleibt es dort fest.
+- **Ergebnis:** Beim Umschalten wechseln die Icons sofort. Die Glute-Kachel folgt jetzt dem Schalter. Ein Klick auf Glute-Fokus setzt den Schalter weiter auf Frau, wie bisher. Screen: [Icons Mann und Frau](screens/plan-icons-v49.png). Die Frau-Figuren sind eine erste Fassung und müssen noch gegen Martins Screenshot geprüft werden. Per Playwright geprüft (Figuren gerendert, keine Seitenfehler), nicht auf dem Handy.
+
+---
+
 ## 01.12.2026 · Version 48: Preset Glute-Fokus mit 3, 4 und 5 Tagen
 
 - **Problem/Auslöser:** Martin wollte Brets 3- und 5-Tage-Pläne mit etwa 36 Glute-Sätzen pro Woche als Preset im Plan-Modus.

@@ -190,7 +190,7 @@ input.vr::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:v
 
 <script>
 "use strict";
-const APP_VERSION="48";const APP_BUILD="2026-12-01T00:00:00Z";
+const APP_VERSION="49";const APP_BUILD="2026-12-01T00:00:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -1195,11 +1195,13 @@ function buildPlan(m){
 }
 function charSvg(t,sex){
  const c='fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"',f=sex==="f";
- const head=`<circle cx="32" cy="11" r="6" ${c}/>`;
+ /* Frau: Haarknoten/Zopf und schmalere Schulter, breitere Hüfte bei Kraft-Figuren. Ästhetik hat eigene Figur unten. */
+ const hair=`<path d="M26 9Q32 1 38 9" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/><path d="M37 8Q45 10 43 22" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>`;
+ const head=`<circle cx="32" cy="11" r="6" ${c}/>`+(f&&["powerlifter","powerbuilder","bodybuilder"].includes(t)?hair:"");
  let b="";
- if(t==="powerlifter")b=`<path d="M11 24Q32 17 53 24L50 49H14z" ${c}/><path d="M16 49h14l-1 28H15zM34 49h14l2 28H35z" ${c}/><path d="M11 24l-4 18 6 1 6-17zM53 24l4 18-6 1-6-17z" ${c}/><path d="M1 20H63" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/><rect x="1" y="13" width="4" height="14" rx="1" fill="var(--accent)"/><rect x="59" y="13" width="4" height="14" rx="1" fill="var(--accent)"/>`;
- else if(t==="powerbuilder")b=`<path d="M12 22H52L43 49H21z" ${c}/><path d="M20 49h12l-1 28H19zM34 49h12l2 28H35z" ${c}/><path d="M12 22l-6 24 7 1 7-22zM52 22l6 24-7 1-7-22z" ${c}/><path d="M3 47H13M51 47H61" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>`;
- else if(t==="bodybuilder")b=`<path d="M8 23H56L43 49H21z" ${c}/><path d="M20 49h12l-1 28H19zM34 49h12l2 28H35z" ${c}/><path d="M9 24L1 26V13H8V20L15 22zM55 24L63 26V13H56V20L49 22z" ${c}/><circle cx="4.5" cy="17" r="3.2" fill="var(--accent)"/><circle cx="59.5" cy="17" r="3.2" fill="var(--accent)"/>`;
+ if(t==="powerlifter")b=`<path d="${f?"M15 24Q32 18 49 24L45 40L48 49H16L19 40z":"M11 24Q32 17 53 24L50 49H14z"}" ${c}/><path d="M16 49h14l-1 28H15zM34 49h14l2 28H35z" ${c}/><path d="M11 24l-4 18 6 1 6-17zM53 24l4 18-6 1-6-17z" ${c}/><path d="M1 20H63" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/><rect x="1" y="13" width="4" height="14" rx="1" fill="var(--accent)"/><rect x="59" y="13" width="4" height="14" rx="1" fill="var(--accent)"/>`;
+ else if(t==="powerbuilder")b=`<path d="${f?"M16 22H48L41 40L44 49H20L23 40z":"M12 22H52L43 49H21z"}" ${c}/><path d="M20 49h12l-1 28H19zM34 49h12l2 28H35z" ${c}/><path d="M12 22l-6 24 7 1 7-22zM52 22l6 24-7 1-7-22z" ${c}/><path d="M3 47H13M51 47H61" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>`;
+ else if(t==="bodybuilder")b=`<path d="${f?"M12 23H52L42 40L44 49H20L22 40z":"M8 23H56L43 49H21z"}" ${c}/><path d="M20 49h12l-1 28H19zM34 49h12l2 28H35z" ${c}/><path d="M9 24L1 26V13H8V20L15 22zM55 24L63 26V13H56V20L49 22z" ${c}/><circle cx="4.5" cy="17" r="3.2" fill="var(--accent)"/><circle cx="59.5" cy="17" r="3.2" fill="var(--accent)"/>`;
  else if(f)b=`<path d="M22 22H42L38 36L46 50H18L26 36z" ${c}/><path d="M20 50h11l-1 27H22zM33 50h11l-2 27H34z" ${c}/><path d="M22 23l-6 22 4 1 6-20zM42 23l6 22-4 1-6-20z" ${c}/><path d="M21 12Q32 2 43 12L45 26" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>`;
  else b=`<path d="M14 22H50L41 48H23z" ${c}/><path d="M22 48h10l-1 29H21zM34 48h10l1 29H35z" ${c}/><path d="M14 22l-5 23 5 1 6-21zM50 22l5 23-5 1-6-21z" ${c}/><path d="M22 48h20v7H22z" fill="var(--accent)" opacity=".35"/>`;
  return`<svg viewBox="0 0 64 80" width="64" height="80" aria-hidden="true" focusable="false">${head}${b}</svg>`}
@@ -1315,7 +1317,7 @@ function vPlan(){
  return`<section><div class="eyebrow">Plan · Schritt 1 von 3</div><h2>Wie oft trainierst du?</h2>
  <div class="small muted">Du wählst ein Preset und den Rhythmus, die App baut daraus deinen Wochenplan aus Regeln: Sätze, Wiederholungen und Übungen passen sich an Typ, Geschlecht, deine Körper-Ziele und dein Equipment an.</div>
  <div class="card"><div class="row between"><h3>Dein Typ</h3>${pk==="bikini"||pk==="physique"?"":`<div style="width:150px">${segBtns2("sex",[["m","Mann"],["f","Frau"]],m.sex)}</div>`}</div>
-  <div class="ptypes">${Object.entries(PRESETS).map(([k,v])=>`<button class="ptype" data-pl="preset" data-val="${k}" aria-pressed="${pk===k}">${charSvg(v.type,v.sex||m.sex)}<span class="ptn">${v.t}</span><span class="small muted">${v.sub}</span></button>`).join("")}</div>
+  <div class="ptypes">${Object.entries(PRESETS).map(([k,v])=>`<button class="ptype" data-pl="preset" data-val="${k}" aria-pressed="${pk===k}">${charSvg(v.type,(k==="bikini"||k==="physique")?v.sex:m.sex)}<span class="ptn">${v.t}</span><span class="small muted">${v.sub}</span></button>`).join("")}</div>
   <div class="small muted">${PRESETS[pk]?esc(PRESETS[pk].d):"Wähle, was am besten zu deinem Ziel passt. Das Preset setzt Wiederholungen, Reserve (RIR), Progression, Phasen und die Startwerte der Slider."}</div>
   ${ty&&TYPE_GOAL[m.type]?`<div class="small muted">Setzt das Grundziel im Männchen auf <b>${GOALN[TYPE_GOAL[m.type]]}</b>. Dort jederzeit änderbar.</div>`:""}
   ${pk==="glute"?`<div class="small"><b>Satz-Schema Po:</b> T1 ${schemeTxt(GLSC.T1)} · T2 ${schemeTxt(GLSC.T2)} · T3 ${schemeTxt(GLSC.T3)}</div>`:""}
