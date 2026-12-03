@@ -13,20 +13,22 @@ Jede Übung hat ein **Heimat-Tier** (dort setzt das Programm sie zuerst ein) und
 | A | Freier Schwerlift (Squat, Kreuzheben, Hip Thrust mit Stange, Einbein-Lifts) | T1, T2 |
 | B | Geführt oder stabil (Maschine, Smith, Kabel-Compound) | T1, T2, T3 |
 | C | Isolation (Seitheben, Beinbeuger, Curls) | T2, T3 |
-| D | Nur Burnout (Abduktion, Band, Frog Pump, Core) | nur T3 |
+| D | Nur Burnout (stehende Abduktion, Band, Frog Pump, Core) | nur T3 |
 
-Grenzen: Technik und Sicherheit (keine 30+ Wdh. mit schwerer Stange) und Gelenkzahl (Isolation nicht mit 5 Wdh. bis Versagen). Abduktion bleibt T3. Reihenfolge je Bereich: Compounds und Maschinenvarianten zuerst, Isolation danach. Beim Po gilt Brets Muster-Regel: Thrust/Bridge, Squat/Lunge, Hinge, Abduktion.
+Grenzen: Technik und Sicherheit (keine 30+ Wdh. mit schwerer Stange) und Gelenkzahl (Isolation nicht mit 5 Wdh. bis Versagen). Stehende Abduktion bleibt T3, an der sitzenden Maschine ist auch T2 erlaubt (Klasse C). Reihenfolge je Bereich: Compounds und Maschinenvarianten zuerst, Isolation danach. Beim Po gilt Brets Muster-Regel: Thrust/Bridge, Squat/Lunge, Hinge, Abduktion.
 
-## Shortlist (49 Übungen)
+## Shortlist (53 Übungen)
 
-„Kern“ = Vorschlag für die erste Fassung.
+„Kern“ = Vorschlag für die erste Fassung. Stand 03.12. nach Martins Antworten: Belt Squat (ein Studio), Matrix- und GluteBuilder-Hip-Thrust, Smith-Hip-Thrust am Rack, Reverse Hyper vorerst weggelassen, Quads moderat.
 
-### Po (22)
+### Po (26)
 
 | Übung | Untergruppe | Equipment | M/F | Klasse | Heimat | Erlaubt | Kern | Begründung |
 |---|---|---|---|---|---|---|---|---|
 | Hip Thrust (Langhantel) | Thrust / Bridge | Langhantel, Bank | Frei | A | T1 | T1 T2 | ★ | Höchste Glute-Max-Aktivierung in der Messreihe (rel. 0,97). Brets Hauptlift, Vektor horizontal. |
-| Hip-Thrust-Maschine (Glute Builder) | Thrust / Bridge | Glute-Builder | Maschine | B | T1 | T1 T2 T3 | ★ | Gleicher Reiz wie mit Stange, Gewicht in Sekunden gewechselt, deshalb auch als Burnout nutzbar. |
+| Hip-Thrust-Maschine (GluteBuilder) | Thrust / Bridge | GluteBuilder-Zirkel | Maschine | B | T1 | T1 T2 T3 | ★ | Gleicher Reiz wie mit Stange, Gewicht in Sekunden gewechselt, deshalb auch als Burnout nutzbar. |
+| Hip-Thrust-Maschine (Matrix) | Thrust / Bridge | Matrix | Maschine | B | T2 | T1 T2 T3 |  | Zweite Maschine mit etwas anderer Bewegungsbahn. Abwechslung zur GluteBuilder-Maschine. |
+| Smith Hip Thrust (fixes Rack) | Thrust / Bridge | Smith, Bank | Maschine | B | T1 | T1 T2 T3 | ★ | Feste Führung, bequemer Aufbau als am Boden. Ob Stange oder Smith besser wirkt, ist offen, Abwechslung hilft. |
 | Kas Glute Bridge | Thrust / Bridge | Smith / Stange | Frei | B | T2 | T1 T2 T3 | ★ | Lockout-Variante (oberer Weg). Glute Bridge hat den höchsten Glute-Wert der Messreihe (rel. 1,05) und ergänzt den vollen Hip Thrust. |
 | Einbeiniger Hip Thrust | Thrust / Bridge | Körper, KH | Frei | C | T2 | T2 T3 |  | Mehr Medius-Anteil durch Stabilisierung, gleicht Seitenunterschiede aus. |
 | Kabel-Kickback | Thrust / Bridge | Kabel | Kabel | C | T3 | T2 T3 |  | Hüftstreckung am Ende der Bewegung, stark in der Messreihe (Quadruped-Hip-Extension). Typischer Bret-Pump. |
@@ -34,6 +36,8 @@ Grenzen: Technik und Sicherheit (keine 30+ Wdh. mit schwerer Stange) und Gelenkz
 | Kniebeuge (Langhantel) | Squat / Lunge | Langhantel, Rack | Frei | A | T1 | T1 T2 | ★ | Basislift mit hohem Gesamtreiz für Po und Oberschenkel. |
 | Smith-Kniebeuge (Füße leicht vor) | Squat / Lunge | Smith | Maschine | B | T1 | T1 T2 T3 |  | Stabile Führung, Füße vor dem Körper verschieben den Reiz zum Po. |
 | Beinpresse (Füße hoch und breit) | Squat / Lunge | Beinpresse | Maschine | B | T1 | T1 T2 T3 | ★ | Bret nennt sie als T1-Option. Sicher bis Versagen, auch Oberschenkel. |
+| Belt Squat | Squat / Lunge | Belt-Squat-Gerät (nur ein Studio) | Maschine | B | T2 | T1 T2 T3 |  | Last hängt an der Hüfte, Rücken frei. Gut für Po und Oberschenkel bei schwerer Last. |
+| Frontkniebeuge | Squat / Lunge | Langhantel, Rack | Frei | A | T2 | T1 T2 |  | Mehr Quads, aufrechter Oberkörper. Für definierte, nicht massige Oberschenkel. |
 | Hack Squat | Squat / Lunge | Hack-Maschine | Maschine | B | T2 | T1 T2 T3 |  | Tiefe Beuge, stabil. Mehr Oberschenkel als Beinpresse. |
 | Bulgarian Split Squat | Squat / Lunge | KH oder Smith | Frei | A | T2 | T1 T2 | ★ | In der Messreihe 5 von 8 Muskeln stark. Einbein, fordert auch den Medius. |
 | Walking Lunge | Squat / Lunge | KH | Frei | A | T2 | T1 T2 |  | Steht in Brets Compound-Liste. Viel Streckung der Hüfte unter Last. |
@@ -43,8 +47,8 @@ Grenzen: Technik und Sicherheit (keine 30+ Wdh. mit schwerer Stange) und Gelenkz
 | Einbeiniges RDL | Hinge | KH | Frei | A | T2 | T1 T2 |  | Alle 4 Muskeln der Messreihe stark. Gleichgewicht und Medius. |
 | 45°-Hyperextension (Glute-Fokus) | Hinge | Hyper-Bank | Maschine | C | T2 | T2 T3 | ★ | Horizontaler Hinge, Po und Beinbeuger stark in der Messreihe. Mit Scheibe belastbar. |
 | Kabel Pull-through | Hinge | Kabel | Kabel | C | T2 | T2 T3 | ★ | Platz 2 beim Po (rel. 0,98), wenig Ermüdung. Ideal als zweiter Reiz. |
-| Abduktoren-Maschine sitzend | Abduktion | Maschine | Maschine | D | T3 | T3 | ★ | Transversale Abduktion. Der Medius fehlt in der EMG-Messreihe, Nutzen aus Brets Buch. |
-| Abduktor-Maschine stehend | Abduktion | Maschine | Maschine | D | T3 | T3 |  | Frontale Abduktion, einbeinig geführt. Wechselt mit der sitzenden Variante. |
+| Abduktoren-Maschine sitzend | Abduktion | Maschine | Maschine | C | T2 | T2 T3 | ★ | Transversale Abduktion, an der Maschine auch mit mehr Gewicht sinnvoll (daher T2 erlaubt). Medius fehlt in der EMG-Messreihe, Nutzen aus Brets Buch. |
+| Abduktor-Maschine stehend | Abduktion | Maschine | Maschine | D | T3 | T3 |  | Frontale Abduktion, stehend mit wenig Gewicht sinnvoller. Wechselt mit der sitzenden Variante. |
 | Hüftabduktion am Kabel (stehend) | Abduktion | Kabel | Kabel | D | T3 | T3 | ★ | Frontale Abduktion mit durchgehender Spannung. |
 | Lateral Band Walk | Abduktion | Miniband | Frei | D | T3 | T3 |  | Seitlicher Reiz fürs Aufwärmen oder als Burnout, braucht nur ein Miniband. |
 
@@ -52,7 +56,7 @@ Grenzen: Technik und Sicherheit (keine 30+ Wdh. mit schwerer Stange) und Gelenkz
 
 | Übung | Untergruppe | Equipment | M/F | Klasse | Heimat | Erlaubt | Kern | Begründung |
 |---|---|---|---|---|---|---|---|---|
-| Beinstrecker | Quads | Maschine | Maschine | C | T3 | T2 T3 | ★ | Isolierter Reiz für den Oberschenkel nach Squat und Presse. Bikini braucht Quads moderat. |
+| Beinstrecker | Quads | Maschine | Maschine | C | T2 | T2 T3 | ★ | Isolierter Reiz für definierte Oberschenkel nach Squat und Presse, moderat dosiert. |
 | Adduktoren-Maschine | Innenseite | Maschine | Maschine | C | T3 | T2 T3 |  | Innenseite der Oberschenkel, Gegenspieler zur Abduktion. |
 
 ### Rücken (5)
