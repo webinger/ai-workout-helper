@@ -10,6 +10,15 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 03.12.2026 · Planung: Übungs-Shortlist für den Blank-Slate-Entwurf (keine App-Änderung)
+
+- **Problem/Auslöser:** Martin fand, dass Programmauswahl und Prinzipien in der App zu sehr vermischt sind. Er will einen minimalistischen Neustart auf einem Screen mit nur einem Ziel (Ästhetik / Bikini nach Bret Contreras). Vorher soll festgelegt werden, welche Übungen in welchen Tiers (T1, T2, T3) vorkommen dürfen, als Tabelle zum Durchsehen mit schlanker Übungsdatenbank.
+- **Entscheidung:** 49 Übungen nach Körperbereich (Reihenfolge wie im Männchen). Statt jede Übung blind einem Tier zuzuordnen, hat jede ein Heimat-Tier plus erlaubte Tiers. Die erlaubten Tiers folgen aus vier Klassen (A freier Schwerlift T1–T2, B geführt T1–T3, C Isolation T2–T3, D nur Burnout T3). Die Tiers sind Rollen im Training, die Klasse sagt, welche Rollen eine Übung sicher und sinnvoll übernehmen kann. Der Po ist nach Brets vier Mustern gegliedert. Grundlage waren EMG-Daten, Glute-Lab-Notizen und das Studio-Equipment (Glute Builder, KAS, Smith, Abduktor/Adduktor).
+- **Begründung:** Eine Regel pro Klasse vermeidet Einzel-Ausnahmen je Übung und lässt sich später direkt im Programm-Builder nutzen. Compounds und ihre Maschinenvarianten stehen zuerst, weil sie die Programme tragen.
+- **Ergebnis:** Entwurf in [uebungs-shortlist-aesthetik.md](uebungs-shortlist-aesthetik.md) plus interaktive Fassung im Projekt (Gefällt / Gefällt nicht, kopierbares Ergebnis). Nächster Schritt ist Martins Bewertung, danach das Blank-Slate-Programm für ein Ziel.
+
+---
+
 ## 01.12.2026 · Version 49: Preset-Icons folgen dem Mann/Frau-Schalter
 
 - **Problem/Auslöser:** Martin wollte, dass die Preset-Kacheln im Plan-Onboarding dem Schalter Mann/Frau folgen. Die Figuren für Powerlifting, Powerbuilding und Bodybuilding waren gleich, egal welcher Schalter aktiv war. Glute-Fokus war immer weiblich, weil das Preset fest auf Frau gesetzt war. Martin hat dazu einen Screenshot der gewünschten Frau-Figuren geschickt.
