@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · v29 · 14.12. 14:53 · Stufen-Kollaps auch ohne Scrollhöhe
+
+- **Problem/Auslöser:** Martin sieht das schrittweise Schrumpfen des Kopfs nicht. Ursache: Es hing am Scrollen; seit v28 scrollen kurze Seiten nicht mehr, also gab es nichts auszulösen.
+- **Entscheidung:** Hochwischen schrumpft den Kopf jetzt auch dann Stufe für Stufe (je ca. 55 px Zug), wenn die Seite nicht scrollt oder ihr Ende erreicht ist; auf langen Seiten löst wie bisher das Scrollen aus. Runterziehen am oberen Rand klappt ihn stufenweise wieder auf, danach folgt das Ziehen zum Aktualisieren.
+- **Ergebnis:** Per Playwright mit Touch-Events auf einer nicht scrollbaren Übung geprüft (3 Stufen hoch, 3 zurück).
+
 ## 14.12.2026 · v28 · 14.12. 14:47 · Kein Leerraum-Scrollen mehr am Seitenende
 
 - **Problem/Auslöser:** Martin (2 Screenshots): Ein Screen, dessen Inhalt passt, ließ sich trotzdem ein Stück runterscrollen; das Scrollen soll am Inhaltsende mit dem Designabstand aufhören.

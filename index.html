@@ -186,7 +186,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v28 · 14.12. 14:47';
+const VER='v29 · 14.12. 14:53';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -726,12 +726,15 @@ document.addEventListener('focusin',ev=>{const t=ev.target;if(t.matches&&t.match
 {const pl=document.createElement('div');pl.className='pull';document.body.append(pl);let y0=null,armed=false;
  const busy=()=>kp||sheet.classList.contains('on')||scrollY>2;
  const step=()=>{if(lv>0){setLv(lv-1);return true}return false};
- document.addEventListener('touchstart',ev=>{y0=busy()||ev.touches.length>1?null:ev.touches[0].clientY;armed=false},{passive:true});
+ let yu=null;const atEnd=()=>scrollY>=document.documentElement.scrollHeight-innerHeight-2;
+ document.addEventListener('touchstart',ev=>{y0=busy()||ev.touches.length>1?null:ev.touches[0].clientY;yu=kp||sheet.classList.contains('on')||ev.touches.length>1?null:ev.touches[0].clientY;armed=false},{passive:true});
+ /* Inhalt passt oder Ende erreicht: Hochwischen verkleinert den Kopf trotzdem Stufe für Stufe */
+ document.addEventListener('touchmove',ev=>{if(yu==null)return;const d=ev.touches[0].clientY-yu,max=view==='train'?3:1;if(d<-55&&lv<max&&atEnd()){setLv(lv+1);yu=ev.touches[0].clientY}else if(d>0)yu=Math.max(yu,ev.touches[0].clientY)},{passive:true});
  document.addEventListener('touchmove',ev=>{if(y0==null)return;if(scrollY>2){y0=null;pl.classList.remove('on');return}const d=ev.touches[0].clientY-y0;if(d<0)return;
   if(lv>0){if(d>55){step();y0=ev.touches[0].clientY}return}
   if(d>30){pl.classList.add('on');armed=d>110;pl.textContent=armed?'↻ LOSLASSEN: UPDATE PRÜFEN':'↓ WEITER ZIEHEN ZUM AKTUALISIEREN';pl.style.transform=`translate(-50%,${Math.min(d-30,60)}px)`}},{passive:true});
  document.addEventListener('touchend',()=>{if(armed)refresh();armed=false;y0=null;pl.classList.remove('on');pl.style.transform=''},{passive:true});
- let wt=0;document.addEventListener('wheel',ev=>{if(ev.deltaY<0&&!busy()&&Date.now()-wt>200){wt=Date.now();step()}},{passive:true})}
+ let wt=0;document.addEventListener('wheel',ev=>{if(kp||Date.now()-wt<200)return;if(ev.deltaY<0&&!busy()){wt=Date.now();step()}else if(ev.deltaY>0&&atEnd()&&lv<(view==='train'?3:1)){wt=Date.now();setLv(lv+1)}},{passive:true})}
 function refresh(){try{commitKp()}catch(e){}save();toast('Prüfe Update …');try{sessionStorage.setItem('sl.re',JSON.stringify({ver:VER,view,pick}))}catch(e){}
   const go=()=>location.reload();
   if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{}).finally(()=>setTimeout(go,300));else setTimeout(go,300)}
