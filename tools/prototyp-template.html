@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#2B1424">
-<title>SmartLift</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<title>SmartLift Klick-Prototyp</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&family=Oswald:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <!--FONTLINKS-->
 <style>
@@ -48,7 +48,7 @@ body{font-family:Inter,system-ui,sans-serif;transition:background .2s}
 <div id="veil"></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
   <h2 id="sh-t">SmartLift (Prototyp)</h2>
-  <p>Klick-Prototyp mit Beispieldaten. Die alte App liegt im Archiv unter <a href="alt/">/alt/</a>.</p>
+  <p>Klick-Prototyp mit Beispieldaten. <a href="../">Zurück zur App</a></p>
   <span class="lbl">Stil</span>
   <div class="seg" id="styles"></div>
   <label class="lbl" for="q">Schrift suchen (bekannte Schrift oder Name)</label>
@@ -120,7 +120,7 @@ document.getElementById('fstd').onclick=()=>{st.d=st.b=st.m='';qi.value='';save(
 document.getElementById('restart').onclick=()=>{st.n='Ziel';save();show();open(false)};
 addEventListener('resize',fit);
 fonts();show();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{});
 }
 </script>
 </body>

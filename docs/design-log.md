@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · SmartLift neu: benutzbar mit „Ausdauer Definition“ (3, 4 oder 5 Tage)
+
+- **Problem/Auslöser:** Martin will den 5-Tage-Plan „Ausdauer Definition“ (Booty Bombshell) in der neuen App und damit direkt im Gym trainieren. Zusätzlich: am Anfang Vorschläge für 3, 4 und 5 Tage.
+- **Entscheidung:** Die Haupt-Adresse ist jetzt eine echte, schlanke App im Kilo-Stil statt Klick-Screens. Start: Planwahl 3/4/5 Tage (5 = Studioplan, 3 und 4 als abgeleitete Vorschläge mit gleicher Übungsauswahl, Oberkörper Drücken/Ziehen im Wechsel). Heute-Ansicht mit Tag-Tabs und vorgeschlagenem nächsten Tag; Training pro Übung mit kg/Wdh.-Feldern (Plus/Minus), Häkchen pro Satz, Pausentimer (T1 2:00, T2 1:30, T3 1:00, +30 s, Ton und Vibration), „Letztes Mal“, danach Ja/Nein. Wiederholungen nach Martin: Kniebeuge und Kreuzheben 12, Hip Thrust 12–15, Abduktion und Kickbacks 15–20. Progression nach Pasquals Kilo-Prinzip: Ja → nächstes Mal + Gewichtsschritt des Geräts, Nein → gleiches Gewicht, zweimal Nein → −10 % und +1 Satz. Eigener Speicherschlüssel smartlift.v2. Der Klick-Prototyp aller Stile liegt unter /prototyp/ (Menü), die alte App unter /alt/.
+- **Begründung:** Erst die kleinste Version, mit der Martin heute trainieren kann; Schema-Editor, Maxes und Stilwahl folgen, wenn der Ablauf im Gym bestätigt ist.
+- **Ergebnis:** Per Playwright im Pixel-7-Format geprüft: Planwahl, Training mit 4 Sätzen, Ja automatisch bei oberer Wdh.-Grenze, Speichern, nächster Tag, Vorschlag +5 kg beim nächsten Mal, keine Seitenfehler. Nicht auf dem Handy geprüft.
+
 ## 14.12.2026 · Neue Haupt-App: Blank-Slate-Prototyp, alte App im Archiv unter /alt/
 
 - **Problem/Auslöser:** Martin will den minimalistischen Neuanfang (Blank-Slate-Screens nach dem Zero-to-Hero-Ablauf, drei Stile) direkt im Gym auf dem Handy testen. Die alte App soll archiviert werden; ihre Trainingsdaten sind ihm nicht wichtig.
