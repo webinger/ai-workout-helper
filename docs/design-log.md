@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Eigener Nummernblock, Kopieren per Lang-Drücken, Nachkomma-Schnellwahl, +/−-Schritt pro Übung
+
+- **Problem/Auslöser:** Martin im Gym: Beim Tippen auf kg/Wdh. kommt trotz Markierung das native Auswahl-Werkzeug (Griffe, Lupe), er will nicht fummeln. Kopieren per langem Drücken, Einfügen per Tipp aufs nächste Feld, mit Toast-Hinweis. Nachkommastellen: Feld groß und zweigeteilt. +/− bei Langhantel und Steckmaschinen in 0,25-kg-Schritten, bei Kurzhanteln ganze Kilo.
+- **Entscheidung:** Die Zahlenfelder im Training sind keine Textfelder mehr, sondern Tasten (kein Cursor, keine Auswahl, kein Kontextmenü). Tippen öffnet einen eigenen Nummernblock unten: große Anzeige, erste Ziffer ersetzt den Wert, ⌫, „Fertig“ und „Weiter ›“ (springt kg → Wdh. → nächster Satz). Gewicht zweigeteilt: ganze Kilo über die Ziffern, Nachkomma per Schnellwahl ,00/,25/,50/,75; bei Kurzhanteln nur ganze Kilo ohne Nachkomma-Reihe. Langes Drücken (0,5 s, kurze Vibration) kopiert den Wert, Toast erklärt das Einfügen, ein Band „📋 Wert · Tippe Feld zum Einfügen ✕“ bleibt, bis man es schließt oder zur nächsten Übung geht; jeder Tipp auf ein Feld derselben Art fügt sofort ein. Die +/−-Tasten haben einen eigenen Schritt pro Übung, getrennt vom Progressionsschritt: Standard 0,25 kg (Langhantel, Maschinen), Kurzhantel 1 kg; umschaltbar über „± Schritt … kg ›“ unter den Sätzen (0,25/0,5/1,25/2,5/5 bzw. 1/2).
+- **Ergebnis:** Per Playwright geprüft (62 + ,25 → 62,25, Weiter-Kette, Kopieren/Einfügen, +0,25 und +2,5, Kurzhantel ganze kg), keine Seitenfehler. Screenshot: [screens/neu-nummernblock.png](screens/neu-nummernblock.png)
+
 ## 14.12.2026 · Statuszeile direkt unter den Übungsschritten
 
 - **Problem/Auslöser:** Martin präzisiert: Gesamtzeit, Volumen und Sätze gehören direkt unter den Übungsschritt-Anzeiger, nicht unter die Vor-/Zurück-Tasten (Missverständnis im vorigen Schritt).

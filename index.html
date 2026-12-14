@@ -101,6 +101,25 @@ body.cmp .hd{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom
 body.cmp .hd .t{font-size:18px!important}body.cmp .hd .tier{width:28px;height:28px;font-size:12px}
 body.cmp .hd .lm,body.cmp .hd .top + div[style*="font-size:13px"]{display:none}
 body.cmp .hd .menu{padding:3px 8px}
+.nv{flex:1;min-width:0;height:100%;border:0;background:none;font-family:var(--fm);font-size:16px;font-weight:600;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.nv.ph{color:#B5B2BC;font-weight:500}.nv.act{background:#FBEAF1;box-shadow:inset 0 0 0 2px var(--pink);border-radius:2px}
+.fld{-webkit-user-select:none;user-select:none}
+.kp{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--plum);color:#fff;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .15s;-webkit-user-select:none;user-select:none}
+.kp.on{transform:none}
+.kph{display:flex;justify-content:space-between;align-items:baseline;padding:2px 6px 8px}.kph .k{color:#D9BFCD}
+.kph b{font-family:var(--fm);font-size:26px}.kph b.fr{color:var(--pink2)}
+.kpd{font-style:normal;color:#D9BFCD;font-size:20px;margin-left:2px}
+.kpdec{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.kpdec button{height:40px;border:1.5px solid #6A3F5C;border-radius:6px;background:none;color:#fff;font-family:var(--fm);font-size:15px;font-weight:600}
+.kpdec button[aria-pressed=true]{background:var(--pink2);border-color:var(--pink2);color:var(--plum)}
+.kpg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kpg button,.kpr button{height:52px;border:0;border-radius:6px;background:var(--plum2);color:#fff;font-family:var(--fm);font-size:22px;font-weight:600;touch-action:manipulation}
+.kpr{display:flex;gap:6px;margin-top:6px}.kpr button{flex:1;font-family:var(--fd);font-size:16px;letter-spacing:.1em;text-transform:uppercase;background:#F6EEF2;color:var(--plum)}
+.kpr .nx{background:var(--pink);color:#fff}
+body.kpo .tr .wrap{padding-bottom:360px}body.kpo .timer{bottom:calc(330px + env(safe-area-inset-bottom,0px))}
+.clip{position:fixed;left:12px;right:12px;bottom:calc(146px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--pink);color:#fff;border-radius:6px;padding:8px 8px 8px 12px;display:none;align-items:center;gap:8px;font-family:var(--fm);font-size:11px;font-weight:600;letter-spacing:.06em}
+.clip.on{display:flex}.clip span{flex:1}.clip button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:4px;width:34px;height:30px}
+body.kpo .clip{display:none}
 /* Editor, Bibliothek, Raster */
 .lnk{background:none;border:0;padding:0;color:var(--pink);font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.12em}
 .lnk2{background:none;border:0;padding:0;text-align:left;color:var(--ink)}
@@ -258,6 +277,9 @@ function editableDays(){if(!S.custom[S.plan])S.custom[S.plan]=clone(PLANS[S.plan
 const fmt=w=>w==null||w===''||isNaN(w)?'–':(Math.round(w*100)/100).toString().replace('.',',');
 /* Kurzhanteln nur ganze kg, Langhantel und Maschinen in 0,25-kg-Schritten (Mikroscheiben) */
 const gran=e=>/kurzhantel/i.test(e.n||'')?1:0.25;
+/* Schritt der +/−-Tasten pro Übung, getrennt vom Progressionsschritt (inc). Standard: Kurzhantel 1 kg, sonst 0,25 kg. */
+const STEPS=e=>gran(e)>=1?[1,2]:[0.25,0.5,1.25,2.5,5];
+const stepOf=(id)=>{const e=EXA(id),o=(S.step||{})[id];return STEPS(e).includes(o)?o:STEPS(e)[0]};
 const snap=(w,e)=>w==null?null:Math.round(w/gran(e))*gran(e);
 const mins=ms=>{const m=Math.floor(ms/60000);return m<60?m+' Min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
 const curStats=c=>{let v=0,d=0,n=0;c.ex.forEach(x=>x.sets.forEach(s=>{n++;if(s.done){d++;v+=(s.w||0)*(s.r||0)}}));return{v,d,n}};
@@ -323,7 +345,7 @@ const hd=(k,t,extra='')=>`<div class="hd"><div class="top"><div class="k">${k}</
 const wireMenu=()=>{const m=document.getElementById('mn');if(m)m.onclick=menu};
 function doneThisWeek(i){const wk=Date.now()-6*864e5;return S.sessions.some(s=>s.plan===S.plan&&s.day===i&&s.end>wk)}
 function home(){
-  view='home';const P=plan();if(pick>=P.days.length)pick=0;if(S.day>=P.days.length)S.day=0;const d=P.days[pick];
+  view='home';closeKp();drawClip();const P=plan();if(pick>=P.days.length)pick=0;if(S.day>=P.days.length)S.day=0;const d=P.days[pick];
   const cw=S.cur?(S.cur.wk||curWeek()):curWeek(),wk=vWeek||cw,live=S.cur&&S.cur.day===pick&&wk===cw,pv=S.cur&&!live;
   app.innerHTML=hd(`${esc(catN(S.cat))} · ${S.plan} Tage${S.custom[S.plan]?' · angepasst':''}`,`${pick===S.day&&!pv?'Heute':'Tag '+(pick+1)}: ${esc(d.n)}`)+`
   <div class="wkr"><button type="button" id="wk-" aria-label="Vorherige Woche" ${wk<=1?'disabled':''}>‹</button><button type="button" id="wkn" class="wkm">WOCHE ${wk} · ${phaseOf(wk).toUpperCase()}${wk===cw?' · AKTUELL':''}</button><button type="button" id="wk+" aria-label="Nächste Woche">›</button></div>
@@ -417,7 +439,30 @@ function exPicker(title,cb){
 /* ---------- Training ---------- */
 function build(t,id,n){const r=rec(t,id,n);return{t,id,dl:r.dl||0,sid:r.sid,sc:r.sc.n,scn:r.sc.note||'',rr:r.rr,col:r.col,grid:!!r.sc.grid,rest:r.sc.rest,korr:r.korr||0,why:r.why,ok:null,sets:r.sets.map(s=>({w:s.w,r:s.r,a:s.a||0,tg:s.tg||[],p:s.p,done:false}))}}
 function start(i){vWeek=null;S.cur={day:i,wk:curWeek(),i:0,start:Date.now(),ex:plan().days[i].s.map(([t,id,n])=>build(t,id,n))};save();train()}
-let stInt=null;
+let stInt=null,kp=null,clip=null,setVal=()=>{};
+const kpEl=document.createElement('div');kpEl.className='kp';kpEl.id='kp';document.body.append(kpEl);
+const clEl=document.createElement('div');clEl.className='clip';document.body.append(clEl);
+function drawClip(){if(!clip||view!=='train'){clEl.classList.remove('on');return}clEl.innerHTML=`<span>📋 ${fmt(clip.v)} ${clip.f==='w'?'KG':'WDH.'} · TIPPE FELD ZUM EINFÜGEN</span><button type="button" aria-label="Einfügen beenden">✕</button>`;clEl.classList.add('on');clEl.querySelector('button').onclick=()=>{clip=null;drawClip()}}
+function openKp(f,j){kp=mkKp(f,j);drawKp();train();const a=app.querySelector('.nv.act');if(a)a.scrollIntoView({block:'center',behavior:'smooth'})}
+/* Gewicht zweigeteilt: ganze kg über Ziffern, Nachkomma per Schnellwahl ,00/,25/,50/,75 (Kurzhantel nur ganze kg) */
+function mkKp(f,j){const x=S.cur.ex[S.cur.i],s=x.sets[j]||{},w=f==='w'&&s.w!=null?s.w:null;return{f,j,buf:'',fresh:true,dec:w!=null?Math.round((w-Math.floor(w))*100):0,db:f==='w'&&gran(EXA(x.id))>=1}}
+function closeKp(){kp=null;kpEl.classList.remove('on');document.body.classList.remove('kpo');app.querySelectorAll('.nv.act').forEach(b=>b.classList.remove('act'))}
+function drawKp(){if(!kp||view!=='train'||!S.cur){closeKp();return}const x=S.cur.ex[S.cur.i],s=x.sets[kp.j];if(!s){closeKp();return}
+  const ww=kp.f==='w',cw=s.w==null?'':String(Math.floor(s.w)),cur=kp.fresh?(ww?cw:String(s.r)):kp.buf,dec=String(kp.dec).padStart(2,'0');
+  kpEl.innerHTML=`<div class="kph"><span class="k">Satz ${kp.j+1} · ${ww?'Gewicht kg':'Wiederholungen'}</span><b class="${kp.fresh?'fr':''}">${cur||'&nbsp;'}${ww&&!kp.db?`<i class="kpd">,${dec}</i>`:''}</b></div>
+  ${ww&&!kp.db?`<div class="kpdec">${[0,25,50,75].map(d=>`<button type="button" data-d="${d}" aria-pressed="${kp.dec===d}">,${String(d).padStart(2,'0')}</button>`).join('')}</div>`:''}
+  <div class="kpg">${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k?`<button type="button" data-k="${k}">${k}</button>`:'<span></span>').join('')}</div>
+  <div class="kpr"><button type="button" data-k="x">Fertig</button><button type="button" data-k="n" class="nx">Weiter ›</button></div>`;
+  {const av=app.querySelector('.nv.act');if(av){av.textContent=(cur||'')+(ww&&!kp.db&&cur?','+dec:'')||(ww?'kg':'0');av.classList.toggle('ph',!cur)}}
+  kpEl.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{kp.dec=+b.dataset.d;if(kp.fresh){kp.buf=s.w==null?'':String(Math.floor(s.w));kp.fresh=false}drawKp()});
+  kpEl.classList.add('on');document.body.classList.add('kpo');
+  kpEl.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+    if(k==='x'||k==='n'){if(!kp.fresh)setVal(kp.f,kp.j,kp.buf===''?null:num(kp.buf)+(kp.f==='w'&&!kp.db?kp.dec/100:0));save();
+      if(k==='n'){const n=S.cur.ex[S.cur.i].sets.length;if(kp.f==='w')kp=mkKp('r',kp.j);else if(kp.j+1<n)kp=mkKp('w',kp.j+1);else kp=null}else kp=null;
+      train();if(kp){drawKp();const a=app.querySelector('.nv.act');if(a)a.scrollIntoView({block:'center',behavior:'smooth'})}else closeKp();return}
+    if(k==='⌫'){kp.buf=kp.fresh?'':kp.buf.slice(0,-1);kp.fresh=false}
+    else{if(kp.fresh){kp.buf='';kp.fresh=false}if(kp.buf.length<4)kp.buf+=k}
+    drawKp()})}
 function drawStats(){const el=document.getElementById('stats');if(!el||!S.cur){clearInterval(stInt);return}const c=S.cur,t=curStats(c);el.innerHTML=`<span>⏱ ${mmss(Math.floor((Date.now()-c.start)/1000))}</span><span>${fmt(Math.round(t.v))} KG VOLUMEN</span><span>${t.d}/${t.n} SÄTZE</span>`;clearInterval(stInt);stInt=setInterval(()=>{if(view!=='train'){clearInterval(stInt);return}const q=document.querySelector('#stats span');if(q&&S.cur)q.textContent='⏱ '+mmss(Math.floor((Date.now()-S.cur.start)/1000))},1000)}
 function train(){
   view='train';const c=S.cur;if(c.i>=c.ex.length)c.i=c.ex.length-1;const x=c.ex[c.i],e=EXA(x.id);
@@ -427,19 +472,28 @@ function train(){
   <div class="dots">${c.ex.map((y,j)=>`<i class="${y.sets.every(s=>s.done)?'d':j===c.i?'c':''}"></i>`).join('')}</div><div class="stats" id="stats"></div>
   <div class="lm">Ziel: <b>${x.sets.length} × ${rr(x.rr)} Wdh.</b> · ${esc(x.sc)}${x.scn?'<br>'+esc(x.scn):''}${e.note?' · '+esc(e.note):''}<br>${S.hist[x.id]?'Letztes Mal: '+esc(lastTxt(x.id))+'<br>':''}<span style="color:#D9BFCD">${x.why}</span>${(()=>{const q=cueOf(x.t,x.id,SCHA()[x.sid],[...new Set(x.sets.flatMap(s=>s.tg||[]))]);return`<button type="button" class="cueb" id="cueb" aria-expanded="${!S.cueOff}">💡 AUSFÜHRUNG · ${esc(q.tTxt).toUpperCase()}</button>${S.cueOff?'':`<div class="cue">${q.lines.map(esc).join('<br>')}</div>`}`})()}</div></div>
   <div class="wrap"><div class="sets">${x.sets.map((s,j)=>`<div class="set ${j===ci?'cur':''}"><div class="n">${j+1}${s.a||(s.tg||[]).length?`<span class="bds">${badges(s.a,s.tg)}</span>`:''}${s.p?`<small>${fmt(s.p)} %</small>`:''}</div>
-   <div class="fld"><button type="button" data-a="w-" data-j="${j}" aria-label="Weniger Gewicht">−</button><input inputmode="decimal" data-f="w" data-j="${j}" value="${s.w==null?'':fmt(s.w)}" placeholder="kg" aria-label="Gewicht Satz ${j+1}"><span>KG</span><button type="button" data-a="w+" data-j="${j}" aria-label="Mehr Gewicht">+</button></div>
-   <div class="fld"><button type="button" data-a="r-" data-j="${j}" aria-label="Weniger Wiederholungen">−</button><input inputmode="numeric" data-f="r" data-j="${j}" value="${s.r}" aria-label="Wiederholungen Satz ${j+1}"><span>WDH</span><button type="button" data-a="r+" data-j="${j}" aria-label="Mehr Wiederholungen">+</button></div>
+   <div class="fld"><button type="button" data-a="w-" data-j="${j}" aria-label="Weniger Gewicht">−</button><button type="button" class="nv${s.w==null?' ph':''}" data-f="w" data-j="${j}" aria-label="Gewicht Satz ${j+1}">${s.w==null?'kg':fmt(s.w)}</button><span>KG</span><button type="button" data-a="w+" data-j="${j}" aria-label="Mehr Gewicht">+</button></div>
+   <div class="fld"><button type="button" data-a="r-" data-j="${j}" aria-label="Weniger Wiederholungen">−</button><button type="button" class="nv" data-f="r" data-j="${j}" aria-label="Wiederholungen Satz ${j+1}">${s.r}</button><span>WDH</span><button type="button" data-a="r+" data-j="${j}" aria-label="Mehr Wiederholungen">+</button></div>
    <button type="button" class="ok ${s.done?'on':''}" data-a="ok" data-j="${j}" aria-label="Satz ${j+1} fertig">✓</button></div>`).join('')}</div>
    <div class="small"><button type="button" id="addset">+ SATZ</button><button type="button" id="delset">− SATZ</button><button type="button" id="swap">⇄ TAUSCHEN</button></div>
+   ${e.bw?'':`<div class="small"><button type="button" id="stp">± SCHRITT ${fmt(stepOf(x.id))} KG ›</button></div>`}
    ${allDone?`<div class="yn"><div class="k" style="color:#D9BFCD">${x.grid?'Alle Sätze wie geplant geschafft?':`Alle Sätze am oberen Ende (${x.rr[1]} Wdh.) geschafft?`}</div><div class="row"><button type="button" class="ja" id="ja" aria-pressed="${x.ok===null?'':x.ok===true}">JA</button><button type="button" class="nein" id="nein" aria-pressed="${x.ok===null?'':x.ok===false}">NEIN</button></div></div>`:`<div class="hint">Tippe ✓ nach jedem Satz. Danach startet die Pause. Wischen wechselt die Übung.</div>`}
   </div>
   <div class="bar tb"><div class="row"><button class="btn ghost" id="prev" type="button" ${c.i===0?'disabled':''} aria-label="Vorherige Übung">‹</button><button class="btn" id="next" type="button">${c.i<c.ex.length-1?'Nächste Übung':'Training beenden'}</button></div></div></div>`;
   drawStats();
   document.getElementById('wkb').onclick=()=>{pick=c.day;vWeek=null;home()};
   document.getElementById('cueb').onclick=()=>{S.cueOff=!S.cueOff;save();train()};
-  app.querySelectorAll('input').forEach(inp=>{inp.onfocus=()=>setTimeout(()=>{try{inp.select();inp.setSelectionRange(0,inp.value.length)}catch(e){}},0);inp.onmouseup=ev=>ev.preventDefault()});
-  app.querySelectorAll('input[data-f]').forEach(inp=>inp.onchange=()=>{const s=x.sets[+inp.dataset.j];if(inp.dataset.f==='w'){s.w=snap(num(inp.value),e);for(let k=+inp.dataset.j+1;k<x.sets.length;k++)if(!x.sets[k].done&&!x.grid)x.sets[k].w=s.w}else s.r=Math.max(0,Math.round(num(inp.value)||0));save();setTimeout(train,0)});
-  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,s=x.sets[j],a=b.dataset.a,inc=e.inc||1;
+  /* Eigene Zahlenfelder statt nativer Eingabe: kein Cursor, keine Auswahlgriffe. Tippen öffnet den Nummernblock, langes Drücken kopiert, Tippen fügt ein. */
+  setVal=(f,j,v)=>{const s=x.sets[j];if(!s)return;if(f==='w'){s.w=v==null?null:snap(v,e);if(!x.grid)for(let k=j+1;k<x.sets.length;k++)if(!x.sets[k].done)x.sets[k].w=s.w}else s.r=Math.max(0,Math.round(v||0))};
+  app.querySelectorAll('.nv').forEach(b=>{const f=b.dataset.f,j=+b.dataset.j;let lt=null,long=false;
+    if(kp&&kp.f===f&&kp.j===j)b.classList.add('act');
+    b.onpointerdown=()=>{long=false;clearTimeout(lt);lt=setTimeout(()=>{long=true;const s=x.sets[j],v=f==='w'?s.w:s.r;if(v==null)return;clip={f,v};try{navigator.vibrate&&navigator.vibrate(30)}catch(er){}closeKp();toast(`Kopiert: ${fmt(v)} ${f==='w'?'kg':'Wdh.'}. Tippe auf ein ${f==='w'?'kg':'Wdh.'}-Feld zum Einfügen.`);drawClip()},500)};
+    b.onpointerup=b.onpointerleave=b.onpointercancel=()=>clearTimeout(lt);
+    b.oncontextmenu=ev=>ev.preventDefault();
+    b.onclick=()=>{if(long){long=false;return}if(clip&&clip.f===f){setVal(f,j,clip.v);save();train();return}openKp(f,j)}});
+  drawClip();if(kp)drawKp();
+  const sb=document.getElementById('stp');if(sb)sb.onclick=()=>{const L=STEPS(e),i=L.indexOf(stepOf(x.id));S.step=S.step||{};S.step[x.id]=L[(i+1)%L.length];save();train()};
+  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,s=x.sets[j],a=b.dataset.a,inc=stepOf(x.id);
     if(a==='w+'||a==='w-'){s.w=snap(Math.max(0,(s.w||0)+(a==='w+'?inc:-inc)),e);if(!x.grid)for(let k=j+1;k<x.sets.length;k++)if(!x.sets[k].done)x.sets[k].w=s.w}
     if(a==='r+')s.r++;if(a==='r-')s.r=Math.max(0,s.r-1);
     if(a==='ok'){s.done=!s.done;if(s.done){if(x.sets.every(q=>q.done)&&x.ok===null&&x.sets.every((q,k)=>q.r>=(x.grid?q.r:x.rr[1])&&(!x.grid||q.r>=gridTarget(x,k))))x.ok=true;timer(x.rest||REST[x.t])}}
@@ -449,8 +503,8 @@ function train(){
   document.getElementById('swap').onclick=()=>swapToday();
   const ja=document.getElementById('ja'),nein=document.getElementById('nein');
   if(ja){ja.onclick=()=>{x.ok=true;save();train()};nein.onclick=()=>{x.ok=false;save();train()}}
-  document.getElementById('prev').onclick=()=>{c.i=Math.max(0,c.i-1);save();train();scrollTo(0,0)};
-  document.getElementById('next').onclick=()=>{if(c.i<c.ex.length-1){c.i++;save();train();scrollTo(0,0)}else finish()};
+  document.getElementById('prev').onclick=()=>{closeKp();c.i=Math.max(0,c.i-1);save();train();scrollTo(0,0)};
+  document.getElementById('next').onclick=()=>{closeKp();clip=null;if(c.i<c.ex.length-1){c.i++;save();train();scrollTo(0,0)}else finish()};
   wireMenu();
 }
 function gridTarget(x,k){const sc=SCHA()[x.sid];if(!sc||!sc.grid)return 0;const col=sc.grid[x.col||0]||[];return(col[k]||{r:0}).r}
@@ -611,7 +665,7 @@ let sw=null;
 document.addEventListener('touchstart',ev=>{const t=ev.target;sw=null;if(view!=='train'||!S.cur||ev.touches.length>1||sheet.classList.contains('on')||t.closest('input,.fld,.gridw,.timer,.cue'))return;sw={x:ev.touches[0].clientX,y:ev.touches[0].clientY,t:Date.now()}},{passive:true});
 document.addEventListener('touchend',ev=>{if(!sw||view!=='train'||!S.cur)return;const d=ev.changedTouches[0],dx=d.clientX-sw.x,dy=d.clientY-sw.y,dt=Date.now()-sw.t;sw=null;
   if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6||dt>700)return;const c=S.cur;
-  if(dx<0&&c.i<c.ex.length-1){c.i++;save();app.classList.remove('sl','sr');void app.offsetWidth;train();app.classList.add('sl');scrollTo(0,0)}
+  closeKp();if(dx<0&&c.i<c.ex.length-1){c.i++;save();app.classList.remove('sl','sr');void app.offsetWidth;train();app.classList.add('sl');scrollTo(0,0)}
   else if(dx>0&&c.i>0){c.i--;save();app.classList.remove('sl','sr');void app.offsetWidth;train();app.classList.add('sr');scrollTo(0,0)}},{passive:true});
 /* Kopf beim Runterscrollen kompakt, beim Hochscrollen wieder groß. Höhenänderung wird per Scroll ausgeglichen, damit nichts springt. */
 let lastY=0,lockS=0;
