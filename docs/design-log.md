@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · v19 · Sollzeit-Balken und Versionsanzeige
+
+- **Problem/Auslöser:** Martin sagt Ja zum dezenten Fortschrittsbalken mit Sollzeit. Außerdem will er oben ganz klein Version und Uhrzeit des letzten Updates sehen, um im Gym zu erkennen, ob der neueste Stand geladen ist.
+- **Entscheidung:** Schmale Leiste direkt unter der Statuszeile im Training: füllt sich grün bis zur Sollzeit, danach ruhiges Orange mit „+x Min über Soll“, kein Ton, kein Alarm. Sollzeit wird aus dem Training berechnet: pro Satz ca. 3,5 s je Wdh. (mind. 30 s), Pausen des Schemas zwischen den Sätzen, 60 s Wechsel pro Übung. Versionsanzeige mittig ganz oben im Kopf in 8 px („v19 · 14.12. 14:23“, Europe/Berlin). Neues Skript tools/stamp.py erhöht vor jedem Commit den Service-Worker-Cache und schreibt Version und Zeit in index.html; die Versionsnummer entspricht dem Cache-Namen, damit Anzeige und geladener Stand nie auseinanderlaufen.
+- **Ergebnis:** Per Playwright geprüft (Start grün „Soll ~28 Min“, nach 70 Min orange „+41 Min über Soll“). Screenshot: [screens/neu-sollzeit-version.png](screens/neu-sollzeit-version.png)
+
 ## 14.12.2026 · Eigener Nummernblock, Kopieren per Lang-Drücken, Nachkomma-Schnellwahl, +/−-Schritt pro Übung
 
 - **Problem/Auslöser:** Martin im Gym: Beim Tippen auf kg/Wdh. kommt trotz Markierung das native Auswahl-Werkzeug (Griffe, Lupe), er will nicht fummeln. Kopieren per langem Drücken, Einfügen per Tipp aufs nächste Feld, mit Toast-Hinweis. Nachkommastellen: Feld groß und zweigeteilt. +/− bei Langhantel und Steckmaschinen in 0,25-kg-Schritten, bei Kurzhanteln ganze Kilo.

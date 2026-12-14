@@ -120,6 +120,12 @@ body.kpo .tr .wrap{padding-bottom:360px}body.kpo .timer{bottom:calc(330px + env(
 .clip{position:fixed;left:12px;right:12px;bottom:calc(146px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--pink);color:#fff;border-radius:6px;padding:8px 8px 8px 12px;display:none;align-items:center;gap:8px;font-family:var(--fm);font-size:11px;font-weight:600;letter-spacing:.06em}
 .clip.on{display:flex}.clip span{flex:1}.clip button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:4px;width:34px;height:30px}
 body.kpo .clip{display:none}
+.tbar{position:relative;height:4px;border-radius:2px;background:#5A3550;margin-top:6px}
+.tbar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#5BBF7A;transition:width .5s}
+.tbar.over i{background:#E0A35A}
+.tbar span{position:absolute;right:0;top:7px;font-family:var(--fm);font-size:9px;font-weight:600;letter-spacing:.06em;color:#C9A9BB}.tbar.over span{color:#E0A35A}
+.tbar{margin-bottom:12px}
+.hd::after{content:var(--ver);position:absolute;top:calc(env(safe-area-inset-top,0px) + 3px);left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:8px;letter-spacing:.06em;color:#8E6A80;white-space:nowrap;pointer-events:none}
 /* Editor, Bibliothek, Raster */
 .lnk{background:none;border:0;padding:0;color:var(--pink);font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.12em}
 .lnk2{background:none;border:0;padding:0;text-align:left;color:var(--ink)}
@@ -157,6 +163,8 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 <script>
 {
 const KEY='smartlift.v2';
+const VER='v19 · 14.12. 14:23';
+document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
  sq:{n:'Kniebeuge Multipresse',inc:5},
@@ -463,7 +471,14 @@ function drawKp(){if(!kp||view!=='train'||!S.cur){closeKp();return}const x=S.cur
     if(k==='⌫'){kp.buf=kp.fresh?'':kp.buf.slice(0,-1);kp.fresh=false}
     else{if(kp.fresh){kp.buf='';kp.fresh=false}if(kp.buf.length<4)kp.buf+=k}
     drawKp()})}
-function drawStats(){const el=document.getElementById('stats');if(!el||!S.cur){clearInterval(stInt);return}const c=S.cur,t=curStats(c);el.innerHTML=`<span>⏱ ${mmss(Math.floor((Date.now()-c.start)/1000))}</span><span>${fmt(Math.round(t.v))} KG VOLUMEN</span><span>${t.d}/${t.n} SÄTZE</span>`;clearInterval(stInt);stInt=setInterval(()=>{if(view!=='train'){clearInterval(stInt);return}const q=document.querySelector('#stats span');if(q&&S.cur)q.textContent='⏱ '+mmss(Math.floor((Date.now()-S.cur.start)/1000))},1000)}
+/* Sollzeit: pro Satz ca. 3,5 s je Wdh. (mind. 30 s), Pause nach jedem Satz außer dem letzten der Übung, 60 s Wechsel pro Übung */
+const target=c=>c.ex.reduce((a,x)=>a+60+x.sets.reduce((b,q,k)=>b+Math.max(30,(q.r||10)*3.5)+(k<x.sets.length-1?(x.rest||REST[x.t]||90):0),0),0)*1000;
+function tickBar(){const b=document.getElementById('tbar');if(!b||!S.cur)return;const el=Date.now()-S.cur.start,T=target(S.cur),f=el/T;
+  b.querySelector('i').style.width=Math.min(100,f*100)+'%';b.classList.toggle('over',f>1);b.querySelector('span').textContent=f>1?`+${mins(el-T)} ÜBER SOLL`:`SOLL ~${mins(T)}`;
+  const q=document.querySelector('#stats span');if(q)q.textContent='⏱ '+mmss(Math.floor(el/1000))}
+function drawStats(){const el=document.getElementById('stats');if(!el||!S.cur){clearInterval(stInt);return}const c=S.cur,t=curStats(c);el.innerHTML=`<span>⏱ ${mmss(Math.floor((Date.now()-c.start)/1000))}</span><span>${fmt(Math.round(t.v))} KG VOLUMEN</span><span>${t.d}/${t.n} SÄTZE</span>`;
+  el.insertAdjacentHTML('afterend','');let b=document.getElementById('tbar');if(!b){el.insertAdjacentHTML('afterend','<div class="tbar" id="tbar"><i></i><span></span></div>')}tickBar();
+  clearInterval(stInt);stInt=setInterval(()=>{if(view!=='train'){clearInterval(stInt);return}tickBar()},1000)}
 function train(){
   view='train';const c=S.cur;if(c.i>=c.ex.length)c.i=c.ex.length-1;const x=c.ex[c.i],e=EXA(x.id);
   const allDone=x.sets.every(s=>s.done),ci=x.sets.findIndex(s=>!s.done);
