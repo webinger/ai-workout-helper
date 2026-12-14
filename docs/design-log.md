@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · v24 · 14.12. 14:39 · Kopf schrumpft beim Scrollen in Stufen
+
+- **Problem/Auslöser:** Martin: Beim Scrollen (ohne offenen Editor) sollen Menü und Anzeigen oben schrittweise kleiner werden: erst Hint weg, dann Stats weg, dann Zeit kleiner, bis nur Balken, Minuten und die Überschrift der aktuellen Übung bleiben.
+- **Entscheidung:** Drei Stufen, jeder Scroll-Schub nach unten schaltet eine weiter, der Inhalt springt dabei nicht (Höhenänderung wird ausgeglichen): Stufe 1 blendet die Ausführungs-Blase aus, Stufe 2 die Ziel-Box sowie Volumen und Sätze (Zeit bleibt), Stufe 3 zeigt nur noch Übungsname klein mit Tier, Menü rechts und den Sollzeit-Balken mit Zeit („⏱ 12:34 · Soll ~42 Min“). Hochscrollen bis oben klappt alles wieder auf. Der Nummernblock öffnet direkt in Stufe 3. Andere Ansichten nutzen weiter die einfache Kompakt-Stufe.
+- **Ergebnis:** Per Playwright mit Mausrad geprüft (Höhe 373 → 219 → 148 → 64 px). Screenshot: [screens/neu-kopf-stufen.png](screens/neu-kopf-stufen.png)
+
 ## 14.12.2026 · v23 · 14.12. 14:36 · Android-Zurück schließt zuerst die oberste Ebene
 
 - **Problem/Auslöser:** Martin: Zurück-Taste im Editor soll nur den Editor schließen, nicht zur Übersicht springen.
