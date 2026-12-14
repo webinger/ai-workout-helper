@@ -158,6 +158,10 @@ body.cmp .hd::after{display:none}
 .grab i{display:block;width:40px;height:5px;border-radius:3px;background:#C9C6CF}
 .kp .grab i{background:#6A3F5C}
 .sheet .grab{position:sticky;top:-18px;background:#fff;padding-top:8px;margin-top:-18px;z-index:1}
+/* Keine aufblitzende Scrollbar (Overlay-Scrollbars beim Bewegen), auch nicht im Sheet */
+html,body,.sheet{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,.sheet::-webkit-scrollbar,.gridw::-webkit-scrollbar{display:none;width:0;height:0}
+html{overflow-anchor:none}
 /* Editor, Bibliothek, Raster */
 .lnk{background:none;border:0;padding:0;color:var(--pink);font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.12em}
 .lnk2{background:none;border:0;padding:0;text-align:left;color:var(--ink)}
@@ -196,7 +200,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v33 · 14.12. 14:59';
+const VER='v34 · 14.12. 15:00';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={

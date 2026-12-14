@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · v34 · 14.12. 15:00 · Keine aufblitzende Scrollbar
+
+- **Problem/Auslöser:** Martin: Ab und zu blinkt rechts eine Scrollbar auf, obwohl der Inhalt nicht scrollen müsste.
+- **Entscheidung:** Scrollbars für Seite, Sheets und Raster ausgeblendet (scrollbar-width: none, ::-webkit-scrollbar), Scroll-Anker der Seite abgeschaltet, damit die Kopf-Animation die Position nicht nachzieht. Scrollen per Finger funktioniert unverändert.
+- **Ergebnis:** Per Playwright geprüft, keine Seitenfehler.
+
 ## 14.12.2026 · v33 · 14.12. 14:59 · Kopf-Stufen ohne Flackern
 
 - **Problem/Auslöser:** Martin: Der erste Schrumpf-Schritt blockiert, dann ruckelt der Kopf hoch und runter, bis ein bestimmter Pixel überschritten ist.
