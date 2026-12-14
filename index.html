@@ -86,6 +86,8 @@ button{cursor:pointer}
 .cueb{display:block;margin-top:8px;background:none;border:0;padding:0;color:var(--pink2);font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.06em;text-align:left}
 .cue{position:relative;margin-top:8px;background:#F6EEF2;color:var(--plum);border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.4}
 .cue::before{content:"";position:absolute;top:-6px;left:18px;border:6px solid transparent;border-top:0;border-bottom-color:#F6EEF2}
+@keyframes inl{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}@keyframes inr{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
+#app.sl .wrap,#app.sl .hd{animation:inl .18s ease-out}#app.sr .wrap,#app.sr .hd{animation:inr .18s ease-out}
 /* Editor, Bibliothek, Raster */
 .lnk{background:none;border:0;padding:0;color:var(--pink);font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.12em}
 .lnk2{background:none;border:0;padding:0;text-align:left;color:var(--ink)}
@@ -394,7 +396,7 @@ function train(){
    <div class="fld"><button type="button" data-a="r-" data-j="${j}" aria-label="Weniger Wiederholungen">−</button><input inputmode="numeric" data-f="r" data-j="${j}" value="${s.r}" aria-label="Wiederholungen Satz ${j+1}"><span>WDH</span><button type="button" data-a="r+" data-j="${j}" aria-label="Mehr Wiederholungen">+</button></div>
    <button type="button" class="ok ${s.done?'on':''}" data-a="ok" data-j="${j}" aria-label="Satz ${j+1} fertig">✓</button></div>`).join('')}</div>
    <div class="small"><button type="button" id="addset">+ SATZ</button><button type="button" id="delset">− SATZ</button><button type="button" id="swap">⇄ TAUSCHEN</button></div>
-   ${allDone?`<div class="yn"><div class="k" style="color:#D9BFCD">${x.grid?'Alle Sätze wie geplant geschafft?':`Alle Sätze am oberen Ende (${x.rr[1]} Wdh.) geschafft?`}</div><div class="row"><button type="button" class="ja" id="ja" aria-pressed="${x.ok===null?'':x.ok===true}">JA</button><button type="button" class="nein" id="nein" aria-pressed="${x.ok===null?'':x.ok===false}">NEIN</button></div></div>`:`<div class="hint">Tippe ✓ nach jedem Satz. Danach startet die Pause.</div>`}
+   ${allDone?`<div class="yn"><div class="k" style="color:#D9BFCD">${x.grid?'Alle Sätze wie geplant geschafft?':`Alle Sätze am oberen Ende (${x.rr[1]} Wdh.) geschafft?`}</div><div class="row"><button type="button" class="ja" id="ja" aria-pressed="${x.ok===null?'':x.ok===true}">JA</button><button type="button" class="nein" id="nein" aria-pressed="${x.ok===null?'':x.ok===false}">NEIN</button></div></div>`:`<div class="hint">Tippe ✓ nach jedem Satz. Danach startet die Pause. Wischen wechselt die Übung.</div>`}
   </div>
   <div class="bar"><button class="btn ghost" id="prev" type="button" ${c.i===0?'disabled':''} aria-label="Vorherige Übung">‹</button><button class="btn" id="next" type="button">${c.i<c.ex.length-1?'Nächste Übung':'Training beenden'}</button></div></div>`;
   drawStats();
@@ -568,6 +570,13 @@ function hist(){
 }
 function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);background:#16151A;color:#fff;padding:10px 14px;border-radius:6px;font-size:14px;z-index:20;max-width:90vw';document.body.append(d);setTimeout(()=>d.remove(),2800)}
 /* ---------- Start ---------- */
+/* Wischen im Training: links = nächste Übung, rechts = vorherige. Nicht in Eingabefeldern, Tabellen oder bei offenem Sheet; Training beenden nur per Taste. */
+let sw=null;
+document.addEventListener('touchstart',ev=>{const t=ev.target;sw=null;if(view!=='train'||!S.cur||ev.touches.length>1||sheet.classList.contains('on')||t.closest('input,.fld,.gridw,.timer,.cue'))return;sw={x:ev.touches[0].clientX,y:ev.touches[0].clientY,t:Date.now()}},{passive:true});
+document.addEventListener('touchend',ev=>{if(!sw||view!=='train'||!S.cur)return;const d=ev.changedTouches[0],dx=d.clientX-sw.x,dy=d.clientY-sw.y,dt=Date.now()-sw.t;sw=null;
+  if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6||dt>700)return;const c=S.cur;
+  if(dx<0&&c.i<c.ex.length-1){c.i++;save();app.classList.remove('sl','sr');void app.offsetWidth;train();app.classList.add('sl');scrollTo(0,0)}
+  else if(dx>0&&c.i>0){c.i--;save();app.classList.remove('sl','sr');void app.offsetWidth;train();app.classList.add('sr');scrollTo(0,0)}},{passive:true});
 document.addEventListener('focusin',ev=>{const t=ev.target;if(t.matches&&t.matches('input[inputmode]'))setTimeout(()=>{try{t.select()}catch(e){}},0)});
 if(!plan()){S.cur=null;choose()}else if(S.cur){home();resumeAsk()}else home();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

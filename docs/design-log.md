@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Übungen im Training per Wischen wechseln
+
+- **Problem/Auslöser:** Martin: Vor und zurück zwischen Übungen per Swipe wäre auch gut.
+- **Entscheidung:** Im Training wechselt Wischen nach links zur nächsten, nach rechts zur vorherigen Übung, mit kurzer Schiebe-Animation. Schutz vor Versehen: mindestens 70 px waagerecht, eher waagerecht als senkrecht (Scrollen bleibt frei), unter 0,7 s, nicht in Eingabefeldern, Raster, Timer, Hinweis-Blase oder bei offenem Sheet. „Training beenden“ geht weiter nur per Taste, Wischen auf der letzten Übung tut nichts.
+- **Ergebnis:** Per Playwright mit Touch-Events geprüft (links, rechts, Eingabefeld, kurzer Wisch, letzte Übung), keine Seitenfehler.
+
 ## 14.12.2026 · Satz-Tags als Badges (Paused, Speed, Negative, Forced) mit Tempo-Logik
 
 - **Problem/Auslöser:** Martin: Zero to Hero hatte im Raster mehr Tags als AMRAP, z. B. Paused für die Pausenkniebeuge, dargestellt als Badges an den Zellen. Die Tags sollen mit dem Ausführungs-Hinweis zusammenlaufen.
