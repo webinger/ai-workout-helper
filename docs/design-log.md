@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · v33 · 14.12. 14:59 · Kopf-Stufen ohne Flackern
+
+- **Problem/Auslöser:** Martin: Der erste Schrumpf-Schritt blockiert, dann ruckelt der Kopf hoch und runter, bis ein bestimmter Pixel überschritten ist.
+- **Entscheidung:** Ursache war eine Rückkopplung: Der Kopf schrumpft, die Seite wird kürzer, die Scrollposition springt zurück, und das wurde als „hochscrollen“ gelesen. Die Stufen hängen jetzt nur noch an der Fingerbewegung (je 50 px Zug eine Stufe, Bezugspunkt wird nach jedem Schritt neu gesetzt) bzw. am Mausrad, nicht mehr an der Scrollposition. Ziehen zum Aktualisieren startet erst, wenn der Kopf ganz offen ist und die Seite oben steht.
+- **Ergebnis:** Per Playwright mit langsamem Wischen in 5-px-Schritten bei gleichzeitigem Scrollen geprüft: Stufenfolge läuft streng in eine Richtung (0 → 1 → 2 → 3 und zurück), kein Hin und Her.
+
 ## 14.12.2026 · v32 · 14.12. 14:58 · Anfasser und mehrere Wege zum Schließen für alle Sheets
 
 - **Problem/Auslöser:** Martin: Bei Eingabefeld und Menüs von unten fehlt der gewohnte Anfasser (wie bei aktuellem iOS/Android). Es muss immer mehrere Wege geben, wegen unterschiedlicher Gewohnheiten.
