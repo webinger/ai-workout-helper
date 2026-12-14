@@ -99,17 +99,22 @@ body:has(.timer.on) .tr .wrap{padding-bottom:calc(166px + env(safe-area-inset-bo
 .wkb{background:none;border:0;padding:0;color:#D9BFCD;text-align:left}
 .hd{position:sticky;top:0;z-index:4}
 body.cmp .hd{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:8px}
-body.cmp .hd .t{font-size:18px!important}body.cmp .hd .tier{width:28px;height:28px;font-size:12px}
+body.cmp #app > .hd .t{font-size:18px!important}body.cmp #app > .hd .tier{width:28px;height:28px;font-size:12px}
 body.cmp .hd .top + div[style*="font-size:13px"]{display:none}
-body:not(.c2) .tr .hd .lm{display:block}
-body.c1 .tr .cueb,body.c1 .tr .cue{display:none}
-body.c2 .tr .hd .lm,body.c2 #stats span:not(:first-child){display:none}
-body.c3 .tr .wkb,body.c3 .tr .ul,body.c3 .tr .dots,body.c3 #stats{display:none}
-body.c3 .tr .hd .t{font-size:16px!important}body.c3 .tr .hd .tier{width:24px;height:24px;font-size:11px}
-body.c3 .tr .hd .top{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 6px)}
-body.c3 .tr .hd > div[style*="display:flex;gap:10px"]{margin-top:0!important;padding-right:70px}
-body.c3 .tbar{margin-top:8px}
-.tbar .tt{display:none;font-weight:600;color:#F6EEF2}body.c3 .tbar .tt{display:inline}
+/* Stufen-Kollaps weich: Grid-Zeile 1fr → 0fr mit Ease, kein harter Sprung */
+.cl{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .32s cubic-bezier(.3,.7,.3,1),opacity .22s ease}
+.cl>div{overflow:hidden;min-height:0}
+body.c1 .cl.h1,body.c2 .cl.h2,body.c3 .cl.h3{grid-template-rows:0fr;opacity:0}
+.tr .lm{margin-top:10px}
+.tr .cue{margin-bottom:2px}
+#stats span{display:inline-block;max-width:220px;overflow:hidden;white-space:nowrap;transition:max-width .32s ease,opacity .22s ease}
+body.c2 #stats span:not(:first-child){max-width:0;opacity:0}
+.tr .wkb{transition:opacity .22s ease}body.c3 .tr .wkb{opacity:0;pointer-events:none}
+.tr .hd .t{transition:font-size .32s ease}.tr .hd .tier{transition:width .32s ease,height .32s ease,font-size .32s ease}
+body.c3 .tr .hd .t{font-size:17px!important}body.c3 .tr .hd .tier{width:26px;height:26px;font-size:11px}
+.hd{transition:padding .32s ease}
+.tbar .tt{transition:opacity .22s}
+.tbar .tt{opacity:0;font-weight:600;color:#F6EEF2}body.c3 .tbar .tt{opacity:1}
 body.cmp .hd .menu{padding:3px 8px}
 .nv{flex:1;min-width:0;height:100%;border:0;background:none;font-family:var(--fm);font-size:16px;font-weight:600;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .nv.ph{color:#B5B2BC;font-weight:500}.nv.act{background:#FBEAF1;box-shadow:inset 0 0 0 2px var(--pink);border-radius:2px}
@@ -186,7 +191,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v29 · 14.12. 14:53';
+const VER='v30 · 14.12. 14:56';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -513,9 +518,9 @@ function train(){
   view='train';const c=S.cur;if(c.i>=c.ex.length)c.i=c.ex.length-1;const x=c.ex[c.i],e=EXA(x.id);
   const allDone=x.sets.every(s=>s.done),ci=x.sets.findIndex(s=>!s.done);
   app.innerHTML=`<div class="tr"><div class="hd"><div class="top"><button type="button" class="k wkb" id="wkb">Tag ${c.day+1} · Woche ${c.wk||curWeek()} · ${phaseOf(c.wk||curWeek())} ›</button><button class="menu" id="mn" type="button">MENÜ</button></div>
-  <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><div class="tier ${x.t}" style="${x.t==='T3'?'border-color:#F6EEF2':''}">${x.t}</div><h1 class="t" style="margin:0">${esc(e.n)}</h1></div><div class="k ul" style="color:#C9A9BB;margin-top:6px">Übung ${c.i+1}/${c.ex.length}${x.dl?' · <span style="color:var(--pink2)">DELOAD</span>':''}</div>
-  <div class="dots">${c.ex.map((y,j)=>`<i class="${y.sets.every(s=>s.done)?'d':j===c.i?'c':''}"></i>`).join('')}</div><div class="stats" id="stats"></div>
-  <div class="lm">Ziel: <b>${x.sets.length} × ${rr(x.rr)} Wdh.</b> · ${esc(x.sc)}${x.scn?'<br>'+esc(x.scn):''}${e.note?' · '+esc(e.note):''}<br>${S.hist[x.id]?'Letztes Mal: '+esc(lastTxt(x.id))+'<br>':''}<span style="color:#D9BFCD">${x.why}</span>${(()=>{const q=cueOf(x.t,x.id,SCHA()[x.sid],[...new Set(x.sets.flatMap(s=>s.tg||[]))]);return`<button type="button" class="cueb" id="cueb" aria-expanded="${!S.cueOff}">💡 AUSFÜHRUNG · ${esc(q.tTxt).toUpperCase()}</button>${S.cueOff?'':`<div class="cue">${q.lines.map(esc).join('<br>')}</div>`}`})()}</div></div>
+  <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><div class="tier ${x.t}" style="${x.t==='T3'?'border-color:#F6EEF2':''}">${x.t}</div><h1 class="t" style="margin:0">${esc(e.n)}</h1></div><div class="cl h3"><div><div class="k ul" style="color:#C9A9BB;padding-top:6px">Übung ${c.i+1}/${c.ex.length}${x.dl?' · <span style="color:var(--pink2)">DELOAD</span>':''}</div>
+  <div class="dots">${c.ex.map((y,j)=>`<i class="${y.sets.every(s=>s.done)?'d':j===c.i?'c':''}"></i>`).join('')}</div><div class="stats" id="stats"></div></div></div><div class="tbar" id="tbar"><i></i><span></span></div>
+  <div class="cl h2"><div><div class="lm">Ziel: <b>${x.sets.length} × ${rr(x.rr)} Wdh.</b> · ${esc(x.sc)}${x.scn?'<br>'+esc(x.scn):''}${e.note?' · '+esc(e.note):''}<br>${S.hist[x.id]?'Letztes Mal: '+esc(lastTxt(x.id))+'<br>':''}<span style="color:#D9BFCD">${x.why}</span>${(()=>{const q=cueOf(x.t,x.id,SCHA()[x.sid],[...new Set(x.sets.flatMap(s=>s.tg||[]))]);return`<div class="cl h1"><div><button type="button" class="cueb" id="cueb" aria-expanded="${!S.cueOff}">💡 AUSFÜHRUNG · ${esc(q.tTxt).toUpperCase()}</button>${S.cueOff?'':`<div class="cue">${q.lines.map(esc).join('<br>')}</div>`}</div></div>`})()}</div></div></div></div>
   <div class="wrap"><div class="sets">${x.sets.map((s,j)=>`<div class="set ${j===ci?'cur':''}"><div class="n">${j+1}${s.a||(s.tg||[]).length?`<span class="bds">${badges(s.a,s.tg)}</span>`:''}${s.p?`<small>${fmt(s.p)} %</small>`:''}</div>
    <div class="fld"><button type="button" data-a="w-" data-j="${j}" aria-label="Weniger Gewicht">−</button><button type="button" class="nv${s.w==null?' ph':''}" data-f="w" data-j="${j}" aria-label="Gewicht Satz ${j+1}">${s.w==null?'–':fmt(s.w)}</button><span>KG</span><button type="button" data-a="w+" data-j="${j}" aria-label="Mehr Gewicht">+</button></div>
    <div class="fld"><button type="button" data-a="r-" data-j="${j}" aria-label="Weniger Wiederholungen">−</button><button type="button" class="nv" data-f="r" data-j="${j}" aria-label="Wiederholungen Satz ${j+1}">${s.r}</button><span>WDH</span><button type="button" data-a="r+" data-j="${j}" aria-label="Mehr Wiederholungen">+</button></div>
@@ -720,13 +725,13 @@ const setLv=n=>{const b=document.body.classList;b.toggle('cmp',n>=1);b.toggle('c
 addEventListener('scroll',()=>{const y=scrollY,dy=y-lastY;lastY=y;if(Date.now()<lockS||document.body.classList.contains('kpo'))return;const h=app.querySelector('.hd');if(!h)return;
   const max=view==='train'?3:1;let want=lv;
   if(dy>6&&lv<max&&y>40&&document.documentElement.scrollHeight-innerHeight>h.offsetHeight-20)want=lv+1;else if(lv>0&&dy<-6)want=lv-1;if(want===lv)return;
-  const h0=h.offsetHeight;setLv(want);const d=h.offsetHeight-h0;lockS=Date.now()+(view==='train'?180:250);if(y>10)scrollBy(0,d);lastY=scrollY},{passive:true});
+  setLv(want);lockS=Date.now()+340;lastY=scrollY},{passive:true});
 document.addEventListener('focusin',ev=>{const t=ev.target;if(t.matches&&t.matches('input[inputmode]'))setTimeout(()=>{try{t.select()}catch(e){}},0)});
 /* Am oberen Anschlag nach unten ziehen: Kopf wächst Stufe für Stufe, danach ein weiterer Zug = Update prüfen und neu laden (Training bleibt erhalten). */
 {const pl=document.createElement('div');pl.className='pull';document.body.append(pl);let y0=null,armed=false;
  const busy=()=>kp||sheet.classList.contains('on')||scrollY>2;
  const step=()=>{if(lv>0){setLv(lv-1);return true}return false};
- let yu=null;const atEnd=()=>scrollY>=document.documentElement.scrollHeight-innerHeight-2;
+ let yu=null;const atEnd=()=>{const m=document.documentElement.scrollHeight-innerHeight;return m<80||scrollY>=m-8};
  document.addEventListener('touchstart',ev=>{y0=busy()||ev.touches.length>1?null:ev.touches[0].clientY;yu=kp||sheet.classList.contains('on')||ev.touches.length>1?null:ev.touches[0].clientY;armed=false},{passive:true});
  /* Inhalt passt oder Ende erreicht: Hochwischen verkleinert den Kopf trotzdem Stufe für Stufe */
  document.addEventListener('touchmove',ev=>{if(yu==null)return;const d=ev.touches[0].clientY-yu,max=view==='train'?3:1;if(d<-55&&lv<max&&atEnd()){setLv(lv+1);yu=ev.touches[0].clientY}else if(d>0)yu=Math.max(yu,ev.touches[0].clientY)},{passive:true});

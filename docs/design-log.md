@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · v30 · 14.12. 14:56 · Kopf-Stufen weich animiert
+
+- **Problem/Auslöser:** Martin: Das Schrumpfen ruckelt mit jedem Schritt, es soll smooth gehen (pixelweise oder mit Ease).
+- **Entscheidung:** Statt Ein-/Ausblenden per display:none klappen die Bereiche jetzt über Grid-Zeilen (1fr → 0fr) mit Ease-Kurve in 0,32 s zu, dazu Ausblenden der Deckkraft; Titel- und Tier-Größe, Abstände und die Stats-Einträge gleiten mit. Die alte Scroll-Korrektur, die bei jedem Schritt einen Sprung erzeugte, ist entfernt. Kleine Scrollhöhen (unter 80 px) zählen jetzt als „Ende erreicht“, damit Hochwischen dort auch wirkt. Das Menü bleibt in Stufe 3 an seinem Platz statt umzuspringen. Pixelgenaues Mitziehen mit dem Finger habe ich nicht gebaut: Mit drei Stufen und Ease wirkt es flüssig, und es bleibt robust beim schnellen Scrollen.
+- **Ergebnis:** Per Playwright gemessen: Kopfhöhe gleitet je Stufe über ca. 300 ms (378 → 349 → 294 → 268 → 256 px usw.), auch zurück. Screenshot Stufe 3: [screens/neu-kopf-stufe3.png](screens/neu-kopf-stufe3.png)
+
 ## 14.12.2026 · v29 · 14.12. 14:53 · Stufen-Kollaps auch ohne Scrollhöhe
 
 - **Problem/Auslöser:** Martin sieht das schrittweise Schrumpfen des Kopfs nicht. Ursache: Es hing am Scrollen; seit v28 scrollen kurze Seiten nicht mehr, also gab es nichts auszulösen.
