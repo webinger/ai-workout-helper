@@ -107,6 +107,9 @@ table.grid td{border:1px solid var(--line);padding:0;text-align:center;backgroun
 table.grid td span,.grid.ed td button{display:block;width:100%;padding:8px 4px;border:0;background:none;font-family:var(--fm);font-size:11px;font-weight:600}
 .grid.ed td button.plus{color:var(--pink);font-size:10px}
 table.grid:not(.ed) td{padding:8px 4px;font-weight:600}
+.bds{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;margin-top:3px}
+.bd{font-style:normal;display:inline-block;padding:1px 4px;border-radius:3px;font-family:var(--fm);font-size:8px;font-weight:600;letter-spacing:.04em;line-height:1.4;background:var(--pink);color:#fff}
+.bd.pa{background:#3D6FD9}.bd.sp{background:#E08A00}.bd.ng{background:var(--plum2)}.bd.fo{background:#2E8B57}
 table.grid td.e{background:var(--paper);border-style:dashed}
 .set .n small{display:block;font-family:var(--fm);font-size:8px;font-weight:600;color:var(--pink);letter-spacing:.04em}
 .libw .card{cursor:pointer}
@@ -184,6 +187,7 @@ const SCH={
  kr_t1:{fit:['haupt','glute'],c:'kr',n:'GZCLP T1 (Raster)',rest:180,tier:'T1',grid:[[{r:3,p:85},{r:3,p:85},{r:3,p:85},{r:3,p:85},{r:3,p:85,a:1}],[{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5,a:1}],[{r:3,p:90},{r:3,p:90},{r:3,p:90},{r:3,p:90},{r:3,p:90,a:1}]]},
  kr_t2:{fit:['haupt','glute'],c:'kr',n:'GZCLP T2',r:[10,10],rest:120,tier:'T2'},
  kr_t3:{fit:['iso','core','pump'],c:'kr',n:'GZCLP T3',r:[15,15],rest:60,tier:'T3',amrap:1},
+ pb_pause:{fit:['haupt'],c:'pb',n:'Pausenkniebeuge (Raster)',rest:150,tier:'T2',note:'% vom Trainings-Max der normalen Kniebeuge.',grid:[[{r:4,p:65,tg:['pa']},{r:4,p:65,tg:['pa']},{r:4,p:65,tg:['pa']}],[{r:4,p:67.5,tg:['pa']},{r:4,p:67.5,tg:['pa']},{r:4,p:67.5,tg:['pa']}],[{r:4,p:70,tg:['pa']},{r:4,p:70,tg:['pa']},{r:4,p:70,tg:['pa']}]]},
  pu_glute:{fit:['pump','glute','iso'],c:'pu',n:'Glute-Pump',r:[15,20],rest:50,tier:'T3',note:'Leichtes Gewicht, letzter Satz nahe am Versagen.'},
  pu_kick:{fit:['pump','iso'],c:'pu',n:'Kickback-Pump',r:[20,20],rest:45,tier:'T3',note:'20 pro Seite, letzter Satz nahe am Versagen.'}
 };
@@ -211,10 +215,17 @@ const EXCUE={thrust:'Kinn zur Brust, Blick nach vorn. Schienbeine oben senkrecht
  kick:'Oberkörper leicht vorgebeugt, Bein nach hinten oben, oben kurz halten.',kick_pump:'Oberkörper leicht vorgebeugt, oben kurz halten.',
  latzug:'Brust raus, Ellbogen zur Hüfte ziehen.',ruder:'Ellbogen zur Hüfte, Schulterblatt nach hinten unten.',
  schraeg:'Schulterblätter zusammen und unten, Hanteln kontrolliert tief.',schulter:'Rippen unten, Hanteln über den Schultern drücken.'};
-function cueOf(t,id,sc){const e=EXA(id),k=kindOf(id),cat=sc&&sc.c&&CUE.c[sc.c]?sc.c:(S.cat||'ad'),base=CUE.c[cat]||CUE.c.ad;
-  const tempo=Object.assign({},base.tempo,sc&&sc.tempo||{});
-  const lines=[sc&&sc.cue||base.t,e.cue||EXCUE[id]||CUE.kind[k]].filter(Boolean);
+function cueOf(t,id,sc,tg){const e=EXA(id),k=kindOf(id),cat=sc&&sc.c&&CUE.c[sc.c]?sc.c:(S.cat||'ad'),base=CUE.c[cat]||CUE.c.ad;
+  const tempo=Object.assign({},base.tempo,sc&&sc.tempo||{},...(tg||[]).map(g=>TAGS[g]&&TAGS[g].tempo||{}));
+  const lines=[...(tg||[]).map(g=>TAGS[g]&&TAGS[g].t),sc&&sc.cue||base.t,e.cue||EXCUE[id]||CUE.kind[k]].filter(Boolean);
   return{tempo,lines,tTxt:`${tempo.ex} s ab${tempo.iso?' · '+tempo.iso+' s halten':''} · ${tempo.con} hoch${tempo.top?' · '+tempo.top+' s oben':''}`}}
+/* Satz-Tags wie im Raster von Zero to Hero (zusätzlich zu AMRAP). tempo überschreibt das Ausführungstempo für diesen Satz. */
+const TAGS={pa:{n:'Paused',k:'PAUSE',t:'Paused: 2 s Pause in der tiefsten Position, ohne Federn, dann hoch.',tempo:{iso:2}},
+ sp:{n:'Speed',k:'SPEED',t:'Speed: leichteres Gewicht, jede Wdh. so explosiv wie möglich hoch.',tempo:{con:'explosiv'}},
+ ng:{n:'Negative',k:'NEG',t:'Negative: 3–5 s ablassen, betont langsam.',tempo:{ex:4}},
+ fo:{n:'Forced',k:'FORCED',t:'Forced: nach dem Versagen 1–2 Wdh. mit Hilfe (Partner oder freie Hand).'}};
+const badges=(a,tg)=>(a?'<i class="bd am">AMRAP</i>':'')+(tg||[]).map(k=>TAGS[k]?`<i class="bd ${k}">${TAGS[k].k}</i>`:'').join('');
+const tagTxt=tg=>(tg||[]).map(k=>TAGS[k]?TAGS[k].k:'').filter(Boolean).join(' ');
 /* ---------- Speicher ---------- */
 let S={plan:null,cat:'ad',day:0,hist:{},sessions:[],cur:null,ov:{},tm:{},custom:{},sch:{},exc:{}};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=Object.assign(S,r)}catch(e){}
@@ -263,10 +274,10 @@ function rec(t,id,n){
   const e=EXA(id),sid=schId(t,id),sc=SCHA()[sid],h=S.hist[id]||[],tm=tmOf(id),last=h.length?h[h.length-1]:null;
   if(sc.grid){
     const k=h.filter(x=>x.sc===sid).length%sc.grid.length,col=sc.grid[k];
-    const sets=col.map(c=>({r:c.r,a:c.a?1:0,w:e.bw?0:tm?roundTo(tm*c.p/100,e.inc):last?last.w:null,p:c.p}));
+    const sets=col.map(c=>({r:c.r,a:c.a?1:0,tg:c.tg||[],w:e.bw?0:tm?roundTo(tm*c.p/100,e.inc):last?last.w:null,p:c.p}));
     return{sid,sc,sets,rr:gridRange([col]),col:k,why:`Raster ${esc(sc.n)}: Workout ${k+1} von ${sc.grid.length}`+(tm?` · Gewicht aus ${fmt(tm)} kg Trainings-Max`:' · kein Max eingetragen: Gewicht selbst wählen')};
   }
-  const R=sc.r,mk=(w,c)=>Array.from({length:c},(_,j)=>({r:R[1],w:e.bw?0:w,a:sc.amrap&&j===c-1?1:0}));
+  const R=sc.r,mk=(w,c)=>Array.from({length:c},(_,j)=>({r:R[1],tg:sc.tg||[],w:e.bw?0:w,a:sc.amrap&&j===c-1?1:0}));
   if(!last){
     if(tm){const w=roundTo(e1rm(S.tm[id])/(1+(R[1]+2)/30),e.inc);return{sid,sc,sets:mk(w,n),rr:R,why:`Aus deinem Max abgeleitet (${fmt(S.tm[id].w)} kg × ${S.tm[id].r}), etwa 2 Wdh. Reserve.`}}
     return{sid,sc,sets:mk(null,n),rr:R,why:'Erstes Mal: Gewicht wählen, bei dem die Wdh. gerade so sauber gehen.'};
@@ -366,7 +377,7 @@ function exPicker(title,cb){
   document.getElementById('xx').onclick=closeS;
 }
 /* ---------- Training ---------- */
-function build(t,id,n){const r=rec(t,id,n);return{t,id,sid:r.sid,sc:r.sc.n,scn:r.sc.note||'',rr:r.rr,col:r.col,grid:!!r.sc.grid,rest:r.sc.rest,korr:r.korr||0,why:r.why,ok:null,sets:r.sets.map(s=>({w:s.w,r:s.r,a:s.a||0,p:s.p,done:false}))}}
+function build(t,id,n){const r=rec(t,id,n);return{t,id,sid:r.sid,sc:r.sc.n,scn:r.sc.note||'',rr:r.rr,col:r.col,grid:!!r.sc.grid,rest:r.sc.rest,korr:r.korr||0,why:r.why,ok:null,sets:r.sets.map(s=>({w:s.w,r:s.r,a:s.a||0,tg:s.tg||[],p:s.p,done:false}))}}
 function start(i){S.cur={day:i,i:0,start:Date.now(),ex:plan().days[i].s.map(([t,id,n])=>build(t,id,n))};save();train()}
 let stInt=null;
 function drawStats(){const el=document.getElementById('stats');if(!el||!S.cur){clearInterval(stInt);return}const c=S.cur,t=curStats(c);el.innerHTML=`<span>⏱ ${mmss(Math.floor((Date.now()-c.start)/1000))}</span><span>${fmt(Math.round(t.v))} KG VOLUMEN</span><span>${t.d}/${t.n} SÄTZE</span>`;clearInterval(stInt);stInt=setInterval(()=>{if(view!=='train'){clearInterval(stInt);return}const q=document.querySelector('#stats span');if(q&&S.cur)q.textContent='⏱ '+mmss(Math.floor((Date.now()-S.cur.start)/1000))},1000)}
@@ -377,8 +388,8 @@ function train(){
   <div class="stats" id="stats"></div>
   <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><div class="tier ${x.t}" style="${x.t==='T3'?'border-color:#F6EEF2':''}">${x.t}</div><h1 class="t" style="margin:0">${esc(e.n)}</h1></div>
   <div class="dots">${c.ex.map((y,j)=>`<i class="${y.sets.every(s=>s.done)?'d':j===c.i?'c':''}"></i>`).join('')}</div>
-  <div class="lm">Ziel: <b>${x.sets.length} × ${rr(x.rr)} Wdh.</b> · ${esc(x.sc)}${x.scn?'<br>'+esc(x.scn):''}${e.note?' · '+esc(e.note):''}<br>${S.hist[x.id]?'Letztes Mal: '+esc(lastTxt(x.id))+'<br>':''}<span style="color:#D9BFCD">${x.why}</span>${(()=>{const q=cueOf(x.t,x.id,SCHA()[x.sid]);return`<button type="button" class="cueb" id="cueb" aria-expanded="${!S.cueOff}">💡 AUSFÜHRUNG · ${esc(q.tTxt).toUpperCase()}</button>${S.cueOff?'':`<div class="cue">${q.lines.map(esc).join('<br>')}</div>`}`})()}</div></div>
-  <div class="wrap"><div class="sets">${x.sets.map((s,j)=>`<div class="set ${j===ci?'cur':''}"><div class="n">${j+1}${s.a?'<small>AMRAP</small>':''}${s.p?`<small>${fmt(s.p)} %</small>`:''}</div>
+  <div class="lm">Ziel: <b>${x.sets.length} × ${rr(x.rr)} Wdh.</b> · ${esc(x.sc)}${x.scn?'<br>'+esc(x.scn):''}${e.note?' · '+esc(e.note):''}<br>${S.hist[x.id]?'Letztes Mal: '+esc(lastTxt(x.id))+'<br>':''}<span style="color:#D9BFCD">${x.why}</span>${(()=>{const q=cueOf(x.t,x.id,SCHA()[x.sid],[...new Set(x.sets.flatMap(s=>s.tg||[]))]);return`<button type="button" class="cueb" id="cueb" aria-expanded="${!S.cueOff}">💡 AUSFÜHRUNG · ${esc(q.tTxt).toUpperCase()}</button>${S.cueOff?'':`<div class="cue">${q.lines.map(esc).join('<br>')}</div>`}`})()}</div></div>
+  <div class="wrap"><div class="sets">${x.sets.map((s,j)=>`<div class="set ${j===ci?'cur':''}"><div class="n">${j+1}${s.a||(s.tg||[]).length?`<span class="bds">${badges(s.a,s.tg)}</span>`:''}${s.p?`<small>${fmt(s.p)} %</small>`:''}</div>
    <div class="fld"><button type="button" data-a="w-" data-j="${j}" aria-label="Weniger Gewicht">−</button><input inputmode="decimal" data-f="w" data-j="${j}" value="${s.w==null?'':fmt(s.w)}" placeholder="kg" aria-label="Gewicht Satz ${j+1}"><span>KG</span><button type="button" data-a="w+" data-j="${j}" aria-label="Mehr Gewicht">+</button></div>
    <div class="fld"><button type="button" data-a="r-" data-j="${j}" aria-label="Weniger Wiederholungen">−</button><input inputmode="numeric" data-f="r" data-j="${j}" value="${s.r}" aria-label="Wiederholungen Satz ${j+1}"><span>WDH</span><button type="button" data-a="r+" data-j="${j}" aria-label="Mehr Wiederholungen">+</button></div>
    <button type="button" class="ok ${s.done?'on':''}" data-a="ok" data-j="${j}" aria-label="Satz ${j+1} fertig">✓</button></div>`).join('')}</div>
@@ -495,7 +506,7 @@ function schemaDetail(k){const v=SCHA()[k],own=!!S.sch[k],used=Object.values(S.o
   on('d-rm',()=>{delete S.sch[k];for(const id in S.ov)if(S.ov[id]===k)delete S.ov[id];save();library()});on('d-x',()=>{});
 }
 function gridPreview(g){const rows=Math.max(...g.map(c=>c.length));let h='<div class="gridw"><table class="grid"><tr><th></th>'+g.map((c,i)=>`<th>W${i+1}</th>`).join('')+'</tr>';
-  for(let r=0;r<rows;r++)h+=`<tr><th>S${r+1}</th>`+g.map(c=>c[r]?`<td>${c[r].r}${c[r].a?'+':''} × ${fmt(c[r].p)} %</td>`:'<td></td>').join('')+'</tr>';return h+'</table></div>'}
+  for(let r=0;r<rows;r++)h+=`<tr><th>S${r+1}</th>`+g.map(c=>c[r]?`<td>${c[r].r} × ${fmt(c[r].p)} %${c[r].a||(c[r].tg||[]).length?'<span class="bds">'+badges(c[r].a,c[r].tg)+'</span>':''}</td>`:'<td></td>').join('')+'</tr>';return h+'</table></div>'}
 let SD=null,SDk=null;
 function schemaEditor(k,draft){
   if(draft){SD=draft;SDk=k}view='sed';const v=SD,isG=!!v.grid;
@@ -507,7 +518,7 @@ function schemaEditor(k,draft){
    <div class="k" style="color:var(--mute);margin-top:12px">Passt zu (nichts gewählt = alle Übungen)</div><div class="seg2">${Object.entries(KINDS).map(([f,n])=>`<button type="button" data-fit="${f}" aria-pressed="${!!(v.fit||[]).includes(f)}">${n.toUpperCase()}</button>`).join('')}</div></div>
   ${isG?`<div class="card" style="display:block"><div class="k" style="color:var(--mute)">Raster: Spalten = Workouts nacheinander, Zeilen = Sätze. Zelle antippen zum Ändern.</div>${gridEdit(v.grid)}<div class="small"><button type="button" id="g-addc">+ WORKOUT</button>${v.grid.length>1?'<button type="button" id="g-rmc">− LETZTES WORKOUT</button>':''}</div><div class="hint">Nach dem letzten Workout mit Ja steigt dein Trainings-Max um den Gewichtsschritt der Übung, dann beginnt das Raster von vorn.</div></div>`
   :`<div class="card" style="display:block"><div class="k" style="color:var(--mute)">Wiederholungen von bis</div><div style="display:flex;gap:10px;margin-top:6px"><div class="mini"><button type="button" id="lo-">−</button><span class="mt" style="font-size:14px">${v.r[0]}</span><button type="button" id="lo+">+</button></div><div class="mini"><button type="button" id="hi-">−</button><span class="mt" style="font-size:14px">${v.r[1]}</span><button type="button" id="hi+">+</button></div></div>
-   <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="am" ${v.amrap?'checked':''}> Letzter Satz AMRAP (so viele wie möglich)</label></div>`}
+   <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="am" ${v.amrap?'checked':''}> Letzter Satz AMRAP (so viele wie möglich)</label><div class="k" style="color:var(--mute);margin-top:12px">Satz-Tags (für alle Sätze)</div><div class="seg2">${Object.entries(TAGS).map(([g,d])=>`<button type="button" data-rtg="${g}" aria-pressed="${(v.tg||[]).includes(g)}">${d.n.toUpperCase()}</button>`).join('')}</div></div>`}
   </div><div class="bar"><button class="btn ghost" id="cx" type="button">Abbrechen</button><button class="btn" id="sv" type="button">Speichern</button></div>`;
   const re=()=>schemaEditor();
   document.getElementById('sn').oninput=e=>{v.n=e.target.value};
@@ -517,28 +528,31 @@ function schemaEditor(k,draft){
   document.getElementById('ty-r').onclick=()=>{if(v.grid){const g=gridRange(v.grid);delete v.grid;v.r=g}re()};
   document.getElementById('ty-g').onclick=()=>{if(!v.grid){const r=(v.r||[5,5])[1];v.grid=[[{r,p:75},{r,p:75},{r,p:75,a:1}],[{r,p:77.5},{r,p:77.5},{r,p:77.5,a:1}],[{r,p:80},{r,p:80},{r,p:80,a:1}]];delete v.r;delete v.amrap}re()};
   if(isG){app.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>cellEdit(+b.dataset.gc,+b.dataset.gr));
-    app.querySelectorAll('[data-ga]').forEach(b=>b.onclick=()=>{const c=v.grid[+b.dataset.ga],l=c.at(-1)||{r:5,p:75};c.push({r:l.r,p:l.p});re()});
-    document.getElementById('g-addc').onclick=()=>{const l=v.grid.at(-1);v.grid.push(l.map(c=>({r:c.r,p:Math.min(110,c.p+2.5),a:c.a})));re()};
+    app.querySelectorAll('[data-ga]').forEach(b=>b.onclick=()=>{const c=v.grid[+b.dataset.ga],l=c.at(-1)||{r:5,p:75};c.push({r:l.r,p:l.p,tg:(l.tg||[]).slice()});re()});
+    document.getElementById('g-addc').onclick=()=>{const l=v.grid.at(-1);v.grid.push(l.map(c=>({r:c.r,p:Math.min(110,c.p+2.5),a:c.a,tg:(c.tg||[]).slice()})));re()};
     const rc=document.getElementById('g-rmc');if(rc)rc.onclick=()=>{v.grid.pop();re()}}
   else{const st=(i,d)=>{v.r[i]=Math.max(1,Math.min(50,v.r[i]+d));if(v.r[0]>v.r[1])v.r[i?0:1]=v.r[i];re()};
     document.getElementById('lo-').onclick=()=>st(0,-1);document.getElementById('lo+').onclick=()=>st(0,1);document.getElementById('hi-').onclick=()=>st(1,-1);document.getElementById('hi+').onclick=()=>st(1,1);
-    document.getElementById('am').onchange=e=>{if(e.target.checked)v.amrap=1;else delete v.amrap}}
+    document.getElementById('am').onchange=e=>{if(e.target.checked)v.amrap=1;else delete v.amrap};
+    app.querySelectorAll('[data-rtg]').forEach(x=>x.onclick=()=>{const g=x.dataset.rtg,a=v.tg=v.tg||[],i=a.indexOf(g);if(i<0)a.push(g);else a.splice(i,1);re()})}
   document.getElementById('cx').onclick=library;
   document.getElementById('sv').onclick=()=>{v.n=(v.n||'').trim()||'Mein Schema';v.c='eigen';const id=SDk||'e_'+Date.now().toString(36);S.sch[id]=clone(v);save();toast('Schema gespeichert. Zuweisen: Übung in der Tagesansicht antippen.');library()};
   wireMenu();
 }
 function gridEdit(g){const rows=Math.max(...g.map(c=>c.length));let h='<div class="gridw"><table class="grid ed"><tr><th></th>'+g.map((c,i)=>`<th>W${i+1}</th>`).join('')+'</tr>';
-  for(let r=0;r<rows;r++)h+=`<tr><th>S${r+1}</th>`+g.map((c,ci)=>c[r]?`<td><button type="button" data-gc="${ci}" data-gr="${r}">${c[r].r}${c[r].a?'+':''} × ${fmt(c[r].p)} %</button></td>`:'<td></td>').join('')+'</tr>';
+  for(let r=0;r<rows;r++)h+=`<tr><th>S${r+1}</th>`+g.map((c,ci)=>c[r]?`<td><button type="button" data-gc="${ci}" data-gr="${r}">${c[r].r} × ${fmt(c[r].p)} %${c[r].a||(c[r].tg||[]).length?'<span class="bds">'+badges(c[r].a,c[r].tg)+'</span>':''}</button></td>`:'<td></td>').join('')+'</tr>';
   h+='<tr><th></th>'+g.map((c,ci)=>`<td><button type="button" data-ga="${ci}" class="plus">+ SATZ</button></td>`).join('')+'</tr>';return h+'</table></div>'}
 function cellEdit(ci,r){const c=SD.grid[ci][r];
   const draw=()=>{openS(`<h2>Workout ${ci+1} · Satz ${r+1}</h2>
   <div class="k" style="color:var(--mute)">Wiederholungen</div><div class="mini"><button type="button" id="c-r-">−</button><span class="mt" style="font-size:16px">${c.r}</span><button type="button" id="c-r+">+</button></div>
   <div class="k" style="color:var(--mute);margin-top:12px">% vom Trainings-Max</div><div class="mini"><button type="button" id="c-p-">−</button><span class="mt" style="font-size:16px">${fmt(c.p)} %</span><button type="button" id="c-p+">+</button></div>
-  <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px"><input type="checkbox" id="c-a" ${c.a?'checked':''}> AMRAP (so viele wie möglich)</label>
-  <button type="button" class="li" id="c-del" style="color:var(--pink)">✕ Satz entfernen</button><button type="button" class="li" id="c-ok">Fertig</button>`);
+  <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px"><input type="checkbox" id="c-a" ${c.a?'checked':''}> AMRAP (so viele wie möglich)</label><div class="k" style="color:var(--mute);margin-top:12px">Satz-Tags</div><div class="seg2">${Object.entries(TAGS).map(([g,d])=>`<button type="button" data-ctg="${g}" aria-pressed="${(c.tg||[]).includes(g)}">${d.n.toUpperCase()}</button>`).join('')}</div><div class="hint">${(c.tg||[]).map(g=>esc(TAGS[g].t)).join('<br>')}</div>
+  <button type="button" class="li" id="c-all">Diese Tags für alle Sätze übernehmen</button><button type="button" class="li" id="c-del" style="color:var(--pink)">✕ Satz entfernen</button><button type="button" class="li" id="c-ok">Fertig</button>`);
   const b=(id,f)=>document.getElementById(id).onclick=()=>{f();draw()};
   b('c-r-',()=>c.r=Math.max(1,c.r-1));b('c-r+',()=>c.r=Math.min(50,c.r+1));b('c-p-',()=>c.p=Math.max(20,c.p-2.5));b('c-p+',()=>c.p=Math.min(120,c.p+2.5));
   document.getElementById('c-a').onchange=e=>{c.a=e.target.checked?1:0};
+  sheet.querySelectorAll('[data-ctg]').forEach(x=>x.onclick=()=>{const g=x.dataset.ctg,a=c.tg=c.tg||[],i=a.indexOf(g);if(i<0)a.push(g);else a.splice(i,1);draw()});
+  const all=document.getElementById('c-all');if(all)all.onclick=()=>{SD.grid.forEach(col=>col.forEach(q=>{q.tg=(c.tg||[]).slice()}));closeS();schemaEditor()};
   document.getElementById('c-del').onclick=()=>{if(SD.grid[ci].length>1)SD.grid[ci].splice(r,1);closeS();schemaEditor()};
   document.getElementById('c-ok').onclick=()=>{closeS();schemaEditor()}};
   draw();

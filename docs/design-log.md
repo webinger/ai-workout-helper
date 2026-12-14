@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Satz-Tags als Badges (Paused, Speed, Negative, Forced) mit Tempo-Logik
+
+- **Problem/Auslöser:** Martin: Zero to Hero hatte im Raster mehr Tags als AMRAP, z. B. Paused für die Pausenkniebeuge, dargestellt als Badges an den Zellen. Die Tags sollen mit dem Ausführungs-Hinweis zusammenlaufen.
+- **Entscheidung:** Neue Satz-Tags Paused, Speed, Negative, Forced neben AMRAP, als farbige Badges in Raster-Editor, Raster-Vorschau und an jedem Satz im Training. Eine Logik: Jeder Tag trägt einen Tempo-Teil und einen Hinweistext und überschreibt das Tempo aus Prinzip, Übungsart und Schema (Paused = 2 s halten unten, Speed = explosiv hoch, Negative = 4 s ab); die Hinweis-Blase zeigt den Tag-Text zuerst. Tags pro Zelle im Raster (mit „für alle Sätze übernehmen“) oder für Wdh.-Bereich-Schemata für alle Sätze. Neues Bibliotheks-Schema „Pausenkniebeuge (Raster)“ (Powerbuilding, T2, 3 Workouts × 3 × 4 bei 65/67,5/70 % vom Kniebeuge-Max, alle Sätze Paused).
+- **Ergebnis:** Per Playwright geprüft, keine Seitenfehler. Screenshot: [screens/neu-satz-tags-badges.png](screens/neu-satz-tags-badges.png)
+
 ## 14.12.2026 · Ausführungs-Hinweis (Hint-Blase) im Zielfeld
 
 - **Problem/Auslöser:** Martin: Im Zielfeld eine Hinweis-Blase zur Ausführung für den besten Muskelreiz, später verfeinert nach Progressionsart, Übungstyp und Ausführungsgeschwindigkeit (AD, Hypertrophie, Powerlifting, Power).
