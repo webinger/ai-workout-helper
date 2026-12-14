@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · v23 · 14.12. 14:36 · Android-Zurück schließt zuerst die oberste Ebene
+
+- **Problem/Auslöser:** Martin: Zurück-Taste im Editor soll nur den Editor schließen, nicht zur Übersicht springen.
+- **Entscheidung:** Die App hält einen History-Eintrag als Puffer. Zurück schließt der Reihe nach: Nummernblock, offenes Sheet (Menü, Schema-Wahl, Dialoge), Kopier-Band; erst dann eine Ansicht zurück (Training → Übersicht, Training bleibt offen; Schema-Editor → Bibliothek; sonst vorherige Ansicht). In der Übersicht verlässt erst ein zweites Zurück innerhalb von 2,5 s die App, mit Hinweis-Toast. Ein offenes Training wird durch Zurück nie beendet oder verworfen.
+- **Ergebnis:** Per Playwright mit history.back() geprüft (Nummernblock, Menü, Training → Übersicht, Fortsetzen). Nicht auf dem echten Handy geprüft.
+
 ## 14.12.2026 · v22 · 14.12. 14:32 · Lade-Animation, Ursache altes blaues Splash-Logo
 
 - **Problem/Auslöser:** Martin sieht beim App-Wechsel weiterhin das alte blaue Logo und wünscht sich eine Lade-Animation.

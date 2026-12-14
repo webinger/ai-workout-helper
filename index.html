@@ -174,7 +174,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v22 · 14.12. 14:32';
+const VER='v23 · 14.12. 14:36';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -707,6 +707,16 @@ if(!plan()){S.cur=null;choose()}else if(S.cur){home();resumeAsk()}else home();
 /* Lade-Animation: beim Start kurz (0,6 s, max. 1 s), beim Zurückkehren nach mehr als 5 Min im Hintergrund 0,5 s. Blockiert nichts. */
 {const bt=document.getElementById('boot'),off=()=>bt.classList.add('off');setTimeout(off,600);let hid=0;
  document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>3e5){bt.classList.remove('off');setTimeout(off,500)}})}
+/* Android-Zurück: schließt zuerst die oberste Ebene (Nummernblock, Sheet, Kopier-Band), dann eine Ansicht zurück. Ein offenes Training wird dabei nie beendet. */
+{const guard=()=>{try{history.pushState({sl:1},'')}catch(e){}};guard();let exitArm=0;
+ addEventListener('popstate',()=>{
+  if(kp){closeKp();guard();return}
+  if(sheet.classList.contains('on')){closeS();guard();return}
+  if(clip&&view==='train'){clip=null;drawClip();guard();return}
+  if(view==='home'){if(Date.now()-exitArm<2500){history.back();return}exitArm=Date.now();toast('Nochmal Zurück zum Schließen.');guard();return}
+  if(view==='train'){pick=S.cur?S.cur.day:pick;home();guard();return}
+  if(view==='sed'){library();guard();return}
+  if(back){const b=back;back=null;b()}else home();guard()})}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
