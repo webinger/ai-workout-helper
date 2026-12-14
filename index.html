@@ -1079,6 +1079,12 @@ const DAYT={
  UPV_A:{n:"Rücken & Schultern",s:["T1:vpull","T2:hpull","T2:vpush","T3:side","T3:rear"]},
  UPV_B:{n:"Schultern & Rücken",s:["T1:vpush","T2:vpull","T2:hpull","T3:side","T3:rear"]},
  SHA:{n:"Schultern & Arme",s:["T1:vpush","T2:vpull","T3:side","T3:rear","T3:arms","T3:arms"]},
+ /* Booty Bombshell (Martin, 14.12.): Beine und Po wie im Plan. Die beiden Oberkörper-Tage wechseln Drücken und Ziehen: Tag 2 beginnt mit Drücken, Tag 4 mit Ziehen. */
+ BB_L1:{n:"Legs and Ass 1",s:["T1:squat","T2:hinge","T2:lunge","T3:hingeH","T3:core"]},
+ BB_UP_A:{n:"Oberkörper A · Drücken zuerst",s:["T1:hpushInc","T2:hpull","T2:vpush","T2:vpull","T3:core","T3:core"]},
+ BB_L3:{n:"Legs and Ass 3",s:["T1:thrust","T2:squat","T2:hingeH","T3:abd","T3:quadIso"]},
+ BB_UP_B:{n:"Oberkörper B · Ziehen zuerst",s:["T2:hpull","T2:hpush","T2:vpull","T2:vpush","T3:core","T3:core"]},
+ BB_L5:{n:"Legs and Ass 5",s:["T1:squat","T2:thrust","T2:hinge","T3:hamIso","T3:gluteIso"]},
 };
 const SPLITS=[
  {id:"gk2",d:2,n:"Ganzkörper A/B",days:["GK_A","GK_B"],note:"Alles zweimal pro Woche, wenig Aufwand."},
@@ -1095,6 +1101,7 @@ const SPLITS=[
  {id:"gf4",d:4,gf:1,n:"Glute-Fokus + Oberkörper",days:["GF_A","UPV_A","GF_B","GF_C"],note:"Drei Glute-Tage und ein Oberkörper-Tag. Leg zwischen Glute B und C einen Ruhetag."},
  {id:"gf5",d:5,gf:1,n:"Glute-Fokus + V-Form",days:["GF_A","UPV_A","GF_B","UPV_B","GF_C"],note:"Drei Glute-Tage, nie direkt hintereinander, dazu zwei Oberkörper-Tage für Rücken und Schultern."},
  {id:"po5",d:5,n:"Po-Fokus",days:["GLU_A","UP_A","GLU_B","SHA","HYB"],note:"Fünf Tage mit Schwerpunkt Po, Schultern und Rücken."},
+ {id:"bb5",d:5,n:"Booty Bombshell",days:["BB_L1","BB_UP_A","BB_L3","BB_UP_B","BB_L5"],note:"Aus dem Studio-Plan: drei Beine-&-Po-Tage, zwei Oberkörper-Tage. Tag 2 beginnt mit Drücken, Tag 4 mit Ziehen. Laufband zum Aufwärmen ist nicht enthalten."},
 ];
 const EXTRA={GK_A:["T2:vpush","T3:calf","T3:arms","T3:rear"],GK_B:["T2:hpull","T3:side","T3:core","T3:abd"],GK_C:["T2:vpull","T3:side","T3:calf","T3:arms"],UP_A:["T2:hpushInc","T3:rear","T3:arms"],UP_B:["T2:vpush","T3:side","T3:core"],LO_A:["T2:thrust","T3:abd","T3:calf"],LO_B:["T2:lunge","T3:core","T3:gluteIso"],PUSH:["T2:hpush","T3:arms"],PULL:["T2:hpull","T3:core"],GF_A:["T3:side","T3:rear"],GF_B:["T3:hpull","T3:side"],GF_C:["T3:rear","T3:core"],UPV_A:["T3:core"],UPV_B:["T3:core"],GLU_A:["T3:gluteIso","T3:core"],GLU_B:["T3:thrust"],HYB:["T3:arms"],SHA:["T3:arms"]};
 const PRESET_MIN={2:105,3:90,4:75,5:60};

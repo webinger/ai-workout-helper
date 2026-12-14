@@ -10,6 +10,15 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Version 50: Booty-Bombshell-Plan als Split
+
+- **Problem/Auslöser:** Martin trainiert gerade nach dem Studio-Plan „Booty Bombshell“ (fünf Einheiten pro Woche) und will ihn in der App haben. Sein Einwand: Im Originalplan sind Oberkörper-Tage getrennt, Tag 2 nur Ziehen, Tag 4 nur Drücken. Er wollte Drücken und Ziehen abwechselnd auf beide Tage, Tag 2 mit Drücken, Tag 4 mit Ziehen.
+- **Entscheidung:** Neuer 5-Tage-Split „Booty Bombshell“ mit fünf Tagesvorlagen: drei Beine-&-Po-Tage (Legs and Ass) und zwei Oberkörper-Tage. Tag 2 startet mit Schrägbank (Drücken), dann Einarmrudern (Ziehen), Schulterdrücken (Drücken), Latzug (Ziehen). Tag 4 startet mit Ziehen: Iso-Lateral Low Row, Bankdrücken Multipresse, Iso-Lateral High Row, Schulterdrücken Multipresse. Die Summe der Sätze bleibt bei Ziehen 12 und Drücken etwa 13. Der Split läuft über die bestehenden Slots, also über dieselbe Übungswahl wie die anderen Splits. Laufband ist nicht enthalten.
+- **Begründung:** Abwechselndes Drücken und Ziehen an einem Tag folgt Martins Wunsch und hält beide Oberkörper-Tage gleich belastend. Ich habe die vorhandenen Slots und die Übungsdatenbank genutzt statt ein eigenes Fixprogramm zu bauen. So bleiben Fortschritt, Ja/Nein-Steigerung und Plan-Wechsel unverändert.
+- **Ergebnis:** Der Split erscheint bei 5 Tagen. Per Playwright geprüft: 5 Tage, keine Seitenfehler. Die App wählt die Übungen selbst; Multipresse, Iso-Lateral und Kabelturm-Maschinen tauchen nicht auf, solange die Übungsdatenbank sie nicht kennt. Die Sätze folgen dem Preset (3 pro Übung), die Plan-Sätze 4 und 2 sind noch nicht übernommen. Nicht auf dem Handy geprüft.
+
+---
+
 ## 03.12.2026 · Planung: Übungs-Shortlist für den Blank-Slate-Entwurf (keine App-Änderung)
 
 - **Problem/Auslöser:** Martin fand, dass Programmauswahl und Prinzipien in der App zu sehr vermischt sind. Er will einen minimalistischen Neustart auf einem Screen mit nur einem Ziel (Ästhetik / Bikini nach Bret Contreras). Vorher soll festgelegt werden, welche Übungen in welchen Tiers (T1, T2, T3) vorkommen dürfen, als Tabelle zum Durchsehen mit schlanker Übungsdatenbank.
