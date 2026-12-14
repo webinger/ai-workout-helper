@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Neue Haupt-App: Blank-Slate-Prototyp, alte App im Archiv unter /alt/
+
+- **Problem/Auslöser:** Martin will den minimalistischen Neuanfang (Blank-Slate-Screens nach dem Zero-to-Hero-Ablauf, drei Stile) direkt im Gym auf dem Handy testen. Die alte App soll archiviert werden; ihre Trainingsdaten sind ihm nicht wichtig.
+- **Entscheidung:** Die Haupt-Adresse zeigt jetzt einen installierbaren Klick-Prototyp aus den 18 Screens (Ziel, Training Maxes, Heute, Satz erfassen, Programm, Progression) in Kilo-Stil, iOS und Material. Start im Kilo-Stil; Stil und Schrift (57 freie facetypes-Schriften, getrennt für Titel, Text, Mono) lassen sich über den Knopf „Stil · Schrift“ oben umschalten. Die alte App (Version 52) liegt unverändert unter /alt/ mit eigenem Manifest „SmartLift Alt“ und eigenem Service-Worker-Cache. Nichts gelöscht; der Speicherschlüssel tagesform.v1 bleibt im Browser erhalten. /neu/ leitet auf die Haupt-Adresse um.
+- **Begründung:** Gleiche Adresse und gleiche Manifest-ID, damit die installierte App sich selbst auf den Prototyp aktualisiert. Screens werden aus design/blank-slate/ per tools/build-app.py erzeugt, damit Design-Artefakt und App gleich bleiben.
+- **Ergebnis:** Per Playwright im Pixel-7-Format geprüft: Klickpfad Ziel → Maxes → Heute, Stilwechsel, Schriftwechsel, keine Seitenfehler; alte App unter /alt/ lädt ohne Fehler. Nur Beispieldaten, noch keine echte Speicherung von Sätzen. Nicht auf dem Handy geprüft.
+
 ## 14.12.2026 · Version 52: Pläne wechseln mit „Fortsetzen“-Popup
 
 - **Problem/Auslöser:** Martin will seinen „Ausdauer Definition“-Plan abwechselnd mit dem Powerbuilding-Kraftplan trainieren. Seine Idee: Beim Wechsel wird der Stand gespeichert, und beim erneuten Wählen kommt ein Popup mit „Fortsetzen“ (Woche und Tag) oder „Von vorne“ mit den aktuellen Gewichten.

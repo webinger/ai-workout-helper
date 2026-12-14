@@ -1,6 +1,7 @@
 {
  "name": "SmartLift – Smart Workout Planner",
  "short_name": "SmartLift",
+ "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",
@@ -9,8 +10,8 @@
   "standalone"
  ],
  "orientation": "portrait",
- "background_color": "#0C1017",
- "theme_color": "#1E4FDB",
+ "background_color": "#2B1424",
+ "theme_color": "#2B1424",
  "lang": "de",
  "icons": [
   {
@@ -25,7 +26,5 @@
    "type": "image/png",
    "purpose": "any maskable"
   }
- ],
- "id": "./",
- "prefer_related_applications": false
+ ]
 }

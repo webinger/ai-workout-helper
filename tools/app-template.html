@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#2B1424">
+<title>SmartLift</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&family=Oswald:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<!--FONTLINKS-->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#2B1424;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,system-ui,sans-serif;transition:background .2s}
+#stage{position:fixed;inset:0;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;overflow-x:hidden}
+.scr{flex:none;transform-origin:top center}
+.scr a{cursor:pointer}
+.scr button{cursor:default}
+/* Schrift-Schalter */
+#stage[data-b] .scr,#stage[data-b] .scr :not(h1,[style*="Oswald"],[style*="font-size:24"],[style*="font-size:25"],[style*="font-size:26"],[style*="font-size:27"],[style*="font-size:28"],[style*="font-size:29"],[style*="font-size:3"],[style*="font-size:4"],[style*="font-size:5"],[style*="Plex Mono"]){font-family:var(--fb) !important}
+#stage[data-d] .scr :is(h1,[style*="Oswald"],[style*="font-size:24"],[style*="font-size:25"],[style*="font-size:26"],[style*="font-size:27"],[style*="font-size:28"],[style*="font-size:29"],[style*="font-size:3"],[style*="font-size:4"],[style*="font-size:5"]){font-family:var(--fd) !important}
+#stage[data-m] .scr [style*="Plex Mono"]{font-family:var(--fm) !important}
+/* Einstellungs-Knopf und Blatt */
+#fab{position:fixed;z-index:10;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);height:30px;padding:0 12px;border-radius:15px;border:1px solid rgba(255,255,255,.35);background:rgba(20,10,18,.55);color:#fff;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.04em;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#sheet{position:fixed;z-index:20;left:0;right:0;bottom:0;max-height:88%;overflow:auto;background:#fff;color:#16151A;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.35);transform:translateY(105%);transition:transform .22s}
+#sheet.open{transform:none}
+#veil{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.4);display:none}
+#veil.open{display:block}
+#sheet h2{margin:0 0 4px;font:700 20px Inter,system-ui,sans-serif}
+#sheet p{margin:0 0 14px;font-size:13px;color:#5E5B66}
+.lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5E5B66;margin:14px 0 6px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;height:44px;border-radius:10px;border:1.5px solid #D9D7DE;background:#fff;font:600 15px Inter,system-ui,sans-serif;color:#16151A}
+.seg button[aria-pressed=true]{background:#C81E5B;border-color:#C81E5B;color:#fff}
+#sheet select,#sheet input{width:100%;height:44px;border-radius:10px;border:1.5px solid #D9D7DE;background:#fff;color:#16151A;font:16px Inter,system-ui,sans-serif;padding:0 10px}
+.row2{display:flex;gap:8px;margin-top:16px}
+.row2 button{flex:1;height:46px;border-radius:10px;border:1.5px solid #16151A;background:#fff;font:600 15px Inter,system-ui,sans-serif;color:#16151A}
+.row2 button.pri{background:#16151A;color:#fff}
+</style>
+</head>
+<body>
+<div id="stage">
+<!--SCREENS-->
+</div>
+<button id="fab" type="button" aria-haspopup="dialog">STIL · SCHRIFT</button>
+<div id="veil"></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+  <h2 id="sh-t">SmartLift (Prototyp)</h2>
+  <p>Klick-Prototyp mit Beispieldaten. Die alte App liegt im Archiv unter <a href="alt/">/alt/</a>.</p>
+  <span class="lbl">Stil</span>
+  <div class="seg" id="styles"></div>
+  <label class="lbl" for="q">Schrift suchen (bekannte Schrift oder Name)</label>
+  <input type="search" id="q" placeholder="z. B. Helvetica, Futura, DIN, Druk" autocomplete="off">
+  <label class="lbl" for="sd">Titel und große Zahlen</label><select id="sd"></select>
+  <label class="lbl" for="sb">Text</label><select id="sb"></select>
+  <label class="lbl" for="sm">Kleine Zahlen (Mono)</label><select id="sm"></select>
+  <div class="row2"><button type="button" id="fstd">Schrift Standard</button><button type="button" id="restart">Von vorn</button></div>
+  <div class="row2"><button type="button" class="pri" id="close">Fertig</button></div>
+</div>
+<script>
+{
+const G=/*GROUPS*/[];
+const ST=/*STYLES*/[];
+const KEY='smartlift.neu.v1';
+const ALL=G.flatMap(g=>g[1]);
+const stage=document.getElementById('stage'),sheet=document.getElementById('sheet'),veil=document.getElementById('veil');
+const sel={d:document.getElementById('sd'),b:document.getElementById('sb'),m:document.getElementById('sm')};
+const qi=document.getElementById('q');
+let st={s:'kfk',n:'Ziel',d:'',b:'',m:''};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'{}');if(ST.some(x=>x[0]===r.s))st.s=r.s;if(r.n)st.n=r.n;for(const k of ['d','b','m'])if(ALL.includes(r[k]))st[k]=r[k]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const pre=s=>ST.find(x=>x[0]===s)[2];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fit(){
+  const el=document.getElementById(pre(st.s)+st.n);if(!el)return;
+  const w=+el.dataset.w,h=+el.dataset.h,W=innerWidth,H=innerHeight;
+  const z=Math.min(W/w,H/h);
+  el.style.transform='scale('+z+')';el.style.marginBottom=(h*z-h)+'px';el.style.marginTop=Math.max(0,(H-h*z)/2)+'px';
+  el.style.marginLeft=el.style.marginRight=((w*z-w)/2)+'px';
+}
+function show(){
+  document.querySelectorAll('.scr').forEach(x=>x.hidden=true);
+  let el=document.getElementById(pre(st.s)+st.n);
+  if(!el){st.n='Ziel';el=document.getElementById(pre(st.s)+'Ziel')}
+  el.hidden=false;document.body.style.background=el.dataset.bg;stage.style.background=el.dataset.bg;
+  document.querySelector('meta[name=theme-color]').content=el.dataset.bg;
+  stage.scrollTop=0;fit();
+}
+function fonts(){
+  for(const k of ['d','b','m']){if(st[k]){stage.dataset[k]='1';stage.style.setProperty('--f'+k,"'"+st[k]+"',system-ui,sans-serif")}else delete stage.dataset[k]}
+}
+function fill(){
+  const q=qi.value.trim().toLowerCase();
+  for(const k of ['d','b','m']){
+    const order=k==='m'?[G[G.length-1],...G.slice(0,-1)]:G;
+    let h='<option value="">Standard</option>';
+    for(const [g,l] of order){
+      const hit=!q||g.toLowerCase().includes(q);
+      const fs=l.filter(f=>hit||f.toLowerCase().includes(q)||f===st[k]);
+      if(fs.length)h+='<optgroup label="ähnlich wie '+esc(g)+'">'+fs.map(f=>'<option value="'+esc(f)+'">'+esc(f)+'</option>').join('')+'</optgroup>';
+    }
+    sel[k].innerHTML=h;sel[k].value=st[k];
+  }
+}
+function segs(){document.getElementById('styles').innerHTML=ST.map(([k,l])=>'<button type="button" data-k="'+k+'" aria-pressed="'+(st.s===k)+'">'+l+'</button>').join('')}
+stage.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();
+  const id=a.getAttribute('href').slice(1),el=document.getElementById(id);if(!el)return;
+  st.n=el.dataset.n;save();show();
+});
+const open=v=>{sheet.classList.toggle('open',v);veil.classList.toggle('open',v)};
+document.getElementById('fab').onclick=()=>{fill();segs();open(true)};
+document.getElementById('close').onclick=veil.onclick=()=>open(false);
+document.getElementById('styles').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.s=b.dataset.k;save();segs();show()};
+for(const k of ['d','b','m'])sel[k].onchange=()=>{st[k]=sel[k].value;save();fonts()};
+qi.oninput=fill;
+document.getElementById('fstd').onclick=()=>{st.d=st.b=st.m='';qi.value='';save();fill();fonts()};
+document.getElementById('restart').onclick=()=>{st.n='Ziel';save();show();open(false)};
+addEventListener('resize',fit);
+fonts();show();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
+}
+</script>
+</body>
+</html>
