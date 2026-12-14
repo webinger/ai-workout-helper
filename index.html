@@ -195,6 +195,13 @@ function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
 const LIB=[
+ {id:"bb_iso_row",n:"Iso-Lateral Row",p:"bb_machine",e:"gym",inc:5},
+ {id:"bb_wide_pd",n:"Iso-Lateral Wide Pulldown",p:"bb_machine",e:"gym",inc:5},
+ {id:"bb_gh_back",n:"Rückenstrecker (Glute Ham/Reverse Hyper Combo)",p:"bb_machine",e:"gym",inc:2.5},
+ {id:"bb_gh_ham",n:"Glute Ham Raise (Combo)",p:"bb_machine",e:"gym",inc:2.5},
+ {id:"bb_rev_hyper",n:"Reverse Hyper (Combo)",p:"bb_machine",e:"gym",inc:2.5},
+ {id:"bb_glute_drive",n:"Glute Drive (Hip Thrust)",p:"bb_machine",e:"gym",inc:5},
+ {id:"bb_nordic",n:"Assisted Nordic Ham",p:"bb_machine",e:"gym",inc:2.5},
  {id:"hcp_flat",n:"Brustpresse Hammer Strength flach",p:"bb_chest",e:"gym",inc:5},
  {id:"hcp_slight",n:"Brustpresse Hammer Strength leicht schräg",p:"bb_chest",e:"gym",inc:5},
  {id:"hcp_incline",n:"Brustpresse Hammer Strength schräg",p:"bb_chest",e:"gym",inc:5},
@@ -456,7 +463,7 @@ function choosePool(pool,rot,role,key,pat){
  if(rot)c=c.map((x,i)=>[x,i]).sort((a,b)=>rank(b[0])-rank(a[0])||a[1]-b[1]).map(z=>z[0]);
  return S.roll>0?c[(S.roll+hs(key))%c.length]:c[0];
 }
-const MACH=/maschine|beinpresse|hack squat|belt squat|kabel|cable|latzug|pulldown|pec deck|beinbeuger (liegend|sitzend)|smith|pushdown|pull-through|glute-ham|hyperextension|reverse hyper|wadenheben (stehend|sitzend)|brustpresse|schulterpresse|rudern am|abduktoren|preacher|unterstützung|face pull|pallof|brustgestützt|multipresse|iso-lateral|linear leg press|beinheben|oblique|crunch|rückenstrecker|kickback|hip thrust maschine/i;
+const MACH=/maschine|beinpresse|hack squat|belt squat|kabel|cable|latzug|pulldown|pec deck|beinbeuger (liegend|sitzend)|smith|pushdown|pull-through|glute-ham|hyperextension|reverse hyper|wadenheben (stehend|sitzend)|brustpresse|schulterpresse|rudern am|abduktoren|preacher|unterstützung|face pull|pallof|brustgestützt|glute ham|reverse hyper|glute drive|nordic|wide pulldown|multipresse|iso-lateral|linear leg press|beinheben|oblique|crunch|rückenstrecker|kickback|hip thrust maschine/i;
 const GT={mach:"Maschine/Kabel",plate:"Scheibengeräte",smith:"Smith-Maschine",barbell:"Langhantel",db:"Kurzhantel",roller:"Faszienrolle",pplate:"Power Plate",bw:"Eigengewicht"};
 /* Scheibengeräte (Hammer Strength, plate-loaded) und Smith getrennt von Steckgeräten. Zuordnung nach Namen, bei Bedarf anpassen. */
 const PLATE=/hack squat|^beinpresse( |$)|brustpresse|schulterpresse/i;
