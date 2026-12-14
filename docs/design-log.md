@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · v28 · 14.12. 14:47 · Kein Leerraum-Scrollen mehr am Seitenende
+
+- **Problem/Auslöser:** Martin (2 Screenshots): Ein Screen, dessen Inhalt passt, ließ sich trotzdem ein Stück runterscrollen; das Scrollen soll am Inhaltsende mit dem Designabstand aufhören.
+- **Entscheidung:** Der untere Innenabstand war größer als die feste Leiste unten (130 px gegen ca. 90 px). Jetzt 100 px, also Leiste plus 10 px Luft; nur wenn der Pausentimer sichtbar ist, wächst der Abstand um dessen Höhe, damit nichts verdeckt wird. Passt der Inhalt auf den Schirm, gibt es keine Scrollhöhe mehr, und damit auch kein Schrumpfen des Kopfs ohne Grund.
+- **Ergebnis:** Per Playwright im Pixel-7-Format für alle Übungen von Tag 2 geprüft: 4 von 6 Übungen scrollen gar nicht mehr, der Rest nur so weit wie nötig.
+
 ## 14.12.2026 · v27 · 14.12. 14:46 · Kopf wächst stufenweise zurück, Ziehen zum Aktualisieren
 
 - **Problem/Auslöser:** Martin: Beim Zurückwischen (ohne offenen Editor) soll der Kopf in denselben Schritten wieder wachsen, und am Ende ein weiterer Zug neu laden und auf Updates prüfen.

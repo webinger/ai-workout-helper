@@ -26,7 +26,7 @@ button{cursor:pointer}
 .days button{flex:1;border:0;background:none;padding:12px 0 9px;font-family:var(--fd);font-size:15px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;position:relative}
 .days button[aria-pressed=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--pink)}
 .days button.done::after{content:"";position:absolute;top:7px;right:calc(50% - 22px);width:6px;height:6px;border-radius:3px;background:var(--pink2)}
-.wrap{padding:14px 12px calc(110px + env(safe-area-inset-bottom,0px))}
+.wrap{padding:14px 12px calc(100px + env(safe-area-inset-bottom,0px))}
 .sub{padding:0 8px 8px;color:var(--mute)}
 .card{background:#fff;border-radius:6px;padding:12px 14px;margin-bottom:6px;display:flex;gap:12px;align-items:center}
 .tier{flex:none;width:38px;height:38px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:15px;font-weight:700}
@@ -88,7 +88,8 @@ button{cursor:pointer}
 .cue::before{content:"";position:absolute;top:-6px;left:18px;border:6px solid transparent;border-top:0;border-bottom-color:#F6EEF2}
 @keyframes inl{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}@keyframes inr{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
 #app.sl .wrap,#app.sl .hd{animation:inl .18s ease-out}#app.sr .wrap,#app.sr .hd{animation:inr .18s ease-out}
-.tr .wrap{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
+.tr .wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+body:has(.timer.on) .tr .wrap{padding-bottom:calc(166px + env(safe-area-inset-bottom,0px))}
 .bar.tb .row{display:flex;gap:8px;flex:1}
 .wkr{display:flex;align-items:center;background:#fff;border-bottom:1px solid var(--line)}
 .wkr button{border:0;background:none;height:38px;font-family:var(--fm);font-size:11px;font-weight:600;letter-spacing:.08em}
@@ -185,7 +186,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v27 · 14.12. 14:46';
+const VER='v28 · 14.12. 14:47';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
