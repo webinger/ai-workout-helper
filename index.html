@@ -183,7 +183,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v25 · 14.12. 14:41';
+const VER='v26 · 14.12. 14:43';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -475,6 +475,9 @@ function drawClip(){if(!clip||view!=='train'){clEl.classList.remove('on');return
 function placeAct(){const a=app.querySelector('.nv.act');if(!a)return;requestAnimationFrame(()=>{const kh=kpEl.offsetHeight||380,hh=(app.querySelector('.hd')||{}).offsetHeight||0,rc=a.getBoundingClientRect(),want=hh+Math.max(8,(innerHeight-kh-hh-rc.height)/2);lockS=Date.now()+400;scrollTo(0,scrollY+rc.top-want)})}
 /* Offene Eingabe übernehmen, egal wie der Block verlassen wird (anderes Feld, ✓, Zurück, Wischen). */
 function commitKp(){if(kp&&!kp.fresh){setVal(kp.f,kp.j,kp.buf===''?null:num(kp.buf)+(kp.f==='w'&&!kp.db?kp.dec/100:0));kp.fresh=true;kp.buf='';save()}}
+function liveKp(){if(kp&&!kp.fresh){setVal(kp.f,kp.j,kp.buf===''?null:num(kp.buf)+(kp.f==='w'&&!kp.db?kp.dec/100:0));save()}}
+/* Tipp außerhalb von Nummernblock und Zahlenfeldern schließt den Block; der Wert ist schon gespeichert. */
+document.addEventListener('pointerdown',ev=>{if(kp&&!ev.target.closest('.kp,.nv')){closeKp();if(view==='train'&&!ev.target.closest('button'))train()}},true);
 function openKp(f,j){commitKp();setLv(3);kp=mkKp(f,j);drawKp();train();placeAct()}
 /* Gewicht zweigeteilt: ganze kg über Ziffern, Nachkomma per Schnellwahl ,00/,25/,50/,75 (Kurzhantel nur ganze kg) */
 function mkKp(f,j){const x=S.cur.ex[S.cur.i],s=x.sets[j]||{},w=f==='w'&&s.w!=null?s.w:null;return{f,j,buf:'',fresh:true,dec:w!=null?Math.round((w-Math.floor(w))*100):0,db:f==='w'&&gran(EXA(x.id))>=1}}
@@ -486,7 +489,7 @@ function drawKp(){if(!kp||view!=='train'||!S.cur){closeKp();return}const x=S.cur
   <div class="kpg">${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k?`<button type="button" data-k="${k}">${k}</button>`:'<span></span>').join('')}</div>
   <div class="kpr"><button type="button" data-k="x">Fertig</button><button type="button" data-k="n" class="nx">Weiter ›</button></div>`;
   {const av=app.querySelector('.nv.act');if(av){av.textContent=(cur||'')+(ww&&!kp.db&&cur?','+dec:'')||(ww?'–':'0');av.classList.toggle('ph',!cur)}}
-  kpEl.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{kp.dec=+b.dataset.d;if(kp.fresh){kp.buf=s.w==null?'':String(Math.floor(s.w));kp.fresh=false}drawKp()});
+  kpEl.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{kp.dec=+b.dataset.d;if(kp.fresh){kp.buf=s.w==null?'':String(Math.floor(s.w));kp.fresh=false}liveKp();drawKp()});
   kpEl.classList.add('on');document.body.classList.add('kpo');document.documentElement.classList.add('lock');
   kpEl.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
     if(k==='x'||k==='n'){if(!kp.fresh)setVal(kp.f,kp.j,kp.buf===''?null:num(kp.buf)+(kp.f==='w'&&!kp.db?kp.dec/100:0));save();
@@ -494,7 +497,7 @@ function drawKp(){if(!kp||view!=='train'||!S.cur){closeKp();return}const x=S.cur
       train();if(kp){drawKp();placeAct()}else closeKp();return}
     if(k==='⌫'){kp.buf=kp.fresh?'':kp.buf.slice(0,-1);kp.fresh=false}
     else{if(kp.fresh){kp.buf='';kp.fresh=false}if(kp.buf.length<4)kp.buf+=k}
-    drawKp()})}
+    liveKp();drawKp()})}
 /* Sollzeit: pro Satz ca. 3,5 s je Wdh. (mind. 30 s), Pause nach jedem Satz außer dem letzten der Übung, 60 s Wechsel pro Übung */
 const target=c=>c.ex.reduce((a,x)=>a+60+x.sets.reduce((b,q,k)=>b+Math.max(30,(q.r||10)*3.5)+(k<x.sets.length-1?(x.rest||REST[x.t]||90):0),0),0)*1000;
 function tickBar(){const b=document.getElementById('tbar');if(!b||!S.cur)return;const el=Date.now()-S.cur.start,T=target(S.cur),f=el/T;

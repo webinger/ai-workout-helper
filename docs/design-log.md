@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · v26 · 14.12. 14:43 · Nummernblock speichert live, Tipp außerhalb schließt
+
+- **Problem/Auslöser:** Martin: Nur „Weiter“ übernimmt den Wert, das versteht man nicht. Wie vorher muss auch ein Tipp außerhalb des Editors speichern und schließen.
+- **Entscheidung:** Jede Ziffer und jede Nachkomma-Wahl wird sofort gespeichert (live), „Fertig“ und „Weiter“ sind nur noch Navigation. Ein Tipp irgendwo außerhalb von Nummernblock und Zahlenfeldern schließt den Block; der Tipp selbst wirkt normal weiter (z. B. ✓ hakt den Satz ab).
+- **Ergebnis:** Per Playwright geprüft (Ziffer → sofort im Speicher, Fertig, Tipp auf den Hinweistext schließt und behält 8 Wdh.).
+
 ## 14.12.2026 · v25 · 14.12. 14:41 · Fix: Eingabe ging verloren, doppeltes „kg“, Tasten unter der Systemleiste
 
 - **Problem/Auslöser:** Martin (Screenshot aus dem Gym): „Speichern speichert derzeit nicht“ und im leeren Gewichtsfeld steht „kg“ groß und „KG“ klein.
