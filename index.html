@@ -89,9 +89,7 @@ button{cursor:pointer}
 @keyframes inl{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}@keyframes inr{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
 #app.sl .wrap,#app.sl .hd{animation:inl .18s ease-out}#app.sr .wrap,#app.sr .hd{animation:inr .18s ease-out}
 .tr .wrap{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
-.bar.tb{flex-direction:column;gap:6px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.bar.tb .row{display:flex;gap:8px}
-.bar.tb .stats{justify-content:center;margin:0;color:var(--mute)}
-.tr ~ .timer,.timer{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.bar.tb .row{display:flex;gap:8px;flex:1}
 .wkr{display:flex;align-items:center;background:#fff;border-bottom:1px solid var(--line)}
 .wkr button{border:0;background:none;height:38px;font-family:var(--fm);font-size:11px;font-weight:600;letter-spacing:.08em}
 .wkr button:disabled{opacity:.25}#wk-,#wk\+{width:48px;font-size:18px}.wkm{flex:1}
@@ -101,7 +99,7 @@ button{cursor:pointer}
 .hd{position:sticky;top:0;z-index:4}
 body.cmp .hd{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:8px}
 body.cmp .hd .t{font-size:18px!important}body.cmp .hd .tier{width:28px;height:28px;font-size:12px}
-body.cmp .hd .lm,body.cmp .hd .dots,body.cmp .hd .top + div[style*="font-size:13px"]{display:none}
+body.cmp .hd .lm,body.cmp .hd .top + div[style*="font-size:13px"]{display:none}
 body.cmp .hd .menu{padding:3px 8px}
 /* Editor, Bibliothek, Raster */
 .lnk{background:none;border:0;padding:0;color:var(--pink);font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.12em}
@@ -426,7 +424,7 @@ function train(){
   const allDone=x.sets.every(s=>s.done),ci=x.sets.findIndex(s=>!s.done);
   app.innerHTML=`<div class="tr"><div class="hd"><div class="top"><button type="button" class="k wkb" id="wkb">Tag ${c.day+1} · Woche ${c.wk||curWeek()} · ${phaseOf(c.wk||curWeek())} ›</button><button class="menu" id="mn" type="button">MENÜ</button></div>
   <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><div class="tier ${x.t}" style="${x.t==='T3'?'border-color:#F6EEF2':''}">${x.t}</div><h1 class="t" style="margin:0">${esc(e.n)}</h1></div><div class="k" style="color:#C9A9BB;margin-top:6px">Übung ${c.i+1}/${c.ex.length}${x.dl?' · <span style="color:var(--pink2)">DELOAD</span>':''}</div>
-  <div class="dots">${c.ex.map((y,j)=>`<i class="${y.sets.every(s=>s.done)?'d':j===c.i?'c':''}"></i>`).join('')}</div>
+  <div class="dots">${c.ex.map((y,j)=>`<i class="${y.sets.every(s=>s.done)?'d':j===c.i?'c':''}"></i>`).join('')}</div><div class="stats" id="stats"></div>
   <div class="lm">Ziel: <b>${x.sets.length} × ${rr(x.rr)} Wdh.</b> · ${esc(x.sc)}${x.scn?'<br>'+esc(x.scn):''}${e.note?' · '+esc(e.note):''}<br>${S.hist[x.id]?'Letztes Mal: '+esc(lastTxt(x.id))+'<br>':''}<span style="color:#D9BFCD">${x.why}</span>${(()=>{const q=cueOf(x.t,x.id,SCHA()[x.sid],[...new Set(x.sets.flatMap(s=>s.tg||[]))]);return`<button type="button" class="cueb" id="cueb" aria-expanded="${!S.cueOff}">💡 AUSFÜHRUNG · ${esc(q.tTxt).toUpperCase()}</button>${S.cueOff?'':`<div class="cue">${q.lines.map(esc).join('<br>')}</div>`}`})()}</div></div>
   <div class="wrap"><div class="sets">${x.sets.map((s,j)=>`<div class="set ${j===ci?'cur':''}"><div class="n">${j+1}${s.a||(s.tg||[]).length?`<span class="bds">${badges(s.a,s.tg)}</span>`:''}${s.p?`<small>${fmt(s.p)} %</small>`:''}</div>
    <div class="fld"><button type="button" data-a="w-" data-j="${j}" aria-label="Weniger Gewicht">−</button><input inputmode="decimal" data-f="w" data-j="${j}" value="${s.w==null?'':fmt(s.w)}" placeholder="kg" aria-label="Gewicht Satz ${j+1}"><span>KG</span><button type="button" data-a="w+" data-j="${j}" aria-label="Mehr Gewicht">+</button></div>
@@ -435,7 +433,7 @@ function train(){
    <div class="small"><button type="button" id="addset">+ SATZ</button><button type="button" id="delset">− SATZ</button><button type="button" id="swap">⇄ TAUSCHEN</button></div>
    ${allDone?`<div class="yn"><div class="k" style="color:#D9BFCD">${x.grid?'Alle Sätze wie geplant geschafft?':`Alle Sätze am oberen Ende (${x.rr[1]} Wdh.) geschafft?`}</div><div class="row"><button type="button" class="ja" id="ja" aria-pressed="${x.ok===null?'':x.ok===true}">JA</button><button type="button" class="nein" id="nein" aria-pressed="${x.ok===null?'':x.ok===false}">NEIN</button></div></div>`:`<div class="hint">Tippe ✓ nach jedem Satz. Danach startet die Pause. Wischen wechselt die Übung.</div>`}
   </div>
-  <div class="bar tb"><div class="row"><button class="btn ghost" id="prev" type="button" ${c.i===0?'disabled':''} aria-label="Vorherige Übung">‹</button><button class="btn" id="next" type="button">${c.i<c.ex.length-1?'Nächste Übung':'Training beenden'}</button></div><div class="stats" id="stats"></div></div></div>`;
+  <div class="bar tb"><div class="row"><button class="btn ghost" id="prev" type="button" ${c.i===0?'disabled':''} aria-label="Vorherige Übung">‹</button><button class="btn" id="next" type="button">${c.i<c.ex.length-1?'Nächste Übung':'Training beenden'}</button></div></div></div>`;
   drawStats();
   document.getElementById('wkb').onclick=()=>{pick=c.day;vWeek=null;home()};
   document.getElementById('cueb').onclick=()=>{S.cueOff=!S.cueOff;save();train()};

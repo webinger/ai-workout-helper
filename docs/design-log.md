@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Statuszeile direkt unter den Übungsschritten
+
+- **Problem/Auslöser:** Martin präzisiert: Gesamtzeit, Volumen und Sätze gehören direkt unter den Übungsschritt-Anzeiger, nicht unter die Vor-/Zurück-Tasten (Missverständnis im vorigen Schritt).
+- **Entscheidung:** Statuszeile sitzt jetzt im Kopf direkt unter der Fortschrittsleiste der Übungen. Im kompakten Kopf beim Scrollen bleiben Schrittleiste und Statuszeile sichtbar, nur die Ziel-Box wird ausgeblendet. Unten stehen wieder nur „‹“ und „Nächste Übung“.
+- **Ergebnis:** Per Playwright geprüft (groß und kompakt). Screenshot: [screens/neu-statuszeile-unter-schritten.png](screens/neu-statuszeile-unter-schritten.png)
+
 ## 14.12.2026 · Kopf wird beim Scrollen kompakt
 
 - **Problem/Auslöser:** Martin: Beim Runterscrollen soll der Kopf mit Woche und Wochenart automatisch kompakt werden, beim Hochwischen wieder groß.
@@ -26,7 +32,7 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 - **Problem/Auslöser:** Martin: Die Zeitleiste (Zeit, Volumen, Sätze) soll unter Vor/Zurück, dann stört sie nicht, wenn man oben das Handy-Menü herunterzieht.
 - **Entscheidung:** Statuszeile sitzt jetzt mittig unter den Tasten „‹“ und „Nächste Übung“, oberhalb des sicheren Bereichs der Gestenleiste. Der Pausentimer rückt entsprechend etwas höher, der Inhalt bekommt unten mehr Platz.
-- **Ergebnis:** Per Playwright geprüft. Screenshot: [screens/neu-statuszeile-unten.png](screens/neu-statuszeile-unten.png)
+- **Ergebnis:** Per Playwright geprüft. Screenshot entfernt, Stand gleich danach korrigiert (siehe nächster Eintrag).
 
 ## 14.12.2026 · Übungen im Training per Wischen wechseln
 
