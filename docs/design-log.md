@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Version 51: Ausdauer Definition mit Martins Übungen und Sätzen
+
+- **Problem/Auslöser:** Martin wollte den Plan exakt wie im Studio: Maschinen aus den Screenshots und seine Sätze. Die App hatte nur allgemeine Übungen und 3 Sätze pro Übung. Zusatz: Hammer Strength (Scheiben und Racks) und Matrix (Steckgewicht) sind im Studio fast alle vorhanden.
+- **Entscheidung:** 20 neue Übungen in der Übungsdatenbank (Kennung bb_*, eigener Typ, damit bestehende Pläne nicht verändert werden). Jede Übung hat einen eigenen Slot mit festen Sätzen, die Übungsfolge kommt direkt aus den Screenshots. Die Maschinen laufen über den Typ „Maschine“, das Studio-Equipment deckt das bereits ab. Gewichtsschritt 5 kg für Scheiben und Steckgewicht. Laufband bleibt weg. Seitheben und Abduktion an Tag 5 sind nicht ergänzt, weil sie den Plan verändern würden. Empfehlung steht im Thread.
+- **Begründung:** Feste Slots statt Zufallsauswahl, damit der Plan so bleibt, wie Martin ihn trainiert. Die Sätze stehen pro Slot, damit der Preset-Wert nicht überschreibt.
+- **Ergebnis:** Per Playwright geprüft: alle fünf Tage stimmen mit den Screenshots überein, keine Seitenfehler. Wiederholungen kommen weiterhin aus dem Preset, die 12er bei Kniebeuge sind nicht erzwungen. Nicht auf dem Handy geprüft.
+
 ## 14.12.2026 · Version 50: Booty-Bombshell-Plan als Split „Ausdauer Definition“
 
 - **Problem/Auslöser:** Martin trainiert gerade nach dem Studio-Plan „Booty Bombshell“ (fünf Einheiten pro Woche) und will ihn in der App haben. Sein Einwand: Im Originalplan sind Oberkörper-Tage getrennt, Tag 2 nur Ziehen, Tag 4 nur Drücken. Er wollte Drücken und Ziehen abwechselnd auf beide Tage, Tag 2 mit Drücken, Tag 4 mit Ziehen.

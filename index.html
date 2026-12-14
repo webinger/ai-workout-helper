@@ -195,6 +195,26 @@ function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
 const LIB=[
+ {id:"bb_mpsq",n:"Kniebeuge Multipresse",p:"bb",e:"gym",inc:5},
+ {id:"bb_sldl",n:"Kreuzheben gestreckte Beine Langhantel",p:"bb",e:"gym",inc:2.5},
+ {id:"bb_ausf",n:"Ausfallschritt vorwärts Kurzhantel",p:"bb",e:"kh",inc:2},
+ {id:"bb_rueck",n:"Rückenstrecker 45°",p:"bb",e:"gym",inc:2.5},
+ {id:"bb_hipmach",n:"Hip Thrust Maschine",p:"bb",e:"gym",inc:5},
+ {id:"bb_lpress",n:"Linear Leg Press",p:"bb",e:"gym",inc:5},
+ {id:"bb_khdl",n:"Kreuzheben Kurzhantel",p:"bb",e:"kh",inc:2},
+ {id:"bb_abd",n:"Abduktionsmaschine",p:"bb",e:"gym",inc:2.5},
+ {id:"bb_schraegkh",n:"Bankdrücken schräg Kurzhantel",p:"bb",e:"kh",inc:2},
+ {id:"bb_ruderkh",n:"Rudern einarmig Flachbank Kurzhantel",p:"bb",e:"kh",inc:2},
+ {id:"bb_schulterkh",n:"Schulterdrücken sitzend Kurzhantel",p:"bb",e:"kh",inc:2},
+ {id:"bb_latzug",n:"Latzug am Kabelturm",p:"bb",e:"gym",inc:2.5},
+ {id:"bb_isolow",n:"Iso-Lateral Low Row",p:"bb",e:"gym",inc:5},
+ {id:"bb_isohigh",n:"Iso-Lateral High Row",p:"bb",e:"gym",inc:5},
+ {id:"bb_bankmp",n:"Bankdrücken Multipresse",p:"bb",e:"gym",inc:5},
+ {id:"bb_schultermp",n:"Schulterdrücken sitzend Multipresse",p:"bb",e:"gym",inc:5},
+ {id:"bb_beinheben",n:"Beinheben stützend",p:"bb",e:"gym",inc:2.5},
+ {id:"bb_oblique",n:"Abdominal Oblique Crunch",p:"bb",e:"gym",inc:2.5},
+ {id:"bb_beinbeuger",n:"Beinbeuger liegend Maschine",p:"bb",e:"gym",inc:2.5},
+ {id:"bb_kickback",n:"Kickbacks am Kabelturm",p:"bb",e:"gym",inc:2.5},
  {id:"kb",n:"Kniebeuge (Langhantel)",p:"squat",e:"gym",inc:2.5},
  {id:"goblet",n:"Goblet Squat (KH)",p:"squat",e:"kh",inc:2},
  {id:"tempoSq",n:"Tempo-Kniebeuge 3-1-1",p:"squat",e:"kg",bw:1},
@@ -432,7 +452,7 @@ function choosePool(pool,rot,role,key,pat){
  if(rot)c=c.map((x,i)=>[x,i]).sort((a,b)=>rank(b[0])-rank(a[0])||a[1]-b[1]).map(z=>z[0]);
  return S.roll>0?c[(S.roll+hs(key))%c.length]:c[0];
 }
-const MACH=/maschine|beinpresse|hack squat|belt squat|kabel|cable|latzug|pulldown|pec deck|beinbeuger (liegend|sitzend)|smith|pushdown|pull-through|glute-ham|hyperextension|reverse hyper|wadenheben (stehend|sitzend)|brustpresse|schulterpresse|rudern am|abduktoren|preacher|unterstützung|face pull|pallof|brustgestützt/i;
+const MACH=/maschine|beinpresse|hack squat|belt squat|kabel|cable|latzug|pulldown|pec deck|beinbeuger (liegend|sitzend)|smith|pushdown|pull-through|glute-ham|hyperextension|reverse hyper|wadenheben (stehend|sitzend)|brustpresse|schulterpresse|rudern am|abduktoren|preacher|unterstützung|face pull|pallof|brustgestützt|multipresse|iso-lateral|linear leg press|beinheben|oblique|crunch|rückenstrecker|kickback|hip thrust maschine/i;
 const GT={mach:"Maschine/Kabel",plate:"Scheibengeräte",smith:"Smith-Maschine",barbell:"Langhantel",db:"Kurzhantel",roller:"Faszienrolle",pplate:"Power Plate",bw:"Eigengewicht"};
 /* Scheibengeräte (Hammer Strength, plate-loaded) und Smith getrennt von Steckgeräten. Zuordnung nach Namen, bei Bedarf anpassen. */
 const PLATE=/hack squat|^beinpresse( |$)|brustpresse|schulterpresse/i;
@@ -1040,6 +1060,27 @@ const SLOT={
  side:{n:"Seitheben",f:x=>x.p==="side",part:"shoulders",gl:0,m:"s"},
  rear:{n:"Hintere Schulter",f:x=>x.p==="rear",part:"shoulders",gl:0,m:"s"},
  arms:{n:"Arme",f:x=>x.p==="arms",part:"arms",gl:0,m:"a"},
+ bbSquat:{n:"Kniebeuge Multipresse",f:x=>x.id==="bb_mpsq",part:"quads",gl:0.5,m:"q",sets:4},
+ bbSLDL4:{n:"Kreuzheben gestreckte Beine",f:x=>x.id==="bb_sldl",part:"hams",gl:0.5,m:"h",sets:4},
+ bbSLDL3:{n:"Kreuzheben gestreckte Beine",f:x=>x.id==="bb_sldl",part:"hams",gl:0.5,m:"h",sets:3},
+ bbLunge:{n:"Ausfallschritt KH",f:x=>x.id==="bb_ausf",part:"quads",gl:0.5,m:"q",sets:3},
+ bbBack:{n:"Rückenstrecker",f:x=>x.id==="bb_rueck",part:"glutes",gl:1,m:"g",sets:3},
+ bbThrust:{n:"Hip Thrust Maschine",f:x=>x.id==="bb_hipmach",part:"glutes",gl:1,m:"g",sets:4},
+ bbPress:{n:"Linear Leg Press",f:x=>x.id==="bb_lpress",part:"quads",gl:0.5,m:"q",sets:3},
+ bbKHDL:{n:"Kreuzheben KH",f:x=>x.id==="bb_khdl",part:"hams",gl:0.5,m:"h",sets:3},
+ bbAbd:{n:"Abduktionsmaschine",f:x=>x.id==="bb_abd",part:"glutes",gl:1,m:"g",sets:3},
+ bbSchraegKH:{n:"Schrägbank KH",f:x=>x.id==="bb_schraegkh",part:"chest",gl:0,m:"p",sets:4},
+ bbRuderKH:{n:"Einarmrudern KH",f:x=>x.id==="bb_ruderkh",part:"back",gl:0,m:"b",sets:3},
+ bbSchulterKH:{n:"Schulterdrücken KH",f:x=>x.id==="bb_schulterkh",part:"shoulders",gl:0,m:"s",sets:3},
+ bbLatzug:{n:"Latzug",f:x=>x.id==="bb_latzug",part:"back",gl:0,m:"b",sets:3},
+ bbIsoLow:{n:"Iso Low Row",f:x=>x.id==="bb_isolow",part:"back",gl:0,m:"b",sets:3},
+ bbIsoHigh:{n:"Iso High Row",f:x=>x.id==="bb_isohigh",part:"back",gl:0,m:"b",sets:3},
+ bbBankMP:{n:"Bankdrücken MP",f:x=>x.id==="bb_bankmp",part:"chest",gl:0,m:"p",sets:3},
+ bbSchulterMP:{n:"Schulterdrücken MP",f:x=>x.id==="bb_schultermp",part:"shoulders",gl:0,m:"s",sets:3},
+ bbBeinheben:{n:"Beinheben stützend",f:x=>x.id==="bb_beinheben",part:"core",gl:0,m:"o",sets:2},
+ bbOblique:{n:"Oblique Crunch",f:x=>x.id==="bb_oblique",part:"core",gl:0,m:"o",sets:2},
+ bbHam:{n:"Beinbeuger liegend",f:x=>x.id==="bb_beinbeuger",part:"hams",gl:0,m:"h",sets:3},
+ bbKick:{n:"Kickbacks Kabelturm",f:x=>x.id==="bb_kickback",part:"glutes",gl:1,m:"g",sets:3},
 };
 /* EMG-Rangwert (rel. zur Referenz, T-Nation/Contreras, siehe data/emg.json) für die Zielpartie des Slots. Fehlt ein Wert, zählt 0,6. */
 const EMGR={
@@ -1080,11 +1121,11 @@ const DAYT={
  UPV_B:{n:"Schultern & Rücken",s:["T1:vpush","T2:vpull","T2:hpull","T3:side","T3:rear"]},
  SHA:{n:"Schultern & Arme",s:["T1:vpush","T2:vpull","T3:side","T3:rear","T3:arms","T3:arms"]},
  /* Booty Bombshell (Martin, 14.12.): Beine und Po wie im Plan. Die beiden Oberkörper-Tage wechseln Drücken und Ziehen: Tag 2 beginnt mit Drücken, Tag 4 mit Ziehen. */
- BB_L1:{n:"Legs and Ass 1",s:["T1:squat","T2:hinge","T2:lunge","T3:hingeH","T3:core"]},
- BB_UP_A:{n:"Oberkörper A · Drücken zuerst",s:["T1:hpushInc","T2:hpull","T2:vpush","T2:vpull","T3:core","T3:core"]},
- BB_L3:{n:"Legs and Ass 3",s:["T1:thrust","T2:squat","T2:hingeH","T3:abd","T3:quadIso"]},
- BB_UP_B:{n:"Oberkörper B · Ziehen zuerst",s:["T2:hpull","T2:hpush","T2:vpull","T2:vpush","T3:core","T3:core"]},
- BB_L5:{n:"Legs and Ass 5",s:["T1:squat","T2:thrust","T2:hinge","T3:hamIso","T3:gluteIso"]},
+ BB_L1:{n:"Legs and Ass 1",s:["T1:bbSquat","T2:bbSLDL4","T2:bbLunge","T3:bbBack"]},
+ BB_UP_A:{n:"Oberkörper 2 · Drücken zuerst",s:["T1:bbSchraegKH","T2:bbRuderKH","T2:bbSchulterKH","T2:bbLatzug","T3:bbBeinheben","T3:bbOblique"]},
+ BB_L3:{n:"Legs and Ass 3",s:["T1:bbThrust","T2:bbPress","T2:bbKHDL","T3:bbAbd"]},
+ BB_UP_B:{n:"Oberkörper 4 · Ziehen zuerst",s:["T2:bbIsoLow","T2:bbBankMP","T2:bbIsoHigh","T2:bbSchulterMP","T3:bbBeinheben","T3:bbOblique"]},
+ BB_L5:{n:"Legs and Ass 5",s:["T1:bbSquat","T1:bbThrust","T2:bbSLDL3","T3:bbHam","T3:bbKick"]},
 };
 const SPLITS=[
  {id:"gk2",d:2,n:"Ganzkörper A/B",days:["GK_A","GK_B"],note:"Alles zweimal pro Woche, wenig Aufwand."},
@@ -1152,6 +1193,7 @@ function buildPlan(m){
    const part=SLOT[sk].part,p=pr[part]||0,sch=schemeFor(m,tier,sk),c=sch.c;
    let sets=c.s[0];if((tier==="T3"&&m.days<=3)||(tier==="T1"&&m.days<=2))sets=c.s[1];
    if(tier!=="T1"){if(p>0&&part!=="glutes")sets=Math.min(sets+1,c.s[1]+1);if(p<0)sets=Math.max(2,sets-1);if(m.def&&tier==="T3")sets=Math.min(5,sets+(m.days<=3?1:2))}
+   if(SLOT[sk].sets)sets=SLOT[sk].sets;
    return{si,tier,sk,id:lib.id,name:lib.n,sets,lo:c.r[0]+(m.def&&tier==="T3"?2:0),hi:c.r[1]+(m.def&&tier==="T3"?5:0),rir:sch.rir,prio:p>0,max:capOf(tier,c.s[1])}}).filter(Boolean);
   return{key:dk,name:d.n,items}});
  /* Glute-Muster-Check: an jedem Glute-Tag (Bein & Po) kommen alle vier Muster vor: Thrust/Bridge, Squat/Lunge, Hinge, Abduktion. Fehlt eines, kommt es als T3 dazu (leicht, Burn). */
@@ -1179,7 +1221,7 @@ function buildPlan(m){
    const day=pool.slice().sort((a,b)=>a.items.length-b.items.length)[0];
    let sk;
    if(k==="glutes")sk=day.items.some(e=>e.sk==="abd")?"gluteIso":"abd";
-   else{const ks=Object.keys(SLOT).filter(x=>SLOT[x].part===k&&!(x==="hpush"&&aes&&f)&&!(x==="quadIso"&&presetOf(m)!=="glute")&&!(x==="hpushInc"&&!(aes&&f)&&false));
+   else{const ks=Object.keys(SLOT).filter(x=>!/^bb/.test(x)&&SLOT[x].part===k&&!(x==="hpush"&&aes&&f)&&!(x==="quadIso"&&presetOf(m)!=="glute")&&!(x==="hpushInc"&&!(aes&&f)&&false));
     const cnt=x=>days.reduce((a,d)=>a+d.items.filter(e=>e.sk===x).length,0);
     sk=ks.slice().sort((a,b)=>cnt(a)-cnt(b))[0]}
    if(!sk)break;
