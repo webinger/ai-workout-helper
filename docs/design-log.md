@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Version 53: Schrift-Auswahl in den Einstellungen
+
+- **Problem/Auslöser:** Martin wollte eine Schriftauswahl, mit Lieblingsschriften aus einer Schriften-Sammlung (facetypes.xyz). Er wollte Titel, Text und Zahlen getrennt wählen und die App soll im Studio auch offline funktionieren.
+- **Entscheidung:** Drei getrennte Auswahlen (Titel, Text, Zahlen/Mono) in „Ziele“ unter „Schrift“. Schnellauswahl mit je fünf Empfehlungen, darunter alle weiteren Schriften, plus Suchfeld. Die Schriften sind als Dateien in der App (fonts/, 66 Dateien, ca. 1,6 MB) und liegen im Service-Worker-Cache. Die Wahl speichert die App unter einem eigenen Schlüssel (smartlift.font.v1), tagesform.v1 bleibt unverändert. Die Schriften kommen aus dem Vergleich von Schriften, den ein anderer Thread angelegt hat, nicht direkt aus facetypes.xyz: Diese Seite listet keine einzelnen Schriften in einer Form, die sich abgreifen ließ.
+- **Begründung:** Eigener Schlüssel, damit Trainingsdaten nicht berührt werden. Lokale Dateien statt Google-Fonts-Link, weil die Schrift sonst im Studio ohne Netz fehlt. Ein Suchfeld statt einer langen Liste, weil die Auswahl bewusst klein bleibt.
+- **Ergebnis:** Per Playwright geprüft: Karte erscheint, Änderung wirkt sofort und bleibt nach dem Neuladen erhalten, tagesform.v1 bleibt erhalten, keine Seitenfehler. Lizenz: Die Schriften sind laut Google Fonts unter SIL OFL 1.1, die Lizenzdateien habe ich nicht einzeln geprüft. Nicht auf dem Handy geprüft.
+- **Screenshot:** [Schrift-Karte](screens/schrift-v53.png)
+
 ## 14.12.2026 · Version 52: Pläne wechseln mit „Fortsetzen“-Popup
 
 - **Problem/Auslöser:** Martin will seinen „Ausdauer Definition“-Plan abwechselnd mit dem Powerbuilding-Kraftplan trainieren. Seine Idee: Beim Wechsel wird der Stand gespeichert, und beim erneuten Wählen kommt ein Popup mit „Fortsetzen“ (Woche und Tag) oder „Von vorne“ mit den aktuellen Gewichten.

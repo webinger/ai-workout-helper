@@ -13,8 +13,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
 <title>SmartLift – Smart Workout Planner</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: one-column phone app, sticky header, fixed bottom tab bar; cards only for plan/exercise objects */
 :root{
@@ -190,7 +189,7 @@ input.vr::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:v
 
 <script>
 "use strict";
-const APP_VERSION="52";const APP_BUILD="2026-12-14T11:00:00Z";
+const APP_VERSION="53";const APP_BUILD="2026-12-14T11:30:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -435,6 +434,30 @@ if(!S.pm.total&&S.pm.run&&S.pm.run.n)S.pm.total=S.pm.run.n;
 if(!S.pprog)S.pprog={};if(!S.pplans)S.pplans={};
 S.pm.ph=Object.assign({on:true,weeks:0,meso:false,base:S.pm.cyc||1,ov:{},max:{}},S.pm.ph||{});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* ---------- Schriften (eigener Schlüssel, tagesform.v1 bleibt unberührt) ---------- */
+const FONT_KEY="smartlift.font.v1";
+const FONT_DEF={display:"Barlow Condensed",body:"Barlow",mono:"JetBrains Mono"};
+const FONT_CUR={display:["Barlow Condensed","Oswald","Bebas Neue","League Gothic","Archivo Black"],body:["Barlow","Inter","Manrope","DM Sans","Geist"],mono:["JetBrains Mono","IBM Plex Mono","Geist Mono","DM Mono"]};
+const FONT_ALL=[...new Set([].concat(FONT_CUR.display,FONT_CUR.body,FONT_CUR.mono))];
+const FONT_FALLBACK={display:'system-ui,sans-serif',body:'system-ui,-apple-system,"Segoe UI",sans-serif',mono:'ui-monospace,Menlo,monospace'};
+const FONT_VAR={display:"--display",body:"--body",mono:"--mono"};
+function loadFonts(){try{const v=JSON.parse(localStorage.getItem(FONT_KEY))||{};return Object.assign({},FONT_DEF,v)}catch(e){return Object.assign({},FONT_DEF)}}
+function applyFonts(f){const st=document.documentElement.style;for(const r in FONT_VAR){const n=FONT_ALL.includes(f[r])?f[r]:FONT_DEF[r];st.setProperty(FONT_VAR[r],'"'+n+'",'+FONT_FALLBACK[r])}}
+function fontOpts(role,q,cur){const qq=(q||"").trim().toLowerCase();const hit=n=>!qq||n.toLowerCase().includes(qq);const rec=FONT_CUR[role].filter(n=>hit(n)||n===cur);const rest=FONT_ALL.filter(n=>!FONT_CUR[role].includes(n)&&hit(n));const o=n=>`<option value="${n}"${n===cur?" selected":""}>${n}</option>`;return(rec.length?`<optgroup label="Empfohlen">${rec.map(o).join("")}</optgroup>`:"")+(rest.length?`<optgroup label="Weitere">${rest.map(o).join("")}</optgroup>`:"")}
+function fontCard(){const f=loadFonts();return `<div class="card"><h3>Schrift</h3>
+  <div class="small muted">Titel, Text und Zahlen getrennt wählbar. Die Auswahl wirkt sofort und bleibt auf diesem Gerät gespeichert. Alle Schriften sind in der App enthalten, also auch offline.</div>
+  <label class="f">Suchen<input type="search" data-fontq="1" placeholder="z. B. Oswald" autocomplete="off"></label>
+  <label class="f">Titel<select data-font="display">${fontOpts("display","",f.display)}</select></label>
+  <label class="f">Text<select data-font="body">${fontOpts("body","",f.body)}</select></label>
+  <label class="f">Zahlen (Mono)<select data-font="mono">${fontOpts("mono","",f.mono)}</select></label>
+  <div class="small" style="font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase">Hip Thrust · 62,5 kg</div>
+  <div class="small" style="font-family:var(--body)">Vorschau: Drei Sätze, 8 bis 12 Wiederholungen, Pause 2:00.</div>
+  <div class="small" style="font-family:var(--mono)">3 × 8 · 62,5 kg · 02:00</div>
+  <button class="btn ghost sm" data-act="fontreset" style="align-self:flex-start">Standard wiederherstellen</button>
+ </div>`}
+applyFonts(loadFonts());
+document.addEventListener("change",ev=>{const t=ev.target;if(!t.dataset||!t.dataset.font)return;const f=loadFonts();f[t.dataset.font]=t.value;try{localStorage.setItem(FONT_KEY,JSON.stringify(f))}catch(e){}applyFonts(f)});
+document.addEventListener("input",ev=>{const t=ev.target;if(!t.dataset||!t.dataset.fontq)return;const f=loadFonts();document.querySelectorAll("select[data-font]").forEach(s=>{s.innerHTML=fontOpts(s.dataset.font,t.value,f[s.dataset.font])})});
 let tab="heute",selTarget="body",bodyView="back",zoom=null;
 const PARTS={glutes:"Po",quads:"Oberschenkel vorn",hams:"Beinbeuger",calves:"Waden",core:"Bauch/Rumpf",chest:"Brust",back:"Rücken",shoulders:"Schultern",arms:"Arme"};
 const GOALN={hypertrophie:"Hypertrophie",kombi:"Kraft + Hypertrophie",kraft:"Kraft",spezial:"Spezialisierung"};
@@ -1004,6 +1027,7 @@ function vProfil(){
   ${p.gluteSystem?"":`<div class="small muted">${p.days>=4?"4+ Tage: Ober-/Unterkörper im Wechsel.":"2–3 Tage: Ganzkörper A/B im Wechsel."}</div>`}
   <div class="scale"><div class="lbl"><b>Minuten pro Einheit</b></div>${segBtns("p:minutes",[30,45,60,75,90].map(n=>[n,n]),p.minutes)}</div>
  </div>
+ ${fontCard()}
  <div class="card"><h3>Daten</h3>
   <div class="small muted">Alles bleibt nur in diesem Browser auf diesem Gerät gespeichert.</div>
   <div class="row between"><span class="small">Version <b class="num">${APP_VERSION}</b>${window.__swReg?" · installierte App":""}</span>${window.__swReg?`<button class="btn ghost sm" data-act="checkupd">Auf Update prüfen</button>`:""}</div>
@@ -1793,6 +1817,7 @@ document.addEventListener("click",ev=>{
   case"pickcustom":{const v=(($("#cust-"+i)||{}).value||"").trim();if(!v)break;const e=P.exercises[i];e.exId="custom:"+v;e.name=v;e.bw=false;e.free=false;e.picked=1;e.note="";e.weight=null;save();render();break}
   case"unpick":{const e=P.exercises[i];if(e.logs.some(l=>l.done)){toast("Es sind schon Sätze abgehakt");break}e.free=true;e.picked=0;e.weight=null;e.note="";e.logs.forEach(l=>{l.w=""});save();render();break}
   case"reload":{const r=window.__swReg;if(!r){location.reload();break}toast("Suche Update …");r.update().catch(()=>{}).then(()=>{const w=r.waiting||r.installing;if(!w){location.reload();return}const go=()=>w.postMessage("SKIP_WAITING");if(w.state==="installed")go();else w.addEventListener("statechange",()=>{if(w.state==="installed")go()});setTimeout(()=>location.reload(),4000)});break}
+  case"fontreset":{try{localStorage.removeItem(FONT_KEY)}catch(e){}applyFonts(FONT_DEF);render();toast("Standard-Schriften");break}
   case"checkupd":{const r=window.__swReg;if(!r){toast("Nur in der installierten App");break}toast("Prüfe …");r.update().then(()=>{if(r.waiting||r.installing)toast("Update gefunden");else toast("Du hast die aktuelle Version")}).catch(()=>toast("Keine Verbindung"));break}
   case"zoomout":zoom=null;if(!RN[selTarget]&&selTarget!=="body")selTarget=REGION[selTarget];render();break;
   case"resetgoals":S.profile.partGoals={};S.profile.regionGoals={};if(!planStarted())S.plan=null;save();render();toast("Zurückgesetzt, alles erbt vom Grundziel");break;
