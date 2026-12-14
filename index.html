@@ -153,6 +153,11 @@ body.cmp .hd::after{display:none}
 @keyframes bp{0%{transform:scale(.92);opacity:0}60%{opacity:1}100%{transform:none}}
 .pull{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:50%;transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.08em;padding:7px 12px;border-radius:14px;opacity:0;transition:opacity .15s;pointer-events:none;white-space:nowrap}
 .pull.on{opacity:.95}
+.grab{display:flex;justify-content:center;align-items:center;position:relative;padding:0 0 10px;margin-top:-8px;min-height:30px;touch-action:none;cursor:grab}
+.gx{position:absolute;right:-4px;top:-6px;width:38px;height:34px;border:0;background:none;font-size:18px;color:var(--mute)}.kp .gx{color:#D9BFCD}
+.grab i{display:block;width:40px;height:5px;border-radius:3px;background:#C9C6CF}
+.kp .grab i{background:#6A3F5C}
+.sheet .grab{position:sticky;top:-18px;background:#fff;padding-top:8px;margin-top:-18px;z-index:1}
 /* Editor, Bibliothek, Raster */
 .lnk{background:none;border:0;padding:0;color:var(--pink);font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.12em}
 .lnk2{background:none;border:0;padding:0;text-align:left;color:var(--ink)}
@@ -191,7 +196,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v30 · 14.12. 14:56';
+const VER='v32 · 14.12. 14:58';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -475,6 +480,13 @@ function exPicker(title,cb){
 /* ---------- Training ---------- */
 function build(t,id,n){const r=rec(t,id,n);return{t,id,dl:r.dl||0,sid:r.sid,sc:r.sc.n,scn:r.sc.note||'',rr:r.rr,col:r.col,grid:!!r.sc.grid,rest:r.sc.rest,korr:r.korr||0,why:r.why,ok:null,sets:r.sets.map(s=>({w:s.w,r:s.r,a:s.a||0,tg:s.tg||[],p:s.p,done:false}))}}
 function start(i){vWeek=null;S.cur={day:i,wk:curWeek(),i:0,start:Date.now(),ex:plan().days[i].s.map(([t,id,n])=>build(t,id,n))};save();train()}
+/* Anfasser für alle Sheets von unten: am Griff oder Titel nach unten ziehen schließt (Werte sind schon gespeichert). */
+const GRAB='<div class="grab"><i aria-hidden="true"></i><button type="button" class="gx" aria-label="Schließen">✕</button></div>';
+function dragClose(el,close){let y0=null,d=0;
+  el.addEventListener('click',ev=>{if(ev.target.closest('.gx')){ev.stopPropagation();close()}});
+  el.addEventListener('touchstart',ev=>{const t=ev.target;if(ev.touches.length>1||(el.scrollTop>0&&!t.closest('.grab')))return;y0=ev.touches[0].clientY;d=0},{passive:true});
+  el.addEventListener('touchmove',ev=>{if(y0==null)return;d=Math.max(0,ev.touches[0].clientY-y0);if(d>8){el.style.transition='none';el.style.transform=`translateY(${d-8}px)`}},{passive:true});
+  el.addEventListener('touchend',()=>{if(y0==null)return;y0=null;el.style.transition='';if(d>70){close();requestAnimationFrame(()=>{el.style.transform=''})}else el.style.transform=''},{passive:true})}
 let stInt=null,kp=null,clip=null,setVal=()=>{};
 const kpEl=document.createElement('div');kpEl.className='kp';kpEl.id='kp';document.body.append(kpEl);
 const clEl=document.createElement('div');clEl.className='clip';document.body.append(clEl);
@@ -492,7 +504,7 @@ function mkKp(f,j){const x=S.cur.ex[S.cur.i],s=x.sets[j]||{},w=f==='w'&&s.w!=nul
 function closeKp(){commitKp();kp=null;kpEl.classList.remove('on');document.body.classList.remove('kpo');document.documentElement.classList.remove('lock');app.querySelectorAll('.nv.act').forEach(b=>b.classList.remove('act'))}
 function drawKp(){if(!kp||view!=='train'||!S.cur){closeKp();return}const x=S.cur.ex[S.cur.i],s=x.sets[kp.j];if(!s){closeKp();return}
   const ww=kp.f==='w',cw=s.w==null?'':String(Math.floor(s.w)),cur=kp.fresh?(ww?cw:String(s.r)):kp.buf,dec=String(kp.dec).padStart(2,'0');
-  kpEl.innerHTML=`<div class="kph"><span class="k">Satz ${kp.j+1} · ${ww?'Gewicht kg':'Wiederholungen'}</span><b class="${kp.fresh?'fr':''}">${cur||'&nbsp;'}${ww&&!kp.db?`<i class="kpd">,${dec}</i>`:''}</b></div>
+  kpEl.innerHTML=GRAB+`<div class="kph"><span class="k">Satz ${kp.j+1} · ${ww?'Gewicht kg':'Wiederholungen'}</span><b class="${kp.fresh?'fr':''}">${cur||'&nbsp;'}${ww&&!kp.db?`<i class="kpd">,${dec}</i>`:''}</b></div>
   ${ww&&!kp.db?`<div class="kpdec">${[0,25,50,75].map(d=>`<button type="button" data-d="${d}" aria-pressed="${kp.dec===d}">,${String(d).padStart(2,'0')}</button>`).join('')}</div>`:''}
   <div class="kpg">${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k?`<button type="button" data-k="${k}">${k}</button>`:'<span></span>').join('')}</div>
   <div class="kpr"><button type="button" data-k="x">Fertig</button><button type="button" data-k="n" class="nx">Weiter ›</button></div>`;
@@ -591,7 +603,7 @@ document.getElementById('tplus').onclick=()=>{tEnd+=30000};
 document.getElementById('tskip').onclick=stopTimer;
 /* ---------- Menü ---------- */
 const sheet=document.getElementById('sheet'),veil=document.getElementById('veil');
-const openS=h=>{sheet.innerHTML=h;sheet.classList.add('on');veil.classList.add('on');sheet.scrollTop=0};
+const openS=h=>{sheet.innerHTML=GRAB+h;sheet.classList.add('on');veil.classList.add('on');sheet.scrollTop=0};
 const closeS=()=>{sheet.classList.remove('on');veil.classList.remove('on')};
 veil.onclick=closeS;
 function menu(){
@@ -750,6 +762,7 @@ else if(S.cur){home();resumeAsk()}else home();
 /* Lade-Animation: beim Start kurz (0,6 s, max. 1 s), beim Zurückkehren nach mehr als 5 Min im Hintergrund 0,5 s. Blockiert nichts. */
 {const bt=document.getElementById('boot'),off=()=>bt.classList.add('off');setTimeout(off,600);let hid=0;
  document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>3e5){bt.classList.remove('off');setTimeout(off,500)}})}
+dragClose(sheet,closeS);dragClose(kpEl,()=>{closeKp();if(view==='train')train()});
 /* Android-Zurück: schließt zuerst die oberste Ebene (Nummernblock, Sheet, Kopier-Band), dann eine Ansicht zurück. Ein offenes Training wird dabei nie beendet. */
 {const guard=()=>{try{history.pushState({sl:1},'')}catch(e){}};guard();let exitArm=0;
  addEventListener('popstate',()=>{

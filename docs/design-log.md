@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · v32 · 14.12. 14:58 · Anfasser und mehrere Wege zum Schließen für alle Sheets
+
+- **Problem/Auslöser:** Martin: Bei Eingabefeld und Menüs von unten fehlt der gewohnte Anfasser (wie bei aktuellem iOS/Android). Es muss immer mehrere Wege geben, wegen unterschiedlicher Gewohnheiten.
+- **Entscheidung:** Eine gemeinsame Komponente für Nummernblock, Menü, Schema-Auswahl und alle Dialoge: Anfasser-Balken oben mittig plus ✕ rechts. Schließen geht auf fünf Wegen: Anfasser oder das ganze Sheet nach unten ziehen (folgt dem Finger, ab 70 px schließt es, sonst federt es zurück; bei gescrolltem Sheet nur am Anfasser), ✕ tippen, Tipp auf den Hintergrund, Zurück-Taste/Geste, sowie die vorhandenen Fertig/Schließen-Knöpfe. Werte sind dabei immer schon gespeichert.
+- **Ergebnis:** Per Playwright mit Touch-Events geprüft (kurzer Zug bleibt offen, langer schließt, ✕, Ziehen aus dem Ziffernfeld), keine Seitenfehler. Screenshot: [screens/neu-sheet-anfasser.png](screens/neu-sheet-anfasser.png)
+
 ## 14.12.2026 · v30 · 14.12. 14:56 · Kopf-Stufen weich animiert
 
 - **Problem/Auslöser:** Martin: Das Schrumpfen ruckelt mit jedem Schritt, es soll smooth gehen (pixelweise oder mit Ease).
