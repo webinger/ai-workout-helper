@@ -10,7 +10,7 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
-## 14.12.2026 · Version 50: Booty-Bombshell-Plan als Split
+## 14.12.2026 · Version 50: Booty-Bombshell-Plan als Split „Ausdauer Definition“
 
 - **Problem/Auslöser:** Martin trainiert gerade nach dem Studio-Plan „Booty Bombshell“ (fünf Einheiten pro Woche) und will ihn in der App haben. Sein Einwand: Im Originalplan sind Oberkörper-Tage getrennt, Tag 2 nur Ziehen, Tag 4 nur Drücken. Er wollte Drücken und Ziehen abwechselnd auf beide Tage, Tag 2 mit Drücken, Tag 4 mit Ziehen.
 - **Entscheidung:** Neuer 5-Tage-Split „Booty Bombshell“ mit fünf Tagesvorlagen: drei Beine-&-Po-Tage (Legs and Ass) und zwei Oberkörper-Tage. Tag 2 startet mit Schrägbank (Drücken), dann Einarmrudern (Ziehen), Schulterdrücken (Drücken), Latzug (Ziehen). Tag 4 startet mit Ziehen: Iso-Lateral Low Row, Bankdrücken Multipresse, Iso-Lateral High Row, Schulterdrücken Multipresse. Die Summe der Sätze bleibt bei Ziehen 12 und Drücken etwa 13. Der Split läuft über die bestehenden Slots, also über dieselbe Übungswahl wie die anderen Splits. Laufband ist nicht enthalten.
