@@ -10,6 +10,18 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Kopf wird beim Scrollen kompakt
+
+- **Problem/Auslöser:** Martin: Beim Runterscrollen soll der Kopf mit Woche und Wochenart automatisch kompakt werden, beim Hochwischen wieder groß.
+- **Entscheidung:** Der Kopf bleibt oben stehen (sticky). Beim Runterscrollen schrumpft er auf eine Zeile Tag/Woche/Phase, Übungsname klein und „Übung x/y“, Ziel-Box und Fortschrittsbalken werden ausgeblendet. Beim Hochscrollen wird er wieder groß. Die Höhenänderung wird per Scroll ausgeglichen, damit der Inhalt nicht springt; kompakt wird er nur, wenn die Seite lang genug ist, damit er nicht hängen bleibt.
+- **Ergebnis:** Per Playwright mit Mausrad geprüft. Screenshot: [screens/neu-kopf-kompakt.png](screens/neu-kopf-kompakt.png)
+
+## 14.12.2026 · Woche und Phase oben, Vorschau anderer Tage/Wochen im Training
+
+- **Problem/Auslöser:** Martin: Wie bei Kilo oben Tag und Woche mit Periodisierungsphase (intensiv, Deload …). Während des Trainings andere Tage und Wochen ansehen können, ausgegraut, mit Button zurück zur aktuellen Übung.
+- **Entscheidung:** Neues Wochenmodell: Block pro Prinzip, wiederholt sich (AD: 3× Aufbau, 2× Intensiv, Deload; Hypertrophie: 4× Akkumulation, Intensiv, Deload; Powerbuilding/Kraft: 2× Volumen, 2× Intensiv, Peak, Deload). Woche zählt ab Planstart, über „Woche · Phase“ in der Übersicht selbst festlegbar. Deload wirkt wirklich: ca. 60 % der Sätze, −10 % Gewicht (Raster −10 Prozentpunkte), kein AMRAP, Ja/Nein zählt nicht und das Ergebnis geht nicht in die Progression ein. Intensiv/Peak sind vorerst Anzeige. Im Training steht oben „Tag 1 · Woche 2 · Aufbau ›“; Antippen öffnet die Übersicht mit Wochen-Umschalter. Andere Tage oder Wochen erscheinen ausgegraut mit Hinweis „Nur Vorschau“ und dem großen Button „Zurück zur aktuellen Übung“ (Tag, Übung, Name, Dauer).
+- **Ergebnis:** Per Playwright geprüft (Vorschau Tag 3 Woche 6, Deload-Training, Verlauf mit Deload-Kennzeichen, danach normale Progression). Screenshot: [screens/neu-woche-phase-vorschau.png](screens/neu-woche-phase-vorschau.png)
+
 ## 14.12.2026 · Statuszeile unter die Vor-/Zurück-Tasten
 
 - **Problem/Auslöser:** Martin: Die Zeitleiste (Zeit, Volumen, Sätze) soll unter Vor/Zurück, dann stört sie nicht, wenn man oben das Handy-Menü herunterzieht.
