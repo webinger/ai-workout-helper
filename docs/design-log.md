@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Version 52: Pläne wechseln mit „Fortsetzen“-Popup
+
+- **Problem/Auslöser:** Martin will seinen „Ausdauer Definition“-Plan abwechselnd mit dem Powerbuilding-Kraftplan trainieren. Seine Idee: Beim Wechsel wird der Stand gespeichert, und beim erneuten Wählen kommt ein Popup mit „Fortsetzen“ (Woche und Tag) oder „Von vorne“ mit den aktuellen Gewichten.
+- **Entscheidung:** „Plan ändern“ archiviert den laufenden Plan (Konfiguration, Durchgang, Woche, welcher Tag zuletzt dran war, Phasen) unter Typ und Split. Wählt Martin denselben Plan später wieder, fragt ein Popup: Fortsetzen stellt den Stand her, Von vorne startet bei Woche 1. Die Gewichte liegen ohnehin pro Übung im Verlauf, daher bleiben sie in beiden Fällen die aktuellen. Ein Plan, der nur einmal im Archiv liegt, wird beim Fortsetzen oder Neustart daraus entfernt. Keine neue Oberfläche für Planverwaltung, einfachste Lösung zuerst. Alte Daten bleiben unverändert (neues optionales Feld, Schlüssel tagesform.v1).
+- **Ergebnis:** Per Playwright geprüft: Archivieren, Popup, Fortsetzen und Von vorne, keine Seitenfehler. Nicht auf dem Handy geprüft. Offen: Mehrere Pläne gleichzeitig sichtbar als Liste zum direkten Wechseln.
+
 ## 14.12.2026 · Version 51: Ausdauer Definition mit Martins Übungen und Sätzen
 
 - **Problem/Auslöser:** Martin wollte den Plan exakt wie im Studio: Maschinen aus den Screenshots und seine Sätze. Die App hatte nur allgemeine Übungen und 3 Sätze pro Übung. Zusatz: Hammer Strength (Scheiben und Racks) und Matrix (Steckgewicht) sind im Studio fast alle vorhanden.

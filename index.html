@@ -190,7 +190,7 @@ input.vr::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:v
 
 <script>
 "use strict";
-const APP_VERSION="49";const APP_BUILD="2026-12-01T00:00:00Z";
+const APP_VERSION="52";const APP_BUILD="2026-12-14T11:00:00Z";
 function fmtBuild(){try{return new Date(APP_BUILD).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 /* ---------- Übungsbibliothek ---------- */
 // equip: gym ⊃ kh ⊃ kg (Körpergewicht). inc = Steigerung in kg. bw = ohne Zusatzgewicht.
@@ -432,7 +432,7 @@ if(!S.profile.goalV){S.profile.goalV=2;const P=S.profile;
  for(const o of [P.partGoals,P.regionGoals])for(const k in o)if(o[k]==="definition")o[k]="hypertrophie"}
 S.pm=Object.assign({vol:{},sex:"m",type:"",days:0,split:"",minutes:120,def:false,custom:[],open:"",chosen:null,prio:"all",tab:"T1",swaps:{},sel:null,session:null,run:{n:0,last:{},cnt:{}},cyc:1,total:0,wk:{n:0,key:""},help:false,summary:null},S.pm||{});
 if(!S.pm.total&&S.pm.run&&S.pm.run.n)S.pm.total=S.pm.run.n;
-if(!S.pprog)S.pprog={};
+if(!S.pprog)S.pprog={};if(!S.pplans)S.pplans={};
 S.pm.ph=Object.assign({on:true,weeks:0,meso:false,base:S.pm.cyc||1,ov:{},max:{}},S.pm.ph||{});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let tab="heute",selTarget="body",bodyView="back",zoom=null;
@@ -1393,6 +1393,7 @@ function vPlan(){
  <div class="card"><div class="row between"><div><h3>Definitionsphase</h3><div class="small muted">Optional. Du nimmst leichtere Gewichte und machst bei T3 mehr Sätze mit mehr Wiederholungen. Das Gewichtsvolumen sinkt, die Satzzahl steigt. T1 bleibt schwer, damit du Muskeln hältst.</div></div><button class="chip" data-pl="def" aria-pressed="${!!m.def}">${m.def?"An":"Aus"}</button></div></div>
  ${m.type&&m.type!=="custom"?phSettings(m.type):""}
  <div class="cta"><button class="btn block" data-pl="choose" ${selOk?"":"disabled"}>Plan wählen</button>${selOk?"":`<div class="small muted" style="text-align:center">${!m.type?"Wähle noch einen Typ.":!m.days?"Wähle noch die Trainingstage.":"Wähle noch einen Split."}</div>`}</div>
+ ${resumeDlg()}
  </section>`}
 const schemeTxt=c=>`${c.s[0]===c.s[1]?c.s[0]:c.s[0]+"–"+c.s[1]}×${c.r[0]}–${c.r[1]}`;
 const segBtns2=(name,opts,val)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button data-pl="${name}" data-val="${v}" aria-pressed="${String(val)===String(v)}">${l}</button>`).join("")}</div>`;
@@ -1589,6 +1590,15 @@ function plSession(){
  ${ss.exercises.map((x,i)=>x.tier===m.tab?plSessCard(x,i):"").join("")}
  <button class="btn block" data-pl="finish">Einheit abschließen</button>
  ${planCancel?`<div class="row"><button class="btn danger sm" data-pl="cancel2">Wirklich abbrechen (Daten gehen verloren)</button><button class="btn ghost sm" data-pl="cancel0">Weiter trainieren</button></div>`:`<button class="btn ghost block" data-pl="cancel">Einheit abbrechen</button>`}</section>`}
+const PL_KEYS=["chosen","run","cyc","total","wk","ph","swaps","vol","pp","custom","def","minutes","minCustom","days","split","type","sex","preset"];
+const plKey=c=>(c.preset||c.type)+"|"+c.split;
+function archivePlan(){const m=S.pm,c=m.chosen;if(!c)return;const snap={};PL_KEYS.forEach(k=>{if(m[k]!==undefined)snap[k]=JSON.parse(JSON.stringify(m[k]))});
+ let lbl="",nx="";try{const P=buildPlan(c),ri=runInfo(P.days.length),pc=phCur();lbl=pc?`Woche ${pc.n} von ${pc.tot} · ${PH_NAME[pc.w.k]}`:`Durchgang ${ri.cycle}`;nx=`Tag ${ri.sug+1} · ${P.days[ri.sug].name}`}catch(e){}
+ S.pplans[plKey(c)]={snap,lbl,nx,name:presetName(c)+" · "+c.days+" Tage",at:todayISO()}}
+function restorePlan(key){const e=S.pplans[key];if(!e)return false;const m=S.pm;PL_KEYS.forEach(k=>{if(e.snap[k]!==undefined)m[k]=JSON.parse(JSON.stringify(e.snap[k]))});
+ m.swaps=m.swaps||{};m.sel=null;m.session=null;m.open="";delete S.pplans[key];return true}
+const resumeDlg=()=>{const k=S.pm.resumeAsk,e=k&&S.pplans[k];if(!e)return"";
+ return`<div role="dialog" aria-modal="true" aria-label="Plan fortsetzen" style="position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px"><div class="card" style="max-width:420px;width:100%"><h3>Diesen Plan hattest du schon</h3><div class="small"><b>${esc(e.name)}</b><br>Zuletzt: ${esc(e.lbl)}<br>Als Nächstes: ${esc(e.nx)}</div><div class="small muted">Beim Fortsetzen läuft der Plan an der gleichen Stelle weiter. Von vorne startet bei Woche 1, deine aktuellen Gewichte bleiben erhalten.</div><button class="btn block" data-pl="resume">Fortsetzen · ${esc(e.lbl)}</button><button class="btn ghost block" data-pl="fresh">Von vorne mit aktuellen Gewichten</button><button class="btn ghost block" data-pl="resumeno">Abbrechen</button></div></div>`};
 let planCancel=false;
 function planHome(){
  const m=S.pm,c=m.chosen,P=buildPlan(c);if(!P){S.pm.chosen=null;save();return vPlan()}
@@ -1632,8 +1642,11 @@ function planAct(k,v,ds){ds=ds||{};const m=S.pm,i=+ds.i,j=+ds.j,ss=m.session;
   case"phnow":{const o=phObj(),cur=phCur();if(cur){o.ov[cur.abs]="deload";toast("Diese Woche ist Deload.")}break}
   case"ansflip":{const x=ss.exercises[i];x.ov=effAns(x)==="yes"?"no":"yes";break}
   case"sbq":{const x=ss.exercises[i];x.sbq=x.sbq===v?"":v;break}
-  case"choose":if(!(m.type&&m.days&&m.split))return;m.chosen={preset:presetOf(m),type:m.type,sex:m.sex,days:m.days,split:m.split,minutes:m.minutes,def:m.def,vol:Object.assign({},m.vol||{}),pp:Object.assign({},m.pp||{}),custom:(m.custom||[]).slice(0,m.days),at:todayISO()};m.swaps={};m.sel=null;m.session=null;m.run={n:0,last:{},cnt:{}};if(m.total>0){m.cyc=(m.cyc||1)+1;toast("Neuer Plan, neuer Durchgang. Dein Fortschritt bleibt erhalten.")}else toast("Plan gewählt");{const o=phObj();o.base=m.cyc||1;o.ov={}}scrollTo(0,0);break;
-  case"change":m.chosen=null;m.open="";m.session=null;break;
+  case"resume":if(restorePlan(m.resumeAsk)){m.resumeAsk="";toast("Plan fortgesetzt");scrollTo(0,0)}else m.resumeAsk="";break;
+  case"resumeno":m.resumeAsk="";break;
+  case"fresh":m.resumeAsk="";m.freshOk=1;return planAct("choose");
+  case"choose":if(!(m.type&&m.days&&m.split))return;{const key=plKey({preset:presetOf(m),type:m.type,split:m.split});if(S.pplans[key]&&!m.freshOk){m.resumeAsk=key;break}if(S.pplans[key]){delete S.pplans[key]}m.freshOk=0}m.chosen={preset:presetOf(m),type:m.type,sex:m.sex,days:m.days,split:m.split,minutes:m.minutes,def:m.def,vol:Object.assign({},m.vol||{}),pp:Object.assign({},m.pp||{}),custom:(m.custom||[]).slice(0,m.days),at:todayISO()};m.swaps={};m.sel=null;m.session=null;m.run={n:0,last:{},cnt:{}};if(m.total>0){m.cyc=(m.cyc||1)+1;toast("Neuer Plan, neuer Durchgang. Dein Fortschritt bleibt erhalten.")}else toast("Plan gewählt");{const o=phObj();o.base=m.cyc||1;o.ov={}}scrollTo(0,0);break;
+  case"change":archivePlan();m.chosen=null;m.open="";m.session=null;break;
   case"view":S.profile.rirView=v;break;
   case"sel":m.sel=+v;break;
   case"prio":m.prio=v;m.prioDate=todayISO();break;
