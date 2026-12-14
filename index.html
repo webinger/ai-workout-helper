@@ -82,12 +82,16 @@ button{cursor:pointer}
 .sheet a,.sheet .li{display:block;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
 .hist .card{display:block}
 .empty{text-align:center;color:var(--mute);padding:40px 20px}
-.stats{display:flex;gap:14px;margin-top:6px;font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.08em;color:#C9A9BB}
+.stats{display:flex;gap:14px;margin-top:6px;min-height:14px;font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.08em;color:#C9A9BB}
 .cueb{display:block;margin-top:8px;background:none;border:0;padding:0;color:var(--pink2);font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.06em;text-align:left}
 .cue{position:relative;margin-top:8px;background:#F6EEF2;color:var(--plum);border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.4}
 .cue::before{content:"";position:absolute;top:-6px;left:18px;border:6px solid transparent;border-top:0;border-bottom-color:#F6EEF2}
 @keyframes inl{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}@keyframes inr{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
 #app.sl .wrap,#app.sl .hd{animation:inl .18s ease-out}#app.sr .wrap,#app.sr .hd{animation:inr .18s ease-out}
+.tr .wrap{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
+.bar.tb{flex-direction:column;gap:6px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.bar.tb .row{display:flex;gap:8px}
+.bar.tb .stats{justify-content:center;margin:0;color:var(--mute)}
+.tr ~ .timer,.timer{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 /* Editor, Bibliothek, Raster */
 .lnk{background:none;border:0;padding:0;color:var(--pink);font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.12em}
 .lnk2{background:none;border:0;padding:0;text-align:left;color:var(--ink)}
@@ -387,7 +391,6 @@ function train(){
   view='train';const c=S.cur;if(c.i>=c.ex.length)c.i=c.ex.length-1;const x=c.ex[c.i],e=EXA(x.id);
   const allDone=x.sets.every(s=>s.done),ci=x.sets.findIndex(s=>!s.done);
   app.innerHTML=`<div class="tr"><div class="hd"><div class="top"><div class="k">Tag ${c.day+1} · Übung ${c.i+1}/${c.ex.length}</div><button class="menu" id="mn" type="button">MENÜ</button></div>
-  <div class="stats" id="stats"></div>
   <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><div class="tier ${x.t}" style="${x.t==='T3'?'border-color:#F6EEF2':''}">${x.t}</div><h1 class="t" style="margin:0">${esc(e.n)}</h1></div>
   <div class="dots">${c.ex.map((y,j)=>`<i class="${y.sets.every(s=>s.done)?'d':j===c.i?'c':''}"></i>`).join('')}</div>
   <div class="lm">Ziel: <b>${x.sets.length} × ${rr(x.rr)} Wdh.</b> · ${esc(x.sc)}${x.scn?'<br>'+esc(x.scn):''}${e.note?' · '+esc(e.note):''}<br>${S.hist[x.id]?'Letztes Mal: '+esc(lastTxt(x.id))+'<br>':''}<span style="color:#D9BFCD">${x.why}</span>${(()=>{const q=cueOf(x.t,x.id,SCHA()[x.sid],[...new Set(x.sets.flatMap(s=>s.tg||[]))]);return`<button type="button" class="cueb" id="cueb" aria-expanded="${!S.cueOff}">💡 AUSFÜHRUNG · ${esc(q.tTxt).toUpperCase()}</button>${S.cueOff?'':`<div class="cue">${q.lines.map(esc).join('<br>')}</div>`}`})()}</div></div>
@@ -398,7 +401,7 @@ function train(){
    <div class="small"><button type="button" id="addset">+ SATZ</button><button type="button" id="delset">− SATZ</button><button type="button" id="swap">⇄ TAUSCHEN</button></div>
    ${allDone?`<div class="yn"><div class="k" style="color:#D9BFCD">${x.grid?'Alle Sätze wie geplant geschafft?':`Alle Sätze am oberen Ende (${x.rr[1]} Wdh.) geschafft?`}</div><div class="row"><button type="button" class="ja" id="ja" aria-pressed="${x.ok===null?'':x.ok===true}">JA</button><button type="button" class="nein" id="nein" aria-pressed="${x.ok===null?'':x.ok===false}">NEIN</button></div></div>`:`<div class="hint">Tippe ✓ nach jedem Satz. Danach startet die Pause. Wischen wechselt die Übung.</div>`}
   </div>
-  <div class="bar"><button class="btn ghost" id="prev" type="button" ${c.i===0?'disabled':''} aria-label="Vorherige Übung">‹</button><button class="btn" id="next" type="button">${c.i<c.ex.length-1?'Nächste Übung':'Training beenden'}</button></div></div>`;
+  <div class="bar tb"><div class="row"><button class="btn ghost" id="prev" type="button" ${c.i===0?'disabled':''} aria-label="Vorherige Übung">‹</button><button class="btn" id="next" type="button">${c.i<c.ex.length-1?'Nächste Übung':'Training beenden'}</button></div><div class="stats" id="stats"></div></div></div>`;
   drawStats();
   document.getElementById('cueb').onclick=()=>{S.cueOff=!S.cueOff;save();train()};
   app.querySelectorAll('input').forEach(inp=>{inp.onfocus=()=>setTimeout(()=>{try{inp.select();inp.setSelectionRange(0,inp.value.length)}catch(e){}},0);inp.onmouseup=ev=>ev.preventDefault()});

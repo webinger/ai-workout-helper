@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Statuszeile unter die Vor-/Zurück-Tasten
+
+- **Problem/Auslöser:** Martin: Die Zeitleiste (Zeit, Volumen, Sätze) soll unter Vor/Zurück, dann stört sie nicht, wenn man oben das Handy-Menü herunterzieht.
+- **Entscheidung:** Statuszeile sitzt jetzt mittig unter den Tasten „‹“ und „Nächste Übung“, oberhalb des sicheren Bereichs der Gestenleiste. Der Pausentimer rückt entsprechend etwas höher, der Inhalt bekommt unten mehr Platz.
+- **Ergebnis:** Per Playwright geprüft. Screenshot: [screens/neu-statuszeile-unten.png](screens/neu-statuszeile-unten.png)
+
 ## 14.12.2026 · Übungen im Training per Wischen wechseln
 
 - **Problem/Auslöser:** Martin: Vor und zurück zwischen Übungen per Swipe wäre auch gut.
