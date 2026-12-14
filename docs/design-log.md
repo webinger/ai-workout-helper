@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · v36 · 14.12. 15:12 · Ja/Nein mit Rückmeldung, Rückfrage bei offenen Sätzen
+
+- **Problem/Auslöser:** Martin: Die „Alle Sätze“-Frage hat kein Feedback und scheinbar keine Funktion. Hakt „Training beenden“ den offenen Satz automatisch ab?
+- **Entscheidung:** Vorher: Ja/Nein wirkte nur still aufs nächste Training; beim Beenden wurden offene Sätze ohne Rückfrage verworfen (nur abgehakte gespeichert, kein automatisches Abhaken). Jetzt: Unter Ja/Nein steht sofort, was die Antwort bewirkt („Ja: Nächstes Mal 62,5 kg (+2,5 kg)“, „Nein: gleiches Gewicht …“, „Zweites Nein in Folge: −10 % und +1 Satz“, bei Raster das nächste Workout bzw. Max-Erhöhung, in Deload „zählt nicht“). Beenden mit offenen Sätzen öffnet „X Sätze offen“: offene abhaken und beenden (zählen dann für Volumen, Sätze und Ja/Nein-Automatik), ohne sie beenden, oder zurück zum Training. Danach bestätigt ein Toast, was gespeichert wurde, und nennt den nächsten Tag.
+- **Ergebnis:** Per Playwright geprüft (Ja/Nein-Text, Dialog, Zurück, Beenden ohne offene: 5 Sätze gespeichert). Screenshot: [screens/neu-beenden-offene-saetze.png](screens/neu-beenden-offene-saetze.png)
+
 ## 14.12.2026 · v35 · 14.12. 15:07 · Gewichtsfeld beim Bearbeiten zweigeteilt
 
 - **Problem/Auslöser:** Martin (Screenshot): Beim Bearbeiten überlappen „40“, „KG“, „,00“ und „+“. Wunsch: zwei Eingabefelder mit Komma dazwischen, rechts etwas schmaler, bis „Weiter“ oder das Wdh.-Feld getippt wird; danach wieder ein normales Feld.

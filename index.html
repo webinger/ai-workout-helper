@@ -169,6 +169,7 @@ body.cmp .hd::after{display:none}
 html,body,.sheet{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar,.sheet::-webkit-scrollbar,.gridw::-webkit-scrollbar{display:none;width:0;height:0}
 html{overflow-anchor:none}
+.ynf{margin-top:10px;font-size:13px;line-height:1.4;color:#F6EEF2;background:#4A2740;border-radius:4px;padding:8px 10px}
 /* Editor, Bibliothek, Raster */
 .lnk{background:none;border:0;padding:0;color:var(--pink);font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.12em}
 .lnk2{background:none;border:0;padding:0;text-align:left;color:var(--ink)}
@@ -207,7 +208,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v35 · 14.12. 15:07';
+const VER='v36 · 14.12. 15:12';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -551,7 +552,7 @@ function train(){
    <button type="button" class="ok ${s.done?'on':''}" data-a="ok" data-j="${j}" aria-label="Satz ${j+1} fertig">✓</button></div>`).join('')}</div>
    <div class="small"><button type="button" id="addset">+ SATZ</button><button type="button" id="delset">− SATZ</button><button type="button" id="swap">⇄ TAUSCHEN</button></div>
    ${e.bw?'':`<div class="small"><button type="button" id="stp">± SCHRITT ${fmt(stepOf(x.id))} KG ›</button></div>`}
-   ${allDone?`<div class="yn"><div class="k" style="color:#D9BFCD">${x.grid?'Alle Sätze wie geplant geschafft?':`Alle Sätze am oberen Ende (${x.rr[1]} Wdh.) geschafft?`}</div><div class="row"><button type="button" class="ja" id="ja" aria-pressed="${x.ok===null?'':x.ok===true}">JA</button><button type="button" class="nein" id="nein" aria-pressed="${x.ok===null?'':x.ok===false}">NEIN</button></div></div>`:`<div class="hint">Tippe ✓ nach jedem Satz. Danach startet die Pause. Wischen wechselt die Übung.</div>`}
+   ${allDone?`<div class="yn"><div class="k" style="color:#D9BFCD">${x.grid?'Alle Sätze wie geplant geschafft?':`Alle Sätze am oberen Ende (${x.rr[1]} Wdh.) geschafft?`}</div><div class="row"><button type="button" class="ja" id="ja" aria-pressed="${x.ok===null?'':x.ok===true}">JA</button><button type="button" class="nein" id="nein" aria-pressed="${x.ok===null?'':x.ok===false}">NEIN</button></div>${x.ok===null?'':`<div class="ynf">${esc(ynTxt(x))}</div>`}</div>`:`<div class="hint">Tippe ✓ nach jedem Satz. Danach startet die Pause. Wischen wechselt die Übung.</div>`}
   </div>
   <div class="bar tb"><div class="row"><button class="btn ghost" id="prev" type="button" ${c.i===0?'disabled':''} aria-label="Vorherige Übung">‹</button><button class="btn" id="next" type="button">${c.i<c.ex.length-1?'Nächste Übung':'Training beenden'}</button></div></div></div>`;
   drawStats();
@@ -578,9 +579,30 @@ function train(){
   const ja=document.getElementById('ja'),nein=document.getElementById('nein');
   if(ja){ja.onclick=()=>{x.ok=true;save();train()};nein.onclick=()=>{x.ok=false;save();train()}}
   document.getElementById('prev').onclick=()=>{closeKp();c.i=Math.max(0,c.i-1);save();train();scrollTo(0,0)};
-  document.getElementById('next').onclick=()=>{closeKp();clip=null;if(c.i<c.ex.length-1){c.i++;save();train();scrollTo(0,0)}else finish()};
+  document.getElementById('next').onclick=()=>{closeKp();clip=null;if(c.i<c.ex.length-1){c.i++;save();train();scrollTo(0,0)}else finishAsk()};
   wireMenu();
 }
+/* Rückmeldung zur Ja/Nein-Frage: was die Antwort fürs nächste Mal bewirkt */
+function ynTxt(x){const e=EXA(x.id),inc=e.inc||2.5,w=Math.max(0,...x.sets.map(q=>q.w||0));
+  if(x.dl)return'Deload-Woche: Die Antwort wird gespeichert, zählt aber nicht für die Steigerung.';
+  if(x.grid){const sc=SCHA()[x.sid],last=sc&&sc.grid&&(x.col||0)===sc.grid.length-1;
+    if(x.ok)return last?`Raster geschafft: Trainings-Max steigt um ${fmt(inc)} kg, das Raster beginnt von vorn.`:`Gut. Nächstes Mal Workout ${(x.col||0)+2} des Rasters.`;
+    return`Nächstes Mal Workout ${(x.col||0)+2>((sc&&sc.grid.length)||1)?1:(x.col||0)+2} des Rasters, Max bleibt gleich.`}
+  if(x.ok)return e.bw?'Ja: Nächstes Mal mehr Wdh. oder schwerere Variante.':w?`Ja: Nächstes Mal ${fmt(w+inc)} kg (+${fmt(inc)} kg).`:`Ja: Nächstes Mal +${fmt(inc)} kg.`;
+  if(!w&&!e.bw)return'Nein: Nächstes Mal gleiches Gewicht, neuer Versuch. Nach zweimal Nein folgt die Auto-Korrektur.';
+  const h=(S.hist[x.id]||[]).filter(q=>!q.dl);let n=0;for(let i=h.length-1;i>=0&&h[i].ok===false&&!h[i].korr;i--)n++;
+  return n>=1?`Zweites Nein in Folge: Nächstes Mal Auto-Korrektur, −10 % Gewicht (${fmt(roundTo(w*0.9,inc))} kg) und +1 Satz.`:`Nein: Nächstes Mal gleiches Gewicht (${fmt(w)} kg), neuer Versuch. Nach zweimal Nein folgt die Auto-Korrektur.`}
+/* Beenden mit offenen Sätzen: klare Rückfrage statt stillem Verwerfen */
+function finishAsk(){const c=S.cur;if(!c)return;let open=0;c.ex.forEach(x=>x.sets.forEach(q=>{if(!q.done)open++}));
+  if(!open){finish();return}
+  const exOpen=c.ex.filter(x=>x.sets.some(q=>!q.done)).length;
+  openS(`<h2>${open} Sätze offen</h2><div style="font-size:14px;margin-bottom:6px">In ${exOpen} Übung${exOpen>1?'en':''} sind Sätze nicht abgehakt. Was soll damit passieren?</div>
+  <button type="button" class="li" id="f-tick">✓ Offene als erledigt abhaken und beenden</button>
+  <button type="button" class="li" id="f-skip">Ohne die offenen Sätze beenden</button>
+  <button type="button" class="li" id="f-back">‹ Zurück zum Training</button>`);
+  document.getElementById('f-tick').onclick=()=>{c.ex.forEach(x=>{x.sets.forEach(q=>q.done=true);if(x.ok===null&&x.sets.every((q,k)=>q.r>=(x.grid?gridTarget(x,k):x.rr[1])))x.ok=true});closeS();const t=curStats(c);finish();toast(`${open} offene Sätze abgehakt. Gespeichert: ${t.d} Sätze, ${fmt(Math.round(t.v))} kg Volumen. Nächstes Mal: Tag ${S.day+1}.`)};
+  document.getElementById('f-skip').onclick=()=>{const t=curStats(c);closeS();finish();toast(`Gespeichert: ${t.d} Sätze, ${fmt(Math.round(t.v))} kg Volumen. ${open} offene Sätze nicht gezählt. Nächstes Mal: Tag ${S.day+1}.`)};
+  document.getElementById('f-back').onclick=closeS}
 function gridTarget(x,k){const sc=SCHA()[x.sid];if(!sc||!sc.grid)return 0;const col=sc.grid[x.col||0]||[];return(col[k]||{r:0}).r}
 function swapToday(){const c=S.cur,x=c.ex[c.i];exPicker('Übung tauschen (nur heute)',id=>{c.ex[c.i]=build(x.t,id,x.sets.length);save();train()})}
 function addToday(){const c=S.cur;exPicker('Übung hinzufügen (nur heute)',id=>{c.ex.splice(c.i+1,0,build('T2',id,3));c.i++;save();train()})}
@@ -634,7 +656,7 @@ function menu(){
   <button class="li" id="m-close" type="button">Schließen</button>`);
   const ret=inT?train:view==='edit'?editor:view==='lib'?library:home;
   const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=()=>{closeS();f()}};
-  on('m-add',addToday);on('m-swap',swapToday);on('m-end',finish);
+  on('m-add',addToday);on('m-swap',swapToday);on('m-end',finishAsk);
   on('m-drop',()=>{S.cur=null;save();stopTimer();home()});
   on('m-home',()=>{pick=S.cur.day;home()});on('m-res',train);on('m-back',home);
   on('m-edit',()=>{back=ret;editor(inT?S.cur.day:pick)});
@@ -732,7 +754,7 @@ function hist(){
   document.getElementById('bk').onclick=()=>{if(back){const b=back;back=null;b()}else home()};
   wireMenu();
 }
-function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);background:#16151A;color:#fff;padding:10px 14px;border-radius:6px;font-size:14px;z-index:20;max-width:90vw';document.body.append(d);setTimeout(()=>d.remove(),2800)}
+function toast(t){document.querySelectorAll('.tst').forEach(x=>x.remove());const d=document.createElement('div');d.className='tst';d.textContent=t;d.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);background:#16151A;color:#fff;padding:10px 14px;border-radius:6px;font-size:14px;z-index:20;max-width:90vw';document.body.append(d);setTimeout(()=>d.remove(),2800)}
 /* ---------- Start ---------- */
 /* Wischen im Training: links = nächste Übung, rechts = vorherige. Nicht in Eingabefeldern, Tabellen oder bei offenem Sheet; Training beenden nur per Taste. */
 let sw=null;
