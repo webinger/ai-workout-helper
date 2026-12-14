@@ -97,23 +97,23 @@ const EX={
  sq:{n:'Kniebeuge Multipresse',inc:5,r:[12,12]},
  sldl:{n:'Kreuzheben gestreckte Beine Langhantel',inc:2.5,r:[12,12]},
  lunge:{n:'Ausfallschritt vorwärts Kurzhantel',inc:2,r:[10,12],note:'pro Bein'},
- back:{n:'Rückenstrecker 45°',inc:2.5,r:[12,15]},
- thrust:{n:'Hip Thrust Maschine',inc:5,r:[12,15]},
+ back:{n:'Rückenstrecker 45°',inc:2.5,r:[12,15],tag:'glute'},
+ thrust:{n:'Hip Thrust Maschine',inc:5,r:[12,15],tag:'glute'},
  press:{n:'Linear Leg Press',inc:5,r:[12,15]},
  khdl:{n:'Kreuzheben Kurzhantel',inc:2,r:[12,12]},
- abd:{n:'Abduktionsmaschine',inc:2.5,r:[15,20]},
- schraeg:{n:'Bankdrücken schräg Kurzhantel',inc:2,r:[10,12]},
- ruder:{n:'Rudern einarmig Flachbank Kurzhantel',inc:2,r:[10,12],note:'pro Seite'},
- schulter:{n:'Schulterdrücken sitzend Kurzhantel',inc:2,r:[10,12]},
- latzug:{n:'Latzug am Kabelturm',inc:2.5,r:[10,12]},
- beinheben:{n:'Beinheben stützend',inc:0,r:[15,20],bw:1},
- oblique:{n:'Abdominal Oblique Crunch',inc:2.5,r:[15,20]},
- isolow:{n:'Iso-Lateral Low Row',inc:5,r:[10,12]},
- bankmp:{n:'Bankdrücken Multipresse',inc:5,r:[10,12]},
- isohigh:{n:'Iso-Lateral High Row',inc:5,r:[10,12]},
- schultermp:{n:'Schulterdrücken sitzend Multipresse',inc:5,r:[10,12]},
+ abd:{n:'Abduktionsmaschine',inc:2.5,r:[15,20],tag:'iso'},
+ schraeg:{n:'Bankdrücken schräg Kurzhantel',inc:2,r:[10,12],up:1},
+ ruder:{n:'Rudern einarmig Flachbank Kurzhantel',inc:2,r:[10,12],note:'pro Seite',up:1},
+ schulter:{n:'Schulterdrücken sitzend Kurzhantel',inc:2,r:[10,12],up:1},
+ latzug:{n:'Latzug am Kabelturm',inc:2.5,r:[10,12],up:1},
+ beinheben:{n:'Beinheben stützend',inc:0,r:[15,20],bw:1,tag:'core'},
+ oblique:{n:'Abdominal Oblique Crunch',inc:2.5,r:[15,20],tag:'core'},
+ isolow:{n:'Iso-Lateral Low Row',inc:5,r:[10,12],up:1},
+ bankmp:{n:'Bankdrücken Multipresse',inc:5,r:[10,12],up:1},
+ isohigh:{n:'Iso-Lateral High Row',inc:5,r:[10,12],up:1},
+ schultermp:{n:'Schulterdrücken sitzend Multipresse',inc:5,r:[10,12],up:1},
  ham:{n:'Beinbeuger liegend Maschine',inc:2.5,r:[12,15]},
- kick:{n:'Kickbacks am Kabelturm',inc:2.5,r:[15,20],note:'pro Bein'}
+ kick:{n:'Kickbacks am Kabelturm',inc:2.5,r:[15,20],note:'pro Bein',tag:'iso'}
 };
 const L1=['Beine & Po 1',[['T1','sq',4],['T2','sldl',4],['T2','lunge',3],['T3','back',3]]];
 const UA=['Oberkörper · Drücken zuerst',[['T1','schraeg',4],['T2','ruder',3],['T2','schulter',3],['T2','latzug',3],['T3','beinheben',2],['T3','oblique',2]]];
@@ -128,6 +128,35 @@ const PLANS={
 };
 let PLAN=null;
 const REST={T1:120,T2:90,T3:60};
+/* ---------- Schema-Bibliothek (wie Zero to Hero: Kategorien, pro Übung ein Schema) ---------- */
+const CATS=[
+ {id:'ad',n:'Ausdauer & Definition',d:'Viele Wiederholungen, kurze Pausen, Ja/Nein nach Kilo-Regel. Für Definition und Kraftausdauer.'},
+ {id:'hy',n:'Hypertrophie',d:'Muskelaufbau nach Bret Contreras: T1 schwer 6–10, T2 8–12, T3 Burn 12–20.'},
+ {id:'pb',n:'Powerbuilding',d:'Kraft in den Grundübungen, Muskelaufbau im Zubehör.'},
+ {id:'kr',n:'Kraft',d:'Wenige Wiederholungen, lange Pausen, angelehnt an GZCLP-Stufen.'}
+];
+const SCH={
+ ad_t1:{c:'ad',n:'AD Grundübung',r:[12,12],rest:90,tier:'T1'},
+ ad_glute:{c:'ad',n:'AD Glute',r:[12,15],rest:90,tier:'T1'},
+ ad_t2:{c:'ad',n:'AD Zubehör',r:[10,12],rest:75,tier:'T2'},
+ ad_t2l:{c:'ad',n:'AD Beine Zubehör',r:[12,15],rest:75,tier:'T2'},
+ ad_iso:{c:'ad',n:'AD Isolation',r:[15,20],rest:45,tier:'T3'},
+ ad_core:{c:'ad',n:'AD Rumpf',r:[15,20],rest:45,tier:'T3'},
+ hy_t1:{c:'hy',n:'Bret T1',r:[6,10],rest:150,tier:'T1'},
+ hy_t2:{c:'hy',n:'Bret T2',r:[8,12],rest:90,tier:'T2'},
+ hy_t3:{c:'hy',n:'Bret T3',r:[12,20],rest:60,tier:'T3'},
+ pb_t1:{c:'pb',n:'Powerbuilding T1',r:[5,8],rest:180,tier:'T1'},
+ pb_t2:{c:'pb',n:'Powerbuilding T2',r:[8,12],rest:120,tier:'T2'},
+ pb_t3:{c:'pb',n:'Powerbuilding T3',r:[12,15],rest:60,tier:'T3'},
+ kr_t1:{c:'kr',n:'GZCLP T1',r:[3,3],rest:180,tier:'T1',amrap:1},
+ kr_t2:{c:'kr',n:'GZCLP T2',r:[10,10],rest:120,tier:'T2'},
+ kr_t3:{c:'kr',n:'GZCLP T3',r:[15,15],rest:60,tier:'T3',amrap:1}
+};
+function autoSch(cat,t,id){const e=EX[id];
+  if(cat==='ad'){if(e.tag==='core')return'ad_core';if(e.tag==='iso')return'ad_iso';if(e.tag==='glute')return'ad_glute';if(e.up||id==='lunge')return'ad_t2';if(t==='T1'||id==='sldl'||id==='khdl')return'ad_t1';return'ad_t2l'}
+  return cat+'_'+t.toLowerCase()}
+const schOf=(t,id)=>SCH[(S.ov||{})[id]]||SCH[autoSch(S.cat||'ad',t,id)];
+const rr=r=>r[0]===r[1]?r[0]:r[0]+'–'+r[1];
 /* ---------- Speicher ---------- */
 let S={plan:null,day:0,hist:{},sessions:[],cur:null};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=Object.assign(S,r)}catch(e){}
@@ -153,23 +182,29 @@ let view=S.cur?'train':'home',pick=S.day;
 function doneThisWeek(i){const wk=Date.now()-6*864e5;return S.sessions.some(s=>s.plan===S.plan&&s.day===i&&s.end>wk)}
 function home(){
   const d=PLAN.days[pick];
-  app.innerHTML=`<div class="hd"><div class="top"><div class="k">${esc(PLAN.n)}</div><button class="menu" id="mn" type="button">MENÜ</button></div><h1 class="t">${pick===S.day?'Heute':'Tag '+(pick+1)}: ${esc(d.n)}</h1></div>
+  app.innerHTML=`<div class="hd"><div class="top"><div class="k">${esc(CATS.find(c=>c.id===(S.cat||'ad')).n)} · ${S.plan} Tage</div><button class="menu" id="mn" type="button">MENÜ</button></div><h1 class="t">${pick===S.day?'Heute':'Tag '+(pick+1)}: ${esc(d.n)}</h1></div>
   <div class="days">${PLAN.days.map((x,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===pick}" class="${doneThisWeek(i)?'done':''}">TAG ${i+1}</button>`).join('')}</div>
   <div class="wrap"><div class="sub k">${pick===S.day?'Als Nächstes dran':'Vorschlag ist Tag '+(S.day+1)} · ${d.s.length} Übungen</div>
-  ${d.s.map(([t,id,n])=>{const e=EX[id],r=rec(id,n);return`<div class="card"><div class="tier ${t}">${t}</div><div style="min-width:0"><div class="nm">${esc(e.n)}</div><div class="mt">${r.sets} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+'–'+e.r[1]} WDH.${e.note?' · '+e.note.toUpperCase():''}${r.korr?' · <span class="flag">AUTO-KORREKTUR</span>':''}</div></div><div class="rt">${e.bw?'KÖRPER':r.w==null?'–':fmt(r.w)+' kg'}<small>${S.hist[id]?'LETZTES MAL '+fmt(S.hist[id].at(-1).w):'NEU'}</small></div></div>`}).join('')}
+  ${d.s.map(([t,id,n])=>{const e=EX[id],r=rec(id,n),sc=schOf(t,id);return`<div class="card" data-x="${t}:${id}" role="button" tabindex="0"><div class="tier ${t}">${t}</div><div style="min-width:0"><div class="nm">${esc(e.n)}</div><div class="mt">${r.sets} × ${rr(sc.r)} WDH.${e.note?' · '+e.note.toUpperCase():''}${r.korr?' · <span class="flag">AUTO-KORREKTUR</span>':''}</div><div class="mt" style="color:var(--pink)">SCHEMA ${esc(sc.n).toUpperCase()}${(S.ov||{})[id]?' · EIGENE WAHL':''} ›</div></div><div class="rt">${e.bw?'KÖRPER':r.w==null?'–':fmt(r.w)+' kg'}<small>${S.hist[id]?'LETZTES MAL '+fmt(S.hist[id].at(-1).w):'NEU'}</small></div></div>`}).join('')}
   </div><div class="bar"><button class="btn" id="go" type="button">Training starten</button></div>`;
   app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{pick=+b.dataset.d;home()});
+  app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const [t,id]=b.dataset.x.split(':');pickSch(t,id)});
   document.getElementById('go').onclick=()=>start(pick);
   document.getElementById('mn').onclick=menu;
 }
 function choose(){
-  view='choose';
-  app.innerHTML=`<div class="hd"><div class="top"><div class="k">SmartLift · Ästhetik</div></div><h1 class="t">Wie oft trainierst du?</h1><div style="font-size:13px;color:#E6D6DF;margin-top:6px">Nimm die Zahl, die du wirklich durchhältst. Du kannst später wechseln, dein Verlauf bleibt.</div></div>
-  <div class="wrap">${[3,4,5].map(n=>`<button type="button" class="card" data-p="${n}" style="width:100%;text-align:left;border:${S.plan==n?'2px solid var(--pink)':'0'}"><div class="tier ${n===5?'T1':'T2'}" style="flex-direction:column;line-height:1">${n}<span style="font-size:8px;font-family:var(--fm)">TAGE</span></div><div><div class="nm">${esc(PLANS[n].n)}${n===5?' <span class="flag">· DEIN STUDIOPLAN</span>':' <span class="flag">· VORSCHLAG</span>'}</div><div class="mt" style="font-family:var(--fb);font-size:12px">${esc(PLANS[n].sub)}</div><div class="mt">${PLANS[n].days.map(d=>d.n).join(' · ').toUpperCase()}</div></div></button>`).join('')}</div>`;
-  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{S.plan=+b.dataset.p;PLAN=PLANS[S.plan];S.day=0;pick=0;save();view='home';home()});
+  view='choose';const cat=S.cat||'ad';
+  app.innerHTML=`<div class="hd"><div class="top"><div class="k">SmartLift · Schritt 1 Prinzip, Schritt 2 Tage</div></div><h1 class="t">Dein Prinzip</h1><div style="font-size:13px;color:#E6D6DF;margin-top:6px">Das Prinzip wählt pro Übung das passende Schema aus der Bibliothek. Du kannst später wechseln, dein Verlauf bleibt.</div></div>
+  <div class="wrap"><div class="days" style="background:none;border:0;flex-wrap:wrap;gap:6px;margin-bottom:12px">${CATS.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="${c.id===cat}" style="flex:1 1 45%;background:#fff;border-radius:4px;border:${c.id===cat?'2px solid var(--pink)':'1.5px solid var(--line)'};padding:10px 6px">${esc(c.n).toUpperCase()}</button>`).join('')}</div>
+  <div style="font-size:13px;color:var(--mute);padding:0 4px 12px">${esc(CATS.find(c=>c.id===cat).d)}</div>
+  <div class="sub k">Wie oft trainierst du?</div>
+  ${[3,4,5].map(n=>`<button type="button" class="card" data-p="${n}" style="width:100%;text-align:left;border:${S.plan==n?'2px solid var(--pink)':'0'}"><div class="tier ${n===5?'T1':'T2'}" style="flex-direction:column;line-height:1">${n}<span style="font-size:8px;font-family:var(--fm)">TAGE</span></div><div><div class="nm">${n} Tage${n===5?' <span class="flag">· DEIN STUDIOPLAN</span>':' <span class="flag">· VORSCHLAG</span>'}</div><div class="mt" style="font-family:var(--fb);font-size:12px">${esc(PLANS[n].sub)}</div><div class="mt">${PLANS[n].days.map(d=>d.n).join(' · ').toUpperCase()}</div></div></button>`).join('')}
+  <div class="hint">Die Übungsauswahl stammt vorerst aus deinem Studioplan „Ausdauer Definition“. Das Prinzip ändert Wiederholungen, Pausen und Schema.</div></div>`;
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.cat=b.dataset.c;save();choose()});
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{S.cat=S.cat||'ad';S.plan=+b.dataset.p;PLAN=PLANS[S.plan];S.day=0;pick=0;save();view='home';home()});
 }
 function start(i){
-  S.cur={day:i,i:0,start:Date.now(),ex:PLAN.days[i].s.map(([t,id,n])=>{const r=rec(id,n),e=EX[id];return{t,id,korr:r.korr||0,why:r.why,ok:null,sets:Array.from({length:r.sets},()=>({w:e.bw?0:r.w,r:e.r[1],done:false}))}})};
+  S.cur={day:i,i:0,start:Date.now(),ex:PLAN.days[i].s.map(([t,id,n])=>{const r=rec(id,n),e=EX[id];const sc=schOf(t,id);return{t,id,sc:sc.n,rr:sc.r,rest:sc.rest,korr:r.korr||0,why:r.why,ok:null,sets:Array.from({length:r.sets},()=>({w:e.bw?0:r.w,r:sc.r[1],done:false}))}})};
   save();view='train';train();
 }
 function train(){
@@ -178,13 +213,13 @@ function train(){
   app.innerHTML=`<div class="tr"><div class="hd"><div class="top"><div class="k">Tag ${c.day+1} · Übung ${c.i+1}/${c.ex.length}</div><button class="menu" id="mn" type="button">MENÜ</button></div>
   <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><div class="tier ${x.t}" style="${x.t==='T3'?'border-color:#F6EEF2':''}">${x.t}</div><h1 class="t" style="margin:0">${esc(e.n)}</h1></div>
   <div class="dots">${c.ex.map((y,j)=>`<i class="${y.sets.every(s=>s.done)?'d':j===c.i?'c':''}"></i>`).join('')}</div>
-  <div class="lm">Ziel: <b>${x.sets.length} × ${e.r[0]===e.r[1]?e.r[0]:e.r[0]+'–'+e.r[1]} Wdh.</b>${e.note?' '+e.note:''}<br>${S.hist[x.id]?'Letztes Mal: '+esc(lastTxt(x.id))+'<br>':''}<span style="color:#D9BFCD">${esc(x.why)}</span></div></div>
+  <div class="lm">Ziel: <b>${x.sets.length} × ${rr(x.rr)} Wdh.</b> · ${esc(x.sc)}${e.note?' '+e.note:''}<br>${S.hist[x.id]?'Letztes Mal: '+esc(lastTxt(x.id))+'<br>':''}<span style="color:#D9BFCD">${esc(x.why)}</span></div></div>
   <div class="wrap"><div class="sets">${x.sets.map((s,j)=>`<div class="set ${j===ci?'cur':''}"><div class="n">${j+1}</div>
    <div class="fld"><button type="button" data-a="w-" data-j="${j}" aria-label="Weniger Gewicht">−</button><input inputmode="decimal" data-f="w" data-j="${j}" value="${s.w==null?'':fmt(s.w)}" placeholder="kg" aria-label="Gewicht Satz ${j+1}"><span>KG</span><button type="button" data-a="w+" data-j="${j}" aria-label="Mehr Gewicht">+</button></div>
    <div class="fld"><button type="button" data-a="r-" data-j="${j}" aria-label="Weniger Wiederholungen">−</button><input inputmode="numeric" data-f="r" data-j="${j}" value="${s.r}" aria-label="Wiederholungen Satz ${j+1}"><span>WDH</span><button type="button" data-a="r+" data-j="${j}" aria-label="Mehr Wiederholungen">+</button></div>
    <button type="button" class="ok ${s.done?'on':''}" data-a="ok" data-j="${j}" aria-label="Satz ${j+1} fertig">✓</button></div>`).join('')}</div>
    <div class="small"><button type="button" id="addset">+ SATZ</button><button type="button" id="delset">− SATZ</button></div>
-   ${allDone?`<div class="yn"><div class="k" style="color:#D9BFCD">Alle Sätze am oberen Ende (${e.r[1]} Wdh.) geschafft?</div><div class="row"><button type="button" class="ja" id="ja" aria-pressed="${x.ok===null?'':x.ok===true}">JA</button><button type="button" class="nein" id="nein" aria-pressed="${x.ok===null?'':x.ok===false}">NEIN</button></div></div>`:`<div class="hint">Tippe ✓ nach jedem Satz. Danach startet die Pause.</div>`}
+   ${allDone?`<div class="yn"><div class="k" style="color:#D9BFCD">Alle Sätze am oberen Ende (${x.rr[1]} Wdh.) geschafft?</div><div class="row"><button type="button" class="ja" id="ja" aria-pressed="${x.ok===null?'':x.ok===true}">JA</button><button type="button" class="nein" id="nein" aria-pressed="${x.ok===null?'':x.ok===false}">NEIN</button></div></div>`:`<div class="hint">Tippe ✓ nach jedem Satz. Danach startet die Pause.</div>`}
   </div>
   <div class="bar"><button class="btn ghost" id="prev" type="button" ${c.i===0?'disabled':''}>‹</button><button class="btn" id="next" type="button">${c.i<c.ex.length-1?'Nächste Übung':'Training beenden'}</button></div></div>`;
   const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
@@ -192,9 +227,9 @@ function train(){
   app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,s=x.sets[j],a=b.dataset.a,inc=e.inc||1;
     if(a==='w+'||a==='w-'){s.w=Math.max(0,(s.w||0)+(a==='w+'?inc:-inc));for(let k=j+1;k<x.sets.length;k++)if(!x.sets[k].done)x.sets[k].w=s.w}
     if(a==='r+')s.r++;if(a==='r-')s.r=Math.max(0,s.r-1);
-    if(a==='ok'){s.done=!s.done;if(s.done){const auto=x.sets.every(q=>q.done)&&x.sets.every(q=>q.r>=e.r[1]);if(x.sets.every(q=>q.done)&&x.ok===null)x.ok=auto?true:null;timer(REST[x.t])}}
+    if(a==='ok'){s.done=!s.done;if(s.done){const auto=x.sets.every(q=>q.done)&&x.sets.every(q=>q.r>=x.rr[1]);if(x.sets.every(q=>q.done)&&x.ok===null)x.ok=auto?true:null;timer(x.rest||REST[x.t])}}
     save();train()});
-  document.getElementById('addset').onclick=()=>{const l=x.sets.at(-1);x.sets.push({w:l?l.w:null,r:e.r[1],done:false});save();train()};
+  document.getElementById('addset').onclick=()=>{const l=x.sets.at(-1);x.sets.push({w:l?l.w:null,r:x.rr[1],done:false});save();train()};
   document.getElementById('delset').onclick=()=>{if(x.sets.length>1){x.sets.pop();save();train()}};
   const ja=document.getElementById('ja'),nein=document.getElementById('nein');
   if(ja){ja.onclick=()=>{x.ok=true;save();train()};nein.onclick=()=>{x.ok=false;save();train()}}
@@ -230,7 +265,7 @@ function menu(){
   openS(`<h2>SmartLift</h2>
   ${S.cur?'<button class="li" id="m-home" type="button">Zur Tagesübersicht (Training bleibt offen)</button><button class="li" id="m-end" type="button">Training jetzt beenden und speichern</button><button class="li" id="m-drop" type="button">Training verwerfen</button>':''}
   ${!S.cur&&view!=='home'?'<button class="li" id="m-back" type="button">Zur Tagesübersicht</button>':''}
-  <button class="li" id="m-hist" type="button">Verlauf</button>${!S.cur?'<button class="li" id="m-plan" type="button">Plan wechseln (3, 4 oder 5 Tage)</button>':''}
+  <button class="li" id="m-hist" type="button">Verlauf</button><button class="li" id="m-lib" type="button">Schema-Bibliothek</button>${!S.cur?'<button class="li" id="m-plan" type="button">Prinzip oder Tage wechseln</button>':''}
   <a href="prototyp/">Klick-Prototyp (alle Stile und Schriften)</a>
   <a href="alt/">Alte App (Archiv)</a>
   <button class="li" id="m-close" type="button">Schließen</button>`);
@@ -239,8 +274,18 @@ function menu(){
   on('m-back',()=>{view='home';home()});
   on('m-end',finish);
   on('m-drop',()=>{S.cur=null;save();stopTimer();view='home';home()});
-  on('m-hist',hist);on('m-plan',choose);on('m-close',()=>{});
+  on('m-hist',hist);on('m-plan',choose);on('m-lib',library);on('m-close',()=>{});
 }
+function libHtml(sel,t){return CATS.map(c=>`<div class="k" style="color:var(--mute);margin:14px 0 4px">${esc(c.n)}</div><div style="font-size:12px;color:var(--mute);margin-bottom:6px">${esc(c.d)}</div>`+Object.entries(SCH).filter(([k,v])=>v.c===c.id).map(([k,v])=>`<button type="button" class="li" data-s="${k}" style="${k===sel?'color:var(--pink)':''}">${k===sel?'✓ ':''}${esc(v.n)} <span class="mt">· ${v.tier} · ${rr(v.r)} WDH.${v.amrap?' (LETZTER SATZ AMRAP)':''} · PAUSE ${Math.floor(v.rest/60)}:${String(v.rest%60).padStart(2,'0')}</span></button>`).join('')).join('')}
+function pickSch(t,id){
+  const cur=(S.ov||{})[id]||autoSch(S.cat||'ad',t,id),auto=autoSch(S.cat||'ad',t,id);
+  openS(`<h2>Schema wählen</h2><div class="nm">${esc(EX[id].n)}</div><div style="font-size:13px;color:var(--mute);margin:4px 0 6px">Vorauswahl über das Prinzip und das Tier (${t}): <b>${esc(SCH[auto].n)}</b>. Gilt für diese Übung an allen Tagen.</div>
+  ${(S.ov||{})[id]?'<button type="button" class="li" id="s-auto">↺ Zurück zur Vorauswahl</button>':''}${libHtml(cur,t)}<button type="button" class="li" id="s-x">Schließen</button>`);
+  sheet.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.ov=S.ov||{};if(b.dataset.s===auto)delete S.ov[id];else S.ov[id]=b.dataset.s;save();closeS();home()});
+  const a=document.getElementById('s-auto');if(a)a.onclick=()=>{delete S.ov[id];save();closeS();home()};
+  document.getElementById('s-x').onclick=closeS;
+}
+function library(){openS(`<h2>Schema-Bibliothek</h2><div style="font-size:13px;color:var(--mute)">Dein Prinzip: <b>${esc(CATS.find(c=>c.id===(S.cat||'ad')).n)}</b>. Ja/Nein-Regel in allen Schemata: Ja steigert, zweimal Nein gibt −10 % und +1 Satz. Ein Schema einer Übung änderst du in der Tagesansicht durch Antippen der Übung.</div>${libHtml('')}<button type="button" class="li" id="s-x">Schließen</button>`);sheet.querySelectorAll('[data-s]').forEach(b=>b.disabled=true);document.getElementById('s-x').onclick=closeS}
 function hist(){
   view='hist';
   app.innerHTML=`<div class="hd"><div class="top"><div class="k">${esc(PLAN?PLAN.n:'SmartLift')}</div><button class="menu" id="mn" type="button">MENÜ</button></div><h1 class="t">Verlauf</h1></div><div class="wrap hist">

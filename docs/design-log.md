@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Prinzip-Wahl und Schema-Bibliothek mit Kategorien
+
+- **Problem/Auslöser:** Martin will wie bei Zero to Hero ein Prinzip wählen (z. B. Ausdauer & Definition), und die App soll pro Übung das passende Schema aus einer Progressions-Datenbank mit Kategorien nehmen.
+- **Entscheidung:** Planwahl in zwei Schritten: Prinzip (Ausdauer & Definition, Hypertrophie, Powerbuilding, Kraft), dann 3/4/5 Tage. Schema-Bibliothek mit diesen vier Kategorien; jedes Schema hat Tier, Wdh.-Bereich und Pause. Vorauswahl pro Übung über Prinzip + Tier + Übungsart (Glute, Isolation, Rumpf, Oberkörper), z. B. Hip Thrust → „AD Glute“ 12–15, Abduktion → „AD Isolation“ 15–20, Kniebeuge → „AD Grundübung“ 12. Antippen einer Übung öffnet „Schema wählen“ (wie „Pick a progression“), eigene Wahl gilt für die Übung an allen Tagen und lässt sich zurücksetzen. Ja/Nein-Regel nach Pasqual in allen Schemata gleich.
+- **Begründung:** Regel zentral im Schema, Übung verweist nur darauf; so muss Martin nicht jede Übung einzeln pflegen. Übungsauswahl bleibt vorerst der Studioplan, nur Wdh./Pausen ändern sich mit dem Prinzip.
+- **Ergebnis:** Per Playwright geprüft: Prinzip-Wahl, Vorauswahl je Übung, Schema-Wechsel, Training übernimmt Wdh. und Pause. Nicht auf dem Handy geprüft.
+
 ## 14.12.2026 · SmartLift neu: benutzbar mit „Ausdauer Definition“ (3, 4 oder 5 Tage)
 
 - **Problem/Auslöser:** Martin will den 5-Tage-Plan „Ausdauer Definition“ (Booty Bombshell) in der neuen App und damit direkt im Gym trainieren. Zusätzlich: am Anfang Vorschläge für 3, 4 und 5 Tage.
