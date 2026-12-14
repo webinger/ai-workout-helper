@@ -10,6 +10,30 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Schema-Editor mit Raster
+
+- **Problem/Auslöser:** Martin nennt Zero to Hero als Vorbild: Progressionsschemata als eigene, wiederverwendbare Objekte mit Raster (Workouts × Sätze, Zelle = Wdh. × % Trainings-Max). „Schließ alles ab.“
+- **Entscheidung:** Bibliothek ist jetzt eine eigene Ansicht (Menü › Schema-Bibliothek und Editor). Mitgelieferte Schemata lassen sich ansehen und kopieren, eigene auch bearbeiten und löschen. Zwei Arten: Wdh.-Bereich mit Ja/Nein (Kilo-Regel) oder Raster % vom Max. Raster-Editor: Spalten = Workouts nacheinander, Zeilen = Sätze, Zelle antippen für Wdh., %, AMRAP oder Entfernen; „+ Satz“ pro Spalte, „+ Workout“ übernimmt die letzte Spalte mit +2,5 %. Nach dem letzten Workout mit Ja steigt der Trainings-Max um den Gewichtsschritt, das Raster beginnt von vorn. GZCLP T1 ist jetzt selbst ein Raster (5×3 bei 85/87,5/90 %, letzter Satz AMRAP). Eigene Schemata landen in der Kategorie „Eigene“ und werden wie gewohnt per Antippen der Übung zugewiesen. Die Regeln liegen damit zentral im Schema, nicht in der Übung.
+- **Ergebnis:** Per Playwright geprüft (neues Raster anlegen, Zelle ändern, Satz und Workout ergänzen, speichern, einer Übung zuweisen, Training zeigt % pro Satz), keine Seitenfehler. Screenshot: [screens/neu-schema-editor-raster.png](screens/neu-schema-editor-raster.png)
+
+## 14.12.2026 · Hinweis bei unfertigem Training: Fortsetzen, Speichern oder Verwerfen
+
+- **Problem/Auslöser:** Zero to Hero fragt bei einem offenen Workout nach (Remove/Continue). Bisher lief ein offenes Training still weiter.
+- **Entscheidung:** Beim Öffnen der App und bei „Training starten“ erscheint ein Sheet „Unfertiges Training“ mit Tag, Startzeit und Zahl der erfassten Sätze: Fortsetzen, Beenden und Erfasstes speichern, Verwerfen (bzw. Verwerfen und neu starten). Im Menü gibt es zusätzlich „Zur Tagesübersicht (Training bleibt offen)“ und „Offenes Training fortsetzen“. Drei Optionen statt zwei, weil im Studio oft nur die letzte Übung fehlt und das Erfasste nicht verloren gehen soll.
+- **Ergebnis:** Per Playwright geprüft (Neuladen mitten im Training, erneuter Start). Screenshot: [screens/neu-fortsetzen-verwerfen.png](screens/neu-fortsetzen-verwerfen.png)
+
+## 14.12.2026 · Programm bearbeiten, auch während des Trainings
+
+- **Problem/Auslöser:** Bei Zero to Hero lässt sich das Programm jederzeit ändern, auch im Training. Martin will Übungen tauschen, hinzufügen und umsortieren.
+- **Entscheidung:** „Bearbeiten ›“ in der Tagesansicht und im Menü öffnet den Programm-Editor: Tag umbenennen, Tier antippen (T1 → T2 → T3), Name antippen zum Tauschen, Sätze ±, ↑ ↓ ✕, „+ Übung“ mit Suche und „Eigene Übung anlegen“ (Name + Gewichtsschritt). Änderungen werden pro Tage-Variante gespeichert, „Vorlage wiederherstellen“ setzt zurück. Im Training: + Satz, − Satz, Tauschen und „Übung hinzufügen (nur heute)“, ohne den Plan zu ändern. „Nächste Übung“ bleibt bewusst ungesperrt.
+- **Ergebnis:** Per Playwright geprüft (umsortieren, Tier wechseln, Satz +, eigene Übung, tauschen, im Training tauschen und Satz ergänzen). Screenshot: [screens/neu-programm-bearbeiten.png](screens/neu-programm-bearbeiten.png)
+
+## 14.12.2026 · Training Maxes direkt nach der Planwahl
+
+- **Problem/Auslöser:** Martin: Training Maxes gehören wie bei Zero to Hero direkt nach die Planwahl; nur ein Max pro Hauptübung, T2/T3 daraus ableiten.
+- **Entscheidung:** Ablauf jetzt Prinzip › Tage › Training Maxes. Abgefragt werden nur Hauptübungen (T1 oder Übungen mit Raster-Schema, ohne Körpergewicht), als „Gewicht × Wdh., die du aktuell sauber schaffst“. Daraus: geschätztes 1RM nach Epley, Trainings-Max = 90 % davon (GZCL/Wendler-Standard). Raster rechnen mit TM × %, Wdh.-Bereiche starten bei e1RM ÷ (1 + (obere Wdh. + 2) ÷ 30), also etwa 2 Wdh. Reserve, für T1, T2 und T3 gleich. Ab dem ersten Training übernimmt Ja/Nein. Leer lassen ist erlaubt. Später über Menü › Training Maxes änderbar.
+- **Ergebnis:** Per Playwright geprüft (100 kg × 5 → 1RM 116,7, TM 105, Kniebeuge-Raster startet bei 90 kg). Screenshot: [screens/neu-training-maxes.png](screens/neu-training-maxes.png)
+
 ## 14.12.2026 · Neues App-Icon im Kilo-Stil
 
 - **Problem/Auslöser:** Beim Installieren der neuen App zeigte das Handy noch das alte blaue Icon.
