@@ -82,6 +82,7 @@ button{cursor:pointer}
 .sheet a,.sheet .li{display:block;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
 .hist .card{display:block}
 .empty{text-align:center;color:var(--mute);padding:40px 20px}
+.stats{display:flex;gap:14px;margin-top:6px;font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.08em;color:#C9A9BB}
 /* Editor, Bibliothek, Raster */
 .lnk{background:none;border:0;padding:0;color:var(--pink);font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.12em}
 .lnk2{background:none;border:0;padding:0;text-align:left;color:var(--ink)}
@@ -197,7 +198,12 @@ const plan=()=>S.plan&&PLANS[S.plan]?{sub:PLANS[S.plan].sub,days:S.custom[S.plan
 const clone=o=>JSON.parse(JSON.stringify(o));
 function editableDays(){if(!S.custom[S.plan])S.custom[S.plan]=clone(PLANS[S.plan].days);return S.custom[S.plan]}
 /* ---------- Hilfen ---------- */
-const fmt=w=>w==null||w===''||isNaN(w)?'–':(Math.round(w*10)/10).toString().replace('.',',');
+const fmt=w=>w==null||w===''||isNaN(w)?'–':(Math.round(w*100)/100).toString().replace('.',',');
+/* Kurzhanteln nur ganze kg, Langhantel und Maschinen in 0,25-kg-Schritten (Mikroscheiben) */
+const gran=e=>/kurzhantel/i.test(e.n||'')?1:0.25;
+const snap=(w,e)=>w==null?null:Math.round(w/gran(e))*gran(e);
+const mins=ms=>{const m=Math.floor(ms/60000);return m<60?m+' Min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+const curStats=c=>{let v=0,d=0,n=0;c.ex.forEach(x=>x.sets.forEach(s=>{n++;if(s.done){d++;v+=(s.w||0)*(s.r||0)}}));return{v,d,n}};
 const roundTo=(w,inc)=>inc?Math.round(w/inc)*inc:Math.round(w*2)/2;
 const rr=r=>r[0]===r[1]?''+r[0]:r[0]+'–'+r[1];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -253,10 +259,10 @@ function home(){
   <div class="days">${P.days.map((x,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===pick}" class="${doneThisWeek(i)?'done':''}">TAG ${i+1}</button>`).join('')}</div>
   <div class="wrap"><div class="sub k" style="display:flex;justify-content:space-between"><span>${pick===S.day?'Als Nächstes dran':'Vorschlag ist Tag '+(S.day+1)} · ${d.s.length} Übungen</span><button type="button" class="lnk" id="edit">BEARBEITEN ›</button></div>
   ${d.s.map(([t,id,n])=>{const e=EXA(id),r=rec(t,id,n),w=r.sets[0]?r.sets[0].w:null;return`<div class="card" data-x="${t}:${id}" role="button" tabindex="0"><div class="tier ${t}">${t}</div><div style="min-width:0"><div class="nm">${esc(e.n)}</div><div class="mt">${r.sets.length} × ${rr(r.rr)} WDH.${e.note?' · '+esc(e.note).toUpperCase():''}${r.korr?' · <span class="flag">AUTO-KORREKTUR</span>':''}</div><div class="mt" style="color:var(--pink)">SCHEMA ${esc(r.sc.n).toUpperCase()}${S.ov[id]?' · EIGENE WAHL':''} ›</div></div><div class="rt">${e.bw?'KÖRPER':w==null?'–':fmt(w)+' kg'}<small>${S.hist[id]?'LETZTES MAL '+fmt(S.hist[id].at(-1).w):S.tm[id]?'AUS MAX':'NEU'}</small></div></div>`}).join('')}
-  </div><div class="bar"><button class="btn" id="go" type="button">Training starten</button></div>`;
+  </div><div class="bar">${S.cur&&S.cur.day===pick?`<button class="btn" id="go" type="button" style="line-height:1.1">Training fortsetzen<small style="display:block;font-family:var(--fm);font-size:10px;letter-spacing:.08em;font-weight:500;opacity:.85;margin-top:3px">ÜBUNG ${S.cur.i+1}/${S.cur.ex.length} · ${esc(EXA(S.cur.ex[S.cur.i].id).n).toUpperCase()} · ${mins(Date.now()-S.cur.start)}</small></button>`:'<button class="btn" id="go" type="button">Training starten</button>'}</div>`;
   app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{pick=+b.dataset.d;home()});
   app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const [t,id]=b.dataset.x.split(':');pickSch(t,id)});
-  document.getElementById('go').onclick=()=>S.cur?resumeAsk(()=>start(pick)):start(pick);
+  document.getElementById('go').onclick=()=>S.cur&&S.cur.day===pick?train():S.cur?resumeAsk(()=>start(pick)):start(pick);
   document.getElementById('edit').onclick=()=>{back=home;editor(pick)};
   wireMenu();
 }
@@ -331,10 +337,13 @@ function exPicker(title,cb){
 /* ---------- Training ---------- */
 function build(t,id,n){const r=rec(t,id,n);return{t,id,sid:r.sid,sc:r.sc.n,scn:r.sc.note||'',rr:r.rr,col:r.col,grid:!!r.sc.grid,rest:r.sc.rest,korr:r.korr||0,why:r.why,ok:null,sets:r.sets.map(s=>({w:s.w,r:s.r,a:s.a||0,p:s.p,done:false}))}}
 function start(i){S.cur={day:i,i:0,start:Date.now(),ex:plan().days[i].s.map(([t,id,n])=>build(t,id,n))};save();train()}
+let stInt=null;
+function drawStats(){const el=document.getElementById('stats');if(!el||!S.cur){clearInterval(stInt);return}const c=S.cur,t=curStats(c);el.innerHTML=`<span>⏱ ${mmss(Math.floor((Date.now()-c.start)/1000))}</span><span>${fmt(Math.round(t.v))} KG VOLUMEN</span><span>${t.d}/${t.n} SÄTZE</span>`;clearInterval(stInt);stInt=setInterval(()=>{if(view!=='train'){clearInterval(stInt);return}const q=document.querySelector('#stats span');if(q&&S.cur)q.textContent='⏱ '+mmss(Math.floor((Date.now()-S.cur.start)/1000))},1000)}
 function train(){
   view='train';const c=S.cur;if(c.i>=c.ex.length)c.i=c.ex.length-1;const x=c.ex[c.i],e=EXA(x.id);
   const allDone=x.sets.every(s=>s.done),ci=x.sets.findIndex(s=>!s.done);
   app.innerHTML=`<div class="tr"><div class="hd"><div class="top"><div class="k">Tag ${c.day+1} · Übung ${c.i+1}/${c.ex.length}</div><button class="menu" id="mn" type="button">MENÜ</button></div>
+  <div class="stats" id="stats"></div>
   <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><div class="tier ${x.t}" style="${x.t==='T3'?'border-color:#F6EEF2':''}">${x.t}</div><h1 class="t" style="margin:0">${esc(e.n)}</h1></div>
   <div class="dots">${c.ex.map((y,j)=>`<i class="${y.sets.every(s=>s.done)?'d':j===c.i?'c':''}"></i>`).join('')}</div>
   <div class="lm">Ziel: <b>${x.sets.length} × ${rr(x.rr)} Wdh.</b> · ${esc(x.sc)}${x.scn?'<br>'+esc(x.scn):''}${e.note?' · '+esc(e.note):''}<br>${S.hist[x.id]?'Letztes Mal: '+esc(lastTxt(x.id))+'<br>':''}<span style="color:#D9BFCD">${x.why}</span></div></div>
@@ -346,9 +355,11 @@ function train(){
    ${allDone?`<div class="yn"><div class="k" style="color:#D9BFCD">${x.grid?'Alle Sätze wie geplant geschafft?':`Alle Sätze am oberen Ende (${x.rr[1]} Wdh.) geschafft?`}</div><div class="row"><button type="button" class="ja" id="ja" aria-pressed="${x.ok===null?'':x.ok===true}">JA</button><button type="button" class="nein" id="nein" aria-pressed="${x.ok===null?'':x.ok===false}">NEIN</button></div></div>`:`<div class="hint">Tippe ✓ nach jedem Satz. Danach startet die Pause.</div>`}
   </div>
   <div class="bar"><button class="btn ghost" id="prev" type="button" ${c.i===0?'disabled':''} aria-label="Vorherige Übung">‹</button><button class="btn" id="next" type="button">${c.i<c.ex.length-1?'Nächste Übung':'Training beenden'}</button></div></div>`;
-  app.querySelectorAll('input[data-f]').forEach(inp=>inp.onchange=()=>{const s=x.sets[+inp.dataset.j];if(inp.dataset.f==='w'){s.w=num(inp.value);for(let k=+inp.dataset.j+1;k<x.sets.length;k++)if(!x.sets[k].done&&!x.grid)x.sets[k].w=s.w}else s.r=Math.max(0,Math.round(num(inp.value)||0));save();setTimeout(train,0)});
+  drawStats();
+  app.querySelectorAll('input').forEach(inp=>{inp.onfocus=()=>setTimeout(()=>{try{inp.select();inp.setSelectionRange(0,inp.value.length)}catch(e){}},0);inp.onmouseup=ev=>ev.preventDefault()});
+  app.querySelectorAll('input[data-f]').forEach(inp=>inp.onchange=()=>{const s=x.sets[+inp.dataset.j];if(inp.dataset.f==='w'){s.w=snap(num(inp.value),e);for(let k=+inp.dataset.j+1;k<x.sets.length;k++)if(!x.sets[k].done&&!x.grid)x.sets[k].w=s.w}else s.r=Math.max(0,Math.round(num(inp.value)||0));save();setTimeout(train,0)});
   app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,s=x.sets[j],a=b.dataset.a,inc=e.inc||1;
-    if(a==='w+'||a==='w-'){s.w=Math.max(0,(s.w||0)+(a==='w+'?inc:-inc));if(!x.grid)for(let k=j+1;k<x.sets.length;k++)if(!x.sets[k].done)x.sets[k].w=s.w}
+    if(a==='w+'||a==='w-'){s.w=snap(Math.max(0,(s.w||0)+(a==='w+'?inc:-inc)),e);if(!x.grid)for(let k=j+1;k<x.sets.length;k++)if(!x.sets[k].done)x.sets[k].w=s.w}
     if(a==='r+')s.r++;if(a==='r-')s.r=Math.max(0,s.r-1);
     if(a==='ok'){s.done=!s.done;if(s.done){if(x.sets.every(q=>q.done)&&x.ok===null&&x.sets.every((q,k)=>q.r>=(x.grid?q.r:x.rr[1])&&(!x.grid||q.r>=gridTarget(x,k))))x.ok=true;timer(x.rest||REST[x.t])}}
     save();train()});
@@ -511,6 +522,7 @@ function hist(){
 }
 function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);background:#16151A;color:#fff;padding:10px 14px;border-radius:6px;font-size:14px;z-index:20;max-width:90vw';document.body.append(d);setTimeout(()=>d.remove(),2800)}
 /* ---------- Start ---------- */
+document.addEventListener('focusin',ev=>{const t=ev.target;if(t.matches&&t.matches('input[inputmode]'))setTimeout(()=>{try{t.select()}catch(e){}},0)});
 if(!plan()){S.cur=null;choose()}else if(S.cur){home();resumeAsk()}else home();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

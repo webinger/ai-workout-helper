@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Training im Studio: Statuszeile, Eingabe, 0,25-kg-Schritte, Fortsetzen-Button
+
+- **Problem/Auslöser:** Martins Feedback aus dem Gym: Gesamtzeit, Volumen und Sätze dezent oben anzeigen. Beim Tippen ins Feld soll direkt die ganze Zahl markiert sein statt Cursor. Langhantel und Maschinen brauchen 0,25-kg-Schritte, Kurzhanteln nur ganze Zahlen. Zurück in der Übersicht soll der große Button „Training fortsetzen“ mit Position und Zeit zeigen statt „Start“.
+- **Entscheidung:** Kleine Mono-Zeile unter dem Kopf im Training: laufende Zeit (sekündlich), Volumen (kg × Wdh. der abgehakten Sätze), Sätze erledigt/gesamt. Zahlenfelder markieren beim Antippen den ganzen Inhalt, Überschreiben geht sofort. Eingaben werden gerundet: Übungen mit „Kurzhantel“ im Namen auf ganze kg, alles andere auf 0,25 kg; Anzeige jetzt mit bis zu zwei Nachkommastellen. Die +/−-Tasten bleiben beim Gewichtsschritt des Geräts. Tagesübersicht: Ist das offene Training dieser Tag, heißt der Button „Training fortsetzen“ mit Übung x/y, Name und bisheriger Dauer und springt direkt zurück. Bei einem anderen Tag bleibt „Training starten“ mit der Frage Fortsetzen/Verwerfen.
+- **Ergebnis:** Per Playwright geprüft (62,3 → 62,25 kg, Kurzhantel 17,6 → 18 kg, Markierung beim Antippen, Volumen 1494 kg nach 2 Sätzen). Screenshot: [screens/neu-training-statuszeile.png](screens/neu-training-statuszeile.png)
+
 ## 14.12.2026 · Schema-Auswahl zeigt nur passende Schemata
 
 - **Problem/Auslöser:** Martin: Beim Schema wählen pro Übung sollen nur die passenden Schemata erscheinen, nicht alle. Dafür braucht die Schema-Datenbank eine Kategorisierung.
