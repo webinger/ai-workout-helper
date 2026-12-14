@@ -15,25 +15,25 @@
  "lang": "de",
  "icons": [
   {
-   "src": "smartlift-192.png",
+   "src": "smartlift-v2-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "smartlift-192.png",
+   "src": "smartlift-v2-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "maskable"
   },
   {
-   "src": "smartlift-512.png",
+   "src": "smartlift-v2-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "smartlift-512.png",
+   "src": "smartlift-v2-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
