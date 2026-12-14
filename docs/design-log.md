@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · v27 · 14.12. 14:46 · Kopf wächst stufenweise zurück, Ziehen zum Aktualisieren
+
+- **Problem/Auslöser:** Martin: Beim Zurückwischen (ohne offenen Editor) soll der Kopf in denselben Schritten wieder wachsen, und am Ende ein weiterer Zug neu laden und auf Updates prüfen.
+- **Entscheidung:** Hochscrollen und am oberen Anschlag nach unten ziehen klappen den Kopf Stufe für Stufe auf (je ca. 55 px Zug eine Stufe). Ist er ganz offen, zeigt ein weiterer Zug ein kleines Band „Weiter ziehen zum Aktualisieren“, ab 110 px „Loslassen: Update prüfen“. Loslassen speichert alles, fragt den Service Worker nach einer neuen Version und lädt neu. Danach landet man an derselben Stelle (Training läuft ohne Rückfrage weiter) und ein Toast sagt „Aktuell: vXX“ oder „Neu geladen: vXX“. Bei offenem Nummernblock oder Sheet ist das Ziehen aus.
+- **Ergebnis:** Per Playwright mit Touch-Events geprüft (3 Stufen zurück, Ziehen, Neuladen, Eingabe 5 kg erhalten, Training direkt wieder offen).
+
 ## 14.12.2026 · v26 · 14.12. 14:43 · Nummernblock speichert live, Tipp außerhalb schließt
 
 - **Problem/Auslöser:** Martin: Nur „Weiter“ übernimmt den Wert, das versteht man nicht. Wie vorher muss auch ein Tipp außerhalb des Editors speichern und schließen.
