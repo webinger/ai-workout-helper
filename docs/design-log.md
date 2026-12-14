@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · v25 · 14.12. 14:41 · Fix: Eingabe ging verloren, doppeltes „kg“, Tasten unter der Systemleiste
+
+- **Problem/Auslöser:** Martin (Screenshot aus dem Gym): „Speichern speichert derzeit nicht“ und im leeren Gewichtsfeld steht „kg“ groß und „KG“ klein.
+- **Entscheidung:** Ursache 1: Eine getippte Zahl wurde nur mit „Fertig“/„Weiter“ übernommen; wer direkt ein anderes Feld, ✓ oder Zurück antippte, verlor sie. Jetzt wird die offene Eingabe bei jedem Verlassen übernommen (anderes Feld, ✓, +/−, Zurück, Wischen, Übungswechsel). Ursache 2: Im Vollbild liegt die Android-Navigationsleiste über den unteren Tasten („Fertig“/„Weiter“ im Screenshot überdeckt), Tipps gingen dort teils ans System. Nummernblock und untere Leiste haben jetzt mindestens 28 bzw. 24 px Abstand nach unten. Leeres Gewichtsfeld zeigt „–“ statt „kg“, die Einheit steht nur noch einmal.
+- **Ergebnis:** Per Playwright geprüft (60 tippen → Wdh.-Feld antippen: gespeichert; 9 tippen → ✓: gespeichert; 70 tippen → Zurück: gespeichert). Nicht auf dem echten Handy geprüft.
+
 ## 14.12.2026 · v24 · 14.12. 14:39 · Kopf schrumpft beim Scrollen in Stufen
 
 - **Problem/Auslöser:** Martin: Beim Scrollen (ohne offenen Editor) sollen Menü und Anzeigen oben schrittweise kleiner werden: erst Hint weg, dann Stats weg, dann Zeit kleiner, bis nur Balken, Minuten und die Überschrift der aktuellen Übung bleiben.

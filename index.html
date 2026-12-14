@@ -36,7 +36,7 @@ button{cursor:pointer}
 .rt{margin-left:auto;text-align:right;font-family:var(--fm);font-size:12px;font-weight:600;white-space:nowrap}
 .rt small{display:block;font-size:9px;color:var(--mute);font-weight:500}
 .flag{color:var(--pink);font-size:9px}
-.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--paper) 70%,transparent);display:flex;gap:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px max(24px,calc(12px + env(safe-area-inset-bottom,0px)));background:linear-gradient(to top,var(--paper) 70%,transparent);display:flex;gap:8px}
 .btn{flex:1;height:56px;border-radius:6px;border:0;background:var(--pink);color:#fff;font-family:var(--fd);font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink);flex:.6}
 .btn:disabled{opacity:.4}
@@ -113,7 +113,7 @@ body.cmp .hd .menu{padding:3px 8px}
 .nv{flex:1;min-width:0;height:100%;border:0;background:none;font-family:var(--fm);font-size:16px;font-weight:600;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .nv.ph{color:#B5B2BC;font-weight:500}.nv.act{background:#FBEAF1;box-shadow:inset 0 0 0 2px var(--pink);border-radius:2px}
 .fld{-webkit-user-select:none;user-select:none}
-.kp{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--plum);color:#fff;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .15s;-webkit-user-select:none;user-select:none}
+.kp{position:fixed;left:0;right:0;bottom:0;z-index:8;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))!important;background:var(--plum);color:#fff;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .15s;-webkit-user-select:none;user-select:none}
 .kp.on{transform:none}
 .kph{display:flex;justify-content:space-between;align-items:baseline;padding:2px 6px 8px}.kph .k{color:#D9BFCD}
 .kph b{font-family:var(--fm);font-size:26px}.kph b.fr{color:var(--pink2)}
@@ -183,7 +183,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v24 · 14.12. 14:39';
+const VER='v25 · 14.12. 14:41';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -473,17 +473,19 @@ const clEl=document.createElement('div');clEl.className='clip';document.body.app
 function drawClip(){if(!clip||view!=='train'){clEl.classList.remove('on');return}clEl.innerHTML=`<span>📋 ${fmt(clip.v)} ${clip.f==='w'?'KG':'WDH.'} · TIPPE FELD ZUM EINFÜGEN</span><button type="button" aria-label="Einfügen beenden">✕</button>`;clEl.classList.add('on');clEl.querySelector('button').onclick=()=>{clip=null;drawClip()}}
 /* Aktives Feld über den Nummernblock schieben; danach ist der Hintergrund gesperrt (kein Scrollen, solange der Block offen ist). */
 function placeAct(){const a=app.querySelector('.nv.act');if(!a)return;requestAnimationFrame(()=>{const kh=kpEl.offsetHeight||380,hh=(app.querySelector('.hd')||{}).offsetHeight||0,rc=a.getBoundingClientRect(),want=hh+Math.max(8,(innerHeight-kh-hh-rc.height)/2);lockS=Date.now()+400;scrollTo(0,scrollY+rc.top-want)})}
-function openKp(f,j){setLv(3);kp=mkKp(f,j);drawKp();train();placeAct()}
+/* Offene Eingabe übernehmen, egal wie der Block verlassen wird (anderes Feld, ✓, Zurück, Wischen). */
+function commitKp(){if(kp&&!kp.fresh){setVal(kp.f,kp.j,kp.buf===''?null:num(kp.buf)+(kp.f==='w'&&!kp.db?kp.dec/100:0));kp.fresh=true;kp.buf='';save()}}
+function openKp(f,j){commitKp();setLv(3);kp=mkKp(f,j);drawKp();train();placeAct()}
 /* Gewicht zweigeteilt: ganze kg über Ziffern, Nachkomma per Schnellwahl ,00/,25/,50/,75 (Kurzhantel nur ganze kg) */
 function mkKp(f,j){const x=S.cur.ex[S.cur.i],s=x.sets[j]||{},w=f==='w'&&s.w!=null?s.w:null;return{f,j,buf:'',fresh:true,dec:w!=null?Math.round((w-Math.floor(w))*100):0,db:f==='w'&&gran(EXA(x.id))>=1}}
-function closeKp(){kp=null;kpEl.classList.remove('on');document.body.classList.remove('kpo');document.documentElement.classList.remove('lock');app.querySelectorAll('.nv.act').forEach(b=>b.classList.remove('act'))}
+function closeKp(){commitKp();kp=null;kpEl.classList.remove('on');document.body.classList.remove('kpo');document.documentElement.classList.remove('lock');app.querySelectorAll('.nv.act').forEach(b=>b.classList.remove('act'))}
 function drawKp(){if(!kp||view!=='train'||!S.cur){closeKp();return}const x=S.cur.ex[S.cur.i],s=x.sets[kp.j];if(!s){closeKp();return}
   const ww=kp.f==='w',cw=s.w==null?'':String(Math.floor(s.w)),cur=kp.fresh?(ww?cw:String(s.r)):kp.buf,dec=String(kp.dec).padStart(2,'0');
   kpEl.innerHTML=`<div class="kph"><span class="k">Satz ${kp.j+1} · ${ww?'Gewicht kg':'Wiederholungen'}</span><b class="${kp.fresh?'fr':''}">${cur||'&nbsp;'}${ww&&!kp.db?`<i class="kpd">,${dec}</i>`:''}</b></div>
   ${ww&&!kp.db?`<div class="kpdec">${[0,25,50,75].map(d=>`<button type="button" data-d="${d}" aria-pressed="${kp.dec===d}">,${String(d).padStart(2,'0')}</button>`).join('')}</div>`:''}
   <div class="kpg">${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k?`<button type="button" data-k="${k}">${k}</button>`:'<span></span>').join('')}</div>
   <div class="kpr"><button type="button" data-k="x">Fertig</button><button type="button" data-k="n" class="nx">Weiter ›</button></div>`;
-  {const av=app.querySelector('.nv.act');if(av){av.textContent=(cur||'')+(ww&&!kp.db&&cur?','+dec:'')||(ww?'kg':'0');av.classList.toggle('ph',!cur)}}
+  {const av=app.querySelector('.nv.act');if(av){av.textContent=(cur||'')+(ww&&!kp.db&&cur?','+dec:'')||(ww?'–':'0');av.classList.toggle('ph',!cur)}}
   kpEl.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{kp.dec=+b.dataset.d;if(kp.fresh){kp.buf=s.w==null?'':String(Math.floor(s.w));kp.fresh=false}drawKp()});
   kpEl.classList.add('on');document.body.classList.add('kpo');document.documentElement.classList.add('lock');
   kpEl.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
@@ -509,7 +511,7 @@ function train(){
   <div class="dots">${c.ex.map((y,j)=>`<i class="${y.sets.every(s=>s.done)?'d':j===c.i?'c':''}"></i>`).join('')}</div><div class="stats" id="stats"></div>
   <div class="lm">Ziel: <b>${x.sets.length} × ${rr(x.rr)} Wdh.</b> · ${esc(x.sc)}${x.scn?'<br>'+esc(x.scn):''}${e.note?' · '+esc(e.note):''}<br>${S.hist[x.id]?'Letztes Mal: '+esc(lastTxt(x.id))+'<br>':''}<span style="color:#D9BFCD">${x.why}</span>${(()=>{const q=cueOf(x.t,x.id,SCHA()[x.sid],[...new Set(x.sets.flatMap(s=>s.tg||[]))]);return`<button type="button" class="cueb" id="cueb" aria-expanded="${!S.cueOff}">💡 AUSFÜHRUNG · ${esc(q.tTxt).toUpperCase()}</button>${S.cueOff?'':`<div class="cue">${q.lines.map(esc).join('<br>')}</div>`}`})()}</div></div>
   <div class="wrap"><div class="sets">${x.sets.map((s,j)=>`<div class="set ${j===ci?'cur':''}"><div class="n">${j+1}${s.a||(s.tg||[]).length?`<span class="bds">${badges(s.a,s.tg)}</span>`:''}${s.p?`<small>${fmt(s.p)} %</small>`:''}</div>
-   <div class="fld"><button type="button" data-a="w-" data-j="${j}" aria-label="Weniger Gewicht">−</button><button type="button" class="nv${s.w==null?' ph':''}" data-f="w" data-j="${j}" aria-label="Gewicht Satz ${j+1}">${s.w==null?'kg':fmt(s.w)}</button><span>KG</span><button type="button" data-a="w+" data-j="${j}" aria-label="Mehr Gewicht">+</button></div>
+   <div class="fld"><button type="button" data-a="w-" data-j="${j}" aria-label="Weniger Gewicht">−</button><button type="button" class="nv${s.w==null?' ph':''}" data-f="w" data-j="${j}" aria-label="Gewicht Satz ${j+1}">${s.w==null?'–':fmt(s.w)}</button><span>KG</span><button type="button" data-a="w+" data-j="${j}" aria-label="Mehr Gewicht">+</button></div>
    <div class="fld"><button type="button" data-a="r-" data-j="${j}" aria-label="Weniger Wiederholungen">−</button><button type="button" class="nv" data-f="r" data-j="${j}" aria-label="Wiederholungen Satz ${j+1}">${s.r}</button><span>WDH</span><button type="button" data-a="r+" data-j="${j}" aria-label="Mehr Wiederholungen">+</button></div>
    <button type="button" class="ok ${s.done?'on':''}" data-a="ok" data-j="${j}" aria-label="Satz ${j+1} fertig">✓</button></div>`).join('')}</div>
    <div class="small"><button type="button" id="addset">+ SATZ</button><button type="button" id="delset">− SATZ</button><button type="button" id="swap">⇄ TAUSCHEN</button></div>
@@ -530,7 +532,7 @@ function train(){
     b.onclick=()=>{if(long){long=false;return}if(clip&&clip.f===f){setVal(f,j,clip.v);save();train();return}openKp(f,j)}});
   drawClip();if(kp)drawKp();
   const sb=document.getElementById('stp');if(sb)sb.onclick=()=>{const L=STEPS(e),i=L.indexOf(stepOf(x.id));S.step=S.step||{};S.step[x.id]=L[(i+1)%L.length];save();train()};
-  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,s=x.sets[j],a=b.dataset.a,inc=stepOf(x.id);
+  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{commitKp();const j=+b.dataset.j,s=x.sets[j],a=b.dataset.a,inc=stepOf(x.id);
     if(a==='w+'||a==='w-'){s.w=snap(Math.max(0,(s.w||0)+(a==='w+'?inc:-inc)),e);if(!x.grid)for(let k=j+1;k<x.sets.length;k++)if(!x.sets[k].done)x.sets[k].w=s.w}
     if(a==='r+')s.r++;if(a==='r-')s.r=Math.max(0,s.r-1);
     if(a==='ok'){s.done=!s.done;if(s.done){if(x.sets.every(q=>q.done)&&x.ok===null&&x.sets.every((q,k)=>q.r>=(x.grid?q.r:x.rr[1])&&(!x.grid||q.r>=gridTarget(x,k))))x.ok=true;timer(x.rest||REST[x.t])}}
