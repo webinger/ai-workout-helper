@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Ausführungs-Hinweis (Hint-Blase) im Zielfeld
+
+- **Problem/Auslöser:** Martin: Im Zielfeld eine Hinweis-Blase zur Ausführung für den besten Muskelreiz, später verfeinert nach Progressionsart, Übungstyp und Ausführungsgeschwindigkeit (AD, Hypertrophie, Powerlifting, Power).
+- **Entscheidung:** Unter dem Ziel steht „💡 Ausführung“ mit dem Tempo in Kurzform (z. B. „2 s ab · zügig hoch“), darunter eine Blase mit zwei Zeilen: Tempo-Regel des Prinzips und ein Technik-Tipp zur Übung (sonst zur Übungsart). Antippen klappt die Blase für alle Übungen ein oder aus. Datenmodell in Schichten, das Spezifischere gewinnt: Prinzip › Übungsart › Schema (`tempo`, `cue`) › Übung (`cue`). Tempo ist strukturiert (Exzentrik s, Pause unten s, konzentrisch explosiv/zügig/kraftvoll, Halten oben s), damit später Geschwindigkeitsziele (VBT) pro Schema ergänzt werden können. Inhalte: Hypertrophie mit Betonung der gedehnten Position (aktuelle Forschung zu Training in Dehnung), Kraft/Powerbuilding mit maximaler Absicht in der konzentrischen Phase, Glute-Tipps nach Bret Contreras (z. B. Abduktion leicht vorgelehnt, Rückenstrecker mit rundem Rücken und ausgedrehten Füßen).
+- **Ergebnis:** Per Playwright geprüft, keine Seitenfehler. Screenshot: [screens/neu-ausfuehrung-hint.png](screens/neu-ausfuehrung-hint.png)
+
 ## 14.12.2026 · Training im Studio: Statuszeile, Eingabe, 0,25-kg-Schritte, Fortsetzen-Button
 
 - **Problem/Auslöser:** Martins Feedback aus dem Gym: Gesamtzeit, Volumen und Sätze dezent oben anzeigen. Beim Tippen ins Feld soll direkt die ganze Zahl markiert sein statt Cursor. Langhantel und Maschinen brauchen 0,25-kg-Schritte, Kurzhanteln nur ganze Zahlen. Zurück in der Übersicht soll der große Button „Training fortsetzen“ mit Position und Zeit zeigen statt „Start“.

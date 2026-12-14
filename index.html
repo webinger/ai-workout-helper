@@ -83,6 +83,9 @@ button{cursor:pointer}
 .hist .card{display:block}
 .empty{text-align:center;color:var(--mute);padding:40px 20px}
 .stats{display:flex;gap:14px;margin-top:6px;font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.08em;color:#C9A9BB}
+.cueb{display:block;margin-top:8px;background:none;border:0;padding:0;color:var(--pink2);font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.06em;text-align:left}
+.cue{position:relative;margin-top:8px;background:#F6EEF2;color:var(--plum);border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.4}
+.cue::before{content:"";position:absolute;top:-6px;left:18px;border:6px solid transparent;border-top:0;border-bottom-color:#F6EEF2}
 /* Editor, Bibliothek, Raster */
 .lnk{background:none;border:0;padding:0;color:var(--pink);font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.12em}
 .lnk2{background:none;border:0;padding:0;text-align:left;color:var(--ink)}
@@ -184,6 +187,34 @@ const SCH={
  pu_glute:{fit:['pump','glute','iso'],c:'pu',n:'Glute-Pump',r:[15,20],rest:50,tier:'T3',note:'Leichtes Gewicht, letzter Satz nahe am Versagen.'},
  pu_kick:{fit:['pump','iso'],c:'pu',n:'Kickback-Pump',r:[20,20],rest:45,tier:'T3',note:'20 pro Seite, letzter Satz nahe am Versagen.'}
 };
+/* ---------- Ausführung: Tempo und Hinweis (Hint-Blase im Training) ----------
+   Reihenfolge, das Spezifischere gewinnt: Prinzip (CUE.c) › Übungsart (CUE.kind) › Schema (sc.tempo, sc.cue) › Übung (EX.cue).
+   tempo = {ex:Exzentrik s, iso:Pause unten s, con:'explosiv'|'zügig'|'kontrolliert', top:Halten oben s} – später für Geschwindigkeitsmessung nutzbar. */
+const CUE={
+ c:{ad:{tempo:{ex:2,iso:0,con:'zügig',top:0},t:'Kontrolliert ablassen, zügig hoch, Pausen kurz halten. Gleichmäßiges Tempo über alle Wdh.'},
+    hy:{tempo:{ex:3,iso:1,con:'kraftvoll',top:0},t:'2–3 s ablassen, unten kurz in der Dehnung halten, kraftvoll hoch. Volle Bewegung, die gedehnte Position bringt den stärksten Reiz.'},
+    pb:{tempo:{ex:2,iso:0,con:'explosiv',top:0},t:'Kontrolliert ab (ca. 2 s), mit maximaler Absicht hoch. Technik bleibt bei jeder Wdh. gleich.'},
+    kr:{tempo:{ex:2,iso:0,con:'explosiv',top:0},t:'Jede Wdh. so schnell wie möglich hoch, kontrolliert ab. Technik vor Gewicht, 1–2 Wdh. Reserve, außer beim AMRAP-Satz.'},
+    pu:{tempo:{ex:2,iso:0,con:'zügig',top:1},t:'Ständige Spannung, nicht ablegen. Oben 1 s fest anspannen, letzter Satz nahe am Versagen.'}},
+ kind:{haupt:'Rumpf fest anspannen (Bracing), volle Bewegungsamplitude.',
+    glute:'Hüfte oben ganz strecken und 1 s den Po anspannen. Rippen unten, Becken leicht einrollen, kein Hohlkreuz.',
+    iso:'Langsam und sauber, Zielmuskel spüren, kein Schwung.',
+    core:'Beim Anspannen ausatmen, Becken einrollen, unterer Rücken bleibt ruhig.',
+    pump:'Leichtes Gewicht, Fokus aufs Brennen im Zielmuskel, kein Schwung.'}
+};
+const EXCUE={thrust:'Kinn zur Brust, Blick nach vorn. Schienbeine oben senkrecht.',thrust_pump:'Kinn zur Brust, oben halten, nicht ganz ablassen.',
+ abd:'Oberkörper leicht nach vorn lehnen, das trifft den oberen Po stärker.',abd_pump:'Leicht nach vorn lehnen, außen kurz halten.',
+ sldl:'Hüfte nach hinten schieben, Stange nah am Bein, Dehnung im Beinbeuger. Rücken neutral.',khdl:'Hüfte nach hinten, Hanteln nah am Bein, Rücken neutral.',
+ back:'Rücken rund lassen und Füße leicht nach außen drehen, dann arbeitet vor allem der Po.',
+ lunge:'Leicht nach vorn geneigt, Druck über die vordere Ferse, das betont den Po.',sq:'Knie folgen den Zehen, so tief, wie der Rücken neutral bleibt.',
+ press:'Füße hoch und breit für mehr Po, Gesäß bleibt auf dem Polster.',ham:'Hüfte aufs Polster drücken, langsam ablassen.',
+ kick:'Oberkörper leicht vorgebeugt, Bein nach hinten oben, oben kurz halten.',kick_pump:'Oberkörper leicht vorgebeugt, oben kurz halten.',
+ latzug:'Brust raus, Ellbogen zur Hüfte ziehen.',ruder:'Ellbogen zur Hüfte, Schulterblatt nach hinten unten.',
+ schraeg:'Schulterblätter zusammen und unten, Hanteln kontrolliert tief.',schulter:'Rippen unten, Hanteln über den Schultern drücken.'};
+function cueOf(t,id,sc){const e=EXA(id),k=kindOf(id),cat=sc&&sc.c&&CUE.c[sc.c]?sc.c:(S.cat||'ad'),base=CUE.c[cat]||CUE.c.ad;
+  const tempo=Object.assign({},base.tempo,sc&&sc.tempo||{});
+  const lines=[sc&&sc.cue||base.t,e.cue||EXCUE[id]||CUE.kind[k]].filter(Boolean);
+  return{tempo,lines,tTxt:`${tempo.ex} s ab${tempo.iso?' · '+tempo.iso+' s halten':''} · ${tempo.con} hoch${tempo.top?' · '+tempo.top+' s oben':''}`}}
 /* ---------- Speicher ---------- */
 let S={plan:null,cat:'ad',day:0,hist:{},sessions:[],cur:null,ov:{},tm:{},custom:{},sch:{},exc:{}};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=Object.assign(S,r)}catch(e){}
@@ -346,7 +377,7 @@ function train(){
   <div class="stats" id="stats"></div>
   <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><div class="tier ${x.t}" style="${x.t==='T3'?'border-color:#F6EEF2':''}">${x.t}</div><h1 class="t" style="margin:0">${esc(e.n)}</h1></div>
   <div class="dots">${c.ex.map((y,j)=>`<i class="${y.sets.every(s=>s.done)?'d':j===c.i?'c':''}"></i>`).join('')}</div>
-  <div class="lm">Ziel: <b>${x.sets.length} × ${rr(x.rr)} Wdh.</b> · ${esc(x.sc)}${x.scn?'<br>'+esc(x.scn):''}${e.note?' · '+esc(e.note):''}<br>${S.hist[x.id]?'Letztes Mal: '+esc(lastTxt(x.id))+'<br>':''}<span style="color:#D9BFCD">${x.why}</span></div></div>
+  <div class="lm">Ziel: <b>${x.sets.length} × ${rr(x.rr)} Wdh.</b> · ${esc(x.sc)}${x.scn?'<br>'+esc(x.scn):''}${e.note?' · '+esc(e.note):''}<br>${S.hist[x.id]?'Letztes Mal: '+esc(lastTxt(x.id))+'<br>':''}<span style="color:#D9BFCD">${x.why}</span>${(()=>{const q=cueOf(x.t,x.id,SCHA()[x.sid]);return`<button type="button" class="cueb" id="cueb" aria-expanded="${!S.cueOff}">💡 AUSFÜHRUNG · ${esc(q.tTxt).toUpperCase()}</button>${S.cueOff?'':`<div class="cue">${q.lines.map(esc).join('<br>')}</div>`}`})()}</div></div>
   <div class="wrap"><div class="sets">${x.sets.map((s,j)=>`<div class="set ${j===ci?'cur':''}"><div class="n">${j+1}${s.a?'<small>AMRAP</small>':''}${s.p?`<small>${fmt(s.p)} %</small>`:''}</div>
    <div class="fld"><button type="button" data-a="w-" data-j="${j}" aria-label="Weniger Gewicht">−</button><input inputmode="decimal" data-f="w" data-j="${j}" value="${s.w==null?'':fmt(s.w)}" placeholder="kg" aria-label="Gewicht Satz ${j+1}"><span>KG</span><button type="button" data-a="w+" data-j="${j}" aria-label="Mehr Gewicht">+</button></div>
    <div class="fld"><button type="button" data-a="r-" data-j="${j}" aria-label="Weniger Wiederholungen">−</button><input inputmode="numeric" data-f="r" data-j="${j}" value="${s.r}" aria-label="Wiederholungen Satz ${j+1}"><span>WDH</span><button type="button" data-a="r+" data-j="${j}" aria-label="Mehr Wiederholungen">+</button></div>
@@ -356,6 +387,7 @@ function train(){
   </div>
   <div class="bar"><button class="btn ghost" id="prev" type="button" ${c.i===0?'disabled':''} aria-label="Vorherige Übung">‹</button><button class="btn" id="next" type="button">${c.i<c.ex.length-1?'Nächste Übung':'Training beenden'}</button></div></div>`;
   drawStats();
+  document.getElementById('cueb').onclick=()=>{S.cueOff=!S.cueOff;save();train()};
   app.querySelectorAll('input').forEach(inp=>{inp.onfocus=()=>setTimeout(()=>{try{inp.select();inp.setSelectionRange(0,inp.value.length)}catch(e){}},0);inp.onmouseup=ev=>ev.preventDefault()});
   app.querySelectorAll('input[data-f]').forEach(inp=>inp.onchange=()=>{const s=x.sets[+inp.dataset.j];if(inp.dataset.f==='w'){s.w=snap(num(inp.value),e);for(let k=+inp.dataset.j+1;k<x.sets.length;k++)if(!x.sets[k].done&&!x.grid)x.sets[k].w=s.w}else s.r=Math.max(0,Math.round(num(inp.value)||0));save();setTimeout(train,0)});
   app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,s=x.sets[j],a=b.dataset.a,inc=e.inc||1;
