@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Neues App-Icon im Kilo-Stil
+
+- **Problem/Auslöser:** Beim Installieren der neuen App zeigte das Handy noch das alte blaue Icon.
+- **Entscheidung:** Neues Icon „SL“ in Oswald auf Plum (#2B1424), L in Pink, darunter ein pinker Balken; als 192 und 512 px, jeweils für „any“ und „maskable“ (Inhalt im sicheren Bereich). Neue Dateinamen (smartlift-192/512.png), damit kein altes Icon aus dem Cache kommt; das Archiv unter /alt/ behält das blaue Icon. Theme- und Hintergrundfarbe im Manifest auf Plum.
+- **Ergebnis:** Bereits installierte Apps behalten das alte Icon, bis sie einmal deinstalliert und neu installiert werden.
+
 ## 14.12.2026 · Glute-Pump an den Oberkörper-Tagen, Schema-Kategorie „Pump“
 
 - **Problem/Auslöser:** Martin (Sprachanruf) will an den Oberkörper-Tagen am Ende zwei kurze Glute-Pump-Blöcke (Kabel-Kickbacks, Hip Thrust Maschine oder Abduktion, 15–20 Wdh., Kickbacks 20 pro Seite, leicht, 45–60 s Pause, letzter Satz nahe Versagen). Tag unter einer Stunde, Oberkörper definiert statt bullig, Bauch nur leicht/mittel ohne schwere Rotationen. Frage: Gibt es Pump als Kategorie?
