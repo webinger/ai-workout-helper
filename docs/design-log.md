@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Glute-Pump an den Oberkörper-Tagen, Schema-Kategorie „Pump“
+
+- **Problem/Auslöser:** Martin (Sprachanruf) will an den Oberkörper-Tagen am Ende zwei kurze Glute-Pump-Blöcke (Kabel-Kickbacks, Hip Thrust Maschine oder Abduktion, 15–20 Wdh., Kickbacks 20 pro Seite, leicht, 45–60 s Pause, letzter Satz nahe Versagen). Tag unter einer Stunde, Oberkörper definiert statt bullig, Bauch nur leicht/mittel ohne schwere Rotationen. Frage: Gibt es Pump als Kategorie?
+- **Entscheidung:** Neue Kategorie „Pump“ in der Schema-Bibliothek mit „Glute-Pump“ (T3, 15–20, Pause 0:50) und „Kickback-Pump“ (T3, 20 pro Seite, Pause 0:45); gilt bei jedem Prinzip. Oberkörper Drücken zuerst: + Kickbacks 2 Sätze, + Abduktion (Pump) 3 Sätze. Oberkörper Ziehen zuerst: + Kickbacks 2 Sätze, + Hip Thrust Maschine (Pump) 3 Sätze. Oblique Crunch gestrichen (Rotation), Beinheben bleibt mit 2 Sätzen. Grundübungen unverändert. Gilt auch für die 3- und 4-Tage-Varianten. Pump-Übungen haben eigene Kennungen, damit ihr leichtes Gewicht nicht die schwere Progression von Hip Thrust und Abduktion verfälscht.
+- **Ergebnis:** Geschätzt ca. 45–50 Min pro Oberkörper-Tag. Per Playwright geprüft, keine Seitenfehler. Nicht auf dem Handy geprüft.
+
 ## 14.12.2026 · Prinzip-Wahl und Schema-Bibliothek mit Kategorien
 
 - **Problem/Auslöser:** Martin will wie bei Zero to Hero ein Prinzip wählen (z. B. Ausdauer & Definition), und die App soll pro Übung das passende Schema aus einer Progressions-Datenbank mit Kategorien nehmen.

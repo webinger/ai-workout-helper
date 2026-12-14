@@ -113,16 +113,19 @@ const EX={
  isohigh:{n:'Iso-Lateral High Row',inc:5,r:[10,12],up:1},
  schultermp:{n:'Schulterdrücken sitzend Multipresse',inc:5,r:[10,12],up:1},
  ham:{n:'Beinbeuger liegend Maschine',inc:2.5,r:[12,15]},
+ kick_pump:{n:'Kabel-Kickbacks mit Fußschlaufe (Pump)',inc:2.5,r:[20,20],note:'pro Seite',tag:'pump'},
+ thrust_pump:{n:'Hip Thrust Maschine (Pump)',inc:5,r:[15,20],tag:'pump'},
+ abd_pump:{n:'Abduktionsmaschine (Pump)',inc:2.5,r:[15,20],tag:'pump'},
  kick:{n:'Kickbacks am Kabelturm',inc:2.5,r:[15,20],note:'pro Bein',tag:'iso'}
 };
 const L1=['Beine & Po 1',[['T1','sq',4],['T2','sldl',4],['T2','lunge',3],['T3','back',3]]];
-const UA=['Oberkörper · Drücken zuerst',[['T1','schraeg',4],['T2','ruder',3],['T2','schulter',3],['T2','latzug',3],['T3','beinheben',2],['T3','oblique',2]]];
+const UA=['Oberkörper · Drücken zuerst + Glute-Pump',[['T1','schraeg',4],['T2','ruder',3],['T2','schulter',3],['T2','latzug',3],['T3','kick_pump',2],['T3','abd_pump',3],['T3','beinheben',2]]];
 const L3=['Beine & Po 3',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','abd',3]]];
-const UB=['Oberkörper · Ziehen zuerst',[['T2','isolow',3],['T2','bankmp',3],['T2','isohigh',3],['T2','schultermp',3],['T3','beinheben',2],['T3','oblique',2]]];
+const UB=['Oberkörper · Ziehen zuerst + Glute-Pump',[['T2','isolow',3],['T2','bankmp',3],['T2','isohigh',3],['T2','schultermp',3],['T3','kick_pump',2],['T3','thrust_pump',3],['T3','beinheben',2]]];
 const L5=['Beine & Po 5',[['T1','sq',4],['T1','thrust',4],['T2','sldl',3],['T3','ham',3],['T3','kick',3]]];
 const D=([n,s])=>({n,s});
 const PLANS={
- 3:{n:'Ausdauer Definition · 3 Tage',sub:'2× Beine & Po, 1× Oberkörper. Abgeleitet vom 5-Tage-Plan.',days:[D(['Beine & Po A',[['T1','sq',4],['T2','sldl',4],['T2','lunge',3],['T3','back',3],['T3','abd',3]]]),D(['Oberkörper',[['T1','schraeg',4],['T2','ruder',3],['T2','schulter',3],['T2','latzug',3],['T3','beinheben',2],['T3','oblique',2]]]),D(['Beine & Po B',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','ham',3],['T3','kick',3]]])]},
+ 3:{n:'Ausdauer Definition · 3 Tage',sub:'2× Beine & Po, 1× Oberkörper. Abgeleitet vom 5-Tage-Plan.',days:[D(['Beine & Po A',[['T1','sq',4],['T2','sldl',4],['T2','lunge',3],['T3','back',3],['T3','abd',3]]]),D(['Oberkörper + Glute-Pump',[['T1','schraeg',4],['T2','ruder',3],['T2','schulter',3],['T2','latzug',3],['T3','kick_pump',2],['T3','abd_pump',3],['T3','beinheben',2]]]),D(['Beine & Po B',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','ham',3],['T3','kick',3]]])]},
  4:{n:'Ausdauer Definition · 4 Tage',sub:'2× Beine & Po, 2× Oberkörper (Drücken und Ziehen im Wechsel). Abgeleitet vom 5-Tage-Plan.',days:[D(L1),D(UA),D(['Beine & Po 3',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','abd',3],['T3','kick',3]]]),D(UB)]},
  5:{n:'Ausdauer Definition · 5 Tage',sub:'Dein Studioplan (Booty Bombshell): 3× Beine & Po, 2× Oberkörper. Tag 2 Drücken zuerst, Tag 4 Ziehen zuerst.',days:[D(L1),D(UA),D(L3),D(UB),D(L5)]}
 };
@@ -133,7 +136,8 @@ const CATS=[
  {id:'ad',n:'Ausdauer & Definition',d:'Viele Wiederholungen, kurze Pausen, Ja/Nein nach Kilo-Regel. Für Definition und Kraftausdauer.'},
  {id:'hy',n:'Hypertrophie',d:'Muskelaufbau nach Bret Contreras: T1 schwer 6–10, T2 8–12, T3 Burn 12–20.'},
  {id:'pb',n:'Powerbuilding',d:'Kraft in den Grundübungen, Muskelaufbau im Zubehör.'},
- {id:'kr',n:'Kraft',d:'Wenige Wiederholungen, lange Pausen, angelehnt an GZCLP-Stufen.'}
+ {id:'kr',n:'Kraft',d:'Wenige Wiederholungen, lange Pausen, angelehnt an GZCLP-Stufen.'},
+ {id:'pu',n:'Pump',d:'Kurze Blöcke am Ende: leichtes Gewicht, 15–20 Wdh., 45–60 s Pause, letzter Satz nahe am Versagen. Gilt bei jedem Prinzip.'}
 ];
 const SCH={
  ad_t1:{c:'ad',n:'AD Grundübung',r:[12,12],rest:90,tier:'T1'},
@@ -150,9 +154,11 @@ const SCH={
  pb_t3:{c:'pb',n:'Powerbuilding T3',r:[12,15],rest:60,tier:'T3'},
  kr_t1:{c:'kr',n:'GZCLP T1',r:[3,3],rest:180,tier:'T1',amrap:1},
  kr_t2:{c:'kr',n:'GZCLP T2',r:[10,10],rest:120,tier:'T2'},
- kr_t3:{c:'kr',n:'GZCLP T3',r:[15,15],rest:60,tier:'T3',amrap:1}
+ kr_t3:{c:'kr',n:'GZCLP T3',r:[15,15],rest:60,tier:'T3',amrap:1},
+ pu_glute:{c:'pu',n:'Glute-Pump',r:[15,20],rest:50,tier:'T3',note:'Leichtes Gewicht, letzter Satz nahe am Versagen.'},
+ pu_kick:{c:'pu',n:'Kickback-Pump',r:[20,20],rest:45,tier:'T3',note:'20 pro Seite, letzter Satz nahe am Versagen.'}
 };
-function autoSch(cat,t,id){const e=EX[id];
+function autoSch(cat,t,id){const e=EX[id];if(e.tag==='pump')return id==='kick_pump'?'pu_kick':'pu_glute';
   if(cat==='ad'){if(e.tag==='core')return'ad_core';if(e.tag==='iso')return'ad_iso';if(e.tag==='glute')return'ad_glute';if(e.up||id==='lunge')return'ad_t2';if(t==='T1'||id==='sldl'||id==='khdl')return'ad_t1';return'ad_t2l'}
   return cat+'_'+t.toLowerCase()}
 const schOf=(t,id)=>SCH[(S.ov||{})[id]]||SCH[autoSch(S.cat||'ad',t,id)];
@@ -204,7 +210,7 @@ function choose(){
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{S.cat=S.cat||'ad';S.plan=+b.dataset.p;PLAN=PLANS[S.plan];S.day=0;pick=0;save();view='home';home()});
 }
 function start(i){
-  S.cur={day:i,i:0,start:Date.now(),ex:PLAN.days[i].s.map(([t,id,n])=>{const r=rec(id,n),e=EX[id];const sc=schOf(t,id);return{t,id,sc:sc.n,rr:sc.r,rest:sc.rest,korr:r.korr||0,why:r.why,ok:null,sets:Array.from({length:r.sets},()=>({w:e.bw?0:r.w,r:sc.r[1],done:false}))}})};
+  S.cur={day:i,i:0,start:Date.now(),ex:PLAN.days[i].s.map(([t,id,n])=>{const r=rec(id,n),e=EX[id];const sc=schOf(t,id);return{t,id,sc:sc.n,scn:sc.note||'',rr:sc.r,rest:sc.rest,korr:r.korr||0,why:r.why,ok:null,sets:Array.from({length:r.sets},()=>({w:e.bw?0:r.w,r:sc.r[1],done:false}))}})};
   save();view='train';train();
 }
 function train(){
@@ -213,7 +219,7 @@ function train(){
   app.innerHTML=`<div class="tr"><div class="hd"><div class="top"><div class="k">Tag ${c.day+1} · Übung ${c.i+1}/${c.ex.length}</div><button class="menu" id="mn" type="button">MENÜ</button></div>
   <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><div class="tier ${x.t}" style="${x.t==='T3'?'border-color:#F6EEF2':''}">${x.t}</div><h1 class="t" style="margin:0">${esc(e.n)}</h1></div>
   <div class="dots">${c.ex.map((y,j)=>`<i class="${y.sets.every(s=>s.done)?'d':j===c.i?'c':''}"></i>`).join('')}</div>
-  <div class="lm">Ziel: <b>${x.sets.length} × ${rr(x.rr)} Wdh.</b> · ${esc(x.sc)}${e.note?' '+e.note:''}<br>${S.hist[x.id]?'Letztes Mal: '+esc(lastTxt(x.id))+'<br>':''}<span style="color:#D9BFCD">${esc(x.why)}</span></div></div>
+  <div class="lm">Ziel: <b>${x.sets.length} × ${rr(x.rr)} Wdh.</b> · ${esc(x.sc)}${x.scn?'<br>'+esc(x.scn):''}${e.note?' '+e.note:''}<br>${S.hist[x.id]?'Letztes Mal: '+esc(lastTxt(x.id))+'<br>':''}<span style="color:#D9BFCD">${esc(x.why)}</span></div></div>
   <div class="wrap"><div class="sets">${x.sets.map((s,j)=>`<div class="set ${j===ci?'cur':''}"><div class="n">${j+1}</div>
    <div class="fld"><button type="button" data-a="w-" data-j="${j}" aria-label="Weniger Gewicht">−</button><input inputmode="decimal" data-f="w" data-j="${j}" value="${s.w==null?'':fmt(s.w)}" placeholder="kg" aria-label="Gewicht Satz ${j+1}"><span>KG</span><button type="button" data-a="w+" data-j="${j}" aria-label="Mehr Gewicht">+</button></div>
    <div class="fld"><button type="button" data-a="r-" data-j="${j}" aria-label="Weniger Wiederholungen">−</button><input inputmode="numeric" data-f="r" data-j="${j}" value="${s.r}" aria-label="Wiederholungen Satz ${j+1}"><span>WDH</span><button type="button" data-a="r+" data-j="${j}" aria-label="Mehr Wiederholungen">+</button></div>
