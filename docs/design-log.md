@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · Schema-Auswahl zeigt nur passende Schemata
+
+- **Problem/Auslöser:** Martin: Beim Schema wählen pro Übung sollen nur die passenden Schemata erscheinen, nicht alle. Dafür braucht die Schema-Datenbank eine Kategorisierung.
+- **Entscheidung:** Jedes Schema trägt drei Merkmale: Prinzip (Kategorie), Tier und neu „Passt zu“ (Übungsart: Grundübung, Glute, Isolation, Rumpf, Pump). Die Übungsart einer Übung kommt aus ihrem Tag, sonst gilt sie als Grundübung. Die Auswahl zeigt Schemata aus dem gewählten Prinzip plus eigene, die zum Tier oder ausdrücklich zur Übungsart passen. Pump-Schemata erscheinen nur bei Pump-Übungen und leichten T3-Übungen. Vorauswahl und aktuelle Wahl sind immer sichtbar. „Alle Schemata anzeigen“ schaltet auf die ganze Bibliothek um. Im Schema-Editor lässt sich „Passt zu“ für eigene Schemata setzen (nichts gewählt = alle Übungen), Bibliothek und Detailansicht zeigen es an.
+- **Ergebnis:** Statt 17 Schemata stehen pro Übung meist 1–3 zur Wahl. Per Playwright für alle Übungen von Tag 1 und 2 geprüft, keine Seitenfehler.
+
 ## 14.12.2026 · Schema-Editor mit Raster
 
 - **Problem/Auslöser:** Martin nennt Zero to Hero als Vorbild: Progressionsschemata als eigene, wiederverwendbare Objekte mit Raster (Workouts × Sätze, Zelle = Wdh. × % Trainings-Max). „Schließ alles ab.“

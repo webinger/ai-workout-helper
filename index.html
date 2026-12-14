@@ -165,23 +165,23 @@ const CATS=[
 ];
 const PRINC=CATS.filter(c=>['ad','hy','pb','kr'].includes(c.id));
 const SCH={
- ad_t1:{c:'ad',n:'AD Grundübung',r:[12,12],rest:90,tier:'T1'},
- ad_glute:{c:'ad',n:'AD Glute',r:[12,15],rest:90,tier:'T1'},
- ad_t2:{c:'ad',n:'AD Zubehör',r:[10,12],rest:75,tier:'T2'},
- ad_t2l:{c:'ad',n:'AD Beine Zubehör',r:[12,15],rest:75,tier:'T2'},
- ad_iso:{c:'ad',n:'AD Isolation',r:[15,20],rest:45,tier:'T3'},
- ad_core:{c:'ad',n:'AD Rumpf',r:[15,20],rest:45,tier:'T3'},
- hy_t1:{c:'hy',n:'Bret T1',r:[6,10],rest:150,tier:'T1'},
- hy_t2:{c:'hy',n:'Bret T2',r:[8,12],rest:90,tier:'T2'},
- hy_t3:{c:'hy',n:'Bret T3',r:[12,20],rest:60,tier:'T3'},
- pb_t1:{c:'pb',n:'Powerbuilding T1',r:[5,8],rest:180,tier:'T1'},
- pb_t2:{c:'pb',n:'Powerbuilding T2',r:[8,12],rest:120,tier:'T2'},
- pb_t3:{c:'pb',n:'Powerbuilding T3',r:[12,15],rest:60,tier:'T3'},
- kr_t1:{c:'kr',n:'GZCLP T1 (Raster)',rest:180,tier:'T1',grid:[[{r:3,p:85},{r:3,p:85},{r:3,p:85},{r:3,p:85},{r:3,p:85,a:1}],[{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5,a:1}],[{r:3,p:90},{r:3,p:90},{r:3,p:90},{r:3,p:90},{r:3,p:90,a:1}]]},
- kr_t2:{c:'kr',n:'GZCLP T2',r:[10,10],rest:120,tier:'T2'},
- kr_t3:{c:'kr',n:'GZCLP T3',r:[15,15],rest:60,tier:'T3',amrap:1},
- pu_glute:{c:'pu',n:'Glute-Pump',r:[15,20],rest:50,tier:'T3',note:'Leichtes Gewicht, letzter Satz nahe am Versagen.'},
- pu_kick:{c:'pu',n:'Kickback-Pump',r:[20,20],rest:45,tier:'T3',note:'20 pro Seite, letzter Satz nahe am Versagen.'}
+ ad_t1:{fit:['haupt'],c:'ad',n:'AD Grundübung',r:[12,12],rest:90,tier:'T1'},
+ ad_glute:{fit:['glute'],c:'ad',n:'AD Glute',r:[12,15],rest:90,tier:'T1'},
+ ad_t2:{fit:['haupt'],c:'ad',n:'AD Zubehör',r:[10,12],rest:75,tier:'T2'},
+ ad_t2l:{fit:['haupt','glute'],c:'ad',n:'AD Beine Zubehör',r:[12,15],rest:75,tier:'T2'},
+ ad_iso:{fit:['iso','pump'],c:'ad',n:'AD Isolation',r:[15,20],rest:45,tier:'T3'},
+ ad_core:{fit:['core'],c:'ad',n:'AD Rumpf',r:[15,20],rest:45,tier:'T3'},
+ hy_t1:{fit:['haupt','glute'],c:'hy',n:'Bret T1',r:[6,10],rest:150,tier:'T1'},
+ hy_t2:{fit:['haupt','glute'],c:'hy',n:'Bret T2',r:[8,12],rest:90,tier:'T2'},
+ hy_t3:{fit:['iso','core','pump'],c:'hy',n:'Bret T3',r:[12,20],rest:60,tier:'T3'},
+ pb_t1:{fit:['haupt','glute'],c:'pb',n:'Powerbuilding T1',r:[5,8],rest:180,tier:'T1'},
+ pb_t2:{fit:['haupt','glute'],c:'pb',n:'Powerbuilding T2',r:[8,12],rest:120,tier:'T2'},
+ pb_t3:{fit:['iso','core','pump'],c:'pb',n:'Powerbuilding T3',r:[12,15],rest:60,tier:'T3'},
+ kr_t1:{fit:['haupt','glute'],c:'kr',n:'GZCLP T1 (Raster)',rest:180,tier:'T1',grid:[[{r:3,p:85},{r:3,p:85},{r:3,p:85},{r:3,p:85},{r:3,p:85,a:1}],[{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5,a:1}],[{r:3,p:90},{r:3,p:90},{r:3,p:90},{r:3,p:90},{r:3,p:90,a:1}]]},
+ kr_t2:{fit:['haupt','glute'],c:'kr',n:'GZCLP T2',r:[10,10],rest:120,tier:'T2'},
+ kr_t3:{fit:['iso','core','pump'],c:'kr',n:'GZCLP T3',r:[15,15],rest:60,tier:'T3',amrap:1},
+ pu_glute:{fit:['pump','glute','iso'],c:'pu',n:'Glute-Pump',r:[15,20],rest:50,tier:'T3',note:'Leichtes Gewicht, letzter Satz nahe am Versagen.'},
+ pu_kick:{fit:['pump','iso'],c:'pu',n:'Kickback-Pump',r:[20,20],rest:45,tier:'T3',note:'20 pro Seite, letzter Satz nahe am Versagen.'}
 };
 /* ---------- Speicher ---------- */
 let S={plan:null,cat:'ad',day:0,hist:{},sessions:[],cur:null,ov:{},tm:{},custom:{},sch:{},exc:{}};
@@ -211,6 +211,13 @@ function autoSch(cat,t,id){const e=EXA(id);if(e.tag==='pump')return id==='kick_p
   return cat+'_'+t.toLowerCase()}
 const schId=(t,id)=>{const o=S.ov[id];return o&&SCHA()[o]?o:autoSch(S.cat||'ad',t,id)};
 const schOf=(t,id)=>SCHA()[schId(t,id)];
+/* Kategorisierung: Prinzip (c), Tier, Übungsart (fit). Übungsart einer Übung aus ihrem Tag, sonst Grundübung. */
+const KINDS={haupt:'Grundübung',glute:'Glute',iso:'Isolation',core:'Rumpf',pump:'Pump'};
+const kindOf=id=>{const t=EXA(id).tag;return KINDS[t]?t:'haupt'};
+function fitsEx(v,t,id){const k=kindOf(id),cat=S.cat||'ad',fitK=!v.fit||!v.fit.length||v.fit.includes(k);
+  if(v.c==='pu')return k==='pump'||(fitK&&t==='T3');
+  if(v.c!==cat&&v.c!=='eigen')return false;
+  return fitK&&(v.tier===t||(v.fit&&v.fit.length&&v.fit.includes(k)&&k!=='haupt'))}
 const gridRange=g=>{const a=g.flat().map(c=>c.r);return[Math.min(...a),Math.max(...a)]};
 const schRange=sc=>sc.grid?gridRange(sc.grid):sc.r;
 const schDesc=sc=>sc.grid?`Raster · ${sc.grid.length} Workouts · ${rr(gridRange(sc.grid))} Wdh. · % vom Max`:`${rr(sc.r)} Wdh.${sc.amrap?' (letzter Satz AMRAP)':''}`;
@@ -416,13 +423,15 @@ function menu(){
   on('m-hist',()=>{back=ret;hist()});on('m-plan',choose);on('m-close',()=>{});
 }
 /* ---------- Schema-Bibliothek und Editor ---------- */
-function libRows(sel,act){return CATS.map(c=>{const rows=Object.entries(SCHA()).filter(([k,v])=>v.c===c.id);return`<div class="k" style="color:var(--mute);margin:16px 0 4px">${esc(c.n)}</div><div style="font-size:12px;color:var(--mute);margin-bottom:6px">${esc(c.d)}</div>`+(rows.length?rows.map(([k,v])=>`<button type="button" class="li" data-${act}="${k}" style="${k===sel?'color:var(--pink)':''}">${k===sel?'✓ ':''}${esc(v.n)} <span class="mt">· ${v.tier} · ${schDesc(v).toUpperCase()} · PAUSE ${mmss(v.rest)}</span></button>`).join(''):'<div class="mt" style="padding:6px 4px">NOCH KEINE</div>')}).join('')}
-function pickSch(t,id){
+const fitTxt=v=>v.fit&&v.fit.length?v.fit.map(f=>KINDS[f]).join(', ').toUpperCase():'ALLE ÜBUNGEN';
+function libRows(sel,act,flt,keep){return CATS.map(c=>{const rows=Object.entries(SCHA()).filter(([k,v])=>v.c===c.id&&(!flt||flt(v)||(keep||[]).includes(k)));if(flt&&!rows.length)return'';return`<div class="k" style="color:var(--mute);margin:16px 0 4px">${esc(c.n)}</div><div style="font-size:12px;color:var(--mute);margin-bottom:6px">${esc(c.d)}</div>`+(rows.length?rows.map(([k,v])=>`<button type="button" class="li" data-${act}="${k}" style="${k===sel?'color:var(--pink)':''}">${k===sel?'✓ ':''}${esc(v.n)} <span class="mt">· ${v.tier} · ${schDesc(v).toUpperCase()} · PAUSE ${mmss(v.rest)} · FÜR ${fitTxt(v)}</span></button>`).join(''):'<div class="mt" style="padding:6px 4px">NOCH KEINE</div>')}).join('')}
+function pickSch(t,id,all){
   const auto=autoSch(S.cat||'ad',t,id),cur=schId(t,id);
-  openS(`<h2>Schema wählen</h2><div class="nm">${esc(EXA(id).n)}</div><div style="font-size:13px;color:var(--mute);margin:4px 0 6px">Vorauswahl über Prinzip und Tier (${t}): <b>${esc(SCH[auto]?SCH[auto].n:auto)}</b>. Deine Wahl gilt für diese Übung an allen Tagen.</div>
-  ${S.ov[id]?'<button type="button" class="li" id="s-auto">↺ Zurück zur Vorauswahl</button>':''}${libRows(cur,'s')}<button type="button" class="li" id="s-x">Schließen</button>`);
+  openS(`<h2>Schema wählen</h2><div class="nm">${esc(EXA(id).n)}</div><div style="font-size:13px;color:var(--mute);margin:4px 0 6px">${all?'Alle Schemata.':`Passend zu Prinzip <b>${esc(catN(S.cat))}</b>, Tier <b>${t}</b> und Übungsart <b>${KINDS[kindOf(id)]}</b>.`} Vorauswahl: <b>${esc(SCH[auto]?SCH[auto].n:auto)}</b>. Deine Wahl gilt für diese Übung an allen Tagen.</div>
+  ${S.ov[id]?'<button type="button" class="li" id="s-auto">↺ Zurück zur Vorauswahl</button>':''}${all?libRows(cur,'s'):libRows(cur,'s',v=>fitsEx(v,t,id),[auto,cur])}<button type="button" class="li" id="s-all">${all?'Nur passende anzeigen':'Alle Schemata anzeigen'}</button><button type="button" class="li" id="s-x">Schließen</button>`);
   sheet.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(b.dataset.s===auto)delete S.ov[id];else S.ov[id]=b.dataset.s;save();closeS();home()});
   const a=document.getElementById('s-auto');if(a)a.onclick=()=>{delete S.ov[id];save();closeS();home()};
+  document.getElementById('s-all').onclick=()=>pickSch(t,id,!all);
   document.getElementById('s-x').onclick=closeS;
 }
 function library(){
@@ -435,7 +444,7 @@ function library(){
   wireMenu();
 }
 function schemaDetail(k){const v=SCHA()[k],own=!!S.sch[k],used=Object.values(S.ov).filter(x=>x===k).length;
-  openS(`<h2>${esc(v.n)}</h2><div class="mt">${esc(catN(v.c)).toUpperCase()} · ${v.tier} · PAUSE ${mmss(v.rest)}</div><div style="font-size:14px;margin:8px 0">${esc(schDesc(v))}${v.note?'<br>'+esc(v.note):''}</div>
+  openS(`<h2>${esc(v.n)}</h2><div class="mt">${esc(catN(v.c)).toUpperCase()} · ${v.tier} · PAUSE ${mmss(v.rest)} · FÜR ${fitTxt(v)}</div><div style="font-size:14px;margin:8px 0">${esc(schDesc(v))}${v.note?'<br>'+esc(v.note):''}</div>
   ${v.grid?gridPreview(v.grid):''}
   ${own?'<button type="button" class="li" id="d-ed">✎ Bearbeiten</button>':''}<button type="button" class="li" id="d-cp">⧉ Kopieren und bearbeiten</button>${own?`<button type="button" class="li" id="d-rm" style="color:var(--pink)">✕ Löschen${used?` (von ${used} Übung${used>1?'en':''} genutzt)`:''}</button>`:''}<button type="button" class="li" id="d-x">Schließen</button>`);
   const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=()=>{closeS();f()}};
@@ -451,7 +460,8 @@ function schemaEditor(k,draft){
   <div class="card" style="display:block"><label class="k" for="sn" style="color:var(--mute)">Name</label><div class="fld" style="margin-top:4px"><input id="sn" value="${esc(v.n)}" style="text-align:left;padding:0 10px"></div>
    <div class="k" style="color:var(--mute);margin-top:12px">Tier</div><div class="seg2">${['T1','T2','T3'].map(t=>`<button type="button" data-t="${t}" aria-pressed="${v.tier===t}">${t}</button>`).join('')}</div>
    <div class="k" style="color:var(--mute);margin-top:12px">Pause</div><div class="mini"><button type="button" id="p-">−</button><span class="mt" style="font-size:14px">${mmss(v.rest)}</span><button type="button" id="p+">+</button></div>
-   <div class="k" style="color:var(--mute);margin-top:12px">Art</div><div class="seg2"><button type="button" id="ty-r" aria-pressed="${!isG}">WDH.-BEREICH + JA/NEIN</button><button type="button" id="ty-g" aria-pressed="${isG}">RASTER % VOM MAX</button></div></div>
+   <div class="k" style="color:var(--mute);margin-top:12px">Art</div><div class="seg2"><button type="button" id="ty-r" aria-pressed="${!isG}">WDH.-BEREICH + JA/NEIN</button><button type="button" id="ty-g" aria-pressed="${isG}">RASTER % VOM MAX</button></div>
+   <div class="k" style="color:var(--mute);margin-top:12px">Passt zu (nichts gewählt = alle Übungen)</div><div class="seg2">${Object.entries(KINDS).map(([f,n])=>`<button type="button" data-fit="${f}" aria-pressed="${!!(v.fit||[]).includes(f)}">${n.toUpperCase()}</button>`).join('')}</div></div>
   ${isG?`<div class="card" style="display:block"><div class="k" style="color:var(--mute)">Raster: Spalten = Workouts nacheinander, Zeilen = Sätze. Zelle antippen zum Ändern.</div>${gridEdit(v.grid)}<div class="small"><button type="button" id="g-addc">+ WORKOUT</button>${v.grid.length>1?'<button type="button" id="g-rmc">− LETZTES WORKOUT</button>':''}</div><div class="hint">Nach dem letzten Workout mit Ja steigt dein Trainings-Max um den Gewichtsschritt der Übung, dann beginnt das Raster von vorn.</div></div>`
   :`<div class="card" style="display:block"><div class="k" style="color:var(--mute)">Wiederholungen von bis</div><div style="display:flex;gap:10px;margin-top:6px"><div class="mini"><button type="button" id="lo-">−</button><span class="mt" style="font-size:14px">${v.r[0]}</span><button type="button" id="lo+">+</button></div><div class="mini"><button type="button" id="hi-">−</button><span class="mt" style="font-size:14px">${v.r[1]}</span><button type="button" id="hi+">+</button></div></div>
    <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="am" ${v.amrap?'checked':''}> Letzter Satz AMRAP (so viele wie möglich)</label></div>`}
@@ -459,6 +469,7 @@ function schemaEditor(k,draft){
   const re=()=>schemaEditor();
   document.getElementById('sn').oninput=e=>{v.n=e.target.value};
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{v.tier=b.dataset.t;re()});
+  app.querySelectorAll('[data-fit]').forEach(b=>b.onclick=()=>{const f=b.dataset.fit,a=v.fit=v.fit||[];const i=a.indexOf(f);if(i<0)a.push(f);else a.splice(i,1);re()});
   document.getElementById('p-').onclick=()=>{v.rest=Math.max(15,v.rest-15);re()};document.getElementById('p+').onclick=()=>{v.rest=Math.min(600,v.rest+15);re()};
   document.getElementById('ty-r').onclick=()=>{if(v.grid){const g=gridRange(v.grid);delete v.grid;v.r=g}re()};
   document.getElementById('ty-g').onclick=()=>{if(!v.grid){const r=(v.r||[5,5])[1];v.grid=[[{r,p:75},{r,p:75},{r,p:75,a:1}],[{r,p:77.5},{r,p:77.5},{r,p:77.5,a:1}],[{r,p:80},{r,p:80},{r,p:80,a:1}]];delete v.r;delete v.amrap}re()};
