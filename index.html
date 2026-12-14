@@ -126,6 +126,8 @@ body.kpo .clip{display:none}
 .tbar span{position:absolute;right:0;top:7px;font-family:var(--fm);font-size:9px;font-weight:600;letter-spacing:.06em;color:#C9A9BB}.tbar.over span{color:#E0A35A}
 .tbar{margin-bottom:12px}
 .hd::after{content:var(--ver);position:absolute;top:calc(env(safe-area-inset-top,0px) + 3px);left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:8px;letter-spacing:.06em;color:#8E6A80;white-space:nowrap;pointer-events:none}
+html,body{overscroll-behavior:none}
+body.cmp .hd::after{display:none}
 /* Editor, Bibliothek, Raster */
 .lnk{background:none;border:0;padding:0;color:var(--pink);font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.12em}
 .lnk2{background:none;border:0;padding:0;text-align:left;color:var(--ink)}
@@ -163,7 +165,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v19 · 14.12. 14:23';
+const VER='v21 · 14.12. 14:30';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -451,10 +453,12 @@ let stInt=null,kp=null,clip=null,setVal=()=>{};
 const kpEl=document.createElement('div');kpEl.className='kp';kpEl.id='kp';document.body.append(kpEl);
 const clEl=document.createElement('div');clEl.className='clip';document.body.append(clEl);
 function drawClip(){if(!clip||view!=='train'){clEl.classList.remove('on');return}clEl.innerHTML=`<span>📋 ${fmt(clip.v)} ${clip.f==='w'?'KG':'WDH.'} · TIPPE FELD ZUM EINFÜGEN</span><button type="button" aria-label="Einfügen beenden">✕</button>`;clEl.classList.add('on');clEl.querySelector('button').onclick=()=>{clip=null;drawClip()}}
-function openKp(f,j){kp=mkKp(f,j);drawKp();train();const a=app.querySelector('.nv.act');if(a)a.scrollIntoView({block:'center',behavior:'smooth'})}
+/* Aktives Feld über den Nummernblock schieben; danach ist der Hintergrund gesperrt (kein Scrollen, solange der Block offen ist). */
+function placeAct(){const a=app.querySelector('.nv.act');if(!a)return;requestAnimationFrame(()=>{const kh=kpEl.offsetHeight||380,hh=(app.querySelector('.hd')||{}).offsetHeight||0,rc=a.getBoundingClientRect(),want=hh+Math.max(8,(innerHeight-kh-hh-rc.height)/2);lockS=Date.now()+400;scrollTo(0,scrollY+rc.top-want)})}
+function openKp(f,j){document.body.classList.add('cmp');kp=mkKp(f,j);drawKp();train();placeAct()}
 /* Gewicht zweigeteilt: ganze kg über Ziffern, Nachkomma per Schnellwahl ,00/,25/,50/,75 (Kurzhantel nur ganze kg) */
 function mkKp(f,j){const x=S.cur.ex[S.cur.i],s=x.sets[j]||{},w=f==='w'&&s.w!=null?s.w:null;return{f,j,buf:'',fresh:true,dec:w!=null?Math.round((w-Math.floor(w))*100):0,db:f==='w'&&gran(EXA(x.id))>=1}}
-function closeKp(){kp=null;kpEl.classList.remove('on');document.body.classList.remove('kpo');app.querySelectorAll('.nv.act').forEach(b=>b.classList.remove('act'))}
+function closeKp(){kp=null;kpEl.classList.remove('on');document.body.classList.remove('kpo');document.documentElement.classList.remove('lock');app.querySelectorAll('.nv.act').forEach(b=>b.classList.remove('act'))}
 function drawKp(){if(!kp||view!=='train'||!S.cur){closeKp();return}const x=S.cur.ex[S.cur.i],s=x.sets[kp.j];if(!s){closeKp();return}
   const ww=kp.f==='w',cw=s.w==null?'':String(Math.floor(s.w)),cur=kp.fresh?(ww?cw:String(s.r)):kp.buf,dec=String(kp.dec).padStart(2,'0');
   kpEl.innerHTML=`<div class="kph"><span class="k">Satz ${kp.j+1} · ${ww?'Gewicht kg':'Wiederholungen'}</span><b class="${kp.fresh?'fr':''}">${cur||'&nbsp;'}${ww&&!kp.db?`<i class="kpd">,${dec}</i>`:''}</b></div>
@@ -463,11 +467,11 @@ function drawKp(){if(!kp||view!=='train'||!S.cur){closeKp();return}const x=S.cur
   <div class="kpr"><button type="button" data-k="x">Fertig</button><button type="button" data-k="n" class="nx">Weiter ›</button></div>`;
   {const av=app.querySelector('.nv.act');if(av){av.textContent=(cur||'')+(ww&&!kp.db&&cur?','+dec:'')||(ww?'kg':'0');av.classList.toggle('ph',!cur)}}
   kpEl.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{kp.dec=+b.dataset.d;if(kp.fresh){kp.buf=s.w==null?'':String(Math.floor(s.w));kp.fresh=false}drawKp()});
-  kpEl.classList.add('on');document.body.classList.add('kpo');
+  kpEl.classList.add('on');document.body.classList.add('kpo');document.documentElement.classList.add('lock');
   kpEl.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
     if(k==='x'||k==='n'){if(!kp.fresh)setVal(kp.f,kp.j,kp.buf===''?null:num(kp.buf)+(kp.f==='w'&&!kp.db?kp.dec/100:0));save();
       if(k==='n'){const n=S.cur.ex[S.cur.i].sets.length;if(kp.f==='w')kp=mkKp('r',kp.j);else if(kp.j+1<n)kp=mkKp('w',kp.j+1);else kp=null}else kp=null;
-      train();if(kp){drawKp();const a=app.querySelector('.nv.act');if(a)a.scrollIntoView({block:'center',behavior:'smooth'})}else closeKp();return}
+      train();if(kp){drawKp();placeAct()}else closeKp();return}
     if(k==='⌫'){kp.buf=kp.fresh?'':kp.buf.slice(0,-1);kp.fresh=false}
     else{if(kp.fresh){kp.buf='';kp.fresh=false}if(kp.buf.length<4)kp.buf+=k}
     drawKp()})}
@@ -677,14 +681,16 @@ function toast(t){const d=document.createElement('div');d.textContent=t;d.style.
 /* ---------- Start ---------- */
 /* Wischen im Training: links = nächste Übung, rechts = vorherige. Nicht in Eingabefeldern, Tabellen oder bei offenem Sheet; Training beenden nur per Taste. */
 let sw=null;
-document.addEventListener('touchstart',ev=>{const t=ev.target;sw=null;if(view!=='train'||!S.cur||ev.touches.length>1||sheet.classList.contains('on')||t.closest('input,.fld,.gridw,.timer,.cue'))return;sw={x:ev.touches[0].clientX,y:ev.touches[0].clientY,t:Date.now()}},{passive:true});
+document.addEventListener('touchmove',ev=>{if(document.body.classList.contains('kpo')&&!ev.target.closest('.kp'))ev.preventDefault()},{passive:false});
+document.addEventListener('wheel',ev=>{if(document.body.classList.contains('kpo'))ev.preventDefault()},{passive:false});
+document.addEventListener('touchstart',ev=>{const t=ev.target;sw=null;const tx=ev.touches[0].clientX,ty=ev.touches[0].clientY;if(ty<48||ty>innerHeight-48||tx<24||tx>innerWidth-24||document.body.classList.contains('kpo')||view!=='train'||!S.cur||ev.touches.length>1||sheet.classList.contains('on')||t.closest('input,.fld,.gridw,.timer,.cue'))return;sw={x:ev.touches[0].clientX,y:ev.touches[0].clientY,t:Date.now()}},{passive:true});
 document.addEventListener('touchend',ev=>{if(!sw||view!=='train'||!S.cur)return;const d=ev.changedTouches[0],dx=d.clientX-sw.x,dy=d.clientY-sw.y,dt=Date.now()-sw.t;sw=null;
   if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6||dt>700)return;const c=S.cur;
   closeKp();if(dx<0&&c.i<c.ex.length-1){c.i++;save();app.classList.remove('sl','sr');void app.offsetWidth;train();app.classList.add('sl');scrollTo(0,0)}
   else if(dx>0&&c.i>0){c.i--;save();app.classList.remove('sl','sr');void app.offsetWidth;train();app.classList.add('sr');scrollTo(0,0)}},{passive:true});
 /* Kopf beim Runterscrollen kompakt, beim Hochscrollen wieder groß. Höhenänderung wird per Scroll ausgeglichen, damit nichts springt. */
 let lastY=0,lockS=0;
-addEventListener('scroll',()=>{const y=scrollY,dy=y-lastY;lastY=y;if(Date.now()<lockS)return;const h=app.querySelector('.hd');if(!h)return;const c=document.body.classList.contains('cmp');
+addEventListener('scroll',()=>{const y=scrollY,dy=y-lastY;lastY=y;if(Date.now()<lockS||document.body.classList.contains('kpo'))return;const h=app.querySelector('.hd');if(!h)return;const c=document.body.classList.contains('cmp');
   let want=c;if(!c&&dy>6&&y>h.offsetHeight-50&&document.documentElement.scrollHeight-innerHeight>h.offsetHeight-20)want=true;else if(c&&(dy<-6||y<10))want=false;if(want===c)return;
   const h0=h.offsetHeight;document.body.classList.toggle('cmp',want);const d=h.offsetHeight-h0;lockS=Date.now()+250;if(y>10)scrollBy(0,d);lastY=scrollY},{passive:true});
 document.addEventListener('focusin',ev=>{const t=ev.target;if(t.matches&&t.matches('input[inputmode]'))setTimeout(()=>{try{t.select()}catch(e){}},0)});

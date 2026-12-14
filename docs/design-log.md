@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · v21 · 14.12. 14:30 · Nummernblock: Kopf kompakt, Hintergrund fest, Systemgesten stören nicht
+
+- **Problem/Auslöser:** Martin: Beim Bearbeiten soll der obere Bereich kleiner werden; der Hintergrund scrollt, während der Zahleneditor offen ist, das Feld muss fix bleiben; Wischen über das ganze Handy (Systemmenü holen) darf die Oberfläche nicht stören.
+- **Entscheidung:** Öffnen des Nummernblocks schaltet den Kopf kompakt und schiebt das aktive Feld mittig zwischen Kopf und Block. Solange der Block offen ist, ist Scrollen gesperrt (Touch- und Mausrad-Bewegung außerhalb des Blocks werden abgefangen), der Kopf bleibt dabei sichtbar. Kein Overscroll/Pull-to-Refresh mehr (overscroll-behavior: none). Übungs-Wischen ignoriert Gesten, die am oberen/unteren Rand (48 px) oder seitlichen Rand (24 px) beginnen, also typische System- und Zurück-Gesten, und ist bei offenem Block aus. Versionszeile im kompakten Kopf ausgeblendet, damit nichts überlappt.
+- **Ergebnis:** Per Playwright geprüft (Mausrad bei offenem Block ändert nichts, „Weiter“ hält das neue Feld sichtbar). Nicht auf dem echten Handy geprüft.
+
 ## 14.12.2026 · v19 · Sollzeit-Balken und Versionsanzeige
 
 - **Problem/Auslöser:** Martin sagt Ja zum dezenten Fortschrittsbalken mit Sollzeit. Außerdem will er oben ganz klein Version und Uhrzeit des letzten Updates sehen, um im Gym zu erkennen, ob der neueste Stand geladen ist.
