@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · v22 · 14.12. 14:32 · Lade-Animation, Ursache altes blaues Splash-Logo
+
+- **Problem/Auslöser:** Martin sieht beim App-Wechsel weiterhin das alte blaue Logo und wünscht sich eine Lade-Animation.
+- **Entscheidung:** Geprüft: Manifest, Icons (192/512, any + maskable), theme- und background_color (#2B1424) sowie apple-touch-icon zeigen alle auf das neue Icon; das Archiv /alt/ nutzt eigene Dateien (icon-192/512.png). Ursache ist die auf Android installierte WebAPK: Splash und Icon werden bei der Installation eingebrannt und von Chrome nur selten (frühestens nach ca. einem Tag, oft gar nicht) aktualisiert. Lösung für Martin: App einmal deinstallieren und über Chrome neu installieren. Zusätzlich eigene Lade-Animation in der App: „SL“ mit Balken in Berry auf Plum, darunter ein laufender Ladebalken; beim Start 0,6 s, beim Zurückkehren nach mehr als 5 Min im Hintergrund 0,5 s, blendet weich aus und blockiert nichts.
+- **Ergebnis:** Per Playwright geprüft. Screenshot: [screens/neu-ladeanimation.png](screens/neu-ladeanimation.png)
+
 ## 14.12.2026 · v21 · 14.12. 14:30 · Nummernblock: Kopf kompakt, Hintergrund fest, Systemgesten stören nicht
 
 - **Problem/Auslöser:** Martin: Beim Bearbeiten soll der obere Bereich kleiner werden; der Hintergrund scrollt, während der Zahleneditor offen ist, das Feld muss fix bleiben; Wischen über das ganze Handy (Systemmenü holen) darf die Oberfläche nicht stören.

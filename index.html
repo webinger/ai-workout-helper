@@ -128,6 +128,14 @@ body.kpo .clip{display:none}
 .hd::after{content:var(--ver);position:absolute;top:calc(env(safe-area-inset-top,0px) + 3px);left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:8px;letter-spacing:.06em;color:#8E6A80;white-space:nowrap;pointer-events:none}
 html,body{overscroll-behavior:none}
 body.cmp .hd::after{display:none}
+#boot{position:fixed;inset:0;z-index:50;background:var(--plum);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .25s}
+#boot.off{opacity:0;pointer-events:none}
+#boot .bl{font-family:var(--fd);font-weight:700;font-size:64px;color:var(--pink);letter-spacing:.02em;line-height:1;display:flex;flex-direction:column;align-items:center;gap:6px;animation:bp .9s ease-out}
+#boot .bl i{display:block;width:72px;height:6px;background:var(--pink);border-radius:1px}
+#boot .bb{width:120px;height:3px;border-radius:2px;background:#4A2740;overflow:hidden}
+#boot .bb i{display:block;height:100%;width:40%;background:var(--pink2);border-radius:2px;animation:bs .8s ease-in-out infinite}
+@keyframes bs{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@keyframes bp{0%{transform:scale(.92);opacity:0}60%{opacity:1}100%{transform:none}}
 /* Editor, Bibliothek, Raster */
 .lnk{background:none;border:0;padding:0;color:var(--pink);font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.12em}
 .lnk2{background:none;border:0;padding:0;text-align:left;color:var(--ink)}
@@ -158,6 +166,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 </style>
 </head>
 <body>
+<div id="boot" aria-hidden="true"><div class="bl">SL<i></i></div><div class="bb"><i></i></div></div>
 <div id="app"></div>
 <div class="timer" id="timer" role="status" aria-live="polite"><div class="k" style="color:#aaa">PAUSE</div><div class="c" id="tc">0:00</div><button id="tplus" type="button">+30 S</button><button id="tskip" type="button" style="margin-left:auto">WEITER</button></div>
 <div class="veil" id="veil"></div>
@@ -165,7 +174,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v21 · 14.12. 14:30';
+const VER='v22 · 14.12. 14:32';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -695,6 +704,9 @@ addEventListener('scroll',()=>{const y=scrollY,dy=y-lastY;lastY=y;if(Date.now()<
   const h0=h.offsetHeight;document.body.classList.toggle('cmp',want);const d=h.offsetHeight-h0;lockS=Date.now()+250;if(y>10)scrollBy(0,d);lastY=scrollY},{passive:true});
 document.addEventListener('focusin',ev=>{const t=ev.target;if(t.matches&&t.matches('input[inputmode]'))setTimeout(()=>{try{t.select()}catch(e){}},0)});
 if(!plan()){S.cur=null;choose()}else if(S.cur){home();resumeAsk()}else home();
+/* Lade-Animation: beim Start kurz (0,6 s, max. 1 s), beim Zurückkehren nach mehr als 5 Min im Hintergrund 0,5 s. Blockiert nichts. */
+{const bt=document.getElementById('boot'),off=()=>bt.classList.add('off');setTimeout(off,600);let hid=0;
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>3e5){bt.classList.remove('off');setTimeout(off,500)}})}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
