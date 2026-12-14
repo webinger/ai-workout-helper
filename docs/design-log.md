@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 14.12.2026 · v35 · 14.12. 15:07 · Gewichtsfeld beim Bearbeiten zweigeteilt
+
+- **Problem/Auslöser:** Martin (Screenshot): Beim Bearbeiten überlappen „40“, „KG“, „,00“ und „+“. Wunsch: zwei Eingabefelder mit Komma dazwischen, rechts etwas schmaler, bis „Weiter“ oder das Wdh.-Feld getippt wird; danach wieder ein normales Feld.
+- **Entscheidung:** Solange ein Gewicht (Langhantel/Maschine) bearbeitet wird, zeigt das Feld zwei Kästchen „40 , 25“: links Vorkomma (etwas breiter), rechts Nachkomma. ± und „KG“ sind in dieser Zeit ausgeblendet. Markiert ist der Teil, der gerade gesetzt wird: Ziffern → links, Schnellwahl ,00/,25/,50/,75 → rechts. Eine neu getippte Zahl setzt das Nachkomma auf ,00 zurück. Beim Wechsel ins Wdh.-Feld, mit „Weiter“, „Fertig“ oder Tipp außerhalb wird es wieder ein normales Feld mit ± und Einheit. Kurzhanteln bleiben einteilig (ganze kg).
+- **Ergebnis:** Per Playwright geprüft (40 → ,25 → 40,25; Weiter; neue Zahl 5 ohne altes Nachkomma). Screenshot: [screens/neu-gewicht-zweigeteilt.png](screens/neu-gewicht-zweigeteilt.png)
+
 ## 14.12.2026 · v34 · 14.12. 15:00 · Keine aufblitzende Scrollbar
 
 - **Problem/Auslöser:** Martin: Ab und zu blinkt rechts eine Scrollbar auf, obwohl der Inhalt nicht scrollen müsste.

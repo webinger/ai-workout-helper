@@ -117,7 +117,14 @@ body.c3 .tr .hd .t{font-size:17px!important}body.c3 .tr .hd .tier{width:26px;hei
 .tbar .tt{opacity:0;font-weight:600;color:#F6EEF2}body.c3 .tbar .tt{opacity:1}
 body.cmp .hd .menu{padding:3px 8px}
 .nv{flex:1;min-width:0;height:100%;border:0;background:none;font-family:var(--fm);font-size:16px;font-weight:600;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-.nv.ph{color:#B5B2BC;font-weight:500}.nv.act{background:#FBEAF1;box-shadow:inset 0 0 0 2px var(--pink);border-radius:2px}
+.nv.ph{color:#B5B2BC;font-weight:500}
+/* Gewicht im Bearbeiten: zwei Teilfelder Vorkomma , Nachkomma; ± und Einheit ausgeblendet, damit nichts überlappt */
+.fld.split>button,.fld.split>span{display:none}
+.fld.split .nv.act{display:flex;align-items:center;justify-content:center;gap:2px;box-shadow:none;background:none;padding:0 4px}
+.nv .pi,.nv .pd{display:flex;align-items:center;justify-content:center;height:36px;border-radius:4px;border:1.5px solid var(--line);background:#fff;font-weight:600}
+.nv .pi{flex:1.25;min-width:0}.nv .pd{flex:1;min-width:0;color:var(--mute)}
+.nv .pi.on,.nv .pd.on{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink);background:#FBEAF1;color:var(--ink)}
+.nv .pc{font-style:normal;font-weight:700}.nv.act{background:#FBEAF1;box-shadow:inset 0 0 0 2px var(--pink);border-radius:2px}
 .fld{-webkit-user-select:none;user-select:none}
 .kp{position:fixed;left:0;right:0;bottom:0;z-index:8;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))!important;background:var(--plum);color:#fff;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .15s;-webkit-user-select:none;user-select:none}
 .kp.on{transform:none}
@@ -200,7 +207,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v34 · 14.12. 15:00';
+const VER='v35 · 14.12. 15:07';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -505,22 +512,23 @@ document.addEventListener('pointerdown',ev=>{if(kp&&!ev.target.closest('.kp,.nv'
 function openKp(f,j){commitKp();setLv(3);kp=mkKp(f,j);drawKp();train();placeAct()}
 /* Gewicht zweigeteilt: ganze kg über Ziffern, Nachkomma per Schnellwahl ,00/,25/,50/,75 (Kurzhantel nur ganze kg) */
 function mkKp(f,j){const x=S.cur.ex[S.cur.i],s=x.sets[j]||{},w=f==='w'&&s.w!=null?s.w:null;return{f,j,buf:'',fresh:true,dec:w!=null?Math.round((w-Math.floor(w))*100):0,db:f==='w'&&gran(EXA(x.id))>=1}}
-function closeKp(){commitKp();kp=null;kpEl.classList.remove('on');document.body.classList.remove('kpo');document.documentElement.classList.remove('lock');app.querySelectorAll('.nv.act').forEach(b=>b.classList.remove('act'))}
+function closeKp(){commitKp();kp=null;app.querySelectorAll('.fld.split').forEach(f=>f.classList.remove('split'));app.querySelectorAll('.nv.act').forEach(b=>{try{const q=S.cur.ex[S.cur.i].sets[+b.dataset.j],v=b.dataset.f==='w'?q.w:q.r;b.textContent=v==null?'–':fmt(v);b.classList.toggle('ph',v==null)}catch(e){}});kpEl.classList.remove('on');document.body.classList.remove('kpo');document.documentElement.classList.remove('lock');app.querySelectorAll('.nv.act').forEach(b=>b.classList.remove('act'))}
 function drawKp(){if(!kp||view!=='train'||!S.cur){closeKp();return}const x=S.cur.ex[S.cur.i],s=x.sets[kp.j];if(!s){closeKp();return}
   const ww=kp.f==='w',cw=s.w==null?'':String(Math.floor(s.w)),cur=kp.fresh?(ww?cw:String(s.r)):kp.buf,dec=String(kp.dec).padStart(2,'0');
   kpEl.innerHTML=GRAB+`<div class="kph"><span class="k">Satz ${kp.j+1} · ${ww?'Gewicht kg':'Wiederholungen'}</span><b class="${kp.fresh?'fr':''}">${cur||'&nbsp;'}${ww&&!kp.db?`<i class="kpd">,${dec}</i>`:''}</b></div>
   ${ww&&!kp.db?`<div class="kpdec">${[0,25,50,75].map(d=>`<button type="button" data-d="${d}" aria-pressed="${kp.dec===d}">,${String(d).padStart(2,'0')}</button>`).join('')}</div>`:''}
   <div class="kpg">${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k?`<button type="button" data-k="${k}">${k}</button>`:'<span></span>').join('')}</div>
   <div class="kpr"><button type="button" data-k="x">Fertig</button><button type="button" data-k="n" class="nx">Weiter ›</button></div>`;
-  {const av=app.querySelector('.nv.act');if(av){av.textContent=(cur||'')+(ww&&!kp.db&&cur?','+dec:'')||(ww?'–':'0');av.classList.toggle('ph',!cur)}}
-  kpEl.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{kp.dec=+b.dataset.d;if(kp.fresh){kp.buf=s.w==null?'':String(Math.floor(s.w));kp.fresh=false}liveKp();drawKp()});
+  {const av=app.querySelector('.nv.act');if(av){const sp=ww&&!kp.db,fl=av.closest('.fld');app.querySelectorAll('.fld.split').forEach(f=>{if(f!==fl)f.classList.remove('split')});if(fl)fl.classList.toggle('split',sp);
+   if(sp){av.classList.remove('ph');av.innerHTML=`<b class="pi${kp.part!=='d'?' on':''}">${cur||'–'}</b><i class="pc">,</i><b class="pd${kp.part==='d'?' on':''}">${dec}</b>`}else{av.textContent=cur||(ww?'–':'0');av.classList.toggle('ph',!cur)}}}
+  kpEl.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{kp.dec=+b.dataset.d;kp.part='d';if(kp.fresh){kp.buf=s.w==null?'':String(Math.floor(s.w));kp.fresh=false}liveKp();drawKp()});
   kpEl.classList.add('on');document.body.classList.add('kpo');document.documentElement.classList.add('lock');
   kpEl.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
     if(k==='x'||k==='n'){if(!kp.fresh)setVal(kp.f,kp.j,kp.buf===''?null:num(kp.buf)+(kp.f==='w'&&!kp.db?kp.dec/100:0));save();
       if(k==='n'){const n=S.cur.ex[S.cur.i].sets.length;if(kp.f==='w')kp=mkKp('r',kp.j);else if(kp.j+1<n)kp=mkKp('w',kp.j+1);else kp=null}else kp=null;
       train();if(kp){drawKp();placeAct()}else closeKp();return}
     if(k==='⌫'){kp.buf=kp.fresh?'':kp.buf.slice(0,-1);kp.fresh=false}
-    else{if(kp.fresh){kp.buf='';kp.fresh=false}if(kp.buf.length<4)kp.buf+=k}
+    else{kp.part='i';if(kp.fresh){kp.buf='';kp.dec=0;kp.fresh=false}if(kp.buf.length<4)kp.buf+=k}
     liveKp();drawKp()})}
 /* Sollzeit: pro Satz ca. 3,5 s je Wdh. (mind. 30 s), Pause nach jedem Satz außer dem letzten der Übung, 60 s Wechsel pro Übung */
 const target=c=>c.ex.reduce((a,x)=>a+60+x.sets.reduce((b,q,k)=>b+Math.max(30,(q.r||10)*3.5)+(k<x.sets.length-1?(x.rest||REST[x.t]||90):0),0),0)*1000;
