@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 17.12.2026 · v49 · Powerbuilding: Gewichtsbereich, Topset, RIR-Bereich, Pause pro Übung
+
+- **Problem/Auslöser:** Franz: Ideen aus der Referenz-App (Gewichtsbereich als Kurve, Topset, RIR, Satzpause) für den Powerbuilding-Modus nutzen, soweit sinnvoll. Bodybuilding bleibt sein Hauptmodus.
+- **Entscheidung:** (1) T1 mit % vom Max zeigt eine kleine Glockenkurve: Ziel, untere und obere Grenze (±4 % vom Ziel), Marke für das aktuelle Gewicht. Nicht in Testwochen. (2) Topset + Back-off als Einstellung im Wochenplan (Powerbuilding, Standard aus): Satz 1 Topset, danach −8 % Gewicht und +2 Wdh. (3) RIR als Bereich (von/bis) pro Übung, Standard bleibt der Wert aus Plan oder Wochenplan. (4) Satzpause pro Übung wählbar, dazu Auto-Start nach dem Abhaken als Einstellung (Standard an, wie bisher). Varianten mit Faktor und GPP-Modus bewusst weggelassen, weil sie das Max-Modell ändern.
+- **Ergebnis:** Defaults ändern nichts, Bodybuilding verhält sich wie vorher. Neue Felder `restO`, `rirO`, `pbTop`, `autoRest` sind optional, alte Daten laufen unverändert. Per Playwright geprüft (Powerbuilding mit und ohne Topset, Bodybuilding, Pause, RIR, Auto-Start aus).
+
 ## 17.12.2026 · v48 · Modus Frau/Mann vorerst entfernt
 
 - **Problem/Auslöser:** Franz: Die App ist erstmal nur für das „Girly Ziel“, ein Männer-Modus wird später neu überlegt.
