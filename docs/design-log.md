@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 17.12.2026 · v50 · Neutrale Namen statt Personen- und Markennamen
+
+- **Problem/Auslöser:** Franz: Personen- und Markennamen sollten aus der App verschwinden.
+- **Entscheidung:** Sichtbare Namen umbenannt: Plan „Bennett“ heißt „Ausgewogen mit Glute-Fokus“ (Squat-zuerst-Variante „Ausgewogen, Squat zuerst“), Schemata „Bret T1 bis T3“ heißen „Bodybuilding T1 bis T3“, „GZCLP T1 bis T3“ heißen „Kraft T1 bis T3“, im Studioplan entfällt der Markenname. Interne IDs und Schlüssel (be5, be_*, hy_t1 …) bleiben, damit alte Daten und Backups weiter funktionieren. Frühere Verlaufseinträge behalten den alten Schemanamen als Text.
+- **Ergebnis:** Reine Umbenennung ohne Logikänderung. Per Playwright geprüft (Planansicht, Bibliothek, Profil). Dieses Log nennt die alten Namen weiter, weil es die Historie beschreibt.
+
 ## 17.12.2026 · v49 · Powerbuilding: Gewichtsbereich, Topset, RIR-Bereich, Pause pro Übung
 
 - **Problem/Auslöser:** Franz: Ideen aus der Referenz-App (Gewichtsbereich als Kurve, Topset, RIR, Satzpause) für den Powerbuilding-Modus nutzen, soweit sinnvoll. Bodybuilding bleibt sein Hauptmodus.
