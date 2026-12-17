@@ -208,7 +208,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v36 · 14.12. 15:12';
+const VER='v37 · 17.12. Glute-Hybrid-Plan';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -234,7 +234,19 @@ const EX={
  kick_pump:{n:'Kabel-Kickbacks mit Fußschlaufe (Pump)',inc:2.5,note:'pro Seite',tag:'pump'},
  thrust_pump:{n:'Hip Thrust Maschine (Pump)',inc:5,tag:'pump'},
  abd_pump:{n:'Abduktionsmaschine (Pump)',inc:2.5,tag:'pump'},
- kick:{n:'Kickbacks am Kabelturm',inc:2.5,note:'pro Bein',tag:'iso'}
+ kick:{n:'Kickbacks am Kabelturm',inc:2.5,note:'pro Bein',tag:'iso'},
+ bbthrust:{n:'Langhantel Hip Thrusts',inc:5,tag:'glute'},
+ bbthrust_back:{n:'Hip Thrust Back-off (Pump)',inc:5,tag:'pump'},
+ sqhack:{n:'Kniebeugen oder Hackenschmidt',inc:5},
+ bss:{n:'Bulgarian Split Squats Kurzhantel (Po-Fokus)',inc:2,note:'pro Seite'},
+ frog:{n:'Banded Frog Pumps',inc:0,bw:1,tag:'pump'},
+ seiten:{n:'Seitheben (Kurzhantel, Kabelzug oder Maschine)',inc:1,tag:'iso',up:1},
+ revfly:{n:'Reverse Butterfly / Face Pulls',inc:2.5,tag:'iso',up:1},
+ kabelruder:{n:'Rudern am Kabelzug (eng, brustgestützt)',inc:2.5,up:1},
+ brust:{n:'Brustpresse oder Liegestütze',inc:5,up:1},
+ plank:{n:'Planks oder Dead Bugs',inc:0,bw:1,tag:'core'},
+ kabelabd:{n:'Kabel-Abduktion im Stehen',inc:2.5,note:'pro Seite',tag:'iso'},
+ wade:{n:'Wadenheben stehend',inc:5,tag:'iso'}
 };
 const L1=['Beine & Po 1',[['T1','sq',4],['T2','sldl',4],['T2','lunge',3],['T3','back',3]]];
 const UA=['Oberkörper · Drücken zuerst + Glute-Pump',[['T1','schraeg',4],['T2','ruder',3],['T2','schulter',3],['T2','latzug',3],['T3','kick_pump',2],['T3','abd_pump',3],['T3','beinheben',2]]];
@@ -245,6 +257,12 @@ const D=([n,s])=>({n,s});
 const PLANS={
  3:{sub:'2× Beine & Po, 1× Oberkörper. Abgeleitet vom 5-Tage-Plan.',days:[D(['Beine & Po A',[['T1','sq',4],['T2','sldl',4],['T2','lunge',3],['T3','back',3],['T3','abd',3]]]),D(['Oberkörper + Glute-Pump',[['T1','schraeg',4],['T2','ruder',3],['T2','schulter',3],['T2','latzug',3],['T3','kick_pump',2],['T3','abd_pump',3],['T3','beinheben',2]]]),D(['Beine & Po B',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','ham',3],['T3','kick',3]]])]},
  4:{sub:'2× Beine & Po, 2× Oberkörper (Drücken und Ziehen im Wechsel). Abgeleitet vom 5-Tage-Plan.',days:[D(L1),D(UA),D(['Beine & Po 3',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','abd',3],['T3','kick',3]]]),D(UB)]},
+ gl5:{d:5,wk:12,lbl:'5 Tage · Glute-Hybrid',sub:'12 Wochen Glute & Bikini-Hybrid (LULUL): Mo Lower 1, Di Upper 1, Do Lower 2, Fr Upper 2, Sa Lower 3. Mittwoch und Sonntag frei. Double Progression, Woche 12 ist Deload.',days:[
+  D(['Lower 1 · Glutes & Quads',[['T1','bbthrust',3,'gl_mo_thrust'],['T3','bbthrust_back',1,'gl_mo_backoff'],['T1','sqhack',3,'gl_mo_squat'],['T2','bss',3,'gl_mo_bss'],['T3','abd',3,'gl_mo_abd']]]),
+  D(['Upper 1 · Schulter & V-Form',[['T1','latzug',3,'gl_di_lat'],['T2','seiten',4,'gl_di_side'],['T2','schulter',2,'gl_di_press'],['T3','revfly',3,'gl_di_rev'],['T3','frog',3,'gl_di_frog']]]),
+  D(['Lower 2 · Hamstrings & Glutes',[['T1','sldl',3,'gl_do_rdl'],['T2','thrust',3,'gl_do_thrust'],['T2','ham',3,'gl_do_curl'],['T3','kabelabd',3,'gl_do_abd']]]),
+  D(['Upper 2 · Haltung & Core',[['T1','kabelruder',3,'gl_fr_row'],['T2','seiten',4,'gl_fr_side'],['T2','brust',2,'gl_fr_chest'],['T3','plank',3,'gl_fr_core'],['T3','abd_pump',3,'gl_fr_abd']]]),
+  D(['Lower 3 · Glute-Spezialtag',[['T1','thrust',3,'gl_sa_thrust'],['T2','back',3,'gl_sa_hyper'],['T3','kick',3,'gl_sa_kick'],['T3','wade',3,'gl_sa_calf']]])]},
  5:{sub:'Dein Studioplan (Booty Bombshell): 3× Beine & Po, 2× Oberkörper. Tag 2 Drücken zuerst, Tag 4 Ziehen zuerst.',days:[D(L1),D(UA),D(L3),D(UB),D(L5)]}
 };
 const REST={T1:120,T2:90,T3:60};
@@ -255,6 +273,7 @@ const CATS=[
  {id:'pb',n:'Powerbuilding',d:'Kraft in den Grundübungen, Muskelaufbau im Zubehör.'},
  {id:'kr',n:'Kraft',d:'Wenige Wiederholungen, lange Pausen. GZCLP T1 als Raster mit % vom Trainings-Max.'},
  {id:'pu',n:'Pump',d:'Kurze Blöcke am Ende: leichtes Gewicht, 15–20 Wdh., 45–60 s Pause, letzter Satz nahe am Versagen. Gilt bei jedem Prinzip.'},
+ {id:'gl',n:'Glute-Hybrid (LULUL)',d:'Schemata des 12-Wochen-Plans Glute & Bikini-Hybrid: Double Progression mit RIR-Angabe. Gehören zum Plan, nicht zu einem Prinzip.'},
  {id:'eigen',n:'Eigene Schemata',d:'Von dir angelegt oder kopiert. Wdh.-Bereich mit Ja/Nein oder Raster mit % vom Trainings-Max.'}
 ];
 const PRINC=CATS.filter(c=>['ad','hy','pb','kr'].includes(c.id));
@@ -276,7 +295,30 @@ const SCH={
  kr_t3:{fit:['iso','core','pump'],c:'kr',n:'GZCLP T3',r:[15,15],rest:60,tier:'T3',amrap:1},
  pb_pause:{fit:['haupt'],c:'pb',n:'Pausenkniebeuge (Raster)',rest:150,tier:'T2',note:'% vom Trainings-Max der normalen Kniebeuge.',grid:[[{r:4,p:65,tg:['pa']},{r:4,p:65,tg:['pa']},{r:4,p:65,tg:['pa']}],[{r:4,p:67.5,tg:['pa']},{r:4,p:67.5,tg:['pa']},{r:4,p:67.5,tg:['pa']}],[{r:4,p:70,tg:['pa']},{r:4,p:70,tg:['pa']},{r:4,p:70,tg:['pa']}]]},
  pu_glute:{fit:['pump','glute','iso'],c:'pu',n:'Glute-Pump',r:[15,20],rest:50,tier:'T3',note:'Leichtes Gewicht, letzter Satz nahe am Versagen.'},
- pu_kick:{fit:['pump','iso'],c:'pu',n:'Kickback-Pump',r:[20,20],rest:45,tier:'T3',note:'20 pro Seite, letzter Satz nahe am Versagen.'}
+ pu_kick:{fit:['pump','iso'],c:'pu',n:'Kickback-Pump',r:[20,20],rest:45,tier:'T3',note:'20 pro Seite, letzter Satz nahe am Versagen.'},
+ gl_mo_thrust:{fit:[],c:'gl',n:'Lower 1 · Hip Thrust',r:[6,8],rest:180,tier:'T1',rir:'1'},
+ gl_mo_backoff:{fit:[],c:'gl',n:'Lower 1 · Hip Thrust Back-off',r:[15,20],rest:60,tier:'T3',rir:'0',note:'Weniger Gewicht als im Hauptsatz. Pause im Plan nicht angegeben, 60 s als Vorgabe.'},
+ gl_mo_squat:{fit:[],c:'gl',n:'Lower 1 · Kniebeugen / Hack',r:[8,10],rest:150,tier:'T1',rir:'1–2'},
+ gl_mo_bss:{fit:[],c:'gl',n:'Lower 1 · Bulgarian Split Squats',r:[10,12],rest:120,tier:'T2',rir:'1–2'},
+ gl_mo_abd:{fit:[],c:'gl',n:'Lower 1 · Abduktoren vorgebeugt',r:[15,20],rest:60,tier:'T3',rir:'0–1',note:'Oberkörper vorgebeugt.'},
+ gl_di_lat:{fit:[],c:'gl',n:'Upper 1 · Latzug weiter Obergriff',r:[10,12],rest:120,tier:'T1',rir:'1–2'},
+ gl_di_side:{fit:[],c:'gl',n:'Upper 1 · Seitheben',r:[12,15],rest:90,tier:'T2',rir:'1'},
+ gl_di_press:{fit:[],c:'gl',n:'Upper 1 · Schulterdrücken',r:[10,12],rest:120,tier:'T2',rir:'2'},
+ gl_di_rev:{fit:[],c:'gl',n:'Upper 1 · Reverse Butterfly / Face Pulls',r:[15,20],rest:60,tier:'T3',rir:'1'},
+ gl_di_frog:{fit:[],c:'gl',n:'Plugin · Banded Frog Pumps',r:[20,25],rest:45,tier:'T3',rir:'0',note:'Optionales Glute-Plugin.',opt:1},
+ gl_do_rdl:{fit:[],c:'gl',n:'Lower 2 · Rumänisches Kreuzheben',r:[6,8],rest:180,tier:'T1',rir:'1–2'},
+ gl_do_thrust:{fit:[],c:'gl',n:'Lower 2 · Hip Thrust Maschine / Kas Bridge',r:[10,12],rest:120,tier:'T2',rir:'1'},
+ gl_do_curl:{fit:[],c:'gl',n:'Lower 2 · Beinbeuger',r:[10,12],rest:90,tier:'T2',rir:'1'},
+ gl_do_abd:{fit:[],c:'gl',n:'Lower 2 · Kabel-Abduktion',r:[15,20],rest:45,tier:'T3',rir:'0–1',note:'Pro Seite.'},
+ gl_fr_row:{fit:[],c:'gl',n:'Upper 2 · Rudern Kabelzug',r:[10,12],rest:120,tier:'T1',rir:'1–2'},
+ gl_fr_side:{fit:[],c:'gl',n:'Upper 2 · Seitheben',r:[15,20],rest:90,tier:'T2',rir:'1'},
+ gl_fr_chest:{fit:[],c:'gl',n:'Upper 2 · Brustpresse / Liegestütze',r:[12,15],rest:90,tier:'T2',rir:'2'},
+ gl_fr_core:{fit:[],c:'gl',n:'Upper 2 · Core',r:[30,30],rest:60,tier:'T3',rir:'',note:'Kein Wdh.-Bereich im Plan: Richtwert 30 s Halten (Plank) bzw. Wdh. (Dead Bug), nach Gefühl.'},
+ gl_fr_abd:{fit:[],c:'gl',n:'Plugin · Abduktoren-Maschine',r:[15,20],rest:60,tier:'T3',rir:'',note:'Optionales Glute-Plugin. Letzter Satz als Dropsatz.',opt:1},
+ gl_sa_thrust:{fit:[],c:'gl',n:'Lower 3 · Hip Thrust Maschine',r:[12,15],rest:120,tier:'T1',rir:'1',note:'Oben 2 s halten.'},
+ gl_sa_hyper:{fit:[],c:'gl',n:'Lower 3 · 45° Hyperextensions',r:[12,15],rest:90,tier:'T2',rir:'1',note:'Po-Fokus.'},
+ gl_sa_kick:{fit:[],c:'gl',n:'Lower 3 · Glute Kickbacks Kabelzug',r:[15,15],rest:45,tier:'T3',rir:'0–1',note:'Pro Seite.'},
+ gl_sa_calf:{fit:[],c:'gl',n:'Lower 3 · Wadenheben stehend',r:[12,15],rest:60,tier:'T3',rir:'1'}
 };
 /* ---------- Ausführung: Tempo und Hinweis (Hint-Blase im Training) ----------
    Reihenfolge, das Spezifischere gewinnt: Prinzip (CUE.c) › Übungsart (CUE.kind) › Schema (sc.tempo, sc.cue) › Übung (EX.cue).
@@ -347,8 +389,8 @@ const tmOf=id=>{const e=e1rm(S.tm[id]);return e?e*0.9:null};  // Trainings-Max =
 function autoSch(cat,t,id){const e=EXA(id);if(e.tag==='pump')return id==='kick_pump'?'pu_kick':'pu_glute';
   if(cat==='ad'){if(e.tag==='core')return'ad_core';if(e.tag==='iso')return'ad_iso';if(e.tag==='glute')return'ad_glute';if(e.up||id==='lunge')return'ad_t2';if(t==='T1'||id==='sldl'||id==='khdl')return'ad_t1';return'ad_t2l'}
   return cat+'_'+t.toLowerCase()}
-const schId=(t,id)=>{const o=S.ov[id];return o&&SCHA()[o]?o:autoSch(S.cat||'ad',t,id)};
-const schOf=(t,id)=>SCHA()[schId(t,id)];
+const schId=(t,id,x)=>{const o=S.ov[id];return o&&SCHA()[o]?o:x&&SCHA()[x]?x:autoSch(S.cat||'ad',t,id)};
+const schOf=(t,id,x)=>SCHA()[schId(t,id,x)];
 /* Kategorisierung: Prinzip (c), Tier, Übungsart (fit). Übungsart einer Übung aus ihrem Tag, sonst Grundübung. */
 const KINDS={haupt:'Grundübung',glute:'Glute',iso:'Isolation',core:'Rumpf',pump:'Pump'};
 const kindOf=id=>{const t=EXA(id).tag;return KINDS[t]?t:'haupt'};
@@ -360,11 +402,12 @@ const gridRange=g=>{const a=g.flat().map(c=>c.r);return[Math.min(...a),Math.max(
 const schRange=sc=>sc.grid?gridRange(sc.grid):sc.r;
 const schDesc=sc=>sc.grid?`Raster · ${sc.grid.length} Workouts · ${rr(gridRange(sc.grid))} Wdh. · % vom Max`:`${rr(sc.r)} Wdh.${sc.amrap?' (letzter Satz AMRAP)':''}`;
 /* ---------- Empfehlung: Raster oder Ja/Nein (Kilo-Prinzip: Ja steigert, 2× Nein → −10 % und +1 Satz) ---------- */
-function rec(t,id,n,wk){
-  const r0=rec0(t,id,n);if(!isDl(wk||curWeek()))return r0;
+function rec(t,id,n,wk,x){
+  const r0=rec0(t,id,n,x);if(!isDl(wk||curWeek()))return r0;
+  if(isGl())return Object.assign(r0,{dl:1,sets:r0.sets.slice(0,Math.max(1,Math.ceil(r0.sets.length/2))),why:'Deload-Woche: Sätze halbiert, Gewicht bleibt. '+r0.why});
   const e=EXA(id),c=Math.max(2,Math.ceil(r0.sets.length*0.6));return Object.assign(r0,{dl:1,korr:0,sets:r0.sets.slice(0,c).map(q=>Object.assign(q,{w:q.w&&!e.bw?roundTo(q.w*0.9,e.inc):q.w,a:0,p:q.p?q.p-10:q.p})),why:'Deload-Woche: weniger Sätze, −10 % Gewicht, locker bleiben. Zählt nicht für Ja/Nein. '+r0.why})}
-function rec0(t,id,n){
-  const e=EXA(id),sid=schId(t,id),sc=SCHA()[sid],h=(S.hist[id]||[]).filter(q=>!q.dl),tm=tmOf(id),last=h.length?h[h.length-1]:null;
+function rec0(t,id,n,x){
+  const e=EXA(id),sid=schId(t,id,x),sc=SCHA()[sid],h=(S.hist[id]||[]).filter(q=>!q.dl),tm=tmOf(id),last=h.length?h[h.length-1]:null;
   if(sc.grid){
     const k=h.filter(x=>x.sc===sid).length%sc.grid.length,col=sc.grid[k];
     const sets=col.map(c=>({r:c.r,a:c.a?1:0,tg:c.tg||[],w:e.bw?0:tm?roundTo(tm*c.p/100,e.inc):last?last.w:null,p:c.p}));
@@ -385,7 +428,10 @@ const lastTxt=id=>{const h=S.hist[id];if(!h||!h.length)return'';const l=h[h.leng
 /* ---------- Woche und Phase (Periodisierung, Block wiederholt sich) ---------- */
 const BLOCK={ad:['Aufbau','Aufbau','Aufbau','Intensiv','Intensiv','Deload'],hy:['Akkumulation','Akkumulation','Akkumulation','Akkumulation','Intensiv','Deload'],
  pb:['Volumen','Volumen','Intensiv','Intensiv','Peak','Deload'],kr:['Volumen','Volumen','Intensiv','Intensiv','Peak','Deload']};
-const blk=()=>BLOCK[S.cat]||BLOCK.ad;
+const isGl=()=>S.plan==='gl5';
+const GLBLOCK=[...Array(11).fill('Progression'),'Deload'];
+const blk=()=>isGl()?GLBLOCK:BLOCK[S.cat]||BLOCK.ad;
+const visEx=(d,wk)=>d.s.filter(([t,id,n,x])=>!(isGl()&&isDl(wk)&&(schOf(t,id,x)||{}).opt));
 if(!S.pstart){const f=S.sessions.filter(x=>x.plan===S.plan).map(x=>x.start);S.pstart=f.length?Math.min(...f):Date.now()}
 const curWeek=()=>Math.max(1,Math.floor((Date.now()-S.pstart)/(7*864e5))+1);
 const phaseOf=w=>blk()[(w-1)%blk().length];
@@ -400,14 +446,14 @@ function doneThisWeek(i){const wk=Date.now()-6*864e5;return S.sessions.some(s=>s
 function home(){
   view='home';closeKp();drawClip();const P=plan();if(pick>=P.days.length)pick=0;if(S.day>=P.days.length)S.day=0;const d=P.days[pick];
   const cw=S.cur?(S.cur.wk||curWeek()):curWeek(),wk=vWeek||cw,live=S.cur&&S.cur.day===pick&&wk===cw,pv=S.cur&&!live;
-  app.innerHTML=hd(`${esc(catN(S.cat))} · ${S.plan} Tage${S.custom[S.plan]?' · angepasst':''}`,`${pick===S.day&&!pv?'Heute':'Tag '+(pick+1)}: ${esc(d.n)}`)+`
+  app.innerHTML=hd(`${isGl()?'Glute-Hybrid · 5 Tage':esc(catN(S.cat))+' · '+S.plan+' Tage'}${S.custom[S.plan]?' · angepasst':''}`,`${pick===S.day&&!pv?'Heute':'Tag '+(pick+1)}: ${esc(d.n)}`)+`
   <div class="wkr"><button type="button" id="wk-" aria-label="Vorherige Woche" ${wk<=1?'disabled':''}>‹</button><button type="button" id="wkn" class="wkm">WOCHE ${wk} · ${phaseOf(wk).toUpperCase()}${wk===cw?' · AKTUELL':''}</button><button type="button" id="wk+" aria-label="Nächste Woche">›</button></div>
   <div class="days">${P.days.map((x,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===pick}" class="${doneThisWeek(i)?'done':''}">TAG ${i+1}</button>`).join('')}</div>
-  <div class="wrap${pv?' pv':''}">${pv?`<div class="pvb">Nur Vorschau. Dein Training an Tag ${S.cur.day+1} läuft weiter.</div>`:''}<div class="sub k" style="display:flex;justify-content:space-between"><span>${pv?'Woche '+wk+' · Tag '+(pick+1):pick===S.day?'Als Nächstes dran':'Vorschlag ist Tag '+(S.day+1)} · ${d.s.length} Übungen${isDl(wk)?' · DELOAD':''}</span>${pv?'':'<button type="button" class="lnk" id="edit">BEARBEITEN ›</button>'}</div>
-  ${d.s.map(([t,id,n])=>{const e=EXA(id),r=rec(t,id,n,wk),w=r.sets[0]?r.sets[0].w:null;return`<div class="card" data-x="${t}:${id}" role="button" tabindex="0"><div class="tier ${t}">${t}</div><div style="min-width:0"><div class="nm">${esc(e.n)}</div><div class="mt">${r.sets.length} × ${rr(r.rr)} WDH.${e.note?' · '+esc(e.note).toUpperCase():''}${r.korr?' · <span class="flag">AUTO-KORREKTUR</span>':''}${r.dl?' · <span class="flag">DELOAD</span>':''}</div><div class="mt" style="color:var(--pink)">SCHEMA ${esc(r.sc.n).toUpperCase()}${S.ov[id]?' · EIGENE WAHL':''} ›</div></div><div class="rt">${e.bw?'KÖRPER':w==null?'–':fmt(w)+' kg'}<small>${S.hist[id]?'LETZTES MAL '+fmt(S.hist[id].at(-1).w):S.tm[id]?'AUS MAX':'NEU'}</small></div></div>`}).join('')}
+  <div class="wrap${pv?' pv':''}">${pv?`<div class="pvb">Nur Vorschau. Dein Training an Tag ${S.cur.day+1} läuft weiter.</div>`:''}<div class="sub k" style="display:flex;justify-content:space-between"><span>${pv?'Woche '+wk+' · Tag '+(pick+1):pick===S.day?'Als Nächstes dran':'Vorschlag ist Tag '+(S.day+1)} · ${visEx(d,wk).length} Übungen${isDl(wk)?' · DELOAD':''}</span>${pv?'':'<button type="button" class="lnk" id="edit">BEARBEITEN ›</button>'}</div>
+  ${visEx(d,wk).map(([t,id,n,x])=>{const e=EXA(id),r=rec(t,id,n,wk,x),w=r.sets[0]?r.sets[0].w:null;return`<div class="card" data-x="${t}:${id}:${x||''}" role="button" tabindex="0"><div class="tier ${t}">${t}</div><div style="min-width:0"><div class="nm">${esc(e.n)}</div><div class="mt">${r.sets.length} × ${rr(r.rr)} WDH.${e.note?' · '+esc(e.note).toUpperCase():''}${r.sc.rir?' · RIR '+r.sc.rir:''}${r.sc.opt?' · <span class="flag">OPTIONAL</span>':''}${r.korr?' · <span class="flag">AUTO-KORREKTUR</span>':''}${r.dl?' · <span class="flag">DELOAD</span>':''}</div><div class="mt" style="color:var(--pink)">SCHEMA ${esc(r.sc.n).toUpperCase()}${S.ov[id]?' · EIGENE WAHL':''} ›</div></div><div class="rt">${e.bw?'KÖRPER':w==null?'–':fmt(w)+' kg'}<small>${S.hist[id]?'LETZTES MAL '+fmt(S.hist[id].at(-1).w):S.tm[id]?'AUS MAX':'NEU'}</small></div></div>`}).join('')}
   </div><div class="bar">${S.cur?`<button class="btn" id="go" type="button" style="line-height:1.1">${pv?'Zurück zur aktuellen Übung':'Training fortsetzen'}<small style="display:block;font-family:var(--fm);font-size:10px;letter-spacing:.08em;font-weight:500;opacity:.85;margin-top:3px">TAG ${S.cur.day+1} · ÜBUNG ${S.cur.i+1}/${S.cur.ex.length} · ${esc(EXA(S.cur.ex[S.cur.i].id).n).toUpperCase()} · ${mins(Date.now()-S.cur.start)}</small></button>`:'<button class="btn" id="go" type="button">Training starten</button>'}</div>`;
   app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{pick=+b.dataset.d;home()});
-  if(!pv)app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const [t,id]=b.dataset.x.split(':');pickSch(t,id)});
+  if(!pv)app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const [t,id,x]=b.dataset.x.split(':');pickSch(t,id,false,x)});
   document.getElementById('wk-').onclick=()=>{vWeek=Math.max(1,wk-1);if(vWeek===cw)vWeek=null;home()};
   document.getElementById('wk+').onclick=()=>{vWeek=wk+1;if(vWeek===cw)vWeek=null;home()};
   document.getElementById('wkn').onclick=()=>{if(wk!==cw){vWeek=null;home()}else if(!S.cur)weekSet()};
@@ -428,13 +474,13 @@ function choose(){
   <div class="wrap"><div class="seg2">${PRINC.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="${c.id===cat}">${esc(c.n).toUpperCase()}</button>`).join('')}</div>
   <div style="font-size:13px;color:var(--mute);padding:0 4px 12px">${esc(catN(cat))}: ${esc(CATS.find(c=>c.id===cat).d)}</div>
   <div class="sub k">Wie oft trainierst du?</div>
-  ${[3,4,5].map(n=>`<button type="button" class="card" data-p="${n}" style="width:100%;text-align:left;border:${S.plan==n?'2px solid var(--pink)':'0'}"><div class="tier ${n===5?'T1':'T2'}" style="flex-direction:column;line-height:1">${n}<span style="font-size:8px;font-family:var(--fm)">TAGE</span></div><div><div class="nm">${n} Tage${n===5?' <span class="flag">· DEIN STUDIOPLAN</span>':' <span class="flag">· VORSCHLAG</span>'}${S.custom[n]?' <span class="flag">· ANGEPASST</span>':''}</div><div class="mt" style="font-family:var(--fb);font-size:12px">${esc(PLANS[n].sub)}</div><div class="mt">${(S.custom[n]||PLANS[n].days).map(d=>d.n).join(' · ').toUpperCase()}</div></div></button>`).join('')}
+  ${Object.keys(PLANS).map(n=>`<button type="button" class="card" data-p="${n}" style="width:100%;text-align:left;border:${S.plan==n?'2px solid var(--pink)':'0'}"><div class="tier ${n==5||n==='gl5'?'T1':'T2'}" style="flex-direction:column;line-height:1">${PLANS[n].d||n}<span style="font-size:8px;font-family:var(--fm)">TAGE</span></div><div><div class="nm">${PLANS[n].lbl||n+' Tage'}${n==5?' <span class="flag">· DEIN STUDIOPLAN</span>':n==='gl5'?' <span class="flag">· 12 WOCHEN</span>':' <span class="flag">· VORSCHLAG</span>'}${S.custom[n]?' <span class="flag">· ANGEPASST</span>':''}</div><div class="mt" style="font-family:var(--fb);font-size:12px">${esc(PLANS[n].sub)}</div><div class="mt">${(S.custom[n]||PLANS[n].days).map(d=>d.n).join(' · ').toUpperCase()}</div></div></button>`).join('')}
   <div class="hint">Die Übungsauswahl stammt aus deinem Studioplan „Ausdauer Definition“ und lässt sich danach unter „Bearbeiten“ ändern.</div></div>`;
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.cat=b.dataset.c;save();choose()});
-  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{S.plan=+b.dataset.p;S.day=0;pick=0;S.pstart=Date.now();save();maxes(true)});
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{S.plan=PLANS[b.dataset.p]?b.dataset.p:+b.dataset.p;S.day=0;pick=0;S.pstart=Date.now();save();maxes(true)});
   wireMenu();
 }
-function mainLifts(){const P=plan(),ids=[];P.days.forEach(d=>d.s.forEach(([t,id])=>{if((t==='T1'||schOf(t,id).grid)&&!EXA(id).bw&&!ids.includes(id))ids.push(id)}));return ids}
+function mainLifts(){const P=plan(),ids=[];P.days.forEach(d=>d.s.forEach(([t,id,n,x])=>{if((t==='T1'||schOf(t,id,x).grid)&&!EXA(id).bw&&!ids.includes(id))ids.push(id)}));return ids}
 function maxes(onboarding){
   view='maxes';const ids=mainLifts();
   app.innerHTML=hd(onboarding?'Schritt 3 von 3':'Training Maxes','Training Maxes',`<div style="font-size:13px;color:#E6D6DF;margin-top:6px">Ein Max pro Hauptübung. Trag ein Gewicht ein, das du aktuell sauber für die genannten Wdh. schaffst. Daraus berechnet die App dein Startgewicht in T1, T2 und T3 und die Prozent-Raster. Leer lassen geht auch.</div>`)+`
@@ -451,7 +497,7 @@ function maxes(onboarding){
 let edDay=0;
 function editor(d){
   view='edit';if(d!=null)edDay=d;const P=plan();if(edDay>=P.days.length)edDay=0;const day=P.days[edDay];
-  app.innerHTML=hd('Programm · '+S.plan+' Tage','Programm bearbeiten')+`
+  app.innerHTML=hd('Programm · '+(PLANS[S.plan].lbl||S.plan+' Tage'),'Programm bearbeiten')+`
   <div class="days">${P.days.map((x,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===edDay}">TAG ${i+1}</button>`).join('')}</div>
   <div class="wrap"><div class="fld" style="margin-bottom:10px"><input id="dn" value="${esc(day.n)}" aria-label="Name des Tages" style="text-align:left;padding:0 10px;font-family:var(--fd);text-transform:uppercase"></div>
   ${day.s.map(([t,id,n],j)=>`<div class="card ed"><button type="button" class="tier ${t}" data-a="tier" data-j="${j}" aria-label="Tier wechseln">${t}</button>
@@ -490,8 +536,8 @@ function exPicker(title,cb){
   document.getElementById('xx').onclick=closeS;
 }
 /* ---------- Training ---------- */
-function build(t,id,n){const r=rec(t,id,n);return{t,id,dl:r.dl||0,sid:r.sid,sc:r.sc.n,scn:r.sc.note||'',rr:r.rr,col:r.col,grid:!!r.sc.grid,rest:r.sc.rest,korr:r.korr||0,why:r.why,ok:null,sets:r.sets.map(s=>({w:s.w,r:s.r,a:s.a||0,tg:s.tg||[],p:s.p,done:false}))}}
-function start(i){vWeek=null;S.cur={day:i,wk:curWeek(),i:0,start:Date.now(),ex:plan().days[i].s.map(([t,id,n])=>build(t,id,n))};save();train()}
+function build(t,id,n,x){const r=rec(t,id,n,null,x);return{t,id,dl:r.dl||0,sid:r.sid,sc:r.sc.n,scn:r.sc.note||'',rr:r.rr,col:r.col,grid:!!r.sc.grid,rest:r.sc.rest,korr:r.korr||0,why:r.why,ok:null,sets:r.sets.map(s=>({w:s.w,r:s.r,a:s.a||0,tg:s.tg||[],p:s.p,done:false}))}}
+function start(i){vWeek=null;S.cur={day:i,wk:curWeek(),i:0,start:Date.now(),ex:visEx(plan().days[i],curWeek()).map(([t,id,n,x])=>build(t,id,n,x))};save();train()}
 /* Anfasser für alle Sheets von unten: am Griff oder Titel nach unten ziehen schließt (Werte sind schon gespeichert). */
 const GRAB='<div class="grab"><i aria-hidden="true"></i><button type="button" class="gx" aria-label="Schließen">✕</button></div>';
 function dragClose(el,close){let y0=null,d=0;
@@ -667,13 +713,13 @@ function menu(){
 /* ---------- Schema-Bibliothek und Editor ---------- */
 const fitTxt=v=>v.fit&&v.fit.length?v.fit.map(f=>KINDS[f]).join(', ').toUpperCase():'ALLE ÜBUNGEN';
 function libRows(sel,act,flt,keep){return CATS.map(c=>{const rows=Object.entries(SCHA()).filter(([k,v])=>v.c===c.id&&(!flt||flt(v)||(keep||[]).includes(k)));if(flt&&!rows.length)return'';return`<div class="k" style="color:var(--mute);margin:16px 0 4px">${esc(c.n)}</div><div style="font-size:12px;color:var(--mute);margin-bottom:6px">${esc(c.d)}</div>`+(rows.length?rows.map(([k,v])=>`<button type="button" class="li" data-${act}="${k}" style="${k===sel?'color:var(--pink)':''}">${k===sel?'✓ ':''}${esc(v.n)} <span class="mt">· ${v.tier} · ${schDesc(v).toUpperCase()} · PAUSE ${mmss(v.rest)} · FÜR ${fitTxt(v)}</span></button>`).join(''):'<div class="mt" style="padding:6px 4px">NOCH KEINE</div>')}).join('')}
-function pickSch(t,id,all){
-  const auto=autoSch(S.cat||'ad',t,id),cur=schId(t,id);
+function pickSch(t,id,all,x){
+  x=x||undefined;const auto=x&&SCHA()[x]?x:autoSch(S.cat||'ad',t,id),cur=schId(t,id,x);
   openS(`<h2>Schema wählen</h2><div class="nm">${esc(EXA(id).n)}</div><div style="font-size:13px;color:var(--mute);margin:4px 0 6px">${all?'Alle Schemata.':`Passend zu Prinzip <b>${esc(catN(S.cat))}</b>, Tier <b>${t}</b> und Übungsart <b>${KINDS[kindOf(id)]}</b>.`} Vorauswahl: <b>${esc(SCH[auto]?SCH[auto].n:auto)}</b>. Deine Wahl gilt für diese Übung an allen Tagen.</div>
   ${S.ov[id]?'<button type="button" class="li" id="s-auto">↺ Zurück zur Vorauswahl</button>':''}${all?libRows(cur,'s'):libRows(cur,'s',v=>fitsEx(v,t,id),[auto,cur])}<button type="button" class="li" id="s-all">${all?'Nur passende anzeigen':'Alle Schemata anzeigen'}</button><button type="button" class="li" id="s-x">Schließen</button>`);
   sheet.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(b.dataset.s===auto)delete S.ov[id];else S.ov[id]=b.dataset.s;save();closeS();home()});
   const a=document.getElementById('s-auto');if(a)a.onclick=()=>{delete S.ov[id];save();closeS();home()};
-  document.getElementById('s-all').onclick=()=>pickSch(t,id,!all);
+  document.getElementById('s-all').onclick=()=>pickSch(t,id,!all,x);
   document.getElementById('s-x').onclick=closeS;
 }
 function library(){
