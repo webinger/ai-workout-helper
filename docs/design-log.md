@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 17.12.2026 · v47 · Prinzip Ausdauer & Definition entfernt
+
+- **Problem/Auslöser:** Franz: Ausdauer & Definition hat nur eine Variante (12 Wochen), ein eigenes Prinzip lohnt nicht.
+- **Entscheidung:** Das Prinzip entfällt aus Prinzip-Wahl und Schema-Bibliothek. Die AD-Schemata bleiben intern im Code. Beim Laden fallen alte Daten und Backups mit Ausdauer auf Bodybuilding zurück, Schema-Wahlen aus Ausdauer werden verworfen.
+- **Ergebnis:** Per Playwright geprüft (Onboarding, Bibliothek, Profil, alter Stand mit Ausdauer). Bodybuilding, Powerbuilding und Kraft unverändert.
+
 ## 17.12.2026 · v46 · Modus Frau / Mann
 
 - **Problem/Auslöser:** Franz: Die Pläne sind für Frau und Mann im Gerüst ähnlich, der Unterschied ist vor allem die Übungsauswahl (z. B. mehr Po bei Frau).
