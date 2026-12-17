@@ -312,7 +312,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v46 · 17.12. Modus Frau/Mann';
+const VER='v47 · 17.12. Prinzip Ausdauer entfernt';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -399,7 +399,6 @@ const PLANS={
 const REST={T1:120,T2:90,T3:60};
 /* ---------- Schema-Bibliothek (Kategorien wie bei Zero to Hero) ---------- */
 const CATS=[
- {id:'ad',n:'Ausdauer & Definition',d:'Viele Wiederholungen, kurze Pausen, Ja/Nein nach Kilo-Regel. Für Definition und Kraftausdauer.'},
  {id:'hy',n:'Bodybuilding',d:'12 Wochen, 1 Block, Ziel bleibt Hypertrophie. Wdh.-Bereich pro Übung, Tier-Standard als Fallback: T1 6–10, T2 8–12, T3 12–20. 3 Sätze, ab Woche 6 +1 Satz bei T1 und T2, Woche 12 Deload. Doppelte Progression.'},
  {id:'fb',n:'Bodybuilding · Tagespläne',d:'Wdh.-Bereich pro Übung für die 3-, 4- und 5-Tage-Pläne im Prinzip Bodybuilding. Wo eine Übung hier fehlt, gilt der Tier-Standard.'},
  {id:'pb',n:'Powerbuilding',d:'10 Wochen, 2 Blöcke. T1 folgt einer Wochenkurve in % vom Trainings-Max (AMRAP-Test Woche 5, Deload Woche 9, Max-Test Woche 10), T2 8–12 und T3 12–20 in stabilen Bereichen.'},
@@ -409,7 +408,7 @@ const CATS=[
  {id:'be',n:'Bennett 5 Tage',d:'Schemata des 12-Wochen-Plans Bennett-Prinzip (5 Tage). Gehören zum Plan, nicht zu einem Prinzip.'},
  {id:'eigen',n:'Eigene Schemata',d:'Von dir angelegt oder kopiert. Wdh.-Bereich mit Ja/Nein oder Raster mit % vom Trainings-Max.'}
 ];
-const PRINC=CATS.filter(c=>['ad','hy','pb','kr'].includes(c.id));
+const PRINC=CATS.filter(c=>['hy','pb','kr'].includes(c.id));
 const SCH={
  ad_t1:{fit:['haupt'],c:'ad',n:'AD Grundübung',r:[12,12],rest:90,tier:'T1'},
  ad_glute:{fit:['glute'],c:'ad',n:'AD Glute',r:[12,15],rest:90,tier:'T1'},
@@ -513,10 +512,13 @@ const TAGS={pa:{n:'Paused',k:'PAUSE',t:'Paused: 2 s Pause in der tiefsten Positi
 const badges=(a,tg)=>(a?'<i class="bd am">AMRAP</i>':'')+(tg||[]).map(k=>TAGS[k]?`<i class="bd ${k}">${TAGS[k].k}</i>`:'').join('');
 const tagTxt=tg=>(tg||[]).map(k=>TAGS[k]?TAGS[k].k:'').filter(Boolean).join(' ');
 /* ---------- Speicher ---------- */
-let S={plan:null,cat:'ad',day:0,hist:{},sessions:[],cur:null,ov:{},tm:{},custom:{},sch:{},exc:{},wov:{}};
+let S={plan:null,cat:'hy',day:0,hist:{},sessions:[],cur:null,ov:{},tm:{},custom:{},sch:{},exc:{},wov:{}};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=Object.assign(S,r)}catch(e){}
 for(const k of ['ov','tm','custom','sch','exc','hist','wov'])if(!S[k]||typeof S[k]!=='object')S[k]={};
 if(!Array.isArray(S.sessions))S.sessions=[];
+/* Prinzip Ausdauer & Definition entfällt: alte Daten und Backups fallen auf Bodybuilding zurück, Schema-Wahlen aus Ausdauer werden verworfen. */
+if(!S.cat||S.cat==='ad')S.cat='hy';
+for(const k of Object.keys(S.ov)){const v=SCH[S.ov[k]];if(v&&v.c==='ad')delete S.ov[k]}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* Modus Frau/Mann: gleiches Plangerüst, der Modus bestimmt nur die Übungsauswahl. Frau ist Standard und der bisherige Stand (alte Daten ohne S.mode). Die Männer-Belegung folgt, bis dahin gilt die Standardbelegung. */
 const modeOf=()=>S.mode==='m'?'m':'f';
@@ -553,7 +555,7 @@ function autoSch(cat,t,id){const e=EXA(id);if(e.tag==='pump')return id==='kick_p
   if(cat==='hy'&&!isGl()){const f=SCH['fb_'+id];if(f&&f.tier===t)return'fb_'+id}
   if(cat==='ad'){if(e.tag==='core')return'ad_core';if(e.tag==='iso')return'ad_iso';if(e.tag==='glute')return'ad_glute';if(e.up||id==='lunge')return'ad_t2';if(t==='T1'||id==='sldl'||id==='khdl')return'ad_t1';return'ad_t2l'}
   return cat+'_'+t.toLowerCase()}
-const schId=(t,id,x)=>{const o=S.ov[id];return o&&SCHA()[o]?o:x&&SCHA()[x]?x:autoSch(S.cat||'ad',t,id)};
+const schId=(t,id,x)=>{const o=S.ov[id];return o&&SCHA()[o]?o:x&&SCHA()[x]?x:autoSch(S.cat||'hy',t,id)};
 const schOf=(t,id,x)=>SCHA()[schId(t,id,x)];
 /* Bodybuilding-Tagespläne (3/4/5 Tage): Wdh.-Bereich pro Übung, Tier-Standard (hy_t1 bis hy_t3) als Fallback. Zahlen nach der 3-Tage-Referenz, sonst nach Übungstyp geschätzt. */
 const FBR={sq:['T1',6,10],sldl:['T2',6,10],khdl:['T2',6,10],lunge:['T2',8,12],press:['T2',8,12],back:['T3',6,10],abd:['T3',10,15],kick:['T3',10,15],ham:['T3',10,15],beinheben:['T3',10,15],
@@ -562,7 +564,7 @@ for(const id in FBR){const [t,lo,hi]=FBR[id];SCH['fb_'+id]={fit:[],c:'fb',ex:id,
 /* Kategorisierung: Prinzip (c), Tier, Übungsart (fit). Übungsart einer Übung aus ihrem Tag, sonst Grundübung. */
 const KINDS={haupt:'Grundübung',glute:'Glute',iso:'Isolation',core:'Rumpf',pump:'Pump'};
 const kindOf=id=>{const t=EXA(id).tag;return KINDS[t]?t:'haupt'};
-function fitsEx(v,t,id){const k=kindOf(id),cat=S.cat||'ad';
+function fitsEx(v,t,id){const k=kindOf(id),cat=S.cat||'hy';
   if(v.ex)return v.ex===id&&cat==='hy'&&v.tier===t;
   const fitK=!v.fit||!v.fit.length||v.fit.includes(k);
   if(v.c==='pu')return k==='pump'||(fitK&&t==='T3');
@@ -683,7 +685,7 @@ function prinPreview(cat){const P=PRIN[cat];if(!P)return'';
 let ob=null;
 const dOf=k=>PLANS[k].d||+k;
 function onb(first){
-  ob={s:first?0:1,first,mode:modeOf(),cat:S.cat||'ad',d:S.plan&&PLANS[S.plan]?dOf(S.plan):null,plan:S.plan&&PLANS[S.plan]?String(S.plan):null,snap:{plan:S.plan,cat:S.cat,mode:S.mode,day:S.day,pstart:S.pstart,pick}};
+  ob={s:first?0:1,first,mode:modeOf(),cat:S.cat||'hy',d:S.plan&&PLANS[S.plan]?dOf(S.plan):null,plan:S.plan&&PLANS[S.plan]?String(S.plan):null,snap:{plan:S.plan,cat:S.cat,mode:S.mode,day:S.day,pstart:S.pstart,pick}};
   if(!first)ob.plan=null,ob.d=null;
   onbDraw()}
 function onbExit(){const sn=ob.snap;S.plan=sn.plan;S.cat=sn.cat;if(sn.mode===undefined)delete S.mode;else S.mode=sn.mode;S.day=sn.day;S.pstart=sn.pstart;pick=sn.pick;save();ob=null;home()}
@@ -1096,7 +1098,7 @@ function restartSheet(){
 const fitTxt=v=>v.fit&&v.fit.length?v.fit.map(f=>KINDS[f]).join(', ').toUpperCase():'ALLE ÜBUNGEN';
 function libRows(sel,act,flt,keep){return CATS.map(c=>{const rows=Object.entries(SCHA()).filter(([k,v])=>v.c===c.id&&(!flt||flt(v)||(keep||[]).includes(k)));if(flt&&!rows.length)return'';return`<div class="k" style="color:var(--mute);margin:16px 0 4px">${esc(c.n)}</div><div style="font-size:12px;color:var(--mute);margin-bottom:6px">${esc(c.d)}</div>`+(rows.length?rows.map(([k,v])=>`<button type="button" class="li srow${k===sel?' on':''}" data-${act}="${k}"><b>${k===sel?'✓ ':''}${esc(v.n)}</b><span class="mt"><i>${v.tier}</i> · ${esc(schDesc(v))}</span><span class="mt">Pause ${mmss(v.rest)} · Für ${esc(fitTxt(v).toLowerCase())}</span></button>`).join(''):'<div class="mt" style="padding:6px 4px">NOCH KEINE</div>')}).join('')}
 function pickSch(t,id,all,x){
-  x=x||undefined;const auto=x&&SCHA()[x]?x:autoSch(S.cat||'ad',t,id),cur=schId(t,id,x);
+  x=x||undefined;const auto=x&&SCHA()[x]?x:autoSch(S.cat||'hy',t,id),cur=schId(t,id,x);
   openS(`<h2>Schema wählen</h2><div class="nm">${esc(EXA(id).n)}</div><div style="font-size:13px;color:var(--mute);margin:4px 0 6px">${all?'Alle Schemata.':`Passend zu Prinzip <b>${esc(catN(S.cat))}</b>, Tier <b>${t}</b> und Übungsart <b>${KINDS[kindOf(id)]}</b>.`} Vorauswahl: <b>${esc(SCH[auto]?SCH[auto].n:auto)}</b>. Deine Wahl gilt für diese Übung an allen Tagen.</div>
   ${S.ov[id]?'<button type="button" class="li" id="s-auto">↺ Zurück zur Vorauswahl</button>':''}${all?libRows(cur,'s'):libRows(cur,'s',v=>fitsEx(v,t,id),[auto,cur])}<button type="button" class="li" id="s-all">${all?'Nur passende anzeigen':'Alle Schemata anzeigen'}</button><button type="button" class="li" id="s-x">Schließen</button>`);
   sheet.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(b.dataset.s===auto)delete S.ov[id];else S.ov[id]=b.dataset.s;save();closeS();home()});
