@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 17.12.2026 · v40 · Glute-Hybrid und Bennett laufen nach dem Bodybuilding-Prinzip
+
+- **Problem/Auslöser:** Franz: Beide 5-Tage-Pläne (und ihre Squat-zuerst-Varianten) sollen 12 Wochen nach dem Bodybuilding-Prinzip laufen.
+- **Entscheidung:** Sätze, RIR, Deload (Woche 12: 2 Sätze, RIR 4, gleiche Gewichtsregel) und Wdh.-Bereiche je Übungsart (T1 6–10, T2 8–12, T3 12–20) kommen aus dem Wochenplan und sind im Wochen-Editor änderbar. Pump-Übungen (Back-off, Frog Pumps, Pump-Abduktion, Kick-Pump) behalten ihre eigenen Sätze und Bereiche, Rumpfübungen (Planks) ihren Bereich. Die eigenen Phasen „Akkumulation/Intensivierung/Realisation“ entfallen.
+- **Ergebnis:** Plan-eigene Bereiche (z. B. T1 6–8, Abduktion 15–20) sind durch die Bereiche der Übungsart ersetzt. Per Playwright geprüft (Woche 1, 6, 12 in beiden Plänen).
+
 ## 17.12.2026 · v39 · Prinzipien Bodybuilding und Powerbuilding mit Wochen-Editor
 
 - **Problem/Auslöser:** Franz: Die im Design-Entwurf (Plan- und Wochen-Editor) festgelegten Prinzipien für Wochen und Übungsarten sollen in die App.

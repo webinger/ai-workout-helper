@@ -221,7 +221,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v39 · 17.12. Bodybuilding und Powerbuilding';
+const VER='v40 · 17.12. Pläne nach Bodybuilding-Prinzip';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -279,7 +279,7 @@ const D=([n,s])=>({n,s});
 const PLANS={
  3:{sub:'2× Beine & Po, 1× Oberkörper. Abgeleitet vom 5-Tage-Plan.',days:[D(['Beine & Po A',[['T1','sq',4],['T2','sldl',4],['T2','lunge',3],['T3','back',3],['T3','abd',3]]]),D(['Oberkörper + Glute-Pump',[['T1','schraeg',4],['T2','ruder',3],['T2','schulter',3],['T2','latzug',3],['T3','kick_pump',2],['T3','abd_pump',3],['T3','beinheben',2]]]),D(['Beine & Po B',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','ham',3],['T3','kick',3]]])]},
  4:{sub:'2× Beine & Po, 2× Oberkörper (Drücken und Ziehen im Wechsel). Abgeleitet vom 5-Tage-Plan.',days:[D(L1),D(UA),D(['Beine & Po 3',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','abd',3],['T3','kick',3]]]),D(UB)]},
- gl5:{d:5,wk:12,lbl:'5 Tage · Glute-Hybrid',sub:'12 Wochen Glute & Bikini-Hybrid (LULUL): Lower 1, Upper 1, Lower 2, Upper 2, Lower 3. Double Progression, Woche 12 ist Deload. Phasen (Vorschlag): 1–4 Akkumulation, 5–8 Intensivierung, 9–11 Realisation.',days:[
+ gl5:{d:5,wk:12,lbl:'5 Tage · Glute-Hybrid',sub:'12 Wochen Glute & Bikini-Hybrid (LULUL): Lower 1, Upper 1, Lower 2, Upper 2, Lower 3. Bodybuilding-Prinzip über 12 Wochen: feste Bereiche je Übungsart, ab Woche 6 +1 Satz bei T1 und T2, Woche 12 ist Deload.',days:[
   D(['Lower 1 · Glutes & Quads',[['T1','bbthrust',3,'gl_mo_thrust'],['T3','bbthrust_back',1,'gl_mo_backoff'],['T1','sqhack',3,'gl_mo_squat'],['T2','bss',3,'gl_mo_bss'],['T3','abd',3,'gl_mo_abd']]]),
   D(['Upper 1 · Schulter & V-Form',[['T1','latzug',3,'gl_di_lat'],['T2','seiten',4,'gl_di_side'],['T2','schulter',2,'gl_di_press'],['T3','revfly',3,'gl_di_rev'],['T3','frog',3,'gl_di_frog']]]),
   D(['Lower 2 · Hamstrings & Glutes',[['T1','sldl',3,'gl_do_rdl'],['T2','thrust',3,'gl_do_thrust'],['T2','ham',3,'gl_do_curl'],['T3','kabelabd',3,'gl_do_abd']]]),
@@ -291,7 +291,7 @@ const PLANS={
   D(['Lower 2 · Squat zuerst',[['T1','sqhack',3,'gl_sqv'],['T1','sldl',3,'gl_do_rdl'],['T2','thrust',3,'gl_do_thrust'],['T2','ham',3,'gl_do_curl'],['T3','kabelabd',3,'gl_do_abd']]]),
   D(['Upper 2 · Haltung & Core',[['T1','kabelruder',3,'gl_fr_row'],['T2','seiten',4,'gl_fr_side'],['T2','brust',2,'gl_fr_chest'],['T3','plank',3,'gl_fr_core'],['T3','abd_pump',3,'gl_fr_abd']]]),
   D(['Lower 3 · Squat zuerst',[['T1','sqhack',3,'gl_sqv'],['T1','thrust',3,'gl_sa_thrust'],['T2','back',3,'gl_sa_hyper'],['T3','kick',3,'gl_sa_kick'],['T3','wade',3,'gl_sa_calf']]])]},
- be5:{d:5,wk:12,lbl:'5 Tage · Bennett',sub:'12 Wochen Bennett-Prinzip: Lower A, Upper A + Plugin, Lower B, Upper B, Lower C (Glute-Spezialtag). Double Progression, Woche 12 ist Deload. Phasen (Vorschlag): 1–4 Akkumulation, 5–8 Intensivierung, 9–11 Realisation.',days:[
+ be5:{d:5,wk:12,lbl:'5 Tage · Bennett',sub:'12 Wochen Bennett-Prinzip: Lower A, Upper A + Plugin, Lower B, Upper B, Lower C (Glute-Spezialtag). Bodybuilding-Prinzip über 12 Wochen: feste Bereiche je Übungsart, ab Woche 6 +1 Satz bei T1 und T2, Woche 12 ist Deload.',days:[
   D(['Lower A · Quadrizeps & Glutes',[['T1','hackpress',3,'be_mo_squat'],['T1','hipthrust',4,'be_mo_thrust'],['T2','bss',3,'be_mo_bss'],['T2','legext',3,'be_mo_ext']]]),
   D(['Upper A · Oberkörper + Plugin',[['T1','schraeg',3,'be_di_inc'],['T2','latzug',3,'be_di_lat'],['T2','seiten',3,'be_di_side'],['T3','tri',2,'be_di_tri'],['T3','abd_pump',3,'be_di_abd']]]),
   D(['Lower B · Posterior Chain & Glutes',[['T1','sldl',4,'be_do_rdl'],['T2','press',3,'be_do_press'],['T2','ham',3,'be_do_curl'],['T3','wade',3,'be_do_calf']]]),
@@ -479,8 +479,8 @@ function rec0(t,id,n,x,W){
     return{sid,sc,sets,rr:gridRange([col]),col:k,why:`Raster ${esc(sc.n)}: Workout ${k+1} von ${sc.grid.length}`+(tm?` · Gewicht aus ${fmt(tm)} kg Trainings-Max`:' · kein Max eingetragen: Gewicht selbst wählen')};
   }
   /* Prinzip Bodybuilding/Powerbuilding: Sätze, RIR und bei T1 Powerbuilding Wdh. und % kommen aus dem Wochenplan */
-  let pw=null;if(pOn()&&sc.c===S.cat){const w=pWeek(S.cat,W||curWeek()),d=w.t[t];
-    if(d){const curve=S.cat==='pb'&&t==='T1'&&sid==='pb_t1';pw={i:w.i,sets:d.sets,rir:d.rir,rg:curve?d.rg:null,pct:curve?d.pct:null,amrap:curve&&d.amrap,test:curve&&d.test,dl:PHN[w.k][0]==='Deload'}}}
+  let pw=null;if(pOk(sc,id)){const w=pWeek(pc(),W||curWeek()),d=w.t[t];
+    if(d){const curve=S.cat==='pb'&&!isGl()&&t==='T1'&&sid==='pb_t1',own=isGl()&&(e.bw||e.tag==='core');pw={i:w.i,sets:d.sets,rir:d.rir,rg:curve?d.rg:own?null:isGl()?d.rg:null,pct:curve?d.pct:null,amrap:curve&&d.amrap,test:curve&&d.test,dl:PHN[w.k][0]==='Deload'}}}
   const R=pw&&pw.rg?pw.rg:sc.r,nn=pw?pw.sets:n,inc=e.inc;
   const mk=(w,c)=>Array.from({length:c},(_,j)=>({r:R[1],tg:sc.tg||[],w:e.bw?0:w,a:(sc.amrap&&j===c-1)||(pw&&pw.amrap)?1:0,p:pw&&pw.pct?pw.pct:undefined}));
   const out=(w,c,why,extra)=>Object.assign({sid,sc,sets:mk(w,c),rr:R,why,rir:pw?pw.rir:sc.rir,pw:pw?1:0,test:pw&&pw.test?1:0,dl:pw&&pw.dl?1:0},extra||{});
@@ -505,8 +505,6 @@ const lastTxt=id=>{const h=S.hist[id];if(!h||!h.length)return'';const l=h[h.leng
 const BLOCK={ad:['Aufbau','Aufbau','Aufbau','Intensiv','Intensiv','Deload'],hy:['Akkumulation','Akkumulation','Akkumulation','Akkumulation','Intensiv','Deload'],
  pb:['Volumen','Volumen','Intensiv','Intensiv','Peak','Deload'],kr:['Volumen','Volumen','Intensiv','Intensiv','Peak','Deload']};
 const isGl=()=>!!(PLANS[S.plan]&&PLANS[S.plan].wk);
-/* Vorschlag, nicht aus den Quellen belegt: 3 Blöcke nach Block-Periodisierung (Bennett / Pascal Su / Juggernaut), Woche 12 Deload. Wdh.-Bereiche pro Phase sind noch nicht hinterlegt. */
-const GLBLOCK=['Akkumulation','Akkumulation','Akkumulation','Akkumulation','Intensivierung','Intensivierung','Intensivierung','Intensivierung','Realisation','Realisation','Realisation','Deload'];
 /* ---------- Prinzipien mit festem Wochenplan: Bodybuilding (hy) und Powerbuilding (pb) ----------
    Quelle: Entwurf „Plan- und Wochen-Editor“, Wochenpläne aus einer ungeprüften Auswertung (Gemini) und einem Liftosaur-Plan.
    Je Übungsart (T1–T3) ist der Wdh.-Bereich fest, Sätze und RIR lassen sich pro Woche ändern (S.wov). Powerlifting (15 Wochen) ist nicht gebaut.
@@ -517,8 +515,12 @@ const PRIN={
  hy:{n:12,ph:'BBBBBVVVVVVD',blocks:'1 Block',legend:[['B',1,5,'3 Sätze je Übung'],['V',6,11,'+1 Satz bei T1 und T2, selber Block'],['D',12,12,'2 Sätze, RIR 4']]},
  pb:{n:10,ph:'UUUUTHHHDM',blocks:'2 Blöcke',legend:[['U',1,4,'Block 1: 81 bis 89 %, 5 auf 3 Wdh.'],['T',5,5,'Ende Block 1: AMRAP-Test'],['H',6,8,'Block 2: 88 bis 94 %, 3 auf 2 Wdh.'],['D',9,9,'Deload, 3 × 3 bei 81 %'],['M',10,10,'Abschluss: Max-Test']]}};
 const PB_T1={reps:[5,4,4,3,1,3,2,2,3,1],sets:[4,4,4,4,1,3,3,2,3,1],pct:[81,85,86,89,100,88,91,94,81,100],rir:[2,1,1,1,0,1,1,0,4,0]};
-const pOn=()=>!isGl()&&!!PRIN[S.cat];
-const pwi=w=>((w-1)%PRIN[S.cat].n)+1;
+/* Die 12-Wochen-Pläne Glute-Hybrid und Bennett laufen nach dem Bodybuilding-Prinzip (hy): Sätze, RIR, Deload und Wdh.-Bereiche je Übungsart kommen aus dem Wochenplan. */
+const pc=()=>isGl()?'hy':S.cat;
+const pOn=()=>!!PRIN[pc()];
+/* Gilt der Wochenplan für diese Übung? Pump-Übungen behalten Sätze und Schema des Plans, Rumpf-/Körpergewichtsübungen ihren Wdh.-Bereich. */
+const pOk=(sc,id)=>pOn()&&(isGl()?(sc.c==='gl'||sc.c==='be'):sc.c===S.cat)&&EXA(id).tag!=='pump';
+const pwi=w=>((w-1)%PRIN[pc()].n)+1;
 function pBase(cat,i){
   if(cat==='hy'){const d=i===12,pk=i>=6&&i<=11,rir=d?4:(i===1?3:(pk?1:2));  /* rir: Platzhalter; Woche 12 = RIR 4 aus dem Entwurf */
     return{k:PRIN.hy.ph[i-1],t:{T1:{rg:[6,10],sets:d?2:pk?4:3,rir},T2:{rg:[8,12],sets:d?2:pk?4:3,rir},T3:{rg:[12,20],sets:d?2:3,rir:d?4:pk?0:1}}}}
@@ -530,7 +532,7 @@ function pWeek(cat,w){const i=((w-1)%PRIN[cat].n)+1,b=pBase(cat,i),o=((S.wov||{}
   ['T1','T2','T3'].forEach(k=>{const x=b.t[k];t[k]=Object.assign({},x,{sets:o[k+'s']!=null?o[k+'s']:x.sets,rir:o[k+'r']!=null?o[k+'r']:x.rir,base:{sets:x.sets,rir:x.rir}})});
   return{i,k:b.k,t,changed:Object.keys(o).length>0}}
 const wkOf=ts=>Math.floor((ts-S.pstart)/(7*864e5));
-const blk=()=>isGl()?GLBLOCK:PRIN[S.cat]?PRIN[S.cat].ph.split('').map(k=>PHN[k][0]):BLOCK[S.cat]||BLOCK.ad;
+const blk=()=>PRIN[pc()]?PRIN[pc()].ph.split('').map(k=>PHN[k][0]):BLOCK[S.cat]||BLOCK.ad;
 const visEx=(d,wk)=>d.s.filter(([t,id,n,x])=>!(isGl()&&isDl(wk)&&(schOf(t,id,x)||{}).opt));
 if(!S.pstart){const f=S.sessions.filter(x=>x.plan===S.plan).map(x=>x.start);S.pstart=f.length?Math.min(...f):Date.now()}
 const curWeek=()=>Math.max(1,Math.floor((Date.now()-S.pstart)/(7*864e5))+1);
@@ -562,7 +564,7 @@ function home(){
   wireMenu();
 }
 function weekSet(){const L=blk().length,cw=curWeek();
-  openS(`<h2>Aktuelle Woche</h2><div style="font-size:13px;color:var(--mute);margin-bottom:6px">${pOn()?`${esc(catN(S.cat))}: ${L} Wochen, danach beginnt ein neuer Zyklus. Sätze und RIR jeder Woche stehen im Wochenplan. In der Deload-Woche zählt Ja/Nein nicht.`:`Block mit ${L} Wochen für ${esc(catN(S.cat))}, danach beginnt er von vorn. In der Deload-Woche gibt es weniger Sätze und −10 % Gewicht, Ja/Nein zählt dort nicht.`}</div>${pOn()?'<button type="button" class="li" id="w-ed" style="color:var(--pink)">Wochenplan bearbeiten (Sätze, RIR) ›</button>':''}
+  openS(`<h2>Aktuelle Woche</h2><div style="font-size:13px;color:var(--mute);margin-bottom:6px">${pOn()?`${esc(catN(pc()))}: ${L} Wochen, danach beginnt ein neuer Zyklus. Sätze und RIR jeder Woche stehen im Wochenplan. In der Deload-Woche zählt Ja/Nein nicht.`:`Block mit ${L} Wochen für ${esc(catN(S.cat))}, danach beginnt er von vorn. In der Deload-Woche gibt es weniger Sätze und −10 % Gewicht, Ja/Nein zählt dort nicht.`}</div>${pOn()?'<button type="button" class="li" id="w-ed" style="color:var(--pink)">Wochenplan bearbeiten (Sätze, RIR) ›</button>':''}
   ${blk().map((ph,i)=>`<button type="button" class="li" data-w="${i+1}" style="${(cw-1)%L===i?'color:var(--pink)':''}">${(cw-1)%L===i?'✓ ':''}Woche ${i+1} · ${ph}</button>`).join('')}<button type="button" class="li" id="w-x">Schließen</button>`);
   sheet.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=+b.dataset.w;S.pstart=Date.now()-(w-1)*7*864e5-36e5;save();closeS();vWeek=null;home()});
   document.getElementById('w-x').onclick=closeS;
@@ -605,14 +607,14 @@ function tierNote(cat,t,d,k){if(PHN[k][0]==='Deload')return'Deload: weniger Sät
   return'Stabiler Bereich, Regel nach Tier (Platzhalter).'}
 function weekEd(){
   view='weeks';if(!pOn()){home();return}
-  const P=PRIN[S.cat],N=P.n,cw=pwi(curWeek()),y=scrollY;if(!wedSel||wedSel>N)wedSel=cw;
-  const sw=pWeek(S.cat,wedSel),ph=PHN[sw.k],leg=P.legend.find(l=>sw.i>=l[1]&&sw.i<=l[2]);
-  const strip=Array.from({length:N},(_,j)=>{const i=j+1,q=pWeek(S.cat,i);return`<button type="button" class="wcell${i===wedSel?' on':''}" data-w="${i}" aria-label="Woche ${i}, ${PHN[q.k][0]}${q.changed?', geändert':''}"><b>${i}</b><i>${q.changed?'●':i===cw?'JETZT':''}</i><u style="background:${PHN[q.k][1]}"></u></button>`}).join('');
+  const P=PRIN[pc()],N=P.n,cw=pwi(curWeek()),y=scrollY;if(!wedSel||wedSel>N)wedSel=cw;
+  const sw=pWeek(pc(),wedSel),ph=PHN[sw.k],leg=P.legend.find(l=>sw.i>=l[1]&&sw.i<=l[2]);
+  const strip=Array.from({length:N},(_,j)=>{const i=j+1,q=pWeek(pc(),i);return`<button type="button" class="wcell${i===wedSel?' on':''}" data-w="${i}" aria-label="Woche ${i}, ${PHN[q.k][0]}${q.changed?', geändert':''}"><b>${i}</b><i>${q.changed?'●':i===cw?'JETZT':''}</i><u style="background:${PHN[q.k][1]}"></u></button>`}).join('');
   const tiers=['T1','T2','T3'].map(t=>{const d=sw.t[t];return`<div class="wt"><div class="tp"><div class="tier ${t}">${t}</div><div class="nm" style="font-size:14px">${TNAME[t]}</div><div class="rt" style="margin-left:auto">${d.sets} × ${rr(d.rg)}${d.amrap?'+':''}${d.pct?' · '+d.pct+' %':''}<small>${d.pct?'WDH. · % VOM TRAININGS-MAX':'WDH. FEST JE ÜBUNGSART'}</small></div></div>
    <div class="two"><div><div class="k" style="color:var(--mute)">Sätze</div><div class="mini lg"><button type="button" data-a="${t}:s-" aria-label="${t} Sätze weniger">−</button><span class="mt">${d.sets}</span><button type="button" data-a="${t}:s+" aria-label="${t} Sätze mehr">+</button></div></div>
    <div><div class="k" style="color:var(--mute)">RIR</div><div class="mini lg"><button type="button" data-a="${t}:r-" aria-label="${t} RIR senken">−</button><span class="mt">${d.rir}</span><button type="button" data-a="${t}:r+" aria-label="${t} RIR erhöhen">+</button></div></div></div>
-   <div class="hint" style="padding:6px 0 0">${esc(tierNote(S.cat,t,d,sw.k))}</div></div>`}).join('');
-  app.innerHTML=hd('Prinzip · '+esc(catN(S.cat))+' · '+N+' Wochen','Wochenplan')+`<div class="wrap">
+   <div class="hint" style="padding:6px 0 0">${esc(tierNote(pc(),t,d,sw.k))}</div></div>`}).join('');
+  app.innerHTML=hd('Prinzip · '+esc(catN(pc()))+' · '+N+' Wochen','Wochenplan')+`<div class="wrap">
   <div class="wstrip">${strip}</div>
   <div class="card" style="display:block"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="nm" style="font-size:20px">Woche ${sw.i}</div><span class="bdg${sw.changed?' ch':''}">${sw.changed?'VON DIR GEÄNDERT':'VORSCHLAG'}</span></div>
    <div style="display:flex;gap:8px;align-items:flex-start;margin-top:8px"><u style="width:12px;height:12px;border-radius:3px;background:${ph[1]};flex:none;margin-top:3px"></u><div><div style="font-weight:700;font-size:14px">${ph[0]}</div><div class="mt" style="font-family:var(--fb);font-size:12px">${esc(leg?leg[3]:'')}</div></div></div>
@@ -622,11 +624,11 @@ function weekEd(){
   <div class="bar"><button class="btn" id="ok" type="button">Fertig</button></div>`;
   scrollTo(0,y);
   app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{wedSel=+b.dataset.w;weekEd()});
-  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const [t,a]=b.dataset.a.split(':'),d=sw.t[t];S.wov=S.wov||{};const c=S.wov[S.cat]=S.wov[S.cat]||{},o=c[sw.i]=c[sw.i]||{};
+  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const [t,a]=b.dataset.a.split(':'),d=sw.t[t];S.wov=S.wov||{};const c=S.wov[pc()]=S.wov[pc()]||{},o=c[sw.i]=c[sw.i]||{};
     if(a==='s-'||a==='s+'){const v=Math.min(8,Math.max(1,d.sets+(a==='s+'?1:-1)));if(v===d.base.sets)delete o[t+'s'];else o[t+'s']=v}
     else{const v=Math.min(4,Math.max(0,d.rir+(a==='r+'?1:-1)));if(v===d.base.rir)delete o[t+'r'];else o[t+'r']=v}
     if(!Object.keys(o).length)delete c[sw.i];save();weekEd()});
-  const rs=document.getElementById('wrs');if(rs)rs.onclick=()=>{if(S.wov[S.cat])delete S.wov[S.cat][sw.i];save();weekEd()};
+  const rs=document.getElementById('wrs');if(rs)rs.onclick=()=>{if(S.wov[pc()])delete S.wov[pc()][sw.i];save();weekEd()};
   document.getElementById('ok').onclick=()=>{if(back){const b=back;back=null;b()}else home()};
   wireMenu();
 }
@@ -639,7 +641,7 @@ function editor(d){
   <div class="wrap"><div class="fld" style="margin-bottom:10px"><input id="dn" value="${esc(day.n)}" aria-label="Name des Tages" style="text-align:left;padding:0 10px;font-family:var(--fd);text-transform:uppercase"></div>
   ${day.s.map(([t,id,n],j)=>`<div class="card ed"><button type="button" class="tier ${t}" data-a="tier" data-j="${j}" aria-label="Tier wechseln">${t}</button>
    <div style="min-width:0;flex:1"><button type="button" class="nm lnk2" data-a="swap" data-j="${j}">${esc(EXA(id).n)} ⇄</button>
-    ${(pOn()&&(schOf(t,id)||{}).c===S.cat)?`<div class="mini"><span class="mt">${pWeek(S.cat,curWeek()).t[t].sets} SÄTZE · AUS DEM WOCHENPLAN</span></div>`:`<div class="mini"><button type="button" data-a="s-" data-j="${j}" aria-label="Weniger Sätze">−</button><span class="mt">${n} SÄTZE</span><button type="button" data-a="s+" data-j="${j}" aria-label="Mehr Sätze">+</button></div>`}</div>
+    ${(schOf(t,id)&&pOk(schOf(t,id),id))?`<div class="mini"><span class="mt">${pWeek(pc(),curWeek()).t[t].sets} SÄTZE · AUS DEM WOCHENPLAN</span></div>`:`<div class="mini"><button type="button" data-a="s-" data-j="${j}" aria-label="Weniger Sätze">−</button><span class="mt">${n} SÄTZE</span><button type="button" data-a="s+" data-j="${j}" aria-label="Mehr Sätze">+</button></div>`}</div>
    <div class="mv"><button type="button" data-a="up" data-j="${j}" aria-label="Nach oben" ${j===0?'disabled':''}>↑</button><button type="button" data-a="dn" data-j="${j}" aria-label="Nach unten" ${j===day.s.length-1?'disabled':''}>↓</button><button type="button" data-a="rm" data-j="${j}" aria-label="Entfernen">✕</button></div></div>`).join('')}
   <div class="small"><button type="button" id="add">+ ÜBUNG</button>${S.custom[S.plan]?'<button type="button" id="reset">VORLAGE WIEDERHERSTELLEN</button>':''}</div>
   <div class="hint">Änderungen gelten ab dem nächsten Training. Tier antippen wechselt T1 → T2 → T3, der Name tauscht die Übung.${pOn()?' Die Sätze kommen aus dem Wochenplan (Menü › Wochenplan).':''}</div></div>
@@ -789,7 +791,7 @@ function ynTxt(x){const e=EXA(x.id),inc=e.inc||2.5,w=Math.max(0,...x.sets.map(q=
     return`Nächstes Mal Workout ${(x.col||0)+2>((sc&&sc.grid.length)||1)?1:(x.col||0)+2} des Rasters, Max bleibt gleich.`}
   if(x.ok)return e.bw?'Ja: Nächstes Mal mehr Wdh. oder schwerere Variante.':w?`Ja: Nächstes Mal ist ${fmt(w)} kg vorbelegt. Erhöhen entscheidest du (nächster Schritt wäre ${fmt(w+inc)} kg).`:'Ja: Nächstes Mal ist dein Gewicht vorbelegt. Erhöhen entscheidest du.';
   const h=(S.hist[x.id]||[]).filter(q=>!q.dl&&!q.ts),pv=h.at(-1),sx=SCHA()[x.sid];
-  if(pOn()&&sx&&sx.c===S.cat){const two=pv&&pv.ok===false&&!pv.korr&&wkOf(pv.d)!==wkOf(Date.now());
+  if(sx&&pOk(sx,x.id)){const two=pv&&pv.ok===false&&!pv.korr&&wkOf(pv.d)!==wkOf(Date.now());
     return two?`Zweite Woche ohne Steigerung: Nächstes Mal Setback −10 % Gewicht (${fmt(snap(w*0.9,e))} kg), nur bei dieser Übung. Die Sätze bleiben.`:`Nein: Nächstes Mal gleiches Gewicht${w?' ('+fmt(w)+' kg)':''}, neuer Versuch. Nach zwei Wochen ohne Steigerung folgt der Setback −10 %.`}
   if(!w&&!e.bw)return'Nein: Nächstes Mal gleiches Gewicht, neuer Versuch. Nach zweimal Nein folgt die Auto-Korrektur.';
   let n=0;for(let i=h.length-1;i>=0&&h[i].ok===false&&!h[i].korr;i--)n++;
