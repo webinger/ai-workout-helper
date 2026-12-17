@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 17.12.2026 · v39 · Prinzipien Bodybuilding und Powerbuilding mit Wochen-Editor
+
+- **Problem/Auslöser:** Franz: Die im Design-Entwurf (Plan- und Wochen-Editor) festgelegten Prinzipien für Wochen und Übungsarten sollen in die App.
+- **Entscheidung:** Bodybuilding (bisher „Hypertrophie“, 12 Wochen) und Powerbuilding (10 Wochen, 2 Blöcke) haben jetzt einen festen Wochenplan je Übungsart. Bodybuilding: Wdh. T1 6–10, T2 8–12, T3 12–20; 3 Sätze in Woche 1–5, ab Woche 6 +1 Satz bei T1 und T2, Woche 12 Deload mit 2 Sätzen und RIR 4. Powerbuilding: T1 folgt der Wochenkurve in % vom Trainings-Max (AMRAP-Test Woche 5, Deload Woche 9, Max-Test Woche 10), T2 und T3 in stabilen Bereichen. Neuer Wochen-Editor (Menü › Wochenplan): pro Woche und Übungsart Sätze und RIR ändern, Wdh. sind fest, „Zurück zum Vorschlag“ pro Woche. Die App erhöht das Gewicht nie von selbst: Vorbelegung ist das Gewicht vom letzten Mal, Auto Ja/Nein schlägt erst nach Gewicht, dann nach Wiederholungssumme vor, die Nutzerin entscheidet. Setback −10 % nur bei der Übung, die zwei Wochen nacheinander Nein hatte. Benennung: T1 bis T3 für die Übungsarten (kein P1 bis P3, weil die App schon T1 bis T3 nutzt), Tag 1, Tag 2 für Trainingstage.
+- **Begründung:** Eine Quelle für Wochen und Sätze statt Zahlen pro Übung; die bestehenden Schemata (Bret T1 bis T3) hatten die Bereiche schon, deshalb keine zweite Bereichs-Logik. Glute-Hybrid und Bennett behalten ihren eigenen Plan. Platzhalter (Schätzung aus dem Entwurf, im Code markiert): alle RIR-Werte bei Bodybuilding, RIR und Sätze bei T2/T3 von Powerbuilding, Deload-Regel pro Tier, Deload-Gewicht −15 %. Powerlifting (15 Wochen) fehlt.
+- **Ergebnis:** Per Playwright geprüft (Planwahl mit Wochenvorschau, Wochen-Editor, Woche 1/3/5/6/9/10/12, Setback, Deload, Testwoche, Auto Ja/Nein). Screenshots: [screens/neu-wochenplan-bodybuilding.png](screens/neu-wochenplan-bodybuilding.png), [screens/neu-powerbuilding-testwoche.png](screens/neu-powerbuilding-testwoche.png)
+
 ## 14.12.2026 · v36 · 14.12. 15:12 · Ja/Nein mit Rückmeldung, Rückfrage bei offenen Sätzen
 
 - **Problem/Auslöser:** Martin: Die „Alle Sätze“-Frage hat kein Feedback und scheinbar keine Funktion. Hakt „Training beenden“ den offenen Satz automatisch ab?
