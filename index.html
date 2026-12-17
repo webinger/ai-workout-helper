@@ -280,6 +280,11 @@ body.dk .tr .hd{border-bottom:1px solid var(--line)}
 .wbar{display:flex;gap:3px;margin:12px 0}.wbar i{flex:1;height:5px;border-radius:3px;background:var(--line)}.wbar i.d{background:var(--pink2)}.wbar i.c{background:var(--ink)}
 .pcard .stat3{margin:0}.pcard .stat3>div{border:0;background:rgba(255,255,255,.04)}.pcard .stat3 b{color:var(--ink);font-size:24px}
 .sec{font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:18px 4px 8px}
+.srow,.sheet .li.srow{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px;color:var(--ink);font:inherit;cursor:pointer}
+.srow b{font-size:16px;font-weight:700;color:var(--ink);line-height:1.25}
+.srow .mt{margin:0;font-size:11px;line-height:1.45;letter-spacing:.02em;color:var(--mute);white-space:normal;overflow-wrap:anywhere}
+.srow .mt i{font-style:normal;color:var(--pink2);font-weight:700}
+.srow.on{border-color:var(--pink)}.srow.on b{color:var(--pink)}
 .lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;color:var(--ink)}
 .lrow .ic{flex:none;width:38px;height:38px;border-radius:10px;background:rgba(255,92,147,.14);color:var(--pink2);display:flex;align-items:center;justify-content:center;font-size:17px}
 .lrow b{display:block;font-size:14px}.lrow small{display:block;color:var(--mute);font-size:12px;margin-top:1px}.lrow .ch{margin-left:auto;color:var(--mute);font-size:18px}
@@ -307,7 +312,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v43 · 17.12. Volumen-Peak heller, Plan wechseln klarer';
+const VER='v44 · 17.12. Schema-Bibliothek lesbar als dunkle Karten';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -1070,7 +1075,7 @@ function restartSheet(){
 }
 /* ---------- Schema-Bibliothek und Editor ---------- */
 const fitTxt=v=>v.fit&&v.fit.length?v.fit.map(f=>KINDS[f]).join(', ').toUpperCase():'ALLE ÜBUNGEN';
-function libRows(sel,act,flt,keep){return CATS.map(c=>{const rows=Object.entries(SCHA()).filter(([k,v])=>v.c===c.id&&(!flt||flt(v)||(keep||[]).includes(k)));if(flt&&!rows.length)return'';return`<div class="k" style="color:var(--mute);margin:16px 0 4px">${esc(c.n)}</div><div style="font-size:12px;color:var(--mute);margin-bottom:6px">${esc(c.d)}</div>`+(rows.length?rows.map(([k,v])=>`<button type="button" class="li" data-${act}="${k}" style="${k===sel?'color:var(--pink)':''}">${k===sel?'✓ ':''}${esc(v.n)} <span class="mt">· ${v.tier} · ${schDesc(v).toUpperCase()} · PAUSE ${mmss(v.rest)} · FÜR ${fitTxt(v)}</span></button>`).join(''):'<div class="mt" style="padding:6px 4px">NOCH KEINE</div>')}).join('')}
+function libRows(sel,act,flt,keep){return CATS.map(c=>{const rows=Object.entries(SCHA()).filter(([k,v])=>v.c===c.id&&(!flt||flt(v)||(keep||[]).includes(k)));if(flt&&!rows.length)return'';return`<div class="k" style="color:var(--mute);margin:16px 0 4px">${esc(c.n)}</div><div style="font-size:12px;color:var(--mute);margin-bottom:6px">${esc(c.d)}</div>`+(rows.length?rows.map(([k,v])=>`<button type="button" class="li srow${k===sel?' on':''}" data-${act}="${k}"><b>${k===sel?'✓ ':''}${esc(v.n)}</b><span class="mt"><i>${v.tier}</i> · ${esc(schDesc(v))}</span><span class="mt">Pause ${mmss(v.rest)} · Für ${esc(fitTxt(v).toLowerCase())}</span></button>`).join(''):'<div class="mt" style="padding:6px 4px">NOCH KEINE</div>')}).join('')}
 function pickSch(t,id,all,x){
   x=x||undefined;const auto=x&&SCHA()[x]?x:autoSch(S.cat||'ad',t,id),cur=schId(t,id,x);
   openS(`<h2>Schema wählen</h2><div class="nm">${esc(EXA(id).n)}</div><div style="font-size:13px;color:var(--mute);margin:4px 0 6px">${all?'Alle Schemata.':`Passend zu Prinzip <b>${esc(catN(S.cat))}</b>, Tier <b>${t}</b> und Übungsart <b>${KINDS[kindOf(id)]}</b>.`} Vorauswahl: <b>${esc(SCH[auto]?SCH[auto].n:auto)}</b>. Deine Wahl gilt für diese Übung an allen Tagen.</div>
