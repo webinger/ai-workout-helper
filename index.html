@@ -307,7 +307,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v41 · 17.12. Dunkles Design, Onboarding, Profil';
+const VER='v42 · 17.12. Volumen-Peak heller blau';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -598,7 +598,7 @@ const isGl=()=>!!(PLANS[S.plan]&&PLANS[S.plan].wk);
    Je Übungsart (T1–T3) ist der Wdh.-Bereich fest, Sätze und RIR lassen sich pro Woche ändern (S.wov). Powerlifting (15 Wochen) ist nicht gebaut.
    PLATZHALTER (Schätzung aus dem Entwurf, nicht belegt): alle RIR-Werte bei Bodybuilding, alle RIR-Werte und die Satzregel bei T2/T3 von Powerbuilding,
    die Deload-Regel pro Tier und das Deload-Gewicht (−15 %). Nicht Platzhalter: Wdh.-Bereiche, Satzregel Bodybuilding, Wochenkurve T1 Powerbuilding. */
-const PHN={B:['Basis-Aufbau','#3D6FD9'],V:['Volumen-Peak','#3D6FD9'],U:['Aufbau','#3D6FD9'],T:['AMRAP-Test','#C81E5B'],H:['Heavy','#E08A00'],M:['Max-Test','#C81E5B'],D:['Deload','#2E8B57']};
+const PHN={B:['Basis-Aufbau','#3D6FD9'],V:['Volumen-Peak','#7EA9FF'],U:['Aufbau','#3D6FD9'],T:['AMRAP-Test','#C81E5B'],H:['Heavy','#E08A00'],M:['Max-Test','#C81E5B'],D:['Deload','#2E8B57']};
 const PRIN={
  hy:{n:12,ph:'BBBBBVVVVVVD',blocks:'1 Block',legend:[['B',1,5,'3 Sätze je Übung'],['V',6,11,'+1 Satz bei T1 und T2, selber Block'],['D',12,12,'2 Sätze, RIR 4']]},
  pb:{n:10,ph:'UUUUTHHHDM',blocks:'2 Blöcke',legend:[['U',1,4,'Block 1: 81 bis 89 %, 5 auf 3 Wdh.'],['T',5,5,'Ende Block 1: AMRAP-Test'],['H',6,8,'Block 2: 88 bis 94 %, 3 auf 2 Wdh.'],['D',9,9,'Deload, 3 × 3 bei 81 %'],['M',10,10,'Abschluss: Max-Test']]}};
@@ -661,7 +661,7 @@ function weekSet(){const L=blk().length,cw=curWeek();
 }
 /* ---------- Planwahl: Prinzip, Tage, dann Training Maxes ---------- */
 function prinPreview(cat){const P=PRIN[cat];if(!P)return'';
-  return`<div class="card" style="display:block;margin:0 0 12px"><div class="k" style="color:var(--mute)">Wochenplan · ${P.n} Wochen · ${P.blocks}</div><div class="wprev">${P.ph.split('').map((k,i)=>`<i style="background:${PHN[k][1]}">${i+1}</i>`).join('')}</div>${P.legend.map(l=>`<div class="wleg"><u style="background:${PHN[l[0]][1]}"></u><span><b>${PHN[l[0]][0]}</b> · Woche ${l[1]===l[2]?l[1]:l[1]+'–'+l[2]}<br><span class="mt">${esc(l[3]).toUpperCase()}</span></span></div>`).join('')}<div class="hint" style="padding:8px 0 0">Die Wochenpläne stammen aus einer ungeprüften Auswertung. Sätze und RIR änderst du später pro Woche im Wochenplan, die Wdh.-Bereiche sind je Übungsart fest.</div></div>`}
+  return`<div class="card" style="display:block;margin:0 0 12px"><div class="k" style="color:var(--mute)">Wochenplan · ${P.n} Wochen · ${P.blocks}</div><div class="wprev">${P.ph.split('').map((k,i)=>`<i style="background:${PHN[k][1]}${k==='V'?';color:#0B1B3A':''}">${i+1}</i>`).join('')}</div>${P.legend.map(l=>`<div class="wleg"><u style="background:${PHN[l[0]][1]}"></u><span><b>${PHN[l[0]][0]}</b> · Woche ${l[1]===l[2]?l[1]:l[1]+'–'+l[2]}<br><span class="mt">${esc(l[3]).toUpperCase()}</span></span></div>`).join('')}<div class="hint" style="padding:8px 0 0">Die Wochenpläne stammen aus einer ungeprüften Auswertung. Sätze und RIR änderst du später pro Woche im Wochenplan, die Wdh.-Bereiche sind je Übungsart fest.</div></div>`}
 /* ---------- Onboarding: Intro und 6 Schritte ---------- */
 let ob=null;
 const dOf=k=>PLANS[k].d||+k;
