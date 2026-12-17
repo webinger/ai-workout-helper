@@ -312,7 +312,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v45 · 17.12. Wdh.-Bereich pro Übung im Bodybuilding';
+const VER='v46 · 17.12. Modus Frau/Mann';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -518,6 +518,10 @@ try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='obje
 for(const k of ['ov','tm','custom','sch','exc','hist','wov'])if(!S[k]||typeof S[k]!=='object')S[k]={};
 if(!Array.isArray(S.sessions))S.sessions=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* Modus Frau/Mann: gleiches Plangerüst, der Modus bestimmt nur die Übungsauswahl. Frau ist Standard und der bisherige Stand (alte Daten ohne S.mode). Die Männer-Belegung folgt, bis dahin gilt die Standardbelegung. */
+const modeOf=()=>S.mode==='m'?'m':'f';
+const MODE_NOTE='Männer-Belegung folgt. Bis dahin gilt die Standardbelegung, du kannst Übungen im Programm selbst tauschen.';
+const modeSeg=m=>`<div class="seg3" role="group" aria-label="Modus"><button type="button" data-md="f" aria-pressed="${m==='f'}">FRAU</button><button type="button" data-md="m" aria-pressed="${m==='m'}">MANN</button></div>${m==='m'?`<div class="hint" style="padding:6px 4px 0">${MODE_NOTE}</div>`:''}`;
 const applyTheme=()=>{const d=(S.theme||'dk')==='dk';document.body.classList.toggle('dk',d);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#150A12':'#2B1424'};
 applyTheme();
 const EXA=id=>EX[id]||S.exc[id]||{n:id,inc:2.5};
@@ -679,10 +683,10 @@ function prinPreview(cat){const P=PRIN[cat];if(!P)return'';
 let ob=null;
 const dOf=k=>PLANS[k].d||+k;
 function onb(first){
-  ob={s:first?0:1,first,cat:S.cat||'ad',d:S.plan&&PLANS[S.plan]?dOf(S.plan):null,plan:S.plan&&PLANS[S.plan]?String(S.plan):null,snap:{plan:S.plan,cat:S.cat,day:S.day,pstart:S.pstart,pick}};
+  ob={s:first?0:1,first,mode:modeOf(),cat:S.cat||'ad',d:S.plan&&PLANS[S.plan]?dOf(S.plan):null,plan:S.plan&&PLANS[S.plan]?String(S.plan):null,snap:{plan:S.plan,cat:S.cat,mode:S.mode,day:S.day,pstart:S.pstart,pick}};
   if(!first)ob.plan=null,ob.d=null;
   onbDraw()}
-function onbExit(){const sn=ob.snap;S.plan=sn.plan;S.cat=sn.cat;S.day=sn.day;S.pstart=sn.pstart;pick=sn.pick;save();ob=null;home()}
+function onbExit(){const sn=ob.snap;S.plan=sn.plan;S.cat=sn.cat;if(sn.mode===undefined)delete S.mode;else S.mode=sn.mode;S.day=sn.day;S.pstart=sn.pstart;pick=sn.pick;save();ob=null;home()}
 function onbBack(){if(!ob)return;if(ob.s<=1){if(ob.first&&ob.s===1){ob.s=0;onbDraw()}else if(!ob.first)onbExit();return}ob.s--;onbDraw()}
 function obHead(n){return`<div class="obh"><button type="button" class="bk" id="ob-bk" aria-label="Zurück" ${n===1&&ob.first&&false?'disabled':''}>←</button><div class="pbar"><i style="width:${n/6*100}%"></i></div><span class="obc">${n}/6</span>${ob.first?'':'<button type="button" class="x" id="ob-x" aria-label="Abbrechen">✕</button>'}</div>`}
 function obWire(){const b=document.getElementById('ob-bk');if(b)b.onclick=onbBack;const x=document.getElementById('ob-x');if(x)x.onclick=onbExit}
@@ -696,11 +700,12 @@ function onbDraw(){
     <div class="step3"><b>1</b><span>Prinzip und Trainingstage wählen</span></div><div class="step3"><b>2</b><span>Plan ansehen, Übungen tauschen und sortieren</span></div><div class="step3"><b>3</b><span>Startgewichte eintragen und kurz lesen, wie du trainierst</span></div></div>${foot("Los geht's")}</div>`;
     nx(()=>{ob.s=1;onbDraw()});return}
   if(n===1){
-    app.innerHTML=`<div class="ob">${obHead(1)}<div class="wrap"><h1>Welches Prinzip?</h1><p class="lead">Das Prinzip legt fest, wie sich Sätze, Wiederholungen und Reserve über die Wochen entwickeln. Du kannst später wechseln, dein Verlauf bleibt.</p>
+    app.innerHTML=`<div class="ob">${obHead(1)}<div class="wrap"><h1>Für wen ist der Plan?</h1><p class="lead">Der Modus bestimmt die Übungsauswahl, zum Beispiel mehr Po bei Frau. Tage, Tiers und Wochenlogik bleiben gleich. Du kannst ihn später im Profil ändern.</p>${modeSeg(ob.mode)}<h1 style="margin-top:22px">Welches Prinzip?</h1><p class="lead">Das Prinzip legt fest, wie sich Sätze, Wiederholungen und Reserve über die Wochen entwickeln. Du kannst später wechseln, dein Verlauf bleibt.</p>
     ${PRINC.map(c=>`<button type="button" class="opt ${c.id===ob.cat?'on':''}" data-c="${c.id}"><div><div class="tt">${esc(c.n)}</div><div class="ss">${esc(c.d)}</div></div><span class="chk">${c.id===ob.cat?'✓':''}</span></button>`).join('')}
     ${prinPreview(ob.cat)}</div>${foot('Weiter')}</div>`;
     app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ob.cat=b.dataset.c;onbDraw()});
-    nx(()=>{ob.s=2;onbDraw()})}
+    app.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{ob.mode=b.dataset.md;S.mode=ob.mode;save();onbDraw()});
+    nx(()=>{S.mode=ob.mode;save();ob.s=2;onbDraw()})}
   else if(n===2){
     const ds=[...new Set(Object.keys(PLANS).map(dOf))].sort((x,y)=>x-y);
     app.innerHTML=`<div class="ob">${obHead(2)}<div class="wrap"><h1>Wie oft trainierst du?</h1><p class="lead">Nimm die Frequenz, die du wirklich durchhältst. Wenn du nicht sicher bist, ob du alle Einheiten schaffst, nimm lieber eine weniger. Kein falscher Stolz.</p>
@@ -1048,6 +1053,8 @@ function profile(){
   <button class="lrow" id="p-lib" type="button"><span class="ic">☰</span><span><b>Schema-Bibliothek</b><small>Wdh.-Bereiche und Regeln je Übungsart</small></span><span class="ch">›</span></button>
   <button class="lrow" id="p-hist" type="button"><span class="ic">↺</span><span><b>Verlauf</b><small>${S.sessions.length} gespeicherte Einheiten</small></span><span class="ch">›</span></button>
   <button class="lrow" id="p-plan" type="button"><span class="ic">⟳</span><span><b>Plan wechseln oder neu starten</b><small>Prinzip, Tage und Plan neu wählen</small></span><span class="ch">›</span></button>
+  <div class="sec">Modus</div>
+  ${modeSeg(modeOf())}
   <div class="sec">Darstellung</div>
   <div class="seg3"><button type="button" data-th="lt" aria-pressed="${S.theme==='lt'}">HELL</button><button type="button" data-th="dk" aria-pressed="${S.theme!=='lt'}">DUNKEL</button></div>
   <div class="sec">Daten</div>
@@ -1067,6 +1074,7 @@ function profile(){
   go('p-edit',sub(()=>editor(S.cur?S.cur.day:pick)));go('p-wk',sub(weekEd));go('p-max',sub(()=>maxes(false)));go('p-lib',sub(library));go('p-hist',sub(hist));
   go('p-plan',restartSheet);
   app.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyTheme();profile()});
+  app.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.md;save();profile()});
   go('p-exp',()=>{try{const blob=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='smartlift-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Backup gespeichert.')}catch(e){toast('Backup ging nicht.')}});
   const fi=document.getElementById('p-file');go('p-imp',()=>fi.click());
   fi.onchange=()=>{const f=fi.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let o=null;try{o=JSON.parse(r.result)}catch(e){}
