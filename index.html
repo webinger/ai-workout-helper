@@ -208,7 +208,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v37 · 17.12. Glute-Hybrid-Plan';
+const VER='v38 · 17.12. Bennett-Plan und Squat-Varianten';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -246,7 +246,16 @@ const EX={
  brust:{n:'Brustpresse oder Liegestütze',inc:5,up:1},
  plank:{n:'Planks oder Dead Bugs',inc:0,bw:1,tag:'core'},
  kabelabd:{n:'Kabel-Abduktion im Stehen',inc:2.5,note:'pro Seite',tag:'iso'},
- wade:{n:'Wadenheben stehend',inc:5,tag:'iso'}
+ wade:{n:'Wadenheben stehend',inc:5,tag:'iso'},
+ hackpress:{n:'Hackenschmidt-Kniebeuge oder Beinpresse',inc:5},
+ hipthrust:{n:'Hip Thrusts (Langhantel oder Maschine)',inc:5,tag:'glute'},
+ legext:{n:'Beinstrecker',inc:2.5,tag:'iso'},
+ tri:{n:'Trizepsdrücken am Kabel',inc:2.5,tag:'iso',up:1},
+ mruder:{n:'Rudern brustgestützt an der Maschine',inc:5,up:1},
+ face:{n:'Face Pulls (hintere Schulter)',inc:2.5,tag:'iso',up:1},
+ curl:{n:'Bizeps-Curls Kurzhantel',inc:1,tag:'iso',up:1},
+ crunch:{n:'Cable Crunches',inc:2.5,tag:'core'},
+ wades:{n:'Wadenheben sitzend',inc:5,tag:'iso'}
 };
 const L1=['Beine & Po 1',[['T1','sq',4],['T2','sldl',4],['T2','lunge',3],['T3','back',3]]];
 const UA=['Oberkörper · Drücken zuerst + Glute-Pump',[['T1','schraeg',4],['T2','ruder',3],['T2','schulter',3],['T2','latzug',3],['T3','kick_pump',2],['T3','abd_pump',3],['T3','beinheben',2]]];
@@ -257,12 +266,30 @@ const D=([n,s])=>({n,s});
 const PLANS={
  3:{sub:'2× Beine & Po, 1× Oberkörper. Abgeleitet vom 5-Tage-Plan.',days:[D(['Beine & Po A',[['T1','sq',4],['T2','sldl',4],['T2','lunge',3],['T3','back',3],['T3','abd',3]]]),D(['Oberkörper + Glute-Pump',[['T1','schraeg',4],['T2','ruder',3],['T2','schulter',3],['T2','latzug',3],['T3','kick_pump',2],['T3','abd_pump',3],['T3','beinheben',2]]]),D(['Beine & Po B',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','ham',3],['T3','kick',3]]])]},
  4:{sub:'2× Beine & Po, 2× Oberkörper (Drücken und Ziehen im Wechsel). Abgeleitet vom 5-Tage-Plan.',days:[D(L1),D(UA),D(['Beine & Po 3',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','abd',3],['T3','kick',3]]]),D(UB)]},
- gl5:{d:5,wk:12,lbl:'5 Tage · Glute-Hybrid',sub:'12 Wochen Glute & Bikini-Hybrid (LULUL): Mo Lower 1, Di Upper 1, Do Lower 2, Fr Upper 2, Sa Lower 3. Mittwoch und Sonntag frei. Double Progression, Woche 12 ist Deload.',days:[
+ gl5:{d:5,wk:12,lbl:'5 Tage · Glute-Hybrid',sub:'12 Wochen Glute & Bikini-Hybrid (LULUL): Lower 1, Upper 1, Lower 2, Upper 2, Lower 3. Double Progression, Woche 12 ist Deload. Phasen (Vorschlag): 1–4 Akkumulation, 5–8 Intensivierung, 9–11 Realisation.',days:[
   D(['Lower 1 · Glutes & Quads',[['T1','bbthrust',3,'gl_mo_thrust'],['T3','bbthrust_back',1,'gl_mo_backoff'],['T1','sqhack',3,'gl_mo_squat'],['T2','bss',3,'gl_mo_bss'],['T3','abd',3,'gl_mo_abd']]]),
   D(['Upper 1 · Schulter & V-Form',[['T1','latzug',3,'gl_di_lat'],['T2','seiten',4,'gl_di_side'],['T2','schulter',2,'gl_di_press'],['T3','revfly',3,'gl_di_rev'],['T3','frog',3,'gl_di_frog']]]),
   D(['Lower 2 · Hamstrings & Glutes',[['T1','sldl',3,'gl_do_rdl'],['T2','thrust',3,'gl_do_thrust'],['T2','ham',3,'gl_do_curl'],['T3','kabelabd',3,'gl_do_abd']]]),
   D(['Upper 2 · Haltung & Core',[['T1','kabelruder',3,'gl_fr_row'],['T2','seiten',4,'gl_fr_side'],['T2','brust',2,'gl_fr_chest'],['T3','plank',3,'gl_fr_core'],['T3','abd_pump',3,'gl_fr_abd']]]),
   D(['Lower 3 · Glute-Spezialtag',[['T1','thrust',3,'gl_sa_thrust'],['T2','back',3,'gl_sa_hyper'],['T3','kick',3,'gl_sa_kick'],['T3','wade',3,'gl_sa_calf']]])]},
+ gl5s:{d:5,wk:12,lbl:'5 Tage · Glute-Hybrid, Squat zuerst',sub:'Wie Glute-Hybrid, aber an allen drei Unterkörper-Tagen steht eine Squat-Übung an erster Stelle.',days:[
+  D(['Lower 1 · Squat zuerst',[['T1','sqhack',3,'gl_mo_squat'],['T1','bbthrust',3,'gl_mo_thrust'],['T3','bbthrust_back',1,'gl_mo_backoff'],['T2','bss',3,'gl_mo_bss'],['T3','abd',3,'gl_mo_abd']]]),
+  D(['Upper 1 · Schulter & V-Form',[['T1','latzug',3,'gl_di_lat'],['T2','seiten',4,'gl_di_side'],['T2','schulter',2,'gl_di_press'],['T3','revfly',3,'gl_di_rev'],['T3','frog',3,'gl_di_frog']]]),
+  D(['Lower 2 · Squat zuerst',[['T1','sqhack',3,'gl_sqv'],['T1','sldl',3,'gl_do_rdl'],['T2','thrust',3,'gl_do_thrust'],['T2','ham',3,'gl_do_curl'],['T3','kabelabd',3,'gl_do_abd']]]),
+  D(['Upper 2 · Haltung & Core',[['T1','kabelruder',3,'gl_fr_row'],['T2','seiten',4,'gl_fr_side'],['T2','brust',2,'gl_fr_chest'],['T3','plank',3,'gl_fr_core'],['T3','abd_pump',3,'gl_fr_abd']]]),
+  D(['Lower 3 · Squat zuerst',[['T1','sqhack',3,'gl_sqv'],['T1','thrust',3,'gl_sa_thrust'],['T2','back',3,'gl_sa_hyper'],['T3','kick',3,'gl_sa_kick'],['T3','wade',3,'gl_sa_calf']]])]},
+ be5:{d:5,wk:12,lbl:'5 Tage · Bennett',sub:'12 Wochen Bennett-Prinzip: Lower A, Upper A + Plugin, Lower B, Upper B, Lower C (Glute-Spezialtag). Double Progression, Woche 12 ist Deload. Phasen (Vorschlag): 1–4 Akkumulation, 5–8 Intensivierung, 9–11 Realisation.',days:[
+  D(['Lower A · Quadrizeps & Glutes',[['T1','hackpress',3,'be_mo_squat'],['T1','hipthrust',4,'be_mo_thrust'],['T2','bss',3,'be_mo_bss'],['T2','legext',3,'be_mo_ext']]]),
+  D(['Upper A · Oberkörper + Plugin',[['T1','schraeg',3,'be_di_inc'],['T2','latzug',3,'be_di_lat'],['T2','seiten',3,'be_di_side'],['T3','tri',2,'be_di_tri'],['T3','abd_pump',3,'be_di_abd']]]),
+  D(['Lower B · Posterior Chain & Glutes',[['T1','sldl',4,'be_do_rdl'],['T2','press',3,'be_do_press'],['T2','ham',3,'be_do_curl'],['T3','wade',3,'be_do_calf']]]),
+  D(['Upper B · Straffheit & Core',[['T1','mruder',3,'be_fr_row'],['T2','schulter',2,'be_fr_press'],['T3','face',3,'be_fr_face'],['T3','curl',2,'be_fr_curl'],['T3','crunch',3,'be_fr_crunch']]]),
+  D(['Lower C · Glute-Spezialtag',[['T1','thrust',4,'be_sa_thrust'],['T2','back',3,'be_sa_hyper'],['T3','kick',3,'be_sa_kick'],['T3','kabelabd',3,'be_sa_abd'],['T3','wades',3,'be_sa_calf']]])]},
+ be5s:{d:5,wk:12,lbl:'5 Tage · Bennett, Squat zuerst',sub:'Wie Bennett, aber an allen drei Unterkörper-Tagen steht eine Squat-Übung an erster Stelle.',days:[
+  D(['Lower A · Quadrizeps & Glutes',[['T1','hackpress',3,'be_mo_squat'],['T1','hipthrust',4,'be_mo_thrust'],['T2','bss',3,'be_mo_bss'],['T2','legext',3,'be_mo_ext']]]),
+  D(['Upper A · Oberkörper + Plugin',[['T1','schraeg',3,'be_di_inc'],['T2','latzug',3,'be_di_lat'],['T2','seiten',3,'be_di_side'],['T3','tri',2,'be_di_tri'],['T3','abd_pump',3,'be_di_abd']]]),
+  D(['Lower B · Squat zuerst',[['T1','press',3,'be_do_press'],['T1','sldl',4,'be_do_rdl'],['T2','ham',3,'be_do_curl'],['T3','wade',3,'be_do_calf']]]),
+  D(['Upper B · Straffheit & Core',[['T1','mruder',3,'be_fr_row'],['T2','schulter',2,'be_fr_press'],['T3','face',3,'be_fr_face'],['T3','curl',2,'be_fr_curl'],['T3','crunch',3,'be_fr_crunch']]]),
+  D(['Lower C · Squat zuerst',[['T1','hackpress',3,'be_mo_squat'],['T1','thrust',4,'be_sa_thrust'],['T2','back',3,'be_sa_hyper'],['T3','kick',3,'be_sa_kick'],['T3','kabelabd',3,'be_sa_abd'],['T3','wades',3,'be_sa_calf']]])]},
  5:{sub:'Dein Studioplan (Booty Bombshell): 3× Beine & Po, 2× Oberkörper. Tag 2 Drücken zuerst, Tag 4 Ziehen zuerst.',days:[D(L1),D(UA),D(L3),D(UB),D(L5)]}
 };
 const REST={T1:120,T2:90,T3:60};
@@ -274,6 +301,7 @@ const CATS=[
  {id:'kr',n:'Kraft',d:'Wenige Wiederholungen, lange Pausen. GZCLP T1 als Raster mit % vom Trainings-Max.'},
  {id:'pu',n:'Pump',d:'Kurze Blöcke am Ende: leichtes Gewicht, 15–20 Wdh., 45–60 s Pause, letzter Satz nahe am Versagen. Gilt bei jedem Prinzip.'},
  {id:'gl',n:'Glute-Hybrid (LULUL)',d:'Schemata des 12-Wochen-Plans Glute & Bikini-Hybrid: Double Progression mit RIR-Angabe. Gehören zum Plan, nicht zu einem Prinzip.'},
+ {id:'be',n:'Bennett 5 Tage',d:'Schemata des 12-Wochen-Plans Bennett-Prinzip (5 Tage). Gehören zum Plan, nicht zu einem Prinzip.'},
  {id:'eigen',n:'Eigene Schemata',d:'Von dir angelegt oder kopiert. Wdh.-Bereich mit Ja/Nein oder Raster mit % vom Trainings-Max.'}
 ];
 const PRINC=CATS.filter(c=>['ad','hy','pb','kr'].includes(c.id));
@@ -318,7 +346,31 @@ const SCH={
  gl_sa_thrust:{fit:[],c:'gl',n:'Lower 3 · Hip Thrust Maschine',r:[12,15],rest:120,tier:'T1',rir:'1',note:'Oben 2 s halten.'},
  gl_sa_hyper:{fit:[],c:'gl',n:'Lower 3 · 45° Hyperextensions',r:[12,15],rest:90,tier:'T2',rir:'1',note:'Po-Fokus.'},
  gl_sa_kick:{fit:[],c:'gl',n:'Lower 3 · Glute Kickbacks Kabelzug',r:[15,15],rest:45,tier:'T3',rir:'0–1',note:'Pro Seite.'},
- gl_sa_calf:{fit:[],c:'gl',n:'Lower 3 · Wadenheben stehend',r:[12,15],rest:60,tier:'T3',rir:'1'}
+ gl_sqv:{fit:[],c:'gl',n:'Squat zuerst · Kniebeugen / Hack',r:[8,10],rest:150,tier:'T1',rir:'1–2',note:'Variante: Squat-Übung als erste Übung des Tages. Wdh./Sätze/RIR wie am Montag angenommen.'},
+ gl_sa_calf:{fit:[],c:'gl',n:'Lower 3 · Wadenheben stehend',r:[12,15],rest:60,tier:'T3',rir:'1'},
+ be_mo_squat:{fit:[],c:'be',n:'Lower A · Hackenschmidt / Beinpresse',r:[8,10],rest:150,tier:'T1',rir:'1–2'},
+ be_mo_thrust:{fit:[],c:'be',n:'Lower A · Hip Thrusts',r:[8,12],rest:120,tier:'T1',rir:'1'},
+ be_mo_bss:{fit:[],c:'be',n:'Lower A · Bulgarian Split Squats',r:[10,12],rest:120,tier:'T2',rir:'1–2',note:'Pro Seite.'},
+ be_mo_ext:{fit:[],c:'be',n:'Lower A · Beinstrecker',r:[12,15],rest:90,tier:'T2',rir:'0–1'},
+ be_di_inc:{fit:[],c:'be',n:'Upper A · Schrägbankdrücken',r:[10,12],rest:120,tier:'T1',rir:'2'},
+ be_di_lat:{fit:[],c:'be',n:'Upper A · Latzug weiter Griff',r:[10,12],rest:120,tier:'T2',rir:'1–2'},
+ be_di_side:{fit:[],c:'be',n:'Upper A · Seitheben Kabelzug',r:[15,20],rest:90,tier:'T2',rir:'1'},
+ be_di_tri:{fit:[],c:'be',n:'Upper A · Trizepsdrücken',r:[12,15],rest:90,tier:'T3',rir:'1'},
+ be_di_abd:{fit:[],c:'be',n:'Plugin · Abduktoren-Maschine',r:[15,20],rest:60,tier:'T3',rir:'1',note:'Optionales Glute-Plugin.',opt:1},
+ be_do_rdl:{fit:[],c:'be',n:'Lower B · Rumänisches Kreuzheben',r:[8,10],rest:150,tier:'T1',rir:'1–2'},
+ be_do_press:{fit:[],c:'be',n:'Lower B · Beinpresse Füße hoch & breit',r:[10,12],rest:120,tier:'T2',rir:'1–2',note:'Füße hoch und breit für mehr Po.'},
+ be_do_curl:{fit:[],c:'be',n:'Lower B · Beinbeuger',r:[10,12],rest:90,tier:'T2',rir:'1'},
+ be_do_calf:{fit:[],c:'be',n:'Lower B · Wadenheben stehend',r:[12,15],rest:90,tier:'T3',rir:'1'},
+ be_fr_press:{fit:[],c:'be',n:'Upper B · Schulterdrücken',r:[10,12],rest:120,tier:'T2',rir:'2'},
+ be_fr_row:{fit:[],c:'be',n:'Upper B · Rudern brustgestützt',r:[10,12],rest:120,tier:'T1',rir:'1–2'},
+ be_fr_face:{fit:[],c:'be',n:'Upper B · Face Pulls',r:[15,20],rest:60,tier:'T3',rir:'1'},
+ be_fr_curl:{fit:[],c:'be',n:'Upper B · Bizeps-Curls',r:[12,15],rest:90,tier:'T3',rir:'1'},
+ be_fr_crunch:{fit:[],c:'be',n:'Upper B · Cable Crunches',r:[12,15],rest:90,tier:'T3',rir:'1'},
+ be_sa_thrust:{fit:[],c:'be',n:'Lower C · Hip Thrust Maschine / Kas Bridge',r:[10,15],rest:120,tier:'T1',rir:'1'},
+ be_sa_hyper:{fit:[],c:'be',n:'Lower C · Hyperextensions',r:[12,15],rest:90,tier:'T2',rir:'1',note:'Po-Fokus, runder oberer Rücken.'},
+ be_sa_kick:{fit:[],c:'be',n:'Lower C · Glute Kickbacks Kabelzug',r:[12,15],rest:60,tier:'T3',rir:'0–1',note:'Pro Seite.'},
+ be_sa_abd:{fit:[],c:'be',n:'Lower C · Kabel-Abduktion',r:[15,20],rest:45,tier:'T3',rir:'0–1',note:'Pro Seite.'},
+ be_sa_calf:{fit:[],c:'be',n:'Lower C · Wadenheben sitzend',r:[15,20],rest:60,tier:'T3',rir:'1'}
 };
 /* ---------- Ausführung: Tempo und Hinweis (Hint-Blase im Training) ----------
    Reihenfolge, das Spezifischere gewinnt: Prinzip (CUE.c) › Übungsart (CUE.kind) › Schema (sc.tempo, sc.cue) › Übung (EX.cue).
@@ -428,8 +480,9 @@ const lastTxt=id=>{const h=S.hist[id];if(!h||!h.length)return'';const l=h[h.leng
 /* ---------- Woche und Phase (Periodisierung, Block wiederholt sich) ---------- */
 const BLOCK={ad:['Aufbau','Aufbau','Aufbau','Intensiv','Intensiv','Deload'],hy:['Akkumulation','Akkumulation','Akkumulation','Akkumulation','Intensiv','Deload'],
  pb:['Volumen','Volumen','Intensiv','Intensiv','Peak','Deload'],kr:['Volumen','Volumen','Intensiv','Intensiv','Peak','Deload']};
-const isGl=()=>S.plan==='gl5';
-const GLBLOCK=[...Array(11).fill('Progression'),'Deload'];
+const isGl=()=>!!(PLANS[S.plan]&&PLANS[S.plan].wk);
+/* Vorschlag, nicht aus den Quellen belegt: 3 Blöcke nach Block-Periodisierung (Bennett / Pascal Su / Juggernaut), Woche 12 Deload. Wdh.-Bereiche pro Phase sind noch nicht hinterlegt. */
+const GLBLOCK=['Akkumulation','Akkumulation','Akkumulation','Akkumulation','Intensivierung','Intensivierung','Intensivierung','Intensivierung','Realisation','Realisation','Realisation','Deload'];
 const blk=()=>isGl()?GLBLOCK:BLOCK[S.cat]||BLOCK.ad;
 const visEx=(d,wk)=>d.s.filter(([t,id,n,x])=>!(isGl()&&isDl(wk)&&(schOf(t,id,x)||{}).opt));
 if(!S.pstart){const f=S.sessions.filter(x=>x.plan===S.plan).map(x=>x.start);S.pstart=f.length?Math.min(...f):Date.now()}
@@ -446,7 +499,7 @@ function doneThisWeek(i){const wk=Date.now()-6*864e5;return S.sessions.some(s=>s
 function home(){
   view='home';closeKp();drawClip();const P=plan();if(pick>=P.days.length)pick=0;if(S.day>=P.days.length)S.day=0;const d=P.days[pick];
   const cw=S.cur?(S.cur.wk||curWeek()):curWeek(),wk=vWeek||cw,live=S.cur&&S.cur.day===pick&&wk===cw,pv=S.cur&&!live;
-  app.innerHTML=hd(`${isGl()?'Glute-Hybrid · 5 Tage':esc(catN(S.cat))+' · '+S.plan+' Tage'}${S.custom[S.plan]?' · angepasst':''}`,`${pick===S.day&&!pv?'Heute':'Tag '+(pick+1)}: ${esc(d.n)}`)+`
+  app.innerHTML=hd(`${isGl()?PLANS[S.plan].lbl:esc(catN(S.cat))+' · '+S.plan+' Tage'}${S.custom[S.plan]?' · angepasst':''}`,`${pick===S.day&&!pv?'Heute':'Tag '+(pick+1)}: ${esc(d.n)}`)+`
   <div class="wkr"><button type="button" id="wk-" aria-label="Vorherige Woche" ${wk<=1?'disabled':''}>‹</button><button type="button" id="wkn" class="wkm">WOCHE ${wk} · ${phaseOf(wk).toUpperCase()}${wk===cw?' · AKTUELL':''}</button><button type="button" id="wk+" aria-label="Nächste Woche">›</button></div>
   <div class="days">${P.days.map((x,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===pick}" class="${doneThisWeek(i)?'done':''}">TAG ${i+1}</button>`).join('')}</div>
   <div class="wrap${pv?' pv':''}">${pv?`<div class="pvb">Nur Vorschau. Dein Training an Tag ${S.cur.day+1} läuft weiter.</div>`:''}<div class="sub k" style="display:flex;justify-content:space-between"><span>${pv?'Woche '+wk+' · Tag '+(pick+1):pick===S.day?'Als Nächstes dran':'Vorschlag ist Tag '+(S.day+1)} · ${visEx(d,wk).length} Übungen${isDl(wk)?' · DELOAD':''}</span>${pv?'':'<button type="button" class="lnk" id="edit">BEARBEITEN ›</button>'}</div>
@@ -474,7 +527,7 @@ function choose(){
   <div class="wrap"><div class="seg2">${PRINC.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="${c.id===cat}">${esc(c.n).toUpperCase()}</button>`).join('')}</div>
   <div style="font-size:13px;color:var(--mute);padding:0 4px 12px">${esc(catN(cat))}: ${esc(CATS.find(c=>c.id===cat).d)}</div>
   <div class="sub k">Wie oft trainierst du?</div>
-  ${Object.keys(PLANS).map(n=>`<button type="button" class="card" data-p="${n}" style="width:100%;text-align:left;border:${S.plan==n?'2px solid var(--pink)':'0'}"><div class="tier ${n==5||n==='gl5'?'T1':'T2'}" style="flex-direction:column;line-height:1">${PLANS[n].d||n}<span style="font-size:8px;font-family:var(--fm)">TAGE</span></div><div><div class="nm">${PLANS[n].lbl||n+' Tage'}${n==5?' <span class="flag">· DEIN STUDIOPLAN</span>':n==='gl5'?' <span class="flag">· 12 WOCHEN</span>':' <span class="flag">· VORSCHLAG</span>'}${S.custom[n]?' <span class="flag">· ANGEPASST</span>':''}</div><div class="mt" style="font-family:var(--fb);font-size:12px">${esc(PLANS[n].sub)}</div><div class="mt">${(S.custom[n]||PLANS[n].days).map(d=>d.n).join(' · ').toUpperCase()}</div></div></button>`).join('')}
+  ${Object.keys(PLANS).map(n=>`<button type="button" class="card" data-p="${n}" style="width:100%;text-align:left;border:${S.plan==n?'2px solid var(--pink)':'0'}"><div class="tier ${n==5||PLANS[n].wk?'T1':'T2'}" style="flex-direction:column;line-height:1">${PLANS[n].d||n}<span style="font-size:8px;font-family:var(--fm)">TAGE</span></div><div><div class="nm">${PLANS[n].lbl||n+' Tage'}${n==5?' <span class="flag">· DEIN STUDIOPLAN</span>':PLANS[n].wk?' <span class="flag">· 12 WOCHEN</span>':' <span class="flag">· VORSCHLAG</span>'}${S.custom[n]?' <span class="flag">· ANGEPASST</span>':''}</div><div class="mt" style="font-family:var(--fb);font-size:12px">${esc(PLANS[n].sub)}</div><div class="mt">${(S.custom[n]||PLANS[n].days).map(d=>d.n).join(' · ').toUpperCase()}</div></div></button>`).join('')}
   <div class="hint">Die Übungsauswahl stammt aus deinem Studioplan „Ausdauer Definition“ und lässt sich danach unter „Bearbeiten“ ändern.</div></div>`;
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.cat=b.dataset.c;save();choose()});
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{S.plan=PLANS[b.dataset.p]?b.dataset.p:+b.dataset.p;S.day=0;pick=0;S.pstart=Date.now();save();maxes(true)});
