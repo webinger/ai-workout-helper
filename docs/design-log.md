@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 17.12.2026 · v46 · Modus Frau / Mann
+
+- **Problem/Auslöser:** Franz: Die Pläne sind für Frau und Mann im Gerüst ähnlich, der Unterschied ist vor allem die Übungsauswahl (z. B. mehr Po bei Frau).
+- **Entscheidung:** Ein Modus `S.mode` (Frau Standard) statt zwei getrennter Plansätze. Wahl als erste Seite im Onboarding und im Profil änderbar. Frau entspricht dem bisherigen Stand, alte Daten ohne Feld laufen als Frau. Die Männer-Belegung folgt, bis dahin gilt die Standardbelegung (im Modus Mann steht ein Hinweis). Die vorhandenen Bennett-Schemata stammen laut Franz aus der Frauen-Version und sind keine Männer-Belegung.
+- **Ergebnis:** Nur Auswahl und Speicherung, noch keine abweichende Übungsliste für Mann. Per Playwright geprüft (Onboarding, Profil, alter Stand ohne Modus).
+
 ## 17.12.2026 · v45 · Wdh.-Bereich pro Übung im Bodybuilding
 
 - **Problem/Auslöser:** Franz: Feste Bereiche je Tier (T1 6–10, T2 8–12, T3 12–20) passen nicht zu jeder Übung. Manche Übungen brauchen mehr, manche weniger Wiederholungen.
