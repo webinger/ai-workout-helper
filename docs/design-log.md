@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 17.12.2026 · v48 · Modus Frau/Mann vorerst entfernt
+
+- **Problem/Auslöser:** Franz: Die App ist erstmal nur für das „Girly Ziel“, ein Männer-Modus wird später neu überlegt.
+- **Entscheidung:** Die Moduswahl (v46) verschwindet aus Onboarding und Profil. Das Verhalten ist das der Frauen-Belegung wie bisher. Ein gespeichertes Feld `mode` in alten Daten oder Backups bleibt stehen und wird ignoriert.
+- **Ergebnis:** Onboarding hat wieder 6 Schritte ohne Modusauswahl. Per Playwright geprüft, auch mit altem Stand mit `mode:'m'`.
+
 ## 17.12.2026 · v47 · Prinzip Ausdauer & Definition entfernt
 
 - **Problem/Auslöser:** Franz: Ausdauer & Definition hat nur eine Variante (12 Wochen), ein eigenes Prinzip lohnt nicht.
