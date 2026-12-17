@@ -307,7 +307,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v42 · 17.12. Volumen-Peak heller blau';
+const VER='v43 · 17.12. Volumen-Peak heller, Plan wechseln klarer';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -389,7 +389,7 @@ const PLANS={
   D(['Lower B · Squat zuerst',[['T1','press',3,'be_do_press'],['T1','sldl',4,'be_do_rdl'],['T2','ham',3,'be_do_curl'],['T3','wade',3,'be_do_calf']]]),
   D(['Upper B · Straffheit & Core',[['T1','mruder',3,'be_fr_row'],['T2','schulter',2,'be_fr_press'],['T3','face',3,'be_fr_face'],['T3','curl',2,'be_fr_curl'],['T3','crunch',3,'be_fr_crunch']]]),
   D(['Lower C · Squat zuerst',[['T1','hackpress',3,'be_mo_squat'],['T1','thrust',4,'be_sa_thrust'],['T2','back',3,'be_sa_hyper'],['T3','kick',3,'be_sa_kick'],['T3','kabelabd',3,'be_sa_abd'],['T3','wades',3,'be_sa_calf']]])]},
- 5:{sub:'Dein Studioplan (Booty Bombshell): 3× Beine & Po, 2× Oberkörper. Tag 2 Drücken zuerst, Tag 4 Ziehen zuerst.',days:[D(L1),D(UA),D(L3),D(UB),D(L5)]}
+ 5:{lbl:'5 Tage · Studioplan',sub:'Dein Studioplan (Booty Bombshell): 3× Beine & Po, 2× Oberkörper. Tag 2 Drücken zuerst, Tag 4 Ziehen zuerst.',days:[D(L1),D(UA),D(L3),D(UB),D(L5)]}
 };
 const REST={T1:120,T2:90,T3:60};
 /* ---------- Schema-Bibliothek (Kategorien wie bei Zero to Hero) ---------- */
@@ -667,7 +667,7 @@ let ob=null;
 const dOf=k=>PLANS[k].d||+k;
 function onb(first){
   ob={s:first?0:1,first,cat:S.cat||'ad',d:S.plan&&PLANS[S.plan]?dOf(S.plan):null,plan:S.plan&&PLANS[S.plan]?String(S.plan):null,snap:{plan:S.plan,cat:S.cat,day:S.day,pstart:S.pstart,pick}};
-  if(!first)ob.plan=null,ob.d=ob.d;
+  if(!first)ob.plan=null,ob.d=null;
   onbDraw()}
 function onbExit(){const sn=ob.snap;S.plan=sn.plan;S.cat=sn.cat;S.day=sn.day;S.pstart=sn.pstart;pick=sn.pick;save();ob=null;home()}
 function onbBack(){if(!ob)return;if(ob.s<=1){if(ob.first&&ob.s===1){ob.s=0;onbDraw()}else if(!ob.first)onbExit();return}ob.s--;onbDraw()}
@@ -691,7 +691,7 @@ function onbDraw(){
   else if(n===2){
     const ds=[...new Set(Object.keys(PLANS).map(dOf))].sort((x,y)=>x-y);
     app.innerHTML=`<div class="ob">${obHead(2)}<div class="wrap"><h1>Wie oft trainierst du?</h1><p class="lead">Nimm die Frequenz, die du wirklich durchhältst. Wenn du nicht sicher bist, ob du alle Einheiten schaffst, nimm lieber eine weniger. Kein falscher Stolz.</p>
-    ${ds.map(d=>{const ps=Object.keys(PLANS).filter(k=>dOf(k)===d),sel=ob.d===d;return`<button type="button" class="opt ${sel?'on':''}" data-d="${d}"><span class="big">${d}</span><div><div class="tt">Tage pro Woche</div><div class="ss">${ps.length>1?ps.length+' Pläne zur Auswahl':esc(PLANS[ps[0]].sub.split('. ')[0])}</div></div><span class="chk">${sel?'✓':''}</span></button>${sel?`<div class="subopt">${ps.map(k=>`<button type="button" class="opt ${ob.plan===k?'on':''}" data-p="${k}"><div><div class="tt">${esc(PLANS[k].lbl||k+' Tage')}</div><div class="ss">${esc(PLANS[k].sub.split('. ')[0])}.</div></div><span class="chk">${ob.plan===k?'✓':''}</span></button>`).join('')}</div>`:''}`}).join('')}
+    ${ds.map(d=>{const ps=Object.keys(PLANS).filter(k=>dOf(k)===d),sel=ob.d===d;return`<button type="button" class="opt ${sel?'on':''}" data-d="${d}"><span class="big">${d}</span><div><div class="tt">Tage pro Woche</div><div class="ss">${ps.length>1?ps.length+' Pläne zur Auswahl':esc(PLANS[ps[0]].sub.split('. ')[0].replace(/\.$/,''))}</div></div><span class="chk">${sel?'✓':''}</span></button>${sel?`<div class="subopt">${ps.map(k=>`<button type="button" class="opt ${ob.plan===k?'on':''}" data-p="${k}"><div><div class="tt">${esc(PLANS[k].lbl||k+' Tage')}</div><div class="ss">${esc(PLANS[k].sub.split('. ')[0].replace(/\.$/,''))}.</div></div><span class="chk">${ob.plan===k?'✓':''}</span></button>`).join('')}</div>`:''}`}).join('')}
     </div>${foot('Weiter',!ob.plan)}</div>`;
     app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;ob.d=d;const ps=Object.keys(PLANS).filter(k=>dOf(k)===d);ob.plan=ps.length===1?ps[0]:(ps.includes(ob.plan)?ob.plan:null);onbDraw()});
     app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ob.plan=b.dataset.p;onbDraw()});
@@ -1062,8 +1062,8 @@ function profile(){
 }
 function restartSheet(){
   openS(`<div class="k" style="color:var(--mute)">Programm</div><h2>Plan wechseln</h2>
-  <div style="font-size:14px;color:var(--mute);margin-bottom:10px">${S.cur?'Beende oder verwirf zuerst das offene Training, dann kannst du den Plan wechseln.':'Du wählst Prinzip, Tage und Plan neu. Dein Verlauf, deine Gewichte und deine Anpassungen bleiben erhalten. Die Woche zählt neu ab Woche 1, wenn du einen anderen Plan nimmst.'}</div>
-  ${S.cur?'':'<button class="lrow" id="rs-go" type="button"><span class="ic">⟳</span><span><b>Neu wählen</b><small>Jetzt: '+esc(PLANS[S.plan].lbl||S.plan+' Tage')+'</small></span><span class="ch">›</span></button>'}
+  <div style="font-size:14px;color:var(--mute);margin-bottom:10px">${S.cur?'Beende oder verwirf zuerst das offene Training, dann kannst du den Plan wechseln.':'Du gehst durch Prinzip, Tageszahl (3, 4 oder 5 Tage) und Plan. Dein Verlauf, deine Gewichte und deine Anpassungen bleiben erhalten. Die Woche zählt neu ab Woche 1, wenn du einen anderen Plan nimmst.'}</div>
+  ${S.cur?'':'<button class="lrow" id="rs-go" type="button"><span class="ic">⟳</span><span><b>Weiter zur Auswahl</b><small>Prinzip, Tage und Plan, in 3 Schritten. Jetzt: '+esc(PLANS[S.plan].lbl||S.plan+' Tage')+'</small></span><span class="ch">›</span></button>'}
   <button type="button" class="li" id="rs-x">Schließen</button>`);
   document.getElementById('rs-x').onclick=closeS;
   const g=document.getElementById('rs-go');if(g)g.onclick=()=>{closeS();pret=null;onb(false)};
