@@ -10,6 +10,12 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 17.12.2026 · v45 · Wdh.-Bereich pro Übung im Bodybuilding
+
+- **Problem/Auslöser:** Franz: Feste Bereiche je Tier (T1 6–10, T2 8–12, T3 12–20) passen nicht zu jeder Übung. Manche Übungen brauchen mehr, manche weniger Wiederholungen.
+- **Entscheidung:** Der Bereich steht pro Übung im Plan, der Tier-Standard bleibt Fallback. Glute-Hybrid und Bennett nutzen wieder ihre Originalbereiche pro Übung (Schemata gl_* und be_*), die der Wochenplan seit v40 überschrieben hat. Für die 3/4/5-Tage-Pläne gibt es neue Schemata `fb_<Übung>` (Kategorie „Bodybuilding · Tagespläne“) mit Zahlen nach der 3-Tage-Referenz, bei Übungen ohne Entsprechung nach Übungstyp geschätzt. Phasenlogik bleibt (3 Sätze Woche 1–5, +1 Satz T1/T2 ab Woche 6, Deload Woche 12). Die Satzzahl kommt weiter aus dem Wochenplan, nicht aus der Referenz (dort 2 oder 3 Sätze).
+- **Ergebnis:** Übungskarte zeigt den Bereich pro Übung, der Wochen-Editor listet ihn pro Tag und Übung (Tier-Werte sind der Standard), die Schema-Bibliothek hat die neue Kategorie. Alte Daten und Backups bleiben gültig, weil der Bereich aus Plan und Übung abgeleitet wird und nichts Neues gespeichert wird. Per Playwright geprüft (Plan 3 und 5 Tage, Glute-Hybrid, Bennett, Wochen 1, 7, 12; Ausdauer und Powerbuilding unverändert).
+
 ## 17.12.2026 · v40 · Glute-Hybrid und Bennett laufen nach dem Bodybuilding-Prinzip
 
 - **Problem/Auslöser:** Franz: Beide 5-Tage-Pläne (und ihre Squat-zuerst-Varianten) sollen 12 Wochen nach dem Bodybuilding-Prinzip laufen.
