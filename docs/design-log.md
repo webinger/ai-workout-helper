@@ -10,6 +10,13 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 17.12.2026 · v51 · Schema-Bibliothek: Wdh.-Zonen und Tier-Standards
+
+- **Problem/Auslöser:** Franz: Die Bibliothek enthielt viele Doppelte (Plan-Schemata, die nur Bereiche pro Übung wiederholen). Wichtigkeit (Tier) und Wiederholungszone sind unabhängig: Eine Kniebeuge kann in Kraft, Hypertrophie oder Ausdauer laufen.
+- **Entscheidung:** Die Bibliothek besteht aus Wdh.-Zonen (Kraft 1–5, Hypertrophie 6–10 und 8–12, Ausdauer 12–20 und 15–25, je mit Pause und RIR), Tier-Standards, Progressionsmodellen als Beispiele (Wochenkurve, Raster), Pump und eigenen Schemata. Die Schemata der Pläne (Glute-Hybrid, Ausgewogen, Tagespläne), die alten Ausdauer-Schemata sowie die doppelten Powerbuilding- und Kraft-T2/T3 sind ausgeblendet (`hid`), bleiben aber gültig, damit alte Daten und Pläne laufen. Eine Zone lässt sich pro Übung und Tag unter Programm bearbeiten › Zone setzen (4. Eintrag der Übung im Plan) und überschreibt Plan-Vorgabe und Tier-Standard. Eine Schema-Wahl für alle Tage hat weiter Vorrang.
+- **Offen:** Tagabhängige T1-Wdh., Stufen- und Fehlschlag-Regel (GZCL), Wendler und Block warten auf die Daten.
+- **Ergebnis:** Per Playwright geprüft (Bibliothek, Zone setzen und zurücksetzen, alter Stand mit Schema-Wahlen).
+
 ## 17.12.2026 · v50 · Neutrale Namen statt Personen- und Markennamen
 
 - **Problem/Auslöser:** Franz: Personen- und Markennamen sollten aus der App verschwinden.
