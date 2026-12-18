@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 18.12. · v59 · Planwahl mit aufklappbarer Übersicht
+
+**Auslöser:** Franz: Vor dem Weitergehen soll man in „Wie oft trainierst du?“ alle Tage und Übungen eines Plans kurz ansehen können.
+
+**Entscheidung:** Unter jedem Plan (und unter Tageskarten mit nur einem Plan) gibt es einen eigenen Auf-/Zuklapp-Knopf „Übersicht“. Er klappt nur auf und wählt nichts aus. Die Übersicht listet Tage und Übungen mit Tier und Sätzen × Wdh. aus Woche 1. Sie liest nur und ändert den aktiven Plan nicht.
+
+---
+
 ## 18.12. · v58 · Planwahl nach Prinzip gefiltert
 
 **Auslöser:** Franz wählte Bodybuilding und bekam bei 3 Tagen „3 Tage · Powerlifting“ angeboten.
