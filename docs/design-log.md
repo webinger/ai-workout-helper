@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 18.12. · v69 · Nadjas Plan 1:1 als 2-Tage-Plan, 4- und 5-Tage-Varianten mit Po-Basics
+
+**Auslöser:** Der freie 2-Tage-Plan aus v68 war falsch. Nadjas echter Plan steht in Franz' Screenshots (Onboarding der Referenz-App): zwei gleiche Einheiten.
+
+**Entscheidung:** „2 Tage · Nadjas Plan“ ersetzt den Plan aus v68 1:1: Bulgarian Split Squats 3×8–12, Bankdrücken 3×6–10, RDLs 3×6–10, Glute-Hyperextension (gestreckte Beine) 3×10–15, Latzug 3×8–12, GHD-Sit-ups 2×10–15. Neue Übung GHD-Sit-ups. Hip Thrust fehlt im Original und bleibt dort so. Neu „4 Tage · Nadja + Po-Basics“ (2× Beine & Po, 2× Oberkörper) und „5 Tage · Nadja + Po-Basics“ (3× Beine & Po): Nadjas Übungen plus Hip Thrust und Abduktion, jeder Beine-&-Po-Tag mit allen vier Po-Mustern. Die Po-Fokus-Pläne aus v66 bleiben.
+
+---
+
 ## 18.12. · v68 · Neuer 2-Tage-Plan „Po-Fokus“ nach Brets Basics
 
 **Auslöser:** Franz meinte mit Nadjas Plan den 2-Tage-Plan, nicht die 3 Tage (v66 hatte den 3-Tage-Plan erweitert, das bleibt). Einen 2-Tage-Plan gab es in der App noch nicht.

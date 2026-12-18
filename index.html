@@ -324,7 +324,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v68 · 18.12. 13:55';
+const VER='v69 · 18.12. 14:20';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -354,6 +354,7 @@ const EX={
  hamsit:{n:'Beinbeuger sitzend Maschine',inc:2.5},
  schultermasch:{n:'Schulterdrücken Maschine',inc:5,up:1},
  walk:{n:'Walking Lunges Kurzhantel',inc:2,note:'pro Seite'},
+ ghd:{n:'GHD-Sit-ups',inc:0,bw:1,tag:'core'},
  bbthrust:{n:'Langhantel Hip Thrusts',inc:5,tag:'glute'},
  bbthrust_back:{n:'Hip Thrust Back-off (Pump)',inc:5,tag:'pump'},
  sqhack:{n:'Kniebeugen oder Hackenschmidt',inc:5},
@@ -424,9 +425,9 @@ const PLANS={
   D(['Squat schwer · Bench Volumen',[['T1','sqbb',4,'kr_s'],['T1','benchbb',3,'kr_v'],['T2','mruder',3,'zo_h2'],['T3','crunch',3,'zo_ad1']]]),
   D(['Bench schwer · Deadlift Volumen',[['T1','benchbb',4,'kr_s'],['T1','dlbb',3,'kr_v'],['T2','schraegbb',3,'zo_h2'],['T3','face',3,'zo_ad1'],['T3','tri',3,'zo_ad1']]]),
   D(['Deadlift schwer · Squat Volumen',[['T1','dlbb',4,'kr_s'],['T1','sqbb',3,'kr_v'],['T2','press',3,'zo_h2'],['T3','plank',3,'zo_ad1'],['T3','wade',3,'zo_ad1']]])]},
- po2:{d:2,bb:1,lbl:'2 Tage · Po-Fokus',sub:'2 Tage, beide mit Unterkörper-Schwerpunkt und Oberkörper-Ergänzung. Nach Brets Basics trägt jeder Tag alle vier Po-Muster: Hip Thrust, Squat/Lunge, Hinge und Abduktion. Pro Woche: Hip Thrust 6 Sätze (2×), Split Squat/Lunge 5, Hinge 5, Abduktion 5, Kickbacks 2.',days:[
-  D(['Tag 1 · Po schwer & Rücken',[['T1','bbthrust',3,'p3_bbthrust'],['T1','sldl',3,'p3_sldl'],['T1','bss',2,'p3_bss'],['T2','abd',2,'p3_abd'],['T1','latzug',2,'p3_latzug'],['T2','kabelruder',2,'p3_kabelruder'],['T3','revfly',2,'p3_revfly'],['T3','crunch',2,'p3_crunch']]]),
-  D(['Tag 2 · Beine & Po, Brust & Schultern',[['T1','sq',3,'p3_sq'],['T1','thrust',3,'p3_thrust'],['T2','back',2,'p3_back'],['T2','abd',3,'p3_abd'],['T2','kick',2,'p3_kick'],['T2','schraeg',2,'p3_schraeg'],['T1','schultermasch',2,'p3_schultermasch'],['T3','seiten',2,'p3_seiten']]])]},
+ po2:{d:2,bb:1,lbl:'2 Tage · Nadjas Plan',sub:'Nadjas Plan 1:1: zwei gleiche Einheiten mit Bulgarian Split Squats, Bankdrücken, RDLs, Glute-Hyperextension, Latzug und GHD-Sit-ups. Es fehlt Hip Thrust, die erweiterten 4- und 5-Tage-Varianten ergänzen ihn.',days:[
+  D(['Nadjas Plan · Einheit 1',[['T1','bss',3,'p3_bss'],['T1','benchbb',3,'p3_benchbb'],['T1','sldl',3,'p3_sldl'],['T1','back',3,'nj_back'],['T1','latzug',3,'p3_latzug'],['T2','ghd',2,'p3_ghd']]]),
+  D(['Nadjas Plan · Einheit 2',[['T1','bss',3,'p3_bss'],['T1','benchbb',3,'p3_benchbb'],['T1','sldl',3,'p3_sldl'],['T1','back',3,'nj_back'],['T1','latzug',3,'p3_latzug'],['T2','ghd',2,'p3_ghd']]])]},
  po3:{d:3,bb:1,lbl:'3 Tage · Po-Fokus',sub:'Split mit Unterkörper-Schwerpunkt: Lower A (Po schwer), Upper (Rücken & Schultern), Lower B (Beine & Po). Pro Woche: Hip Thrust 5 Sätze (2×), Split Squat/Lunge 4, Hinge 4, Abduktion 5, Kickbacks 3. Beide Beine-&-Po-Tage tragen Hip Thrust, Squat/Lunge, Hinge und Abduktion.',days:[
   D(['Lower A · Po schwer',[['T1','bbthrust',3,'p3_bbthrust'],['T1','sldl',2,'p3_sldl'],['T1','bss',2,'p3_bss'],['T2','abd',3,'p3_abd'],['T2','hamsit',2,'p3_hamsit'],['T3','crunch',2,'p3_crunch'],['T3','wade',2,'p3_wade']]]),
   D(['Upper · Rücken & Schultern',[['T1','latzug',3,'p3_latzug'],['T1','schultermasch',2,'p3_schultermasch'],['T2','kabelruder',2,'p3_kabelruder'],['T2','schraeg',2,'p3_schraeg'],['T2','revfly',2,'p3_revfly'],['T3','seiten',2,'p3_seiten'],['T3','curl',2,'p3_curl'],['T3','tri',2,'p3_tri']]]),
@@ -442,6 +443,17 @@ const PLANS={
   D(['Beine & Po 2 · Beine & Po',[['T1','sq',3],['T2','thrust',2],['T2','lunge',2],['T3','kick',3],['T3','abd',2],['T3','legext',2],['T3','back',2]]]),
   D(['Oberkörper 2 · Brust & Rücken',[['T2','schraeg',3],['T2','mruder',3],['T2','schulter',2],['T3','seiten',3],['T3','face',2],['T3','curl',2],['T3','tri',2]]]),
   D(['Beine & Po 3 · Po-Pump',[['T2','press',3],['T2','thrust',2],['T3','ham',3],['T3','abd',3],['T3','back',2],['T3','wades',2]]])]},
+ nj4:{d:4,bb:1,lbl:'4 Tage · Nadja + Po-Basics',sub:'Nadjas Übungen, nach Brets Basics um Hip Thrust und Abduktion erweitert: 2× Beine & Po (Hip Thrust, Squat/Lunge, Hinge, Abduktion), 2× Oberkörper (Bankdrücken, Latzug). Pro Woche: Hip Thrust 6 Sätze (2×), Squat/Lunge 6, Hinge 10, Abduktion 6.',days:[
+  D(['Beine & Po 1 · Hip Thrust Langhantel',[['T1','bbthrust',3,'p3_bbthrust'],['T1','bss',3,'p3_bss'],['T1','sldl',3,'p3_sldl'],['T2','abd',3,'p3_abd'],['T1','back',2,'nj_back'],['T2','ghd',2,'p3_ghd']]]),
+  D(['Oberkörper 1 · Bankdrücken & Latzug',[['T1','benchbb',3,'p3_benchbb'],['T1','latzug',3,'p3_latzug'],['T2','kabelruder',2,'p3_kabelruder'],['T3','seiten',2,'p3_seiten']]]),
+  D(['Beine & Po 2 · Hip Thrust Maschine',[['T1','thrust',3,'p3_thrust'],['T1','bss',3,'p3_bss'],['T1','sldl',3,'p3_sldl'],['T2','abd',3,'p3_abd'],['T1','back',2,'nj_back'],['T2','ghd',2,'p3_ghd']]]),
+  D(['Oberkörper 2 · Bankdrücken & Latzug',[['T1','benchbb',3,'p3_benchbb'],['T1','latzug',3,'p3_latzug'],['T2','schultermasch',2,'p3_schultermasch'],['T3','curl',2,'p3_curl'],['T3','tri',2,'p3_tri']]])]},
+ nj5:{d:5,bb:1,lbl:'5 Tage · Nadja + Po-Basics',sub:'Wie 4 Tage, dazu ein dritter Beine-&-Po-Tag. Alle drei tragen Hip Thrust, Squat/Lunge, Hinge und Abduktion nach Brets Basics. Pro Woche: Hip Thrust 9 Sätze (3×), Squat/Lunge 9, Hinge 10, Abduktion 8, Kickbacks 2.',days:[
+  D(['Beine & Po 1 · Hip Thrust Langhantel',[['T1','bbthrust',3,'p3_bbthrust'],['T1','bss',3,'p3_bss'],['T1','sldl',3,'p3_sldl'],['T2','abd',3,'p3_abd'],['T1','back',2,'nj_back'],['T2','ghd',2,'p3_ghd']]]),
+  D(['Oberkörper 1 · Bankdrücken & Latzug',[['T1','benchbb',3,'p3_benchbb'],['T1','latzug',3,'p3_latzug'],['T2','kabelruder',2,'p3_kabelruder'],['T3','seiten',2,'p3_seiten']]]),
+  D(['Beine & Po 2 · Hip Thrust Maschine',[['T1','thrust',3,'p3_thrust'],['T1','bss',3,'p3_bss'],['T1','sldl',3,'p3_sldl'],['T2','abd',3,'p3_abd'],['T1','back',2,'nj_back'],['T2','ghd',2,'p3_ghd']]]),
+  D(['Oberkörper 2 · Bankdrücken & Latzug',[['T1','benchbb',3,'p3_benchbb'],['T1','latzug',3,'p3_latzug'],['T2','schultermasch',2,'p3_schultermasch'],['T3','curl',2,'p3_curl'],['T3','tri',2,'p3_tri']]]),
+  D(['Beine & Po 3 · Po-Pump',[['T1','bbthrust',3,'p3_bbthrust'],['T1','walk',3,'p3_walk'],['T2','abd',2,'p3_abd'],['T2','kick',2,'p3_kick'],['T2','ghd',2,'p3_ghd']]])]},
  5:{lbl:'5 Tage · Studioplan',sub:'Dein Studioplan: 3× Beine & Po, 2× Oberkörper. Tag 2 Drücken zuerst, Tag 4 Ziehen zuerst.',days:[D(L1),D(UA),D(L3),D(UB),D(L5)]}
 };
 const REST={T1:120,T2:90,T3:60};
@@ -614,8 +626,9 @@ const FBR={sq:['T1',6,10],sldl:['T2',6,10],khdl:['T2',6,10],lunge:['T2',8,12],pr
  bbthrust:['T1',8,12],bss:['T2',8,12],kabelruder:['T2',8,12],mruder:['T2',8,12],revfly:['T3',10,15],seiten:['T3',10,15],curl:['T3',8,12],tri:['T3',10,15],face:['T3',10,15],crunch:['T3',10,15],wade:['T3',10,15],wades:['T3',10,15],legext:['T3',10,15]};
 for(const id in FBR){const [t,lo,hi]=FBR[id];SCH['fb_'+id]={fit:[],c:'fb',ex:id,n:EX[id].n,r:[lo,hi],rest:{T1:150,T2:90,T3:60}[t],tier:t}}
 /* 3-Tage Po-Fokus: Wdh.-Bereich pro Übung exakt nach Vorlage, unabhängig vom Standard der Übung. */
-const P3R={bbthrust:['T1',8,12],sldl:['T1',6,10],bss:['T1',8,12],abd:['T2',10,15],hamsit:['T2',10,15],crunch:['T3',10,15],wade:['T3',10,15],latzug:['T1',8,12],schultermasch:['T1',6,10],kabelruder:['T2',8,12],schraeg:['T2',6,10],revfly:['T2',10,15],seiten:['T3',10,15],curl:['T3',8,12],tri:['T3',10,15],sq:['T1',6,10],thrust:['T1',8,12],walk:['T2',8,12],kick:['T2',10,15],legext:['T2',10,15],back:['T2',6,10]};
+const P3R={benchbb:['T1',6,10],ghd:['T2',10,15],bbthrust:['T1',8,12],sldl:['T1',6,10],bss:['T1',8,12],abd:['T2',10,15],hamsit:['T2',10,15],crunch:['T3',10,15],wade:['T3',10,15],latzug:['T1',8,12],schultermasch:['T1',6,10],kabelruder:['T2',8,12],schraeg:['T2',6,10],revfly:['T2',10,15],seiten:['T3',10,15],curl:['T3',8,12],tri:['T3',10,15],sq:['T1',6,10],thrust:['T1',8,12],walk:['T2',8,12],kick:['T2',10,15],legext:['T2',10,15],back:['T2',6,10]};
 for(const id in P3R){const [t,lo,hi]=P3R[id];SCH['p3_'+id]={fit:[],c:'fb',keepN:1,ex:id,n:EX[id].n,r:[lo,hi],rest:{T1:150,T2:90,T3:60}[t],tier:t}}
+SCH.nj_back={fit:[],c:'fb',keepN:1,ex:'back',n:EX.back.n,r:[10,15],rest:90,tier:'T1'};
 /* Wdh.-Zonen: Bereich von … bis …, unabhängig vom Tier. Jede Übung kann in jeder Zone laufen, das Tier legt nur den Standard fest. */
 Object.assign(SCH,{
  zo_kr:{zone:1,fit:[],c:'zo',n:'Kraft 1–5',r:[1,5],rest:180,rir:'1–2',note:'Schwere Sätze bis hinunter zu Singles.'},
@@ -625,7 +638,7 @@ Object.assign(SCH,{
  zo_pv:{zone:1,lib:'pv',fit:[],c:'pv',n:'Pavel Ladder 1–2–3',rest:60,rir:'3+',ladder:1,note:'Pavel Ladder: 1 Wdh., absetzen, 2 Wdh., absetzen, 3 Wdh., absetzen, dann wieder bei 1 anfangen. Jede Leiter ist eine Runde. Nie bis zum Versagen, Wdh. sauber und locker, Pause nach Gefühl (ca. 1 Min). Die Workouts steigern sich von 3 auf 5 Leitern, danach beginnt es von vorn.',grid:[[{r:1},{r:2},{r:3},{r:1},{r:2},{r:3},{r:1},{r:2},{r:3}],[{r:1},{r:2},{r:3},{r:1},{r:2},{r:3},{r:1},{r:2},{r:3},{r:1},{r:2},{r:3}],[{r:1},{r:2},{r:3},{r:1},{r:2},{r:3},{r:1},{r:2},{r:3},{r:1},{r:2},{r:3},{r:1},{r:2},{r:3}]]},
  zo_ad2:{zone:1,fit:[],c:'zo',n:'Ausdauer 15–25',r:[15,25],rest:45,rir:'0–1',note:'Kurze Pausen, letzter Satz nahe am Versagen.'}});
 /* Aus der Bibliothek ausgeblendet (doppelt zu Zonen, Tier-Standards und Plan-Bereichen), bleiben für alte Daten und Pläne gültig. */
-for(const k in SCH)if(/^(ad_|gl_|be_|fb_|p3_)/.test(k)||['pb_t2','pb_t3','kr_t2','kr_t3'].includes(k))SCH[k].hid=1;
+for(const k in SCH)if(/^(ad_|gl_|be_|fb_|p3_|nj_)/.test(k)||['pb_t2','pb_t3','kr_t2','kr_t3'].includes(k))SCH[k].hid=1;
 for(const k of ['hy_t1','hy_t2','hy_t3'])SCH[k].n=SCH[k].n.replace('Bodybuilding','Tier-Standard');
 const LIBS=[
  {id:'zo',n:'Wdh.-Zonen',d:'Bereiche von … bis …: Kraft (bis Singles), Hypertrophie und Ausdauer. Jede Übung kann in jeder Zone laufen, auch eine Kniebeuge. Das Tier legt nur den Standard fest.'},
