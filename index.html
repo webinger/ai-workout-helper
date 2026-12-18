@@ -313,7 +313,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v52 · 18.12. Ein gemeinsamer Übungs-Editor in Onboarding und Profil';
+const VER='v53 · 18.12. Übung tauschen zeigt nur passende Ersatz-Übungen';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -527,6 +527,9 @@ const applyTheme=()=>{const d=(S.theme||'dk')==='dk';document.body.classList.tog
 applyTheme();
 const EXA=id=>EX[id]||S.exc[id]||{n:id,inc:2.5};
 const ALLEX=()=>Object.assign({},EX,S.exc);
+/* Übungsgruppen: Ersatz-Liste zeigt nur Übungen derselben Gruppe */
+const EXG={sq:'Kniebeuge & Presse',sqhack:'Kniebeuge & Presse',hackpress:'Kniebeuge & Presse',press:'Kniebeuge & Presse',lunge:'Kniebeuge & Presse',bss:'Kniebeuge & Presse',sldl:'Hüftbeuge (Kreuzheben)',khdl:'Hüftbeuge (Kreuzheben)',back:'Hüftbeuge (Kreuzheben)',thrust:'Hip Thrust & Glute-Brücke',bbthrust:'Hip Thrust & Glute-Brücke',hipthrust:'Hip Thrust & Glute-Brücke',thrust_pump:'Hip Thrust & Glute-Brücke',bbthrust_back:'Hip Thrust & Glute-Brücke',frog:'Hip Thrust & Glute-Brücke',kick:'Glute-Kickback',kick_pump:'Glute-Kickback',abd:'Abduktion',abd_pump:'Abduktion',kabelabd:'Abduktion',ham:'Beinbeuger',legext:'Beinstrecker',schraeg:'Brust drücken',bankmp:'Brust drücken',brust:'Brust drücken',schulter:'Schulter drücken',schultermp:'Schulter drücken',latzug:'Vertikal ziehen',ruder:'Horizontal rudern',isolow:'Horizontal rudern',isohigh:'Horizontal rudern',kabelruder:'Horizontal rudern',mruder:'Horizontal rudern',revfly:'Hintere Schulter',face:'Hintere Schulter',seiten:'Seitheben',tri:'Trizeps',curl:'Bizeps',wade:'Waden',wades:'Waden',beinheben:'Core',oblique:'Core',plank:'Core',crunch:'Core'};
+const grpOf=id=>EXG[id]||null;
 const SCHA=()=>Object.assign({},SCH,S.sch);
 const catN=id=>(CATS.find(c=>c.id===id)||{n:id}).n;
 const plan=()=>S.plan&&PLANS[S.plan]?{sub:PLANS[S.plan].sub,days:S.custom[S.plan]||PLANS[S.plan].days}:null;
@@ -837,7 +840,7 @@ function dayListHtml(day,extra){return day.s.map(([t,id,n,x],j)=>{const sc=schOf
 function wireDay(getDay,di,redraw){
   app.querySelectorAll('.erow [data-a]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,a=b.dataset.a,q=getDay().s;
     if(a==='up'&&j>0)[q[j-1],q[j]]=[q[j],q[j-1]];if(a==='dn'&&j<q.length-1)[q[j+1],q[j]]=[q[j],q[j+1]];
-    if(a==='swap'){exPicker('Übung tauschen',id=>{getDay().s[j][1]=id;save();redraw()});return}
+    if(a==='swap'){exPicker('Übung tauschen',id=>{getDay().s[j][1]=id;save();redraw()},getDay().s[j][1]);return}
     if(a==='more'){rowSheet(getDay,di,j,redraw);return}
     save();redraw()});
   const add=document.getElementById('add');if(add)add.onclick=()=>exPicker('Übung hinzufügen',id=>{getDay().s.push(['T2',id,3]);save();redraw()});
@@ -863,16 +866,17 @@ function zoneSheet(getDay,di,j,done){const q=getDay().s[j],id=q[1],t=q[0],cur=sc
   <button type="button" class="li" id="z-x">Schließen</button>`);
   sheet.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const z=b.dataset.z;if(z)q[3]=z;else if(orig===undefined)q.length=3;else q[3]=orig;save();closeS();done()});
   document.getElementById('z-x').onclick=closeS}
-function exPicker(title,cb){
-  const all=ALLEX();
-  openS(`<h2>${esc(title)}</h2><input type="search" id="xq" placeholder="Suchen" style="width:100%;height:44px;border:1.5px solid var(--line);border-radius:6px;padding:0 10px;margin-bottom:6px">
+function exPicker(title,cb,cur){
+  const all=ALLEX(),g=cur?grpOf(cur):null;let showAll=!g;
+  openS(`<h2>${esc(title)}</h2>${g?`<div style="font-size:13px;color:var(--mute);margin-bottom:6px">Ersatz für: <b>${esc(EXA(cur).n)}</b> · Gruppe ${esc(g)}</div>`:''}<input type="search" id="xq" placeholder="Suchen" style="width:100%;height:44px;border:1.5px solid var(--line);border-radius:6px;padding:0 10px;margin-bottom:6px">
+  ${g?'<label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:2px 0 8px"><input type="checkbox" id="xall"> Alle Übungen anzeigen</label>':''}
   <div id="xl"></div>
   <div class="k" style="color:var(--mute);margin:14px 0 6px">Eigene Übung anlegen</div>
   <div style="display:flex;gap:6px"><input id="xn" placeholder="Name" style="flex:2;height:44px;border:1.5px solid var(--line);border-radius:6px;padding:0 10px"><input id="xi" inputmode="decimal" placeholder="Schritt kg" value="2,5" style="flex:1;height:44px;border:1.5px solid var(--line);border-radius:6px;padding:0 10px"></div>
   <button type="button" class="li" id="xadd">+ Anlegen und wählen</button><button type="button" class="li" id="xx">Abbrechen</button>`);
-  const list=()=>{const q=document.getElementById('xq').value.trim().toLowerCase();document.getElementById('xl').innerHTML=Object.entries(all).filter(([k,v])=>!q||v.n.toLowerCase().includes(q)).sort((a,b)=>a[1].n.localeCompare(b[1].n,'de')).map(([k,v])=>`<button type="button" class="li" data-id="${k}">${esc(v.n)}${S.exc[k]?' <span class="mt">· EIGENE</span>':''}</button>`).join('');
+  const list=()=>{const q=document.getElementById('xq').value.trim().toLowerCase();document.getElementById('xl').innerHTML=Object.entries(all).filter(([k,v])=>(showAll||grpOf(k)===g||!grpOf(k)&&k!==cur)&&k!==cur&&(!q||v.n.toLowerCase().includes(q))).sort((a,b)=>a[1].n.localeCompare(b[1].n,'de')).map(([k,v])=>`<button type="button" class="li" data-id="${k}">${esc(v.n)}${S.exc[k]?' <span class="mt">· EIGENE</span>':''}</button>`).join('');
     sheet.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{closeS();cb(b.dataset.id)})};
-  list();document.getElementById('xq').oninput=list;
+  list();document.getElementById('xq').oninput=list;const xa=document.getElementById('xall');if(xa)xa.onchange=()=>{showAll=xa.checked;list()};
   document.getElementById('xadd').onclick=()=>{const n=document.getElementById('xn').value.trim();if(!n)return;const id='u_'+Date.now().toString(36);S.exc[id]={n,inc:num(document.getElementById('xi').value)||2.5};save();closeS();cb(id)};
   document.getElementById('xx').onclick=closeS;
 }
@@ -1039,7 +1043,7 @@ function finishAsk(){const c=S.cur;if(!c)return;let open=0;c.ex.forEach(x=>x.set
   document.getElementById('f-skip').onclick=()=>{const t=curStats(c);closeS();finish();toast(`Gespeichert: ${t.d} Sätze, ${fmt(Math.round(t.v))} kg Volumen. ${open} offene Sätze nicht gezählt. Nächstes Mal: Tag ${S.day+1}.`)};
   document.getElementById('f-back').onclick=closeS}
 function gridTarget(x,k){const sc=SCHA()[x.sid];if(!sc||!sc.grid)return 0;const col=sc.grid[x.col||0]||[];return(col[k]||{r:0}).r}
-function swapToday(){const c=S.cur,x=c.ex[c.i];exPicker('Übung tauschen (nur heute)',id=>{c.ex[c.i]=build(x.t,id,x.sets.length);save();train()})}
+function swapToday(){const c=S.cur,x=c.ex[c.i];exPicker('Übung tauschen (nur heute)',id=>{c.ex[c.i]=build(x.t,id,x.sets.length);save();train()},x.id)}
 function addToday(){const c=S.cur;exPicker('Übung hinzufügen (nur heute)',id=>{c.ex.splice(c.i+1,0,build('T2',id,3));c.i++;save();train()})}
 function finish(){
   const c=S.cur,now=Date.now();

@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 18.12. · v53 · Übung tauschen nur mit passendem Ersatz
+
+**Auslöser:** Franz: Bei „Übung wechseln“ standen alle Übungen in der Liste, es sollen aber nur Ersatz-Übungen erscheinen.
+
+**Entscheidung:** Jede Übung gehört zu einer Gruppe (Bewegungsmuster/Muskel, z. B. Kniebeuge & Presse, Hip Thrust, Abduktion, Horizontal rudern). Die Tausch-Liste zeigt nur die Gruppe der aktuellen Übung plus eigene Übungen. Schalter „Alle Übungen anzeigen“ hebt den Filter auf. „Übung hinzufügen“ bleibt ungefiltert. Die Gruppe wird nur zur Anzeige abgeleitet, gespeicherte Daten ändern sich nicht.
+
+---
+
 ## 18.12. · v52 · Ein gemeinsamer Übungs-Editor
 
 **Auslöser:** Franz: Onboarding („Passt das so?“) und Profil › Programm bearbeiten waren zwei verschiedene Bildschirme. Der erste hatte schön Platz für die Buttons, im zweiten war das T3-Badge weiß auf weiß.
