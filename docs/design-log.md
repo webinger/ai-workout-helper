@@ -10,6 +10,16 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 18.12. · v58 · Planwahl nach Prinzip gefiltert
+
+**Auslöser:** Franz wählte Bodybuilding und bekam bei 3 Tagen „3 Tage · Powerlifting“ angeboten.
+
+**Ursache:** Die Tageswahl im Onboarding listete alle Pläne, unabhängig vom gewählten Prinzip. Mit v55 kamen die Powerlifting-Pläne dazu und tauchten überall auf. Beim Wählen eines solchen Plans setzt die App das Prinzip bewusst auf Powerlifting. Das gespeicherte Prinzip Bodybuilding war richtig.
+
+**Entscheidung:** Powerlifting zeigt nur seine Pläne, Bodybuilding die Tagespläne und die 12-Wochen-Pläne, Powerbuilding nur die Tagespläne. Alte Daten bleiben unberührt, ein laufender Plan wird nicht geändert.
+
+---
+
 ## 18.12. · v57 · Kniebeuge Multipresse statt Hackenschmidt
 
 **Auslöser:** Franz: War nie Fan von Hackenschmidt, Multipresse bevorzugt.

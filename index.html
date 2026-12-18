@@ -314,7 +314,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v57 · 18.12. Kniebeuge Multipresse statt Hackenschmidt in den 12-Wochen-Plänen';
+const VER='v58 · 18.12. Planwahl zeigt nur Pläne des gewählten Prinzips';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -733,6 +733,8 @@ function prinPreview(cat){const P=PRIN[cat];if(!P)return'';
 /* ---------- Onboarding: Intro und 6 Schritte ---------- */
 let ob=null;
 const dOf=k=>PLANS[k].d||+k;
+/* Pläne je Prinzip: Powerlifting nur seine Pläne, Bodybuilding die Tagespläne und die 12-Wochen-Pläne, Powerbuilding nur die Tagespläne */
+const plansOf=cat=>Object.keys(PLANS).filter(k=>{const p=PLANS[k];return cat==='kr'?!!p.pl:cat==='pb'?!p.pl&&!p.wk:!p.pl});
 function onb(first){
   ob={s:first?0:1,first,cat:S.cat||'hy',d:S.plan&&PLANS[S.plan]?dOf(S.plan):null,plan:S.plan&&PLANS[S.plan]?String(S.plan):null,snap:{plan:S.plan,cat:S.cat,day:S.day,pstart:S.pstart,pick}};
   if(!first)ob.plan=null,ob.d=null;
@@ -757,11 +759,12 @@ function onbDraw(){
     app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ob.cat=b.dataset.c;onbDraw()});
     nx(()=>{ob.s=2;onbDraw()})}
   else if(n===2){
-    const ds=[...new Set(Object.keys(PLANS).map(dOf))].sort((x,y)=>x-y);
+    const PK=plansOf(ob.cat);if(ob.plan&&!PK.includes(String(ob.plan))){ob.plan=null}if(ob.d!=null&&!PK.some(k=>dOf(k)===ob.d))ob.d=null;
+    const ds=[...new Set(PK.map(dOf))].sort((x,y)=>x-y);
     app.innerHTML=`<div class="ob">${obHead(2)}<div class="wrap"><h1>Wie oft trainierst du?</h1><p class="lead">Nimm die Frequenz, die du wirklich durchhältst. Wenn du nicht sicher bist, ob du alle Einheiten schaffst, nimm lieber eine weniger. Kein falscher Stolz.</p>
-    ${ds.map(d=>{const ps=Object.keys(PLANS).filter(k=>dOf(k)===d),sel=ob.d===d;return`<button type="button" class="opt ${sel?'on':''}" data-d="${d}"><span class="big">${d}</span><div><div class="tt">Tage pro Woche</div><div class="ss">${ps.length>1?ps.length+' Pläne zur Auswahl':esc(PLANS[ps[0]].sub.split('. ')[0].replace(/\.$/,''))}</div></div><span class="chk">${sel?'✓':''}</span></button>${sel?`<div class="subopt">${ps.map(k=>`<button type="button" class="opt ${ob.plan===k?'on':''}" data-p="${k}"><div><div class="tt">${esc(PLANS[k].lbl||k+' Tage')}</div><div class="ss">${esc(PLANS[k].sub.split('. ')[0].replace(/\.$/,''))}.</div></div><span class="chk">${ob.plan===k?'✓':''}</span></button>`).join('')}</div>`:''}`}).join('')}
+    ${ds.map(d=>{const ps=PK.filter(k=>dOf(k)===d),sel=ob.d===d;return`<button type="button" class="opt ${sel?'on':''}" data-d="${d}"><span class="big">${d}</span><div><div class="tt">Tage pro Woche</div><div class="ss">${ps.length>1?ps.length+' Pläne zur Auswahl':esc(PLANS[ps[0]].sub.split('. ')[0].replace(/\.$/,''))}</div></div><span class="chk">${sel?'✓':''}</span></button>${sel?`<div class="subopt">${ps.map(k=>`<button type="button" class="opt ${ob.plan===k?'on':''}" data-p="${k}"><div><div class="tt">${esc(PLANS[k].lbl||k+' Tage')}</div><div class="ss">${esc(PLANS[k].sub.split('. ')[0].replace(/\.$/,''))}.</div></div><span class="chk">${ob.plan===k?'✓':''}</span></button>`).join('')}</div>`:''}`}).join('')}
     </div>${foot('Weiter',!ob.plan)}</div>`;
-    app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;ob.d=d;const ps=Object.keys(PLANS).filter(k=>dOf(k)===d);ob.plan=ps.length===1?ps[0]:(ps.includes(ob.plan)?ob.plan:null);onbDraw()});
+    app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;ob.d=d;const ps=PK.filter(k=>dOf(k)===d);ob.plan=ps.length===1?ps[0]:(ps.includes(ob.plan)?ob.plan:null);onbDraw()});
     app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ob.plan=b.dataset.p;onbDraw()});
     nx(()=>{const np=PLANS[ob.plan]?ob.plan:+ob.plan;const changed=String(S.plan)!==String(np);S.cat=PLANS[np]&&PLANS[np].pl?'kr':ob.cat;S.plan=np;if(changed||!S.pstart){S.day=0;pick=0;S.pstart=Date.now()}save();ob.s=3;ob.day=0;onbDraw()})}
   else if(n===3){
