@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 18.12. · v54 · Kraft heißt Powerlifting
+
+**Auslöser:** Franz: „Kraft“ sollte Powerlifting heißen.
+
+**Entscheidung:** Prinzip und Schemata (T1–T3) heißen sichtbar Powerlifting, interne Schlüssel (`kr`) bleiben, alte Daten laufen weiter. Die Wdh.-Zone „Kraft 1–5“ bleibt, sie beschreibt einen Bereich. Der eigentliche Powerlifting-Plan (15 Wochen, 3 Blöcke) folgt nach Franz' Okay.
+
+---
+
 ## 18.12. · v53 · Übung tauschen nur mit passendem Ersatz
 
 **Auslöser:** Franz: Bei „Übung wechseln“ standen alle Übungen in der Liste, es sollen aber nur Ersatz-Übungen erscheinen.
