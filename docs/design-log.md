@@ -10,6 +10,16 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 18.12. · v56 · Heller Streifen unten im Dunkelmodus
+
+**Auslöser:** Franz: Über dem festen Knopf unten war ein hellgrauer Streifen (Heute, Onboarding, Editor).
+
+**Ursache:** Das Dunkel-Theme lag nur auf `body`. Der Hintergrund von `html` blieb hell und schien überall durch, wo der Inhalt kürzer als der Bildschirm ist oder der Browser seine Leiste ein- und ausblendet.
+
+**Ergebnis:** `html` bekommt dieselbe Theme-Klasse und den dunklen Hintergrund, im hellen Theme bleibt alles hell. Gilt für alle Screens mit fester Knopfleiste.
+
+---
+
 ## 18.12. · v55 · Powerlifting-Plan, 15 Wochen in 3 Blöcken
 
 **Auslöser:** Franz: Powerlifting fehlte noch ein Plan mit passenden Wdh. Er hat den Entwurf als „gängige und gute Methode“ freigegeben, Varianten sammeln wir später.
