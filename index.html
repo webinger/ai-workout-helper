@@ -323,7 +323,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v60 · 18.12. Info-Icon statt Text-Knopf in der Planwahl';
+const VER='v61 · 18.12. 02:35 Tagesnummern pro Typ';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -377,14 +377,14 @@ const EX={
  schraegbb:{n:'Schrägbankdrücken Langhantel',inc:2.5,up:1}
 };
 const L1=['Beine & Po 1',[['T1','sq',4],['T2','sldl',4],['T2','lunge',3],['T3','back',3]]];
-const UA=['Oberkörper · Drücken zuerst + Glute-Pump',[['T1','schraeg',4],['T2','ruder',3],['T2','schulter',3],['T2','latzug',3],['T3','kick_pump',2],['T3','abd_pump',3],['T3','beinheben',2]]];
-const L3=['Beine & Po 3',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','abd',3]]];
-const UB=['Oberkörper · Ziehen zuerst + Glute-Pump',[['T2','isolow',3],['T2','bankmp',3],['T2','isohigh',3],['T2','schultermp',3],['T3','kick_pump',2],['T3','thrust_pump',3],['T3','beinheben',2]]];
-const L5=['Beine & Po 5',[['T1','sq',4],['T1','thrust',4],['T2','sldl',3],['T3','ham',3],['T3','kick',3]]];
+const UA=['Oberkörper 1 · Drücken zuerst + Glute-Pump',[['T1','schraeg',4],['T2','ruder',3],['T2','schulter',3],['T2','latzug',3],['T3','kick_pump',2],['T3','abd_pump',3],['T3','beinheben',2]]];
+const L3=['Beine & Po 2',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','abd',3]]];
+const UB=['Oberkörper 2 · Ziehen zuerst + Glute-Pump',[['T2','isolow',3],['T2','bankmp',3],['T2','isohigh',3],['T2','schultermp',3],['T3','kick_pump',2],['T3','thrust_pump',3],['T3','beinheben',2]]];
+const L5=['Beine & Po 3',[['T1','sq',4],['T1','thrust',4],['T2','sldl',3],['T3','ham',3],['T3','kick',3]]];
 const D=([n,s])=>({n,s});
 const PLANS={
  3:{sub:'2× Beine & Po, 1× Oberkörper. Abgeleitet vom 5-Tage-Plan.',days:[D(['Beine & Po A',[['T1','sq',4],['T2','sldl',4],['T2','lunge',3],['T3','back',3],['T3','abd',3]]]),D(['Oberkörper + Glute-Pump',[['T1','schraeg',4],['T2','ruder',3],['T2','schulter',3],['T2','latzug',3],['T3','kick_pump',2],['T3','abd_pump',3],['T3','beinheben',2]]]),D(['Beine & Po B',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','ham',3],['T3','kick',3]]])]},
- 4:{sub:'2× Beine & Po, 2× Oberkörper (Drücken und Ziehen im Wechsel). Abgeleitet vom 5-Tage-Plan.',days:[D(L1),D(UA),D(['Beine & Po 3',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','abd',3],['T3','kick',3]]]),D(UB)]},
+ 4:{sub:'2× Beine & Po, 2× Oberkörper (Drücken und Ziehen im Wechsel). Abgeleitet vom 5-Tage-Plan.',days:[D(L1),D(UA),D(['Beine & Po 2',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','abd',3],['T3','kick',3]]]),D(UB)]},
  gl5:{d:5,wk:12,lbl:'5 Tage · Glute-Hybrid',sub:'12 Wochen Glute & Bikini-Hybrid (LULUL): Lower 1, Upper 1, Lower 2, Upper 2, Lower 3. Bodybuilding-Prinzip über 12 Wochen: Wdh.-Bereich je Übung, ab Woche 6 +1 Satz bei T1 und T2, Woche 12 ist Deload.',days:[
   D(['Lower 1 · Glutes & Quads',[['T1','bbthrust',3,'gl_mo_thrust'],['T3','bbthrust_back',1,'gl_mo_backoff'],['T1','sq',3,'gl_mo_squat'],['T2','bss',3,'gl_mo_bss'],['T3','abd',3,'gl_mo_abd']]]),
   D(['Upper 1 · Schulter & V-Form',[['T1','latzug',3,'gl_di_lat'],['T2','seiten',4,'gl_di_side'],['T2','schulter',2,'gl_di_press'],['T3','revfly',3,'gl_di_rev'],['T3','frog',3,'gl_di_frog']]]),
