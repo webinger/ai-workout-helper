@@ -249,6 +249,7 @@ body.dk .tr .hd{border-bottom:1px solid var(--line)}
 .opt .big{font-family:var(--fd);font-weight:700;font-size:38px;line-height:1;min-width:30px;text-align:center}
 .opt .tt{font-family:var(--fd);font-weight:700;text-transform:uppercase;font-size:18px;line-height:1.1}
 .opt .ss{font-size:12px;color:var(--mute);margin-top:3px;line-height:1.35}
+.opt .ss.tm{font-family:var(--fm);font-weight:600;color:var(--ink);font-size:11px;letter-spacing:.04em;margin-top:5px}.pvd>.pm{font-family:var(--fm);font-size:11px;color:var(--mute);margin-left:6px}
 .chk{margin-left:auto;flex:none;width:26px;height:26px;border-radius:13px;border:1.5px solid var(--mute);display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
 .opt.on .chk{background:var(--pink);border-color:var(--pink)}
 .optw{position:relative;margin-bottom:10px}.optw .opt{margin-bottom:0}.optw.wi .opt{padding-right:62px}
@@ -323,7 +324,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v62 · 18.12. Neuer 5-Tage-Plan Po-Fokus';
+const VER='v63 · 18.12. Trainingszeiten bei Tages- und Planwahl';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -761,10 +762,21 @@ function obHead(n){return`<div class="obh"><button type="button" class="bk" id="
 function obWire(){const b=document.getElementById('ob-bk');if(b)b.onclick=onbBack;const x=document.getElementById('ob-x');if(x)x.onclick=onbExit}
 /* Kompakte Übersicht eines Plans (Tage und Übungen) für die Planwahl, ohne den aktiven Plan zu ändern */
 function planPreview(k,cat){const P=PLANS[k],oc=S.cat,op=S.plan;S.plan=k;S.cat=P.pl?'kr':cat;
-  try{return P.days.map(d=>`<div class="pvd"><b>${esc(d.n)}</b>${d.s.map(([t,id,n,x])=>{const sid=x&&SCHA()[x]?x:autoSch(S.cat,t,id),sc=SCHA()[sid];if(!sc)return'';
+  try{return P.days.map(d=>`<div class="pvd"><b>${esc(d.n)}</b> <span class="pm">${minTxt([dayMins(k,cat,d)])}</span>${d.s.map(([t,id,n,x])=>{const sid=x&&SCHA()[x]?x:autoSch(S.cat,t,id),sc=SCHA()[sid];if(!sc)return'';
     let sets=n,rg=sc.grid?rr(gridRange(sc.grid)):sc.r?rr(sc.r):'';
     if(pOk(sc,id)){const w=pWeek(pc(),1),d0=w.t[pc()==='kr'&&sid==='kr_v'?'T1v':t];if(d0){sets=d0.sets;if(d0.rg&&(sid==='kr_s'||sid==='kr_v'||sid==='pb_t1'))rg=rr(d0.rg)}}
     return`<div class="pvx"><span class="tier ${t}">${t}</span><span class="pn">${esc(EXA(id).n)}</span><span class="pm">${sets} × ${rg||'–'}</span></div>`}).join('')}</div>`).join('')}finally{S.cat=oc;S.plan=op}}
+/* Zeitschätzung (ca.): pro Satz max(30 s, Wdh.-Mitte × 4 s) Arbeit, Pause nach jedem Satz außer dem letzten der Übung (Pause aus dem Schema), pro Übung Aufbau, Gewichtswechsel und Aufwärmsätze (T1 4 min, T2 3 min, T3 100 s), dazu 8 min allgemeines Aufwärmen. Sätze aus Woche 1. Kalibriert an den Referenzzeiten (5 Tage ca. 55–70 min, 3 Tage ca. 70–80 min), gerundet auf 5 min. */
+const WARM=8,XT={T1:240,T2:180,T3:100};
+function dayMins(k,cat,d){const oc=S.cat,op=S.plan;S.plan=k;S.cat=PLANS[k].pl?'kr':cat;
+  try{let s=0;for(const[t,id,n,x]of d.s){const sid=x&&SCHA()[x]?x:autoSch(S.cat,t,id),sc=SCHA()[sid];if(!sc)continue;
+    let sets=n,rp=sc.grid?(a=>(a[0]+a[1])/2)(gridRange(sc.grid)):sc.r?(sc.r[0]+sc.r[1])/2:10;
+    if(pOk(sc,id)){const w=pWeek(pc(),1),d0=w.t[pc()==='kr'&&sid==='kr_v'?'T1v':t];if(d0){sets=d0.sets;if(d0.rg&&(sid==='kr_s'||sid==='kr_v'||sid==='pb_t1'))rp=(d0.rg[0]+d0.rg[1])/2}}
+    s+=(XT[t]||XT.T2)+sets*Math.max(30,rp*4)+(sets-1)*(sc.rest||REST[t]||90)}
+  return s/60+WARM}finally{S.cat=oc;S.plan=op}}
+const r5=m=>Math.round(m/5)*5;
+function minTxt(a){const l=r5(Math.min(...a)),h=r5(Math.max(...a));return l===h?'ca. '+l+' min':'ca. '+l+'–'+h+' min'}
+const planMins=(k,cat)=>PLANS[k].days.map(d=>dayMins(k,cat,d));
 ob_open=ob_open||{};
 const infBtn=k=>`<button type="button" class="inf${ob_open[k]?' on':''}" data-pv="${k}" aria-expanded="${!!ob_open[k]}" aria-label="Übersicht ${ob_open[k]?'zuklappen':'ansehen'}">i</button>`;
 function pvBox(k){const o=!!ob_open[k];return`${o?`<div class="pvbox">${planPreview(k,ob.cat)}<div class="hint" style="padding:6px 0 0">Sätze und Wdh. aus Woche 1. Gewichte und Details legst du später fest.</div></div>`:''}`}
@@ -787,7 +799,7 @@ function onbDraw(){
     const PK=plansOf(ob.cat);if(ob.plan&&!PK.includes(String(ob.plan))){ob.plan=null}if(ob.d!=null&&!PK.some(k=>dOf(k)===ob.d))ob.d=null;
     const ds=[...new Set(PK.map(dOf))].sort((x,y)=>x-y);
     app.innerHTML=`<div class="ob">${obHead(2)}<div class="wrap"><h1>Wie oft trainierst du?</h1><p class="lead">Nimm die Frequenz, die du wirklich durchhältst. Wenn du nicht sicher bist, ob du alle Einheiten schaffst, nimm lieber eine weniger. Kein falscher Stolz.</p>
-    ${ds.map(d=>{const ps=PK.filter(k=>dOf(k)===d),sel=ob.d===d;return`<div class="optw${ps.length===1?' wi':''}"><button type="button" class="opt ${sel?'on':''}" data-d="${d}" aria-pressed="${sel}"><span class="big">${d}</span><div><div class="tt">Tage pro Woche</div><div class="ss">${ps.length>1?ps.length+' Pläne zur Auswahl':esc(PLANS[ps[0]].sub.split('. ')[0].replace(/\.$/,''))}</div></div></button>${ps.length===1?infBtn(ps[0]):''}</div>${ps.length===1?pvBox(ps[0]):''}${sel?`<div class="subopt">${ps.map(k=>`<div class="optw wi"><button type="button" class="opt ${ob.plan===k?'on':''}" data-p="${k}" aria-pressed="${ob.plan===k}"><div><div class="tt">${esc(PLANS[k].lbl||k+' Tage')}</div><div class="ss">${esc(PLANS[k].sub.split('. ')[0].replace(/\.$/,''))}.</div></div></button>${infBtn(k)}</div>${pvBox(k)}`).join('')}</div>`:''}`}).join('')}
+    ${ds.map(d=>{const ps=PK.filter(k=>dOf(k)===d),sel=ob.d===d;return`<div class="optw${ps.length===1?' wi':''}"><button type="button" class="opt ${sel?'on':''}" data-d="${d}" aria-pressed="${sel}"><span class="big">${d}</span><div><div class="tt">Tage pro Woche</div><div class="ss">${ps.length>1?ps.length+' Pläne zur Auswahl':esc(PLANS[ps[0]].sub.split('. ')[0].replace(/\.$/,''))}</div><div class="ss tm">${minTxt(ps.flatMap(k=>planMins(k,ob.cat)))} pro Training</div></div></button>${ps.length===1?infBtn(ps[0]):''}</div>${ps.length===1?pvBox(ps[0]):''}${sel?`<div class="subopt">${ps.map(k=>`<div class="optw wi"><button type="button" class="opt ${ob.plan===k?'on':''}" data-p="${k}" aria-pressed="${ob.plan===k}"><div><div class="tt">${esc(PLANS[k].lbl||k+' Tage')}</div><div class="ss">${esc(PLANS[k].sub.split('. ')[0].replace(/\.$/,''))}.</div><div class="ss tm">${minTxt(planMins(k,ob.cat))} pro Training</div></div></button>${infBtn(k)}</div>${pvBox(k)}`).join('')}</div>`:''}`}).join('')}
     </div>${foot('Weiter',!ob.plan)}</div>`;
     app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;ob.d=d;const ps=PK.filter(k=>dOf(k)===d);ob.plan=ps.length===1?ps[0]:(ps.includes(ob.plan)?ob.plan:null);onbDraw()});
     app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ob.plan=b.dataset.p;onbDraw()});
@@ -797,7 +809,7 @@ function onbDraw(){
     const P=plan(),dd=Math.min(ob.day||0,P.days.length-1);ob.day=dd;const day=P.days[dd];
     app.innerHTML=`<div class="ob">${obHead(3)}<div class="wrap"><h1>Passt das so?</h1><p class="lead">Tausch Übungen mit dem Pfeil-Kreis, bring sie mit den Pfeilen in deine Reihenfolge und ändere Details über ⋯. Das kannst du später im Profil jederzeit ändern.</p>
     <div class="tabs2">${P.days.map((x,i)=>`<button type="button" data-t="${i}" aria-pressed="${i===dd}">TAG ${i+1}</button>`).join('')}</div>
-    <div class="k" style="color:var(--mute);margin:0 4px 4px">${esc(day.n)}</div>
+    <div class="k" style="color:var(--mute);margin:0 4px 4px">${esc(day.n)} · ${minTxt([dayMins(S.plan,S.cat,day)])}</div>
     ${dayListHtml(day)}
     <div class="hint">T1 sind Hauptübungen, T2 Zweitübungen, T3 Isolation. Über ⋯ änderst du Tier, Sätze und Wdh.-Zone oder entfernst eine Übung.</div></div>${foot('Passt so')}</div>`;
     app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ob.day=+b.dataset.t;onbDraw()});
@@ -815,7 +827,8 @@ function onbDraw(){
     const P=plan(),per=P.days.reduce((a,d)=>a+d.s.length,0),wks=PLANS[S.plan].wk||blk().length;
     app.innerHTML=`<div class="ob">${obHead(6)}<div class="wrap"><h1>Dein Plan steht</h1><p class="lead">${esc(PLANS[S.plan].lbl||S.plan+' Tage')} · ${esc(catN(S.cat))}. Es kann losgehen.</p>
     <div class="stat3"><div><b>${P.days.length}</b><span>Tage pro Woche</span></div><div><b>${per}</b><span>Übungen pro Woche</span></div><div><b>${wks}</b><span>Wochen</span></div></div>
-    ${P.days.map((d,i)=>`<details class="ibox" style="padding:12px 16px"><summary style="font-family:var(--fd);font-weight:700;text-transform:uppercase;font-size:16px">Tag ${i+1} · ${esc(d.n)}</summary><div style="margin-top:6px;font-size:13px;color:var(--mute);line-height:1.7">${d.s.map(([t,id,sn])=>`${t} · ${esc(EXA(id).n)} · ${sn}×`).join('<br>')}</div></details>`).join('')}
+    <div class="hint" style="padding:0 0 8px">Dauer pro Training ${minTxt(planMins(S.plan,S.cat))}. Geschätzt aus Sätzen, Pausen und Aufwärmen, je nach Tempo und Gerätewartezeit kann es abweichen.</div>
+    ${P.days.map((d,i)=>`<details class="ibox" style="padding:12px 16px"><summary style="font-family:var(--fd);font-weight:700;text-transform:uppercase;font-size:16px">Tag ${i+1} · ${esc(d.n)} · ${minTxt([dayMins(S.plan,S.cat,d)])}</summary><div style="margin-top:6px;font-size:13px;color:var(--mute);line-height:1.7">${d.s.map(([t,id,sn])=>`${t} · ${esc(EXA(id).n)} · ${sn}×`).join('<br>')}</div></details>`).join('')}
     <div class="ibox"><p>Deine Daten liegen nur auf diesem Gerät. Sichere sie ab und zu im Profil mit „Backup exportieren“.</p></div></div>${foot('Woche 1 starten')}</div>`;
     nx(()=>{ob=null;save();home()})}
   obWire();scrollTo(0,0)}
