@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 18.12. · v57 · Kniebeuge Multipresse statt Hackenschmidt
+
+**Auslöser:** Franz: War nie Fan von Hackenschmidt, Multipresse bevorzugt.
+
+**Entscheidung:** In Glute-Hybrid und Ausgewogen (jeweils normal und „Squat zuerst“) steht an den Squat-Plätzen jetzt „Kniebeuge Multipresse“. Schemata, Sätze, Wdh., RIR und Pausen bleiben gleich. Hackenschmidt und die Kombi-Übungen bleiben in der Datenbank und in der Tauschgruppe wählbar. Bereits angepasste Tage (`custom`) und der Verlauf behalten ihre alten Übungen.
+
+---
+
 ## 18.12. · v56 · Heller Streifen unten im Dunkelmodus
 
 **Auslöser:** Franz: Über dem festen Knopf unten war ein hellgrauer Streifen (Heute, Onboarding, Editor).
