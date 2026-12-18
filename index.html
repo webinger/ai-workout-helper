@@ -182,7 +182,7 @@ html{overflow-anchor:none}
 .mv button{width:34px;height:30px;border:1.5px solid var(--line);background:var(--card);border-radius:4px;font-size:14px}
 .mv button:disabled{opacity:.3}
 .card.ed{align-items:flex-start}
-.card.ed .tier{border:0;cursor:pointer}
+
 .card.ed .T3{border:1.5px solid var(--ink)}
 .gridw{overflow-x:auto;margin-top:8px;-webkit-overflow-scrolling:touch}
 table.grid{border-collapse:collapse;font-family:var(--fm);font-size:11px;min-width:100%}
@@ -263,6 +263,7 @@ body.dk .tr .hd{border-bottom:1px solid var(--line)}
 .erow .nm{flex:1;min-width:0;text-transform:none;font-family:var(--fb);font-weight:600;font-size:14px}
 .erow .nm small{display:block;color:var(--mute);font-weight:400;font-size:11px}
 .ib{flex:none;width:36px;height:36px;border:0;background:none;color:var(--ink);font-size:17px;border-radius:18px}
+.erow{gap:6px}.erow .ib{width:34px}
 .ib:disabled{opacity:.25}.ib.sw{color:var(--pink2)}
 .stat3{display:flex;gap:8px;margin:6px 0 14px}.stat3>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
 .stat3 b{display:block;font-family:var(--fd);font-size:30px;color:var(--pink2);line-height:1}.stat3 span{font-size:11px;color:var(--mute)}
@@ -312,7 +313,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v51 · 17.12. Schema-Bibliothek: Wdh.-Zonen und Tier-Standards';
+const VER='v52 · 18.12. Ein gemeinsamer Übungs-Editor in Onboarding und Profil';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -736,17 +737,13 @@ function onbDraw(){
     nx(()=>{const np=PLANS[ob.plan]?ob.plan:+ob.plan;const changed=String(S.plan)!==String(np);S.cat=ob.cat;S.plan=np;if(changed||!S.pstart){S.day=0;pick=0;S.pstart=Date.now()}save();ob.s=3;ob.day=0;onbDraw()})}
   else if(n===3){
     const P=plan(),dd=Math.min(ob.day||0,P.days.length-1);ob.day=dd;const day=P.days[dd];
-    app.innerHTML=`<div class="ob">${obHead(3)}<div class="wrap"><h1>Passt das so?</h1><p class="lead">Tausch Übungen mit dem Pfeil-Kreis oder bring sie mit den Pfeilen in deine Reihenfolge. Das kannst du später im Profil jederzeit ändern.</p>
+    app.innerHTML=`<div class="ob">${obHead(3)}<div class="wrap"><h1>Passt das so?</h1><p class="lead">Tausch Übungen mit dem Pfeil-Kreis, bring sie mit den Pfeilen in deine Reihenfolge und ändere Details über ⋯. Das kannst du später im Profil jederzeit ändern.</p>
     <div class="tabs2">${P.days.map((x,i)=>`<button type="button" data-t="${i}" aria-pressed="${i===dd}">TAG ${i+1}</button>`).join('')}</div>
     <div class="k" style="color:var(--mute);margin:0 4px 4px">${esc(day.n)}</div>
-    ${day.s.map(([t,id,sn],j)=>`<div class="erow"><span class="no">${String(j+1).padStart(2,'0')}</span><div class="nm">${esc(EXA(id).n)}<small>${t} · ${sn} Sätze</small></div><button type="button" class="ib sw" data-a="swap" data-j="${j}" aria-label="Übung tauschen">⇄</button><button type="button" class="ib" data-a="up" data-j="${j}" aria-label="Nach oben" ${j===0?'disabled':''}>↑</button><button type="button" class="ib" data-a="dn" data-j="${j}" aria-label="Nach unten" ${j===day.s.length-1?'disabled':''}>↓</button></div>`).join('')}
-    <div class="hint">T1 sind Hauptübungen, T2 Zweitübungen, T3 Isolation. Eine Übung entfernen oder hinzufügen geht unter Profil › Programm bearbeiten.</div></div>${foot('Passt so')}</div>`;
-    const ed=()=>editableDays()[dd];
+    ${dayListHtml(day)}
+    <div class="hint">T1 sind Hauptübungen, T2 Zweitübungen, T3 Isolation. Über ⋯ änderst du Tier, Sätze und Wdh.-Zone oder entfernst eine Übung.</div></div>${foot('Passt so')}</div>`;
     app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ob.day=+b.dataset.t;onbDraw()});
-    app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,a=b.dataset.a,q=ed().s;
-      if(a==='up'&&j>0)[q[j-1],q[j]]=[q[j],q[j-1]];if(a==='dn'&&j<q.length-1)[q[j+1],q[j]]=[q[j],q[j+1]];
-      if(a==='swap'){exPicker('Übung tauschen',id=>{ed().s[j][1]=id;save();onbDraw()});return}
-      save();onbDraw()});
+    wireDay(()=>editableDays()[dd],dd,onbDraw);
     nx(()=>{ob.s=4;onbDraw()})}
   else if(n===4){maxes(true);return}
   else if(n===5){
@@ -823,38 +820,48 @@ function editor(d){
   app.innerHTML=hd('Programm · '+(PLANS[S.plan].lbl||S.plan+' Tage'),'Programm bearbeiten')+`
   <div class="days">${P.days.map((x,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===edDay}">TAG ${i+1}</button>`).join('')}</div>
   <div class="wrap"><div class="fld" style="margin-bottom:10px"><input id="dn" value="${esc(day.n)}" aria-label="Name des Tages" style="text-align:left;padding:0 10px;font-family:var(--fd);text-transform:uppercase"></div>
-  ${day.s.map(([t,id,n,x],j)=>`<div class="card ed"><button type="button" class="tier ${t}" data-a="tier" data-j="${j}" aria-label="Tier wechseln">${t}</button>
-   <div style="min-width:0;flex:1"><button type="button" class="nm lnk2" data-a="swap" data-j="${j}">${esc(EXA(id).n)} ⇄</button>
-    ${(schOf(t,id)&&pOk(schOf(t,id),id))?`<div class="mini"><span class="mt">${pWeek(pc(),curWeek()).t[t].sets} SÄTZE · AUS DEM WOCHENPLAN</span></div>`:`<div class="mini"><button type="button" data-a="s-" data-j="${j}" aria-label="Weniger Sätze">−</button><span class="mt">${n} SÄTZE</span><button type="button" data-a="s+" data-j="${j}" aria-label="Mehr Sätze">+</button></div>`}
- <button type="button" class="nm lnk2" style="font-size:12px;margin-top:4px" data-a="zone" data-j="${j}">${(()=>{const q=schOf(t,id,x);return q&&q.zone?esc(q.n):'Zone: Plan-Vorgabe'+(q&&q.r?' ('+rr(q.r)+')':'')})()} ›</button></div>
-   <div class="mv"><button type="button" data-a="up" data-j="${j}" aria-label="Nach oben" ${j===0?'disabled':''}>↑</button><button type="button" data-a="dn" data-j="${j}" aria-label="Nach unten" ${j===day.s.length-1?'disabled':''}>↓</button><button type="button" data-a="rm" data-j="${j}" aria-label="Entfernen">✕</button></div></div>`).join('')}
-  <div class="small"><button type="button" id="add">+ ÜBUNG</button>${S.custom[S.plan]?'<button type="button" id="reset">VORLAGE WIEDERHERSTELLEN</button>':''}</div>
-  <div class="hint">Änderungen gelten ab dem nächsten Training. Tier antippen wechselt T1 → T2 → T3, der Name tauscht die Übung.${pOn()?' Die Sätze kommen aus dem Wochenplan (Menü › Wochenplan).':''}</div></div>
+  ${dayListHtml(day,S.custom[S.plan]?'<button type="button" id="reset">VORLAGE WIEDERHERSTELLEN</button>':'')}
+  <div class="hint">Änderungen gelten ab dem nächsten Training. Über ⋯ änderst du Tier, Sätze und Wdh.-Zone oder entfernst eine Übung.${pOn()?' Die Sätze kommen aus dem Wochenplan (Menü › Wochenplan).':''}</div></div>
   <div class="bar"><button class="btn" id="ok" type="button">Fertig</button></div>`;
   const ed=()=>editableDays()[edDay];
   app.querySelectorAll('.days [data-d]').forEach(b=>b.onclick=()=>editor(+b.dataset.d));
   document.getElementById('dn').onchange=e=>{ed().n=e.target.value.trim()||ed().n;save()};
-  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,a=b.dataset.a,s=ed().s;
-    if(a==='tier'){s[j][0]={T1:'T2',T2:'T3',T3:'T1'}[s[j][0]]}
-    if(a==='s+')s[j][2]=Math.min(10,s[j][2]+1);if(a==='s-')s[j][2]=Math.max(1,s[j][2]-1);
-    if(a==='up'&&j>0)[s[j-1],s[j]]=[s[j],s[j-1]];if(a==='dn'&&j<s.length-1)[s[j+1],s[j]]=[s[j],s[j+1]];
-    if(a==='rm'){s.splice(j,1)}
-    if(a==='swap'){exPicker('Übung tauschen',id=>{ed().s[j][1]=id;save();editor()});return}
-    if(a==='zone'){zoneSheet(j);return}
-    save();editor()});
-  document.getElementById('add').onclick=()=>exPicker('Übung hinzufügen',id=>{ed().s.push(['T2',id,3]);save();editor()});
+  wireDay(ed,edDay,()=>editor());
   const rs=document.getElementById('reset');if(rs)rs.onclick=()=>{delete S.custom[S.plan];save();editor()};
   document.getElementById('ok').onclick=()=>{if(back){const b=back;back=null;b()}else home()};
   wireMenu();
 }
+/* ---------- Gemeinsamer Übungs-Editor (Onboarding und Profil): kompakte Zeilen, Details im Sheet ---------- */
+function dayListHtml(day,extra){return day.s.map(([t,id,n,x],j)=>{const sc=schOf(t,id,x),pw=sc&&pOk(sc,id),sets=pw?pWeek(pc(),curWeek()).t[t].sets:n,rg=sc&&sc.r?rr(sc.r):'';
+  return`<div class="erow"><span class="no">${String(j+1).padStart(2,'0')}</span><div class="nm">${esc(EXA(id).n)}<small>${t} · ${sets} Sätze${rg?' · '+rg+' Wdh.':''}${sc&&sc.zone?' · '+esc(sc.n):''}</small></div><button type="button" class="ib sw" data-a="swap" data-j="${j}" aria-label="Übung tauschen">⇄</button><button type="button" class="ib" data-a="up" data-j="${j}" aria-label="Nach oben" ${j===0?'disabled':''}>↑</button><button type="button" class="ib" data-a="dn" data-j="${j}" aria-label="Nach unten" ${j===day.s.length-1?'disabled':''}>↓</button><button type="button" class="ib" data-a="more" data-j="${j}" aria-label="Details">⋯</button></div>`}).join('')+`<div class="small"><button type="button" id="add">+ ÜBUNG</button>${extra||''}</div>`}
+function wireDay(getDay,di,redraw){
+  app.querySelectorAll('.erow [data-a]').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,a=b.dataset.a,q=getDay().s;
+    if(a==='up'&&j>0)[q[j-1],q[j]]=[q[j],q[j-1]];if(a==='dn'&&j<q.length-1)[q[j+1],q[j]]=[q[j],q[j+1]];
+    if(a==='swap'){exPicker('Übung tauschen',id=>{getDay().s[j][1]=id;save();redraw()});return}
+    if(a==='more'){rowSheet(getDay,di,j,redraw);return}
+    save();redraw()});
+  const add=document.getElementById('add');if(add)add.onclick=()=>exPicker('Übung hinzufügen',id=>{getDay().s.push(['T2',id,3]);save();redraw()});
+}
+function rowSheet(getDay,di,j,redraw){const q=getDay().s[j];if(!q)return;const t=q[0],id=q[1],sc=schOf(t,id,q[3]),pw=sc&&pOk(sc,id);
+  openS(`<h2>${esc(EXA(id).n)}</h2>
+  <div class="k" style="color:var(--mute);margin-top:6px">Tier</div><div class="seg2">${['T1','T2','T3'].map(x=>`<button type="button" data-tr="${x}" aria-pressed="${x===t}">${x}</button>`).join('')}</div>
+  <div class="k" style="color:var(--mute);margin-top:12px">Sätze</div>${pw?`<div class="mt" style="padding:6px 0">${pWeek(pc(),curWeek()).t[t].sets} SÄTZE · AUS DEM WOCHENPLAN</div>`:`<div class="mini"><button type="button" id="rs-">−</button><span class="mt">${q[2]} SÄTZE</span><button type="button" id="rs+">+</button></div>`}
+  <button type="button" class="li" id="rs-z">Wdh.-Zone: <b>${sc&&sc.zone?esc(sc.n):'Plan-Vorgabe'+(sc&&sc.r?' ('+rr(sc.r)+')':'')}</b> ›</button>
+  <button type="button" class="li" id="rs-rm" style="color:var(--pink)">✕ Übung entfernen</button><button type="button" class="li" id="rs-x">Schließen</button>`);
+  const again=()=>{save();redraw();rowSheet(getDay,di,j,redraw)};
+  sheet.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{q[0]=b.dataset.tr;again()});
+  const m=document.getElementById('rs-'),p=document.getElementById('rs+');if(m)m.onclick=()=>{q[2]=Math.max(1,q[2]-1);again()};if(p)p.onclick=()=>{q[2]=Math.min(10,q[2]+1);again()};
+  document.getElementById('rs-z').onclick=()=>zoneSheet(getDay,di,j,()=>{redraw();rowSheet(getDay,di,j,redraw)});
+  document.getElementById('rs-rm').onclick=()=>{getDay().s.splice(j,1);save();closeS();redraw()};
+  document.getElementById('rs-x').onclick=closeS}
 /* Wdh.-Zone pro Übung und Tag: steht im Plan an der Position der Übung (4. Eintrag) und überschreibt Tier-Standard und Plan-Vorgabe */
-function zoneSheet(j){const day=editableDays()[edDay],q=day.s[j],id=q[1],t=q[0],cur=schOf(t,id,q[3]);
-  const d0=PLANS[S.plan].days[edDay],m=d0&&d0.s.find(z=>z[1]===id&&z[0]===t),orig=m?m[3]:undefined;
+function zoneSheet(getDay,di,j,done){const q=getDay().s[j],id=q[1],t=q[0],cur=schOf(t,id,q[3]);
+  const d0=PLANS[S.plan].days[di],m=d0&&d0.s.find(z=>z[1]===id&&z[0]===t),orig=m?m[3]:undefined;
   openS(`<h2>Wdh.-Zone</h2><div class="nm">${esc(EXA(id).n)}</div><div style="font-size:13px;color:var(--mute);margin:4px 0 6px">Gilt für diese Übung an diesem Tag. Das Tier (${t}) legt nur den Standard fest.${S.ov[id]?' <b>Hinweis:</b> Für diese Übung gilt eine Schema-Wahl für alle Tage, die hat Vorrang.':''}</div>
   <button type="button" class="li srow${cur&&!cur.zone?' on':''}" data-z=""><b>${cur&&!cur.zone?'✓ ':''}Plan-Vorgabe / Tier-Standard</b><span class="mt">Bereich wie im Plan oder Standard des Tiers</span></button>
   ${Object.entries(SCH).filter(([k,v])=>v.zone).map(([k,v])=>`<button type="button" class="li srow${cur&&cur===SCH[k]?' on':''}" data-z="${k}"><b>${cur===SCH[k]?'✓ ':''}${esc(v.n)}</b><span class="mt">${esc(schDesc(v))} · RIR ${v.rir} · Pause ${mmss(v.rest)}</span></button>`).join('')}
   <button type="button" class="li" id="z-x">Schließen</button>`);
-  sheet.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const z=b.dataset.z;if(z)q[3]=z;else if(orig===undefined)q.length=3;else q[3]=orig;save();closeS();editor()});
+  sheet.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const z=b.dataset.z;if(z)q[3]=z;else if(orig===undefined)q.length=3;else q[3]=orig;save();closeS();done()});
   document.getElementById('z-x').onclick=closeS}
 function exPicker(title,cb){
   const all=ALLEX();
