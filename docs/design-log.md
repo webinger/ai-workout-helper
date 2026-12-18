@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 18.12. · v60 · Info-Icon statt Text-Knopf in der Planwahl
+
+**Auslöser:** Franz: Der Text „Übersicht ansehen“ unter jedem Plan ist sperrig.
+
+**Entscheidung:** Der Auswahlkreis auf den Karten entfällt. Ausgewählt zeigt der rosa Rand. Rechts auf der Karte sitzt ein Info-Icon (i, Tippziel 44 px), das die Übersicht auf- und zuklappt und im offenen Zustand rosa gefüllt ist. Antippen der Karte wählt weiter.
+
+---
+
 ## 18.12. · v59 · Planwahl mit aufklappbarer Übersicht
 
 **Auslöser:** Franz: Vor dem Weitergehen soll man in „Wie oft trainierst du?“ alle Tage und Übungen eines Plans kurz ansehen können.
