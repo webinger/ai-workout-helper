@@ -324,7 +324,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v65 · 18.12. 11:10';
+const VER='v66 · 18.12. 11:40';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -422,16 +422,21 @@ const PLANS={
   D(['Squat schwer · Bench Volumen',[['T1','sqbb',4,'kr_s'],['T1','benchbb',3,'kr_v'],['T2','mruder',3,'zo_h2'],['T3','crunch',3,'zo_ad1']]]),
   D(['Bench schwer · Deadlift Volumen',[['T1','benchbb',4,'kr_s'],['T1','dlbb',3,'kr_v'],['T2','schraegbb',3,'zo_h2'],['T3','face',3,'zo_ad1'],['T3','tri',3,'zo_ad1']]]),
   D(['Deadlift schwer · Squat Volumen',[['T1','dlbb',4,'kr_s'],['T1','sqbb',3,'kr_v'],['T2','press',3,'zo_h2'],['T3','plank',3,'zo_ad1'],['T3','wade',3,'zo_ad1']]])]},
- po3:{d:3,bb:1,lbl:'3 Tage · Po-Fokus',sub:'Split mit Unterkörper-Schwerpunkt: Lower A (Po schwer), Upper (Rücken & Schultern), Lower B (Beine & Po). Rund 11 direkte Po-Sätze pro Woche, Hip Thrust 2× pro Woche, dazu Split Squats, Kickbacks und Abduktion.',days:[
+ po3:{d:3,bb:1,lbl:'3 Tage · Po-Fokus',sub:'Split mit Unterkörper-Schwerpunkt: Lower A (Po schwer), Upper (Rücken & Schultern), Lower B (Beine & Po). Pro Woche: Hip Thrust 5 Sätze (2×), Split Squat/Lunge 4, Hinge 4, Abduktion 5, Kickbacks 3. Beide Beine-&-Po-Tage tragen Hip Thrust, Squat/Lunge, Hinge und Abduktion.',days:[
   D(['Lower A · Po schwer',[['T1','bbthrust',3,'p3_bbthrust'],['T1','sldl',2,'p3_sldl'],['T1','bss',2,'p3_bss'],['T2','abd',3,'p3_abd'],['T2','hamsit',2,'p3_hamsit'],['T3','crunch',2,'p3_crunch'],['T3','wade',2,'p3_wade']]]),
   D(['Upper · Rücken & Schultern',[['T1','latzug',3,'p3_latzug'],['T1','schultermasch',2,'p3_schultermasch'],['T2','kabelruder',2,'p3_kabelruder'],['T2','schraeg',2,'p3_schraeg'],['T2','revfly',2,'p3_revfly'],['T3','seiten',2,'p3_seiten'],['T3','curl',2,'p3_curl'],['T3','tri',2,'p3_tri']]]),
-  D(['Lower B · Beine & Po',[['T1','sq',3,'p3_sq'],['T1','thrust',2,'p3_thrust'],['T2','walk',2,'p3_walk'],['T2','kick',3,'p3_kick'],['T2','legext',2,'p3_legext'],['T2','back',2,'p3_back']]])]},
- po5:{d:5,bb:1,lbl:'5 Tage · Po-Fokus',sub:'3× Beine & Po, 2× Oberkörper, rund 14 direkte Po-Sätze pro Woche. Hip Thrust 2× pro Woche, dazu Split Squats, Kickbacks und Abduktion. Aufbau nach einer 3-Tage-Split-Vorlage, auf 5 Tage ausgebaut.',days:[
-  D(['Beine & Po 1 · Po schwer',[['T1','bbthrust',3],['T2','sldl',2],['T2','bss',3],['T3','ham',2],['T3','crunch',2],['T3','wade',2]]]),
+  D(['Lower B · Beine & Po',[['T1','sq',3,'p3_sq'],['T1','thrust',2,'p3_thrust'],['T2','walk',2,'p3_walk'],['T2','kick',3,'p3_kick'],['T2','legext',2,'p3_legext'],['T2','back',2,'p3_back'],['T3','abd',2,'p3_abd']]])]},
+ po4:{d:4,bb:1,lbl:'4 Tage · Po-Fokus',sub:'2× Beine & Po, 2× Oberkörper. Nach Brets Basics trägt jeder Beine-&-Po-Tag alle vier Po-Muster: Hip Thrust, Squat/Lunge, Hinge und Abduktion. Hip Thrust 2× pro Woche, pro Woche: Hip Thrust 5 Sätze, Split Squat/Lunge 4 (plus Kniebeuge 3), Hinge 4, Abduktion 5, Kickbacks 3.',days:[
+  D(['Beine & Po 1 · Po schwer',[['T1','bbthrust',3,'p3_bbthrust'],['T1','sldl',2,'p3_sldl'],['T1','bss',2,'p3_bss'],['T2','abd',3,'p3_abd'],['T2','hamsit',2,'p3_hamsit'],['T3','crunch',2,'p3_crunch'],['T3','wade',2,'p3_wade']]]),
+  D(['Oberkörper 1 · Rücken & Schultern',[['T1','latzug',3,'p3_latzug'],['T1','schultermasch',2,'p3_schultermasch'],['T2','kabelruder',2,'p3_kabelruder'],['T2','schraeg',2,'p3_schraeg'],['T2','revfly',2,'p3_revfly'],['T3','seiten',2,'p3_seiten'],['T3','curl',2,'p3_curl'],['T3','tri',2,'p3_tri']]]),
+  D(['Beine & Po 2 · Squat & Pump',[['T1','sq',3,'p3_sq'],['T1','thrust',2,'p3_thrust'],['T2','walk',2,'p3_walk'],['T2','back',2,'p3_back'],['T2','kick',3,'p3_kick'],['T3','abd',2,'p3_abd'],['T2','legext',2,'p3_legext']]]),
+  D(['Oberkörper 2 · Brust & Rücken',[['T2','schraeg',3,'p3_schraeg'],['T2','kabelruder',3,'p3_kabelruder'],['T1','schultermasch',2,'p3_schultermasch'],['T3','seiten',3,'p3_seiten'],['T2','revfly',2,'p3_revfly'],['T3','curl',2,'p3_curl'],['T3','tri',2,'p3_tri']]])]},
+ po5:{d:5,bb:1,lbl:'5 Tage · Po-Fokus',sub:'3× Beine & Po, 2× Oberkörper, jeder Beine-&-Po-Tag mit allen vier Po-Mustern nach Brets Basics (Hip Thrust, Squat/Lunge, Hinge, Abduktion). Pro Woche: Hip Thrust 3× (7 Sätze), Split Squat/Lunge 5, Hinge 6, Abduktion 7, Kickbacks 3. Aufbau nach einer 3-Tage-Split-Vorlage, auf 5 Tage ausgebaut.',days:[
+  D(['Beine & Po 1 · Po schwer',[['T1','bbthrust',3],['T2','sldl',2],['T2','bss',3],['T3','abd',2],['T3','ham',2],['T3','crunch',2],['T3','wade',2]]]),
   D(['Oberkörper 1 · Rücken & Schultern',[['T2','latzug',3],['T2','schulter',2],['T2','kabelruder',2],['T2','schraeg',2],['T3','revfly',2],['T3','seiten',2],['T3','curl',2],['T3','tri',2]]]),
-  D(['Beine & Po 2 · Beine & Po',[['T1','sq',3],['T2','thrust',2],['T2','lunge',2],['T3','kick',3],['T3','legext',2],['T3','back',2]]]),
+  D(['Beine & Po 2 · Beine & Po',[['T1','sq',3],['T2','thrust',2],['T2','lunge',2],['T3','kick',3],['T3','abd',2],['T3','legext',2],['T3','back',2]]]),
   D(['Oberkörper 2 · Brust & Rücken',[['T2','schraeg',3],['T2','mruder',3],['T2','schulter',2],['T3','seiten',3],['T3','face',2],['T3','curl',2],['T3','tri',2]]]),
-  D(['Beine & Po 3 · Po-Pump',[['T2','press',3],['T3','ham',3],['T3','abd',3],['T3','back',2],['T3','wades',2]]])]},
+  D(['Beine & Po 3 · Po-Pump',[['T2','press',3],['T2','thrust',2],['T3','ham',3],['T3','abd',3],['T3','back',2],['T3','wades',2]]])]},
  5:{lbl:'5 Tage · Studioplan',sub:'Dein Studioplan: 3× Beine & Po, 2× Oberkörper. Tag 2 Drücken zuerst, Tag 4 Ziehen zuerst.',days:[D(L1),D(UA),D(L3),D(UB),D(L5)]}
 };
 const REST={T1:120,T2:90,T3:60};

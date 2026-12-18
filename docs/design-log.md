@@ -10,6 +10,16 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 18.12. · v66 · Po-Fokus nach Brets Basics: neuer 4-Tage-Plan, 3 und 5 Tage ergänzt
+
+**Auslöser:** Franz wollte den Po-Fokus-Plan (Nadjas Aufbau, 3 Tage) so erweitern, dass er Brets Basics abdeckt: Anzahl Po-Übungen pro Woche und Art der Bewegung. Dazu Varianten für 4 und 5 Tage.
+
+**Entscheidung:** Jeder Beine-&-Po-Tag trägt alle vier Muster (Hip Thrust, Squat/Lunge, Hinge, Abduktion). Neuer Plan „4 Tage · Po-Fokus“ (2× Beine & Po, 2× Oberkörper, Hip Thrust 2× pro Woche). 3 Tage: Lower B bekommt eine Abduktion. 5 Tage: Abduktion an Tag 1 und 3, Hip Thrust an Tag 5 dazu, damit er 3× pro Woche läuft. Die Planbeschreibung nennt die Sätze pro Muster und Woche statt der früheren groben Po-Summe. Wdh.-Bereiche wie im 3-Tage-Plan, Satzzahlen fest (`keepN`).
+
+**Folge:** Der 5-Tage-Plan hat mehr Po-Volumen als vorher (je Tag +2 Sätze, Tag 5 +2 Hip Thrust). Laufende Pläne mit eigenen Anpassungen bleiben unberührt.
+
+---
+
 ## 18.12. · v64 · Neuer 3-Tage-Plan „Po-Fokus“
 
 **Auslöser:** Franz wollte den 3-Tage-Split aus dem Screenshot (Lower A Po schwer, Upper Rücken & Schultern, Lower B Beine & Po) 1 zu 1 als eigenen Plan.
