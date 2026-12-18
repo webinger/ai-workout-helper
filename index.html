@@ -251,6 +251,11 @@ body.dk .tr .hd{border-bottom:1px solid var(--line)}
 .opt .ss{font-size:12px;color:var(--mute);margin-top:3px;line-height:1.35}
 .chk{margin-left:auto;flex:none;width:26px;height:26px;border-radius:13px;border:1.5px solid var(--mute);display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
 .opt.on .chk{background:var(--pink);border-color:var(--pink)}
+.pvt{display:block;margin:-4px 0 10px auto;background:none;border:0;color:var(--pink2);font-family:var(--fm);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;min-height:32px}
+.pvbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px 10px;margin:-2px 0 12px}
+.pvd{padding:8px 0 2px}.pvd>b{font-family:var(--fd);font-size:15px;text-transform:uppercase;display:block;margin-bottom:3px}
+.pvx{display:flex;gap:8px;align-items:center;padding:3px 0;font-size:13px}
+.pvx .tier{width:24px;height:24px;font-size:11px;flex:none}.pvx .pn{flex:1;min-width:0}.pvx .pm{font-family:var(--fm);font-size:12px;color:var(--mute);white-space:nowrap}
 .subopt{margin:-4px 0 10px 16px;padding-left:12px;border-left:2px solid var(--line)}
 .subopt .opt{padding:10px 14px;border-radius:12px;margin-bottom:6px}
 .subopt .opt .tt{font-size:15px}
@@ -314,7 +319,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v58 · 18.12. Planwahl zeigt nur Pläne des gewählten Prinzips';
+const VER='v59 · 18.12. Planwahl mit aufklappbarer Übersicht';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -731,7 +736,7 @@ function weekSet(){const L=blk().length,cw=curWeek();
 function prinPreview(cat){const P=PRIN[cat];if(!P)return'';
   return`<div class="card" style="display:block;margin:0 0 12px"><div class="k" style="color:var(--mute)">Wochenplan · ${P.n} Wochen · ${P.blocks}</div><div class="wprev">${P.ph.split('').map((k,i)=>`<i style="background:${PHN[k][1]}${k==='V'?';color:#0B1B3A':''}">${i+1}</i>`).join('')}</div>${P.legend.map(l=>`<div class="wleg"><u style="background:${PHN[l[0]][1]}"></u><span><b>${PHN[l[0]][0]}</b> · Woche ${l[1]===l[2]?l[1]:l[1]+'–'+l[2]}<br><span class="mt">${esc(l[3]).toUpperCase()}</span></span></div>`).join('')}<div class="hint" style="padding:8px 0 0">${P.note?esc(P.note)+' ':''}Die Wochenpläne stammen aus einer ungeprüften Auswertung. Sätze und RIR änderst du später pro Woche im Wochenplan. Bei Bodybuilding hat jede Übung ihren eigenen Wdh.-Bereich, sonst gilt der Tier-Standard.</div></div>`}
 /* ---------- Onboarding: Intro und 6 Schritte ---------- */
-let ob=null;
+let ob=null,ob_open={};
 const dOf=k=>PLANS[k].d||+k;
 /* Pläne je Prinzip: Powerlifting nur seine Pläne, Bodybuilding die Tagespläne und die 12-Wochen-Pläne, Powerbuilding nur die Tagespläne */
 const plansOf=cat=>Object.keys(PLANS).filter(k=>{const p=PLANS[k];return cat==='kr'?!!p.pl:cat==='pb'?!p.pl&&!p.wk:!p.pl});
@@ -743,6 +748,14 @@ function onbExit(){const sn=ob.snap;S.plan=sn.plan;S.cat=sn.cat;S.day=sn.day;S.p
 function onbBack(){if(!ob)return;if(ob.s<=1){if(ob.first&&ob.s===1){ob.s=0;onbDraw()}else if(!ob.first)onbExit();return}ob.s--;onbDraw()}
 function obHead(n){return`<div class="obh"><button type="button" class="bk" id="ob-bk" aria-label="Zurück" ${n===1&&ob.first&&false?'disabled':''}>←</button><div class="pbar"><i style="width:${n/6*100}%"></i></div><span class="obc">${n}/6</span>${ob.first?'':'<button type="button" class="x" id="ob-x" aria-label="Abbrechen">✕</button>'}</div>`}
 function obWire(){const b=document.getElementById('ob-bk');if(b)b.onclick=onbBack;const x=document.getElementById('ob-x');if(x)x.onclick=onbExit}
+/* Kompakte Übersicht eines Plans (Tage und Übungen) für die Planwahl, ohne den aktiven Plan zu ändern */
+function planPreview(k,cat){const P=PLANS[k],oc=S.cat,op=S.plan;S.plan=k;S.cat=P.pl?'kr':cat;
+  try{return P.days.map(d=>`<div class="pvd"><b>${esc(d.n)}</b>${d.s.map(([t,id,n,x])=>{const sid=x&&SCHA()[x]?x:autoSch(S.cat,t,id),sc=SCHA()[sid];if(!sc)return'';
+    let sets=n,rg=sc.grid?rr(gridRange(sc.grid)):sc.r?rr(sc.r):'';
+    if(pOk(sc,id)){const w=pWeek(pc(),1),d0=w.t[pc()==='kr'&&sid==='kr_v'?'T1v':t];if(d0){sets=d0.sets;if(d0.rg&&(sid==='kr_s'||sid==='kr_v'||sid==='pb_t1'))rg=rr(d0.rg)}}
+    return`<div class="pvx"><span class="tier ${t}">${t}</span><span class="pn">${esc(EXA(id).n)}</span><span class="pm">${sets} × ${rg||'–'}</span></div>`}).join('')}</div>`).join('')}finally{S.cat=oc;S.plan=op}}
+ob_open=ob_open||{};
+function pvBox(k){const o=!!ob_open[k];return`<button type="button" class="pvt" data-pv="${k}" aria-expanded="${o}">${o?'▴ Übersicht zuklappen':'▾ Übersicht ansehen'}</button>${o?`<div class="pvbox">${planPreview(k,ob.cat)}<div class="hint" style="padding:6px 0 0">Sätze und Wdh. aus Woche 1. Gewichte und Details legst du später fest.</div></div>`:''}`}
 function onbDraw(){
   view='onb';closeKp();drawClip();document.body.classList.remove('cmp','c1','c2','c3');const n=ob.s;
   const foot=(lbl,dis)=>`<div class="bar"><button class="btn" id="ob-next" type="button" ${dis?'disabled':''}>${lbl}</button></div>`;
@@ -762,10 +775,11 @@ function onbDraw(){
     const PK=plansOf(ob.cat);if(ob.plan&&!PK.includes(String(ob.plan))){ob.plan=null}if(ob.d!=null&&!PK.some(k=>dOf(k)===ob.d))ob.d=null;
     const ds=[...new Set(PK.map(dOf))].sort((x,y)=>x-y);
     app.innerHTML=`<div class="ob">${obHead(2)}<div class="wrap"><h1>Wie oft trainierst du?</h1><p class="lead">Nimm die Frequenz, die du wirklich durchhältst. Wenn du nicht sicher bist, ob du alle Einheiten schaffst, nimm lieber eine weniger. Kein falscher Stolz.</p>
-    ${ds.map(d=>{const ps=PK.filter(k=>dOf(k)===d),sel=ob.d===d;return`<button type="button" class="opt ${sel?'on':''}" data-d="${d}"><span class="big">${d}</span><div><div class="tt">Tage pro Woche</div><div class="ss">${ps.length>1?ps.length+' Pläne zur Auswahl':esc(PLANS[ps[0]].sub.split('. ')[0].replace(/\.$/,''))}</div></div><span class="chk">${sel?'✓':''}</span></button>${sel?`<div class="subopt">${ps.map(k=>`<button type="button" class="opt ${ob.plan===k?'on':''}" data-p="${k}"><div><div class="tt">${esc(PLANS[k].lbl||k+' Tage')}</div><div class="ss">${esc(PLANS[k].sub.split('. ')[0].replace(/\.$/,''))}.</div></div><span class="chk">${ob.plan===k?'✓':''}</span></button>`).join('')}</div>`:''}`}).join('')}
+    ${ds.map(d=>{const ps=PK.filter(k=>dOf(k)===d),sel=ob.d===d;return`<button type="button" class="opt ${sel?'on':''}" data-d="${d}"><span class="big">${d}</span><div><div class="tt">Tage pro Woche</div><div class="ss">${ps.length>1?ps.length+' Pläne zur Auswahl':esc(PLANS[ps[0]].sub.split('. ')[0].replace(/\.$/,''))}</div></div><span class="chk">${sel?'✓':''}</span></button>${ps.length===1?pvBox(ps[0]):''}${sel?`<div class="subopt">${ps.map(k=>`<button type="button" class="opt ${ob.plan===k?'on':''}" data-p="${k}"><div><div class="tt">${esc(PLANS[k].lbl||k+' Tage')}</div><div class="ss">${esc(PLANS[k].sub.split('. ')[0].replace(/\.$/,''))}.</div></div><span class="chk">${ob.plan===k?'✓':''}</span></button>${ps.length>1?pvBox(k):''}`).join('')}</div>`:''}`}).join('')}
     </div>${foot('Weiter',!ob.plan)}</div>`;
     app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;ob.d=d;const ps=PK.filter(k=>dOf(k)===d);ob.plan=ps.length===1?ps[0]:(ps.includes(ob.plan)?ob.plan:null);onbDraw()});
     app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ob.plan=b.dataset.p;onbDraw()});
+    app.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const y=scrollY;ob_open[b.dataset.pv]=!ob_open[b.dataset.pv];onbDraw();scrollTo(0,y)});
     nx(()=>{const np=PLANS[ob.plan]?ob.plan:+ob.plan;const changed=String(S.plan)!==String(np);S.cat=PLANS[np]&&PLANS[np].pl?'kr':ob.cat;S.plan=np;if(changed||!S.pstart){S.day=0;pick=0;S.pstart=Date.now()}save();ob.s=3;ob.day=0;onbDraw()})}
   else if(n===3){
     const P=plan(),dd=Math.min(ob.day||0,P.days.length-1);ob.day=dd;const day=P.days[dd];
