@@ -314,7 +314,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v56 · 18.12. Heller Streifen hinter dem unteren Knopf behoben';
+const VER='v57 · 18.12. Kniebeuge Multipresse statt Hackenschmidt in den 12-Wochen-Plänen';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -377,29 +377,29 @@ const PLANS={
  3:{sub:'2× Beine & Po, 1× Oberkörper. Abgeleitet vom 5-Tage-Plan.',days:[D(['Beine & Po A',[['T1','sq',4],['T2','sldl',4],['T2','lunge',3],['T3','back',3],['T3','abd',3]]]),D(['Oberkörper + Glute-Pump',[['T1','schraeg',4],['T2','ruder',3],['T2','schulter',3],['T2','latzug',3],['T3','kick_pump',2],['T3','abd_pump',3],['T3','beinheben',2]]]),D(['Beine & Po B',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','ham',3],['T3','kick',3]]])]},
  4:{sub:'2× Beine & Po, 2× Oberkörper (Drücken und Ziehen im Wechsel). Abgeleitet vom 5-Tage-Plan.',days:[D(L1),D(UA),D(['Beine & Po 3',[['T1','thrust',4],['T2','press',3],['T2','khdl',3],['T3','abd',3],['T3','kick',3]]]),D(UB)]},
  gl5:{d:5,wk:12,lbl:'5 Tage · Glute-Hybrid',sub:'12 Wochen Glute & Bikini-Hybrid (LULUL): Lower 1, Upper 1, Lower 2, Upper 2, Lower 3. Bodybuilding-Prinzip über 12 Wochen: Wdh.-Bereich je Übung, ab Woche 6 +1 Satz bei T1 und T2, Woche 12 ist Deload.',days:[
-  D(['Lower 1 · Glutes & Quads',[['T1','bbthrust',3,'gl_mo_thrust'],['T3','bbthrust_back',1,'gl_mo_backoff'],['T1','sqhack',3,'gl_mo_squat'],['T2','bss',3,'gl_mo_bss'],['T3','abd',3,'gl_mo_abd']]]),
+  D(['Lower 1 · Glutes & Quads',[['T1','bbthrust',3,'gl_mo_thrust'],['T3','bbthrust_back',1,'gl_mo_backoff'],['T1','sq',3,'gl_mo_squat'],['T2','bss',3,'gl_mo_bss'],['T3','abd',3,'gl_mo_abd']]]),
   D(['Upper 1 · Schulter & V-Form',[['T1','latzug',3,'gl_di_lat'],['T2','seiten',4,'gl_di_side'],['T2','schulter',2,'gl_di_press'],['T3','revfly',3,'gl_di_rev'],['T3','frog',3,'gl_di_frog']]]),
   D(['Lower 2 · Hamstrings & Glutes',[['T1','sldl',3,'gl_do_rdl'],['T2','thrust',3,'gl_do_thrust'],['T2','ham',3,'gl_do_curl'],['T3','kabelabd',3,'gl_do_abd']]]),
   D(['Upper 2 · Haltung & Core',[['T1','kabelruder',3,'gl_fr_row'],['T2','seiten',4,'gl_fr_side'],['T2','brust',2,'gl_fr_chest'],['T3','plank',3,'gl_fr_core'],['T3','abd_pump',3,'gl_fr_abd']]]),
   D(['Lower 3 · Glute-Spezialtag',[['T1','thrust',3,'gl_sa_thrust'],['T2','back',3,'gl_sa_hyper'],['T3','kick',3,'gl_sa_kick'],['T3','wade',3,'gl_sa_calf']]])]},
  gl5s:{d:5,wk:12,lbl:'5 Tage · Glute-Hybrid, Squat zuerst',sub:'Wie Glute-Hybrid, aber an allen drei Unterkörper-Tagen steht eine Squat-Übung an erster Stelle.',days:[
-  D(['Lower 1 · Squat zuerst',[['T1','sqhack',3,'gl_mo_squat'],['T1','bbthrust',3,'gl_mo_thrust'],['T3','bbthrust_back',1,'gl_mo_backoff'],['T2','bss',3,'gl_mo_bss'],['T3','abd',3,'gl_mo_abd']]]),
+  D(['Lower 1 · Squat zuerst',[['T1','sq',3,'gl_mo_squat'],['T1','bbthrust',3,'gl_mo_thrust'],['T3','bbthrust_back',1,'gl_mo_backoff'],['T2','bss',3,'gl_mo_bss'],['T3','abd',3,'gl_mo_abd']]]),
   D(['Upper 1 · Schulter & V-Form',[['T1','latzug',3,'gl_di_lat'],['T2','seiten',4,'gl_di_side'],['T2','schulter',2,'gl_di_press'],['T3','revfly',3,'gl_di_rev'],['T3','frog',3,'gl_di_frog']]]),
-  D(['Lower 2 · Squat zuerst',[['T1','sqhack',3,'gl_sqv'],['T1','sldl',3,'gl_do_rdl'],['T2','thrust',3,'gl_do_thrust'],['T2','ham',3,'gl_do_curl'],['T3','kabelabd',3,'gl_do_abd']]]),
+  D(['Lower 2 · Squat zuerst',[['T1','sq',3,'gl_sqv'],['T1','sldl',3,'gl_do_rdl'],['T2','thrust',3,'gl_do_thrust'],['T2','ham',3,'gl_do_curl'],['T3','kabelabd',3,'gl_do_abd']]]),
   D(['Upper 2 · Haltung & Core',[['T1','kabelruder',3,'gl_fr_row'],['T2','seiten',4,'gl_fr_side'],['T2','brust',2,'gl_fr_chest'],['T3','plank',3,'gl_fr_core'],['T3','abd_pump',3,'gl_fr_abd']]]),
-  D(['Lower 3 · Squat zuerst',[['T1','sqhack',3,'gl_sqv'],['T1','thrust',3,'gl_sa_thrust'],['T2','back',3,'gl_sa_hyper'],['T3','kick',3,'gl_sa_kick'],['T3','wade',3,'gl_sa_calf']]])]},
+  D(['Lower 3 · Squat zuerst',[['T1','sq',3,'gl_sqv'],['T1','thrust',3,'gl_sa_thrust'],['T2','back',3,'gl_sa_hyper'],['T3','kick',3,'gl_sa_kick'],['T3','wade',3,'gl_sa_calf']]])]},
  be5:{d:5,wk:12,lbl:'5 Tage · Ausgewogen mit Glute-Fokus',sub:'12 Wochen, ausgewogen mit Glute-Fokus: Lower A, Upper A + Plugin, Lower B, Upper B, Lower C (Glute-Spezialtag). Bodybuilding-Prinzip über 12 Wochen: Wdh.-Bereich je Übung, ab Woche 6 +1 Satz bei T1 und T2, Woche 12 ist Deload.',days:[
-  D(['Lower A · Quadrizeps & Glutes',[['T1','hackpress',3,'be_mo_squat'],['T1','hipthrust',4,'be_mo_thrust'],['T2','bss',3,'be_mo_bss'],['T2','legext',3,'be_mo_ext']]]),
+  D(['Lower A · Quadrizeps & Glutes',[['T1','sq',3,'be_mo_squat'],['T1','hipthrust',4,'be_mo_thrust'],['T2','bss',3,'be_mo_bss'],['T2','legext',3,'be_mo_ext']]]),
   D(['Upper A · Oberkörper + Plugin',[['T1','schraeg',3,'be_di_inc'],['T2','latzug',3,'be_di_lat'],['T2','seiten',3,'be_di_side'],['T3','tri',2,'be_di_tri'],['T3','abd_pump',3,'be_di_abd']]]),
   D(['Lower B · Posterior Chain & Glutes',[['T1','sldl',4,'be_do_rdl'],['T2','press',3,'be_do_press'],['T2','ham',3,'be_do_curl'],['T3','wade',3,'be_do_calf']]]),
   D(['Upper B · Straffheit & Core',[['T1','mruder',3,'be_fr_row'],['T2','schulter',2,'be_fr_press'],['T3','face',3,'be_fr_face'],['T3','curl',2,'be_fr_curl'],['T3','crunch',3,'be_fr_crunch']]]),
   D(['Lower C · Glute-Spezialtag',[['T1','thrust',4,'be_sa_thrust'],['T2','back',3,'be_sa_hyper'],['T3','kick',3,'be_sa_kick'],['T3','kabelabd',3,'be_sa_abd'],['T3','wades',3,'be_sa_calf']]])]},
  be5s:{d:5,wk:12,lbl:'5 Tage · Ausgewogen, Squat zuerst',sub:'Wie Ausgewogen mit Glute-Fokus, aber an allen drei Unterkörper-Tagen steht eine Squat-Übung an erster Stelle.',days:[
-  D(['Lower A · Quadrizeps & Glutes',[['T1','hackpress',3,'be_mo_squat'],['T1','hipthrust',4,'be_mo_thrust'],['T2','bss',3,'be_mo_bss'],['T2','legext',3,'be_mo_ext']]]),
+  D(['Lower A · Quadrizeps & Glutes',[['T1','sq',3,'be_mo_squat'],['T1','hipthrust',4,'be_mo_thrust'],['T2','bss',3,'be_mo_bss'],['T2','legext',3,'be_mo_ext']]]),
   D(['Upper A · Oberkörper + Plugin',[['T1','schraeg',3,'be_di_inc'],['T2','latzug',3,'be_di_lat'],['T2','seiten',3,'be_di_side'],['T3','tri',2,'be_di_tri'],['T3','abd_pump',3,'be_di_abd']]]),
   D(['Lower B · Squat zuerst',[['T1','press',3,'be_do_press'],['T1','sldl',4,'be_do_rdl'],['T2','ham',3,'be_do_curl'],['T3','wade',3,'be_do_calf']]]),
   D(['Upper B · Straffheit & Core',[['T1','mruder',3,'be_fr_row'],['T2','schulter',2,'be_fr_press'],['T3','face',3,'be_fr_face'],['T3','curl',2,'be_fr_curl'],['T3','crunch',3,'be_fr_crunch']]]),
-  D(['Lower C · Squat zuerst',[['T1','hackpress',3,'be_mo_squat'],['T1','thrust',4,'be_sa_thrust'],['T2','back',3,'be_sa_hyper'],['T3','kick',3,'be_sa_kick'],['T3','kabelabd',3,'be_sa_abd'],['T3','wades',3,'be_sa_calf']]])]},
+  D(['Lower C · Squat zuerst',[['T1','sq',3,'be_mo_squat'],['T1','thrust',4,'be_sa_thrust'],['T2','back',3,'be_sa_hyper'],['T3','kick',3,'be_sa_kick'],['T3','kabelabd',3,'be_sa_abd'],['T3','wades',3,'be_sa_calf']]])]},
  pl4:{d:4,pl:1,lbl:'4 Tage · Powerlifting',sub:'15 Wochen, 3 Blöcke (Aufbau, Intensivierung, Peaking) mit Deload nach Block 1 und 2 und Max-Test in Woche 15. Jede Grundübung hat einen schweren Tag und einen Volumentag. Entwurf nach gängigen Mustern, Prozente vom geschätzten Max.',days:[
   D(['Squat schwer · Bench Volumen',[['T1','sqbb',4,'kr_s'],['T1','benchbb',3,'kr_v'],['T2','kabelruder',3,'zo_h2'],['T3','crunch',3,'zo_ad1']]]),
   D(['Deadlift schwer · Beine',[['T1','dlbb',4,'kr_s'],['T2','press',3,'zo_h2'],['T3','oblique',3,'zo_ad1'],['T3','wade',3,'zo_ad1']]]),
@@ -469,7 +469,7 @@ const SCH={
  gl_sa_kick:{fit:[],c:'gl',n:'Lower 3 · Glute Kickbacks Kabelzug',r:[15,15],rest:45,tier:'T3',rir:'0–1',note:'Pro Seite.'},
  gl_sqv:{fit:[],c:'gl',n:'Squat zuerst · Kniebeugen / Hack',r:[8,10],rest:150,tier:'T1',rir:'1–2',note:'Variante: Squat-Übung als erste Übung des Tages. Wdh./Sätze/RIR wie am Montag angenommen.'},
  gl_sa_calf:{fit:[],c:'gl',n:'Lower 3 · Wadenheben stehend',r:[12,15],rest:60,tier:'T3',rir:'1'},
- be_mo_squat:{fit:[],c:'be',n:'Lower A · Hackenschmidt / Beinpresse',r:[8,10],rest:150,tier:'T1',rir:'1–2'},
+ be_mo_squat:{fit:[],c:'be',n:'Lower A · Kniebeuge Multipresse',r:[8,10],rest:150,tier:'T1',rir:'1–2'},
  be_mo_thrust:{fit:[],c:'be',n:'Lower A · Hip Thrusts',r:[8,12],rest:120,tier:'T1',rir:'1'},
  be_mo_bss:{fit:[],c:'be',n:'Lower A · Bulgarian Split Squats',r:[10,12],rest:120,tier:'T2',rir:'1–2',note:'Pro Seite.'},
  be_mo_ext:{fit:[],c:'be',n:'Lower A · Beinstrecker',r:[12,15],rest:90,tier:'T2',rir:'0–1'},
