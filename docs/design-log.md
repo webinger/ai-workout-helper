@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 18.12. · v62 · Neuer 5-Tage-Plan „Po-Fokus“
+
+**Auslöser:** Franz hat nur einen 3-Tage-Split (Lower A Po schwer, Upper Rücken & Schultern, Lower B Beine & Po) und eine Grafik mit rund 14 direkten Po-Sätzen pro Woche bei 5 Tagen. Er wollte den 3-Tage-Aufbau zu 5 Tagen ausbauen.
+
+**Entscheidung:** Neuer Bodybuilding-Plan „5 Tage · Po-Fokus“ (3× Beine & Po, 2× Oberkörper, nummeriert pro Typ), neutral benannt. Statt Hackenschmidt steht Kniebeuge Multipresse. Direkte Po-Sätze: Hip Thrust LH 3, Bulgarian Split Squats 3, Hip Thrust Maschine 2, Kickbacks 3, Abduktion 3 = 14. Wdh.-Bereiche pro Übung nach der Vorlage, sonst nach Übungstyp geschätzt. Der Plan erscheint nur unter Bodybuilding.
+
+---
+
 ## 18.12. · v61 · Tagesnummern pro Typ im 4- und 5-Tage-Studioplan
 
 **Auslöser:** Franz: Im 5-Tage-Plan hieß es Beine & Po 1, 3, 5. Jetzt zählt jeder Typ für sich: Beine & Po 1–3, Oberkörper 1–2 (4 Tage: Beine & Po 1–2, Oberkörper 1–2). Die anderen Pläne waren schon konsistent (Lower 1–3, Upper A/B). Tagesnamen sind keine Schlüssel, der laufende Plan bleibt unberührt.
