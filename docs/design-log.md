@@ -10,6 +10,16 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 18.12. · v64 · Neuer 3-Tage-Plan „Po-Fokus“
+
+**Auslöser:** Franz wollte den 3-Tage-Split aus dem Screenshot (Lower A Po schwer, Upper Rücken & Schultern, Lower B Beine & Po) 1 zu 1 als eigenen Plan.
+
+**Entscheidung:** Neuer Bodybuilding-Plan „3 Tage · Po-Fokus“, neutral benannt, P1/P2/P3 der Vorlage als T1/T2/T3. Übungen, Wdh.-Bereiche und Satzzahlen (2–3) wie im Screenshot, die Satzzahlen gelten auch in Woche 1 (Schema-Flag `keepN`, kein Wochenplan-Satzwert dafür). Statt Hackenschmidt steht Kniebeuge Multipresse. Neue Übungen: Beinbeuger sitzend, Schulterdrücken Maschine, Walking Lunges. Der Screenshot endet bei Lower B nach den Rückenstreckern, aus dem 5-Tage-Plan war nichts zu ergänzen.
+
+**Folge:** Für diesen Plan gibt es kein +1 Satz ab Woche 6 und keine Wochenplan-RIR. Der Deload greift weiter.
+
+---
+
 ## 18.12. · v62 · Neuer 5-Tage-Plan „Po-Fokus“
 
 **Auslöser:** Franz hat nur einen 3-Tage-Split (Lower A Po schwer, Upper Rücken & Schultern, Lower B Beine & Po) und eine Grafik mit rund 14 direkten Po-Sätzen pro Woche bei 5 Tagen. Er wollte den 3-Tage-Aufbau zu 5 Tagen ausbauen.
