@@ -10,6 +10,10 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 18.12. · v61 · Tagesnummern pro Typ im 4- und 5-Tage-Studioplan
+
+**Auslöser:** Franz: Im 5-Tage-Plan hieß es Beine & Po 1, 3, 5. Jetzt zählt jeder Typ für sich: Beine & Po 1–3, Oberkörper 1–2 (4 Tage: Beine & Po 1–2, Oberkörper 1–2). Die anderen Pläne waren schon konsistent (Lower 1–3, Upper A/B). Tagesnamen sind keine Schlüssel, der laufende Plan bleibt unberührt.
+
 ## 18.12. · v60 · Info-Icon statt Text-Knopf in der Planwahl
 
 **Auslöser:** Franz: Der Text „Übersicht ansehen“ unter jedem Plan ist sperrig.
