@@ -324,7 +324,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v66 · 18.12. 11:40';
+const VER='v67 · 18.12. 13:37';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -373,6 +373,8 @@ const EX={
  mruder:{n:'Rudern brustgestützt an der Maschine',inc:5,up:1},
  face:{n:'Face Pulls (hintere Schulter)',inc:2.5,tag:'iso',up:1},
  curl:{n:'Bizeps-Curls Kurzhantel',inc:1,tag:'iso',up:1},
+ klimm:{n:'Klimmzüge Obergriff (Pull-ups)',inc:0,bw:1},
+ chin:{n:'Klimmzüge Untergriff (Chin-ups)',inc:0,bw:1},
  crunch:{n:'Cable Crunches',inc:2.5,tag:'core'},
  wades:{n:'Wadenheben sitzend',inc:5,tag:'iso'},
  sqbb:{n:'Kniebeuge Langhantel',inc:2.5},
@@ -543,7 +545,7 @@ const EXCUE={thrust:'Kinn zur Brust, Blick nach vorn. Schienbeine oben senkrecht
  lunge:'Leicht nach vorn geneigt, Druck über die vordere Ferse, das betont den Po.',sq:'Knie folgen den Zehen, so tief, wie der Rücken neutral bleibt.',
  press:'Füße hoch und breit für mehr Po, Gesäß bleibt auf dem Polster.',ham:'Hüfte aufs Polster drücken, langsam ablassen.',
  kick:'Oberkörper leicht vorgebeugt, Bein nach hinten oben, oben kurz halten.',kick_pump:'Oberkörper leicht vorgebeugt, oben kurz halten.',
- latzug:'Brust raus, Ellbogen zur Hüfte ziehen.',ruder:'Ellbogen zur Hüfte, Schulterblatt nach hinten unten.',
+ latzug:'Brust raus, Ellbogen zur Hüfte ziehen.',klimm:'Schulterblätter erst nach unten ziehen, dann Kinn über die Stange. Kontrolliert ablassen.',chin:'Schulterblätter erst nach unten ziehen, dann Kinn über die Stange. Kontrolliert ablassen.',ruder:'Ellbogen zur Hüfte, Schulterblatt nach hinten unten.',
  schraeg:'Schulterblätter zusammen und unten, Hanteln kontrolliert tief.',schulter:'Rippen unten, Hanteln über den Schultern drücken.'};
 function cueOf(t,id,sc,tg){const e=EXA(id),k=kindOf(id),cat=sc&&sc.c&&CUE.c[sc.c]?sc.c:(S.cat||'ad'),base=CUE.c[cat]||CUE.c.ad;
   const tempo=Object.assign({},base.tempo,sc&&sc.tempo||{},...(tg||[]).map(g=>TAGS[g]&&TAGS[g].tempo||{}));
@@ -572,7 +574,7 @@ applyTheme();
 const EXA=id=>EX[id]||S.exc[id]||{n:id,inc:2.5};
 const ALLEX=()=>Object.assign({},EX,S.exc);
 /* Übungsgruppen: Ersatz-Liste zeigt nur Übungen derselben Gruppe */
-const EXG={sqbb:'Kniebeuge & Presse',benchbb:'Brust drücken',schraegbb:'Brust drücken',dlbb:'Hüftbeuge (Kreuzheben)',sq:'Kniebeuge & Presse',sqhack:'Kniebeuge & Presse',hackpress:'Kniebeuge & Presse',press:'Kniebeuge & Presse',lunge:'Kniebeuge & Presse',bss:'Kniebeuge & Presse',sldl:'Hüftbeuge (Kreuzheben)',khdl:'Hüftbeuge (Kreuzheben)',back:'Hüftbeuge (Kreuzheben)',thrust:'Hip Thrust & Glute-Brücke',bbthrust:'Hip Thrust & Glute-Brücke',hipthrust:'Hip Thrust & Glute-Brücke',thrust_pump:'Hip Thrust & Glute-Brücke',bbthrust_back:'Hip Thrust & Glute-Brücke',frog:'Hip Thrust & Glute-Brücke',kick:'Glute-Kickback',kick_pump:'Glute-Kickback',abd:'Abduktion',abd_pump:'Abduktion',kabelabd:'Abduktion',ham:'Beinbeuger',legext:'Beinstrecker',schraeg:'Brust drücken',bankmp:'Brust drücken',brust:'Brust drücken',schulter:'Schulter drücken',schultermp:'Schulter drücken',latzug:'Vertikal ziehen',ruder:'Horizontal rudern',isolow:'Horizontal rudern',isohigh:'Horizontal rudern',kabelruder:'Horizontal rudern',mruder:'Horizontal rudern',revfly:'Hintere Schulter',face:'Hintere Schulter',seiten:'Seitheben',tri:'Trizeps',curl:'Bizeps',wade:'Waden',wades:'Waden',beinheben:'Core',oblique:'Core',plank:'Core',crunch:'Core'};
+const EXG={sqbb:'Kniebeuge & Presse',benchbb:'Brust drücken',schraegbb:'Brust drücken',dlbb:'Hüftbeuge (Kreuzheben)',sq:'Kniebeuge & Presse',sqhack:'Kniebeuge & Presse',hackpress:'Kniebeuge & Presse',press:'Kniebeuge & Presse',lunge:'Kniebeuge & Presse',bss:'Kniebeuge & Presse',sldl:'Hüftbeuge (Kreuzheben)',khdl:'Hüftbeuge (Kreuzheben)',back:'Hüftbeuge (Kreuzheben)',thrust:'Hip Thrust & Glute-Brücke',bbthrust:'Hip Thrust & Glute-Brücke',hipthrust:'Hip Thrust & Glute-Brücke',thrust_pump:'Hip Thrust & Glute-Brücke',bbthrust_back:'Hip Thrust & Glute-Brücke',frog:'Hip Thrust & Glute-Brücke',kick:'Glute-Kickback',kick_pump:'Glute-Kickback',abd:'Abduktion',abd_pump:'Abduktion',kabelabd:'Abduktion',ham:'Beinbeuger',legext:'Beinstrecker',schraeg:'Brust drücken',bankmp:'Brust drücken',brust:'Brust drücken',schulter:'Schulter drücken',schultermp:'Schulter drücken',latzug:'Vertikal ziehen',klimm:'Vertikal ziehen',chin:'Vertikal ziehen',ruder:'Horizontal rudern',isolow:'Horizontal rudern',isohigh:'Horizontal rudern',kabelruder:'Horizontal rudern',mruder:'Horizontal rudern',revfly:'Hintere Schulter',face:'Hintere Schulter',seiten:'Seitheben',tri:'Trizeps',curl:'Bizeps',wade:'Waden',wades:'Waden',beinheben:'Core',oblique:'Core',plank:'Core',crunch:'Core'};
 const grpOf=id=>EXG[id]||null;
 const SCHA=()=>Object.assign({},SCH,S.sch);
 const catN=id=>(CATS.find(c=>c.id===id)||{n:id}).n;
@@ -617,18 +619,20 @@ Object.assign(SCH,{
  zo_h1:{zone:1,fit:[],c:'zo',n:'Hypertrophie 6–10',r:[6,10],rest:150,rir:'1–2'},
  zo_h2:{zone:1,fit:[],c:'zo',n:'Hypertrophie 8–12',r:[8,12],rest:90,rir:'1–2'},
  zo_ad1:{zone:1,fit:[],c:'zo',n:'Ausdauer 12–20',r:[12,20],rest:60,rir:'0–1'},
+ zo_pv:{zone:1,lib:'pv',fit:[],c:'pv',n:'Pavel Ladder 1–2–3',rest:60,rir:'3+',ladder:1,note:'Pavel Ladder: 1 Wdh., absetzen, 2 Wdh., absetzen, 3 Wdh., absetzen, dann wieder bei 1 anfangen. Jede Leiter ist eine Runde. Nie bis zum Versagen, Wdh. sauber und locker, Pause nach Gefühl (ca. 1 Min). Die Workouts steigern sich von 3 auf 5 Leitern, danach beginnt es von vorn.',grid:[[{r:1},{r:2},{r:3},{r:1},{r:2},{r:3},{r:1},{r:2},{r:3}],[{r:1},{r:2},{r:3},{r:1},{r:2},{r:3},{r:1},{r:2},{r:3},{r:1},{r:2},{r:3}],[{r:1},{r:2},{r:3},{r:1},{r:2},{r:3},{r:1},{r:2},{r:3},{r:1},{r:2},{r:3},{r:1},{r:2},{r:3}]]},
  zo_ad2:{zone:1,fit:[],c:'zo',n:'Ausdauer 15–25',r:[15,25],rest:45,rir:'0–1',note:'Kurze Pausen, letzter Satz nahe am Versagen.'}});
 /* Aus der Bibliothek ausgeblendet (doppelt zu Zonen, Tier-Standards und Plan-Bereichen), bleiben für alte Daten und Pläne gültig. */
 for(const k in SCH)if(/^(ad_|gl_|be_|fb_|p3_)/.test(k)||['pb_t2','pb_t3','kr_t2','kr_t3'].includes(k))SCH[k].hid=1;
 for(const k of ['hy_t1','hy_t2','hy_t3'])SCH[k].n=SCH[k].n.replace('Bodybuilding','Tier-Standard');
 const LIBS=[
  {id:'zo',n:'Wdh.-Zonen',d:'Bereiche von … bis …: Kraft (bis Singles), Hypertrophie und Ausdauer. Jede Übung kann in jeder Zone laufen, auch eine Kniebeuge. Das Tier legt nur den Standard fest.'},
+ {id:'pv',n:'Pavel-Prinzip (Klimmzüge)',d:'Pavel Ladder nach Pavel Tsatsouline: 1 Wdh., absetzen, 2 Wdh., absetzen, 3 Wdh., absetzen, dann wieder bei 1. Nie bis zum Versagen. Gedacht für Klimmzüge (Chin-ups, Pull-ups), wählbar für jede Übung.'},
  {id:'std',n:'Tier-Standards',d:'Gelten, wo im Plan oder bei der Übung nichts anderes steht: T1 6–10, T2 8–12, T3 12–20.'},
  {id:'ex',n:'Progressionsmodelle (Beispiele)',d:'Wochenkurve in % vom Trainings-Max und Raster. Weitere Modelle folgen.'},
  {id:'pu',n:'Pump',d:'Kurze Blöcke am Ende: leichtes Gewicht, 15–20 Wdh., kurze Pause.'},
  {id:'plan',n:'Aus dem Plan',d:'Bereich, den der Plan für diese Übung vorgibt.'},
  {id:'eigen',n:'Eigene Schemata',d:'Von dir angelegt oder kopiert.'}];
-const libOf=(k,v)=>v.zone?'zo':v.hid?'plan':v.c==='eigen'?'eigen':v.c==='pu'?'pu':(v.grid||k==='pb_t1')?'ex':v.c==='hy'?'std':'plan';
+const libOf=(k,v)=>v.lib?v.lib:v.zone?'zo':v.hid?'plan':v.c==='eigen'?'eigen':v.c==='pu'?'pu':(v.grid||k==='pb_t1')?'ex':v.c==='hy'?'std':'plan';
 /* Kategorisierung: Prinzip (c), Tier, Übungsart (fit). Übungsart einer Übung aus ihrem Tag, sonst Grundübung. */
 const KINDS={haupt:'Grundübung',glute:'Glute',iso:'Isolation',core:'Rumpf',pump:'Pump'};
 const kindOf=id=>{const t=EXA(id).tag;return KINDS[t]?t:'haupt'};
@@ -641,7 +645,7 @@ function fitsEx(v,t,id){const k=kindOf(id),cat=S.cat||'hy';
   return fitK&&(v.tier===t||(v.fit&&v.fit.length&&v.fit.includes(k)&&k!=='haupt'))}
 const gridRange=g=>{const a=g.flat().map(c=>c.r);return[Math.min(...a),Math.max(...a)]};
 const schRange=sc=>sc.grid?gridRange(sc.grid):sc.r;
-const schDesc=sc=>sc.grid?`Raster · ${sc.grid.length} Workouts · ${rr(gridRange(sc.grid))} Wdh. · % vom Max`:`${rr(sc.r)} Wdh.${sc.amrap?' (letzter Satz AMRAP)':''}`;
+const schDesc=sc=>sc.grid?`${sc.ladder?'Leiter':'Raster'} · ${sc.grid.length} Workouts · ${rr(gridRange(sc.grid))} Wdh.${sc.ladder?'':' · % vom Max'}`:`${rr(sc.r)} Wdh.${sc.amrap?' (letzter Satz AMRAP)':''}`;
 /* ---------- Empfehlung: Raster oder Ja/Nein (Kilo-Prinzip: Ja steigert, 2× Nein → −10 % und +1 Satz) ---------- */
 function rec(t,id,n,wk,x){
   const W=wk||curWeek(),r0=rec0(t,id,n,x,W);if(r0.pw||!isDl(W))return r0;
