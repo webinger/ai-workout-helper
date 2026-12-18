@@ -313,7 +313,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v53 · 18.12. Übung tauschen zeigt nur passende Ersatz-Übungen';
+const VER='v54 · 18.12. Kraft heißt jetzt Powerlifting';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -403,7 +403,7 @@ const CATS=[
  {id:'hy',n:'Bodybuilding',d:'12 Wochen, 1 Block, Ziel bleibt Hypertrophie. Wdh.-Bereich pro Übung, Tier-Standard als Fallback: T1 6–10, T2 8–12, T3 12–20. 3 Sätze, ab Woche 6 +1 Satz bei T1 und T2, Woche 12 Deload. Doppelte Progression.'},
  {id:'fb',n:'Bodybuilding · Tagespläne',d:'Wdh.-Bereich pro Übung für die 3-, 4- und 5-Tage-Pläne im Prinzip Bodybuilding. Wo eine Übung hier fehlt, gilt der Tier-Standard.'},
  {id:'pb',n:'Powerbuilding',d:'10 Wochen, 2 Blöcke. T1 folgt einer Wochenkurve in % vom Trainings-Max (AMRAP-Test Woche 5, Deload Woche 9, Max-Test Woche 10), T2 8–12 und T3 12–20 in stabilen Bereichen.'},
- {id:'kr',n:'Kraft',d:'Wenige Wiederholungen, lange Pausen. T1 als Raster mit % vom Trainings-Max.'},
+ {id:'kr',n:'Powerlifting',d:'Wenige Wiederholungen, lange Pausen. T1 als Raster mit % vom Trainings-Max.'},
  {id:'pu',n:'Pump',d:'Kurze Blöcke am Ende: leichtes Gewicht, 15–20 Wdh., 45–60 s Pause, letzter Satz nahe am Versagen. Gilt bei jedem Prinzip.'},
  {id:'gl',n:'Glute-Hybrid (LULUL)',d:'Schemata des 12-Wochen-Plans Glute & Bikini-Hybrid: Double Progression mit RIR-Angabe. Gehören zum Plan, nicht zu einem Prinzip.'},
  {id:'be',n:'Ausgewogen mit Glute-Fokus (5 Tage)',d:'Schemata des 12-Wochen-Plans „Ausgewogen mit Glute-Fokus“ (5 Tage). Gehören zum Plan, nicht zu einem Prinzip.'},
@@ -423,9 +423,9 @@ const SCH={
  pb_t1:{fit:['haupt','glute'],c:'pb',n:'Powerbuilding T1',r:[5,8],rest:180,tier:'T1'},
  pb_t2:{fit:['haupt','glute'],c:'pb',n:'Powerbuilding T2',r:[8,12],rest:120,tier:'T2'},
  pb_t3:{fit:['iso','core','pump'],c:'pb',n:'Powerbuilding T3',r:[12,20],rest:60,tier:'T3'},
- kr_t1:{fit:['haupt','glute'],c:'kr',n:'Kraft T1 (Raster)',rest:180,tier:'T1',grid:[[{r:3,p:85},{r:3,p:85},{r:3,p:85},{r:3,p:85},{r:3,p:85,a:1}],[{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5,a:1}],[{r:3,p:90},{r:3,p:90},{r:3,p:90},{r:3,p:90},{r:3,p:90,a:1}]]},
- kr_t2:{fit:['haupt','glute'],c:'kr',n:'Kraft T2',r:[10,10],rest:120,tier:'T2'},
- kr_t3:{fit:['iso','core','pump'],c:'kr',n:'Kraft T3',r:[15,15],rest:60,tier:'T3',amrap:1},
+ kr_t1:{fit:['haupt','glute'],c:'kr',n:'Powerlifting T1 (Raster)',rest:180,tier:'T1',grid:[[{r:3,p:85},{r:3,p:85},{r:3,p:85},{r:3,p:85},{r:3,p:85,a:1}],[{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5,a:1}],[{r:3,p:90},{r:3,p:90},{r:3,p:90},{r:3,p:90},{r:3,p:90,a:1}]]},
+ kr_t2:{fit:['haupt','glute'],c:'kr',n:'Powerlifting T2',r:[10,10],rest:120,tier:'T2'},
+ kr_t3:{fit:['iso','core','pump'],c:'kr',n:'Powerlifting T3',r:[15,15],rest:60,tier:'T3',amrap:1},
  pb_pause:{fit:['haupt'],c:'pb',n:'Pausenkniebeuge (Raster)',rest:150,tier:'T2',note:'% vom Trainings-Max der normalen Kniebeuge.',grid:[[{r:4,p:65,tg:['pa']},{r:4,p:65,tg:['pa']},{r:4,p:65,tg:['pa']}],[{r:4,p:67.5,tg:['pa']},{r:4,p:67.5,tg:['pa']},{r:4,p:67.5,tg:['pa']}],[{r:4,p:70,tg:['pa']},{r:4,p:70,tg:['pa']},{r:4,p:70,tg:['pa']}]]},
  pu_glute:{fit:['pump','glute','iso'],c:'pu',n:'Glute-Pump',r:[15,20],rest:50,tier:'T3',note:'Leichtes Gewicht, letzter Satz nahe am Versagen.'},
  pu_kick:{fit:['pump','iso'],c:'pu',n:'Kickback-Pump',r:[20,20],rest:45,tier:'T3',note:'20 pro Seite, letzter Satz nahe am Versagen.'},
