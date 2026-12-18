@@ -12,7 +12,7 @@
 <style>
 :root{--card:#fff;--hdbg:var(--plum);--plum:#2B1424;--plum2:#3D1E33;--pink:#C81E5B;--pink2:#FF5C93;--paper:#EEEFF1;--ink:#16151A;--mute:#5E5B66;--line:#D9D7DE;--fd:'Oswald',sans-serif;--fm:'IBM Plex Mono',monospace;--fb:'Inter',system-ui,sans-serif}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.4 var(--fb);-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font:15px/1.4 var(--fb);-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 .hd{background:var(--plum);color:#F6EEF2;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 16px}
@@ -212,6 +212,7 @@ table.grid td.e{background:var(--paper);border-style:dashed}
 .bdg.ch{border:1px solid var(--pink);color:var(--pink)}
 
 /* ---------- Dunkles Theme (Standard), Hell bleibt wählbar ---------- */
+html.dk{background:#150A12}
 body.dk{--paper:#150A12;--card:#241120;--ink:#F6EEF2;--mute:#B79BAB;--line:#432639;--hdbg:#150A12}
 body.dk .hd{background:var(--hdbg)}
 body.dk input{background:var(--card);color:var(--ink)}
@@ -313,7 +314,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v55 · 18.12. Powerlifting: 15 Wochen, 3 Blöcke';
+const VER='v56 · 18.12. Heller Streifen hinter dem unteren Knopf behoben';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -538,7 +539,7 @@ if(!Array.isArray(S.sessions))S.sessions=[];
 if(!S.cat||S.cat==='ad')S.cat='hy';
 for(const k of Object.keys(S.ov)){const v=SCH[S.ov[k]];if(v&&v.c==='ad')delete S.ov[k]}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const applyTheme=()=>{const d=(S.theme||'dk')==='dk';document.body.classList.toggle('dk',d);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#150A12':'#2B1424'};
+const applyTheme=()=>{const d=(S.theme||'dk')==='dk';document.body.classList.toggle('dk',d);document.documentElement.classList.toggle('dk',d);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#150A12':'#2B1424'};
 applyTheme();
 const EXA=id=>EX[id]||S.exc[id]||{n:id,inc:2.5};
 const ALLEX=()=>Object.assign({},EX,S.exc);
