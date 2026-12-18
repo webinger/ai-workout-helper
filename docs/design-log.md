@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 18.12. · v68 · Neuer 2-Tage-Plan „Po-Fokus“ nach Brets Basics
+
+**Auslöser:** Franz meinte mit Nadjas Plan den 2-Tage-Plan, nicht die 3 Tage (v66 hatte den 3-Tage-Plan erweitert, das bleibt). Einen 2-Tage-Plan gab es in der App noch nicht.
+
+**Entscheidung:** Neuer Bodybuilding-Plan „2 Tage · Po-Fokus“, aus dem 3-Tage-Aufbau auf zwei Tage verdichtet. Jeder Tag trägt alle vier Po-Muster. Pro Woche: Hip Thrust 6 Sätze (2×), Squat/Lunge 5, Hinge 5, Abduktion 5, Kickbacks 2. Tag 1 Po schwer mit Rücken, Tag 2 Beine & Po mit Brust und Schultern. Wdh.-Bereiche wie im 3-Tage-Plan, Satzzahlen fest. Die Varianten für 4 und 5 Tage (v66) bleiben, damit gibt es den Po-Fokus für 2 bis 5 Tage.
+
+---
+
 ## 18.12. · v66 · Po-Fokus nach Brets Basics: neuer 4-Tage-Plan, 3 und 5 Tage ergänzt
 
 **Auslöser:** Franz wollte den Po-Fokus-Plan (Nadjas Aufbau, 3 Tage) so erweitern, dass er Brets Basics abdeckt: Anzahl Po-Übungen pro Woche und Art der Bewegung. Dazu Varianten für 4 und 5 Tage.
