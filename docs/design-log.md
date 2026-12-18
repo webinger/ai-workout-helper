@@ -10,6 +10,16 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 18.12. · v52 · Ein gemeinsamer Übungs-Editor
+
+**Auslöser:** Franz: Onboarding („Passt das so?“) und Profil › Programm bearbeiten waren zwei verschiedene Bildschirme. Der erste hatte schön Platz für die Buttons, im zweiten war das T3-Badge weiß auf weiß.
+
+**Entscheidung:** Beide nutzen jetzt dieselbe Komponente (`dayListHtml`, `wireDay`, `rowSheet`, `zoneSheet`). Kompakte Zeilen mit ⇄ ↑ ↓ ⋯. Tier, Sätze, Wdh.-Zone und Entfernen liegen im ⋯-Sheet.
+
+**Ergebnis:** Ein Editor, gleiche Bedienung, T3-Badge-Problem weg.
+
+---
+
 ## 17.12.2026 · v51 · Schema-Bibliothek: Wdh.-Zonen und Tier-Standards
 
 - **Problem/Auslöser:** Franz: Die Bibliothek enthielt viele Doppelte (Plan-Schemata, die nur Bereiche pro Übung wiederholen). Wichtigkeit (Tier) und Wiederholungszone sind unabhängig: Eine Kniebeuge kann in Kraft, Hypertrophie oder Ausdauer laufen.
