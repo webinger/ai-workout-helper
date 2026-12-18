@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 18.12. · v55 · Powerlifting-Plan, 15 Wochen in 3 Blöcken
+
+**Auslöser:** Franz: Powerlifting fehlte noch ein Plan mit passenden Wdh. Er hat den Entwurf als „gängige und gute Methode“ freigegeben, Varianten sammeln wir später.
+
+**Entscheidung:** Neues Prinzip-Wochenmodell `kr` (15 Wochen): Aufbau W1–4, Deload W5, Intensivierung W6–9, Deload W10, Peaking W11–14, Max-Test W15. T1 hat pro Grundübung einen schweren Tag (`kr_s`, niedrige Wdh.) und einen Volumentag (`kr_v`, höhere Wdh.) in % vom geschätzten Max (e1RM). Kreuzheben bekommt je einen Satz weniger. T2 läuft in der Zone Hypertrophie 8–12, T3 in Ausdauer 12–20. Pläne: 4 Tage (Standard) und 3 Tage. Neue Übungen: Kniebeuge, Bankdrücken, Kreuzheben, Schrägbankdrücken (Langhantel). Name neutral: klassisches Block-Schema. **Die Zahlen sind ein Entwurf nach gängigen Mustern, nicht aus einer belegten Quelle.** Die alten Powerlifting-Raster bleiben für die Pläne mit Beine & Po erhalten, alte Daten laufen weiter. Weitere Varianten lassen sich als eigene Wochentabellen ergänzen.
+
+---
+
 ## 18.12. · v54 · Kraft heißt Powerlifting
 
 **Auslöser:** Franz: „Kraft“ sollte Powerlifting heißen.

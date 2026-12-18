@@ -313,7 +313,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v54 · 18.12. Kraft heißt jetzt Powerlifting';
+const VER='v55 · 18.12. Powerlifting: 15 Wochen, 3 Blöcke';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -360,7 +360,11 @@ const EX={
  face:{n:'Face Pulls (hintere Schulter)',inc:2.5,tag:'iso',up:1},
  curl:{n:'Bizeps-Curls Kurzhantel',inc:1,tag:'iso',up:1},
  crunch:{n:'Cable Crunches',inc:2.5,tag:'core'},
- wades:{n:'Wadenheben sitzend',inc:5,tag:'iso'}
+ wades:{n:'Wadenheben sitzend',inc:5,tag:'iso'},
+ sqbb:{n:'Kniebeuge Langhantel',inc:2.5},
+ benchbb:{n:'Bankdrücken Langhantel',inc:2.5,up:1},
+ dlbb:{n:'Kreuzheben Langhantel',inc:2.5},
+ schraegbb:{n:'Schrägbankdrücken Langhantel',inc:2.5,up:1}
 };
 const L1=['Beine & Po 1',[['T1','sq',4],['T2','sldl',4],['T2','lunge',3],['T3','back',3]]];
 const UA=['Oberkörper · Drücken zuerst + Glute-Pump',[['T1','schraeg',4],['T2','ruder',3],['T2','schulter',3],['T2','latzug',3],['T3','kick_pump',2],['T3','abd_pump',3],['T3','beinheben',2]]];
@@ -395,6 +399,15 @@ const PLANS={
   D(['Lower B · Squat zuerst',[['T1','press',3,'be_do_press'],['T1','sldl',4,'be_do_rdl'],['T2','ham',3,'be_do_curl'],['T3','wade',3,'be_do_calf']]]),
   D(['Upper B · Straffheit & Core',[['T1','mruder',3,'be_fr_row'],['T2','schulter',2,'be_fr_press'],['T3','face',3,'be_fr_face'],['T3','curl',2,'be_fr_curl'],['T3','crunch',3,'be_fr_crunch']]]),
   D(['Lower C · Squat zuerst',[['T1','hackpress',3,'be_mo_squat'],['T1','thrust',4,'be_sa_thrust'],['T2','back',3,'be_sa_hyper'],['T3','kick',3,'be_sa_kick'],['T3','kabelabd',3,'be_sa_abd'],['T3','wades',3,'be_sa_calf']]])]},
+ pl4:{d:4,pl:1,lbl:'4 Tage · Powerlifting',sub:'15 Wochen, 3 Blöcke (Aufbau, Intensivierung, Peaking) mit Deload nach Block 1 und 2 und Max-Test in Woche 15. Jede Grundübung hat einen schweren Tag und einen Volumentag. Entwurf nach gängigen Mustern, Prozente vom geschätzten Max.',days:[
+  D(['Squat schwer · Bench Volumen',[['T1','sqbb',4,'kr_s'],['T1','benchbb',3,'kr_v'],['T2','kabelruder',3,'zo_h2'],['T3','crunch',3,'zo_ad1']]]),
+  D(['Deadlift schwer · Beine',[['T1','dlbb',4,'kr_s'],['T2','press',3,'zo_h2'],['T3','oblique',3,'zo_ad1'],['T3','wade',3,'zo_ad1']]]),
+  D(['Bench schwer · Squat Volumen',[['T1','benchbb',4,'kr_s'],['T1','sqbb',3,'kr_v'],['T2','mruder',3,'zo_h2'],['T3','face',3,'zo_ad1']]]),
+  D(['Deadlift Volumen · Bench-Variante',[['T1','dlbb',3,'kr_v'],['T2','schraegbb',3,'zo_h2'],['T3','tri',3,'zo_ad1'],['T3','curl',3,'zo_ad1'],['T3','beinheben',3,'zo_ad1']]])]},
+ pl3:{d:3,pl:1,lbl:'3 Tage · Powerlifting',sub:'15 Wochen, 3 Blöcke mit Deload und Max-Test, Squat, Bench und Deadlift je einmal schwer und einmal als Volumentag. Entwurf nach gängigen Mustern.',days:[
+  D(['Squat schwer · Bench Volumen',[['T1','sqbb',4,'kr_s'],['T1','benchbb',3,'kr_v'],['T2','mruder',3,'zo_h2'],['T3','crunch',3,'zo_ad1']]]),
+  D(['Bench schwer · Deadlift Volumen',[['T1','benchbb',4,'kr_s'],['T1','dlbb',3,'kr_v'],['T2','schraegbb',3,'zo_h2'],['T3','face',3,'zo_ad1'],['T3','tri',3,'zo_ad1']]]),
+  D(['Deadlift schwer · Squat Volumen',[['T1','dlbb',4,'kr_s'],['T1','sqbb',3,'kr_v'],['T2','press',3,'zo_h2'],['T3','plank',3,'zo_ad1'],['T3','wade',3,'zo_ad1']]])]},
  5:{lbl:'5 Tage · Studioplan',sub:'Dein Studioplan: 3× Beine & Po, 2× Oberkörper. Tag 2 Drücken zuerst, Tag 4 Ziehen zuerst.',days:[D(L1),D(UA),D(L3),D(UB),D(L5)]}
 };
 const REST={T1:120,T2:90,T3:60};
@@ -403,7 +416,7 @@ const CATS=[
  {id:'hy',n:'Bodybuilding',d:'12 Wochen, 1 Block, Ziel bleibt Hypertrophie. Wdh.-Bereich pro Übung, Tier-Standard als Fallback: T1 6–10, T2 8–12, T3 12–20. 3 Sätze, ab Woche 6 +1 Satz bei T1 und T2, Woche 12 Deload. Doppelte Progression.'},
  {id:'fb',n:'Bodybuilding · Tagespläne',d:'Wdh.-Bereich pro Übung für die 3-, 4- und 5-Tage-Pläne im Prinzip Bodybuilding. Wo eine Übung hier fehlt, gilt der Tier-Standard.'},
  {id:'pb',n:'Powerbuilding',d:'10 Wochen, 2 Blöcke. T1 folgt einer Wochenkurve in % vom Trainings-Max (AMRAP-Test Woche 5, Deload Woche 9, Max-Test Woche 10), T2 8–12 und T3 12–20 in stabilen Bereichen.'},
- {id:'kr',n:'Powerlifting',d:'Wenige Wiederholungen, lange Pausen. T1 als Raster mit % vom Trainings-Max.'},
+ {id:'kr',n:'Powerlifting',d:'15 Wochen, 3 Blöcke (Aufbau, Intensivierung, Peaking), Deload nach Block 1 und 2, Max-Test in Woche 15. T1 mit schwerem Tag und Volumentag in % vom geschätzten Max, T2 Hypertrophie, T3 Ausdauer. Klassisches Block-Schema, Entwurf.'},
  {id:'pu',n:'Pump',d:'Kurze Blöcke am Ende: leichtes Gewicht, 15–20 Wdh., 45–60 s Pause, letzter Satz nahe am Versagen. Gilt bei jedem Prinzip.'},
  {id:'gl',n:'Glute-Hybrid (LULUL)',d:'Schemata des 12-Wochen-Plans Glute & Bikini-Hybrid: Double Progression mit RIR-Angabe. Gehören zum Plan, nicht zu einem Prinzip.'},
  {id:'be',n:'Ausgewogen mit Glute-Fokus (5 Tage)',d:'Schemata des 12-Wochen-Plans „Ausgewogen mit Glute-Fokus“ (5 Tage). Gehören zum Plan, nicht zu einem Prinzip.'},
@@ -424,6 +437,8 @@ const SCH={
  pb_t2:{fit:['haupt','glute'],c:'pb',n:'Powerbuilding T2',r:[8,12],rest:120,tier:'T2'},
  pb_t3:{fit:['iso','core','pump'],c:'pb',n:'Powerbuilding T3',r:[12,20],rest:60,tier:'T3'},
  kr_t1:{fit:['haupt','glute'],c:'kr',n:'Powerlifting T1 (Raster)',rest:180,tier:'T1',grid:[[{r:3,p:85},{r:3,p:85},{r:3,p:85},{r:3,p:85},{r:3,p:85,a:1}],[{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5},{r:3,p:87.5,a:1}],[{r:3,p:90},{r:3,p:90},{r:3,p:90},{r:3,p:90},{r:3,p:90,a:1}]]},
+ kr_s:{fit:[],c:'kr',n:'Powerlifting T1 · Schwerer Tag',r:[1,5],rest:240,tier:'T1',hid:1,note:'Wdh. und % vom Max kommen aus dem Wochenplan (schwerer Tag, niedrige Wdh.).'},
+ kr_v:{fit:[],c:'kr',n:'Powerlifting T1 · Volumentag',r:[3,8],rest:180,tier:'T1',hid:1,note:'Wdh. und % vom Max kommen aus dem Wochenplan (Volumentag, höhere Wdh.).'},
  kr_t2:{fit:['haupt','glute'],c:'kr',n:'Powerlifting T2',r:[10,10],rest:120,tier:'T2'},
  kr_t3:{fit:['iso','core','pump'],c:'kr',n:'Powerlifting T3',r:[15,15],rest:60,tier:'T3',amrap:1},
  pb_pause:{fit:['haupt'],c:'pb',n:'Pausenkniebeuge (Raster)',rest:150,tier:'T2',note:'% vom Trainings-Max der normalen Kniebeuge.',grid:[[{r:4,p:65,tg:['pa']},{r:4,p:65,tg:['pa']},{r:4,p:65,tg:['pa']}],[{r:4,p:67.5,tg:['pa']},{r:4,p:67.5,tg:['pa']},{r:4,p:67.5,tg:['pa']}],[{r:4,p:70,tg:['pa']},{r:4,p:70,tg:['pa']},{r:4,p:70,tg:['pa']}]]},
@@ -528,7 +543,7 @@ applyTheme();
 const EXA=id=>EX[id]||S.exc[id]||{n:id,inc:2.5};
 const ALLEX=()=>Object.assign({},EX,S.exc);
 /* Übungsgruppen: Ersatz-Liste zeigt nur Übungen derselben Gruppe */
-const EXG={sq:'Kniebeuge & Presse',sqhack:'Kniebeuge & Presse',hackpress:'Kniebeuge & Presse',press:'Kniebeuge & Presse',lunge:'Kniebeuge & Presse',bss:'Kniebeuge & Presse',sldl:'Hüftbeuge (Kreuzheben)',khdl:'Hüftbeuge (Kreuzheben)',back:'Hüftbeuge (Kreuzheben)',thrust:'Hip Thrust & Glute-Brücke',bbthrust:'Hip Thrust & Glute-Brücke',hipthrust:'Hip Thrust & Glute-Brücke',thrust_pump:'Hip Thrust & Glute-Brücke',bbthrust_back:'Hip Thrust & Glute-Brücke',frog:'Hip Thrust & Glute-Brücke',kick:'Glute-Kickback',kick_pump:'Glute-Kickback',abd:'Abduktion',abd_pump:'Abduktion',kabelabd:'Abduktion',ham:'Beinbeuger',legext:'Beinstrecker',schraeg:'Brust drücken',bankmp:'Brust drücken',brust:'Brust drücken',schulter:'Schulter drücken',schultermp:'Schulter drücken',latzug:'Vertikal ziehen',ruder:'Horizontal rudern',isolow:'Horizontal rudern',isohigh:'Horizontal rudern',kabelruder:'Horizontal rudern',mruder:'Horizontal rudern',revfly:'Hintere Schulter',face:'Hintere Schulter',seiten:'Seitheben',tri:'Trizeps',curl:'Bizeps',wade:'Waden',wades:'Waden',beinheben:'Core',oblique:'Core',plank:'Core',crunch:'Core'};
+const EXG={sqbb:'Kniebeuge & Presse',benchbb:'Brust drücken',schraegbb:'Brust drücken',dlbb:'Hüftbeuge (Kreuzheben)',sq:'Kniebeuge & Presse',sqhack:'Kniebeuge & Presse',hackpress:'Kniebeuge & Presse',press:'Kniebeuge & Presse',lunge:'Kniebeuge & Presse',bss:'Kniebeuge & Presse',sldl:'Hüftbeuge (Kreuzheben)',khdl:'Hüftbeuge (Kreuzheben)',back:'Hüftbeuge (Kreuzheben)',thrust:'Hip Thrust & Glute-Brücke',bbthrust:'Hip Thrust & Glute-Brücke',hipthrust:'Hip Thrust & Glute-Brücke',thrust_pump:'Hip Thrust & Glute-Brücke',bbthrust_back:'Hip Thrust & Glute-Brücke',frog:'Hip Thrust & Glute-Brücke',kick:'Glute-Kickback',kick_pump:'Glute-Kickback',abd:'Abduktion',abd_pump:'Abduktion',kabelabd:'Abduktion',ham:'Beinbeuger',legext:'Beinstrecker',schraeg:'Brust drücken',bankmp:'Brust drücken',brust:'Brust drücken',schulter:'Schulter drücken',schultermp:'Schulter drücken',latzug:'Vertikal ziehen',ruder:'Horizontal rudern',isolow:'Horizontal rudern',isohigh:'Horizontal rudern',kabelruder:'Horizontal rudern',mruder:'Horizontal rudern',revfly:'Hintere Schulter',face:'Hintere Schulter',seiten:'Seitheben',tri:'Trizeps',curl:'Bizeps',wade:'Waden',wades:'Waden',beinheben:'Core',oblique:'Core',plank:'Core',crunch:'Core'};
 const grpOf=id=>EXG[id]||null;
 const SCHA=()=>Object.assign({},SCH,S.sch);
 const catN=id=>(CATS.find(c=>c.id===id)||{n:id}).n;
@@ -607,14 +622,15 @@ function rec0(t,id,n,x,W){
     return{sid,sc,sets,rr:gridRange([col]),col:k,why:`Raster ${esc(sc.n)}: Workout ${k+1} von ${sc.grid.length}`+(tm?` · Gewicht aus ${fmt(tm)} kg Trainings-Max`:' · kein Max eingetragen: Gewicht selbst wählen')};
   }
   /* Prinzip Bodybuilding/Powerbuilding: Sätze, RIR und bei T1 Powerbuilding Wdh. und % kommen aus dem Wochenplan */
-  let pw=null;if(pOk(sc,id)){const w=pWeek(pc(),W||curWeek()),d=w.t[t];
-    if(d){const curve=S.cat==='pb'&&!isGl()&&t==='T1'&&sid==='pb_t1';pw={i:w.i,sets:d.sets,rir:d.rir,rg:curve?d.rg:null,pct:curve?d.pct:null,amrap:curve&&d.amrap,test:curve&&d.test,dl:PHN[w.k][0]==='Deload'}}}
-  const R=pw&&pw.rg?pw.rg:sc.r,nn=pw?pw.sets:n,inc=e.inc;
+  let pw=null;if(pOk(sc,id)){const w=pWeek(pc(),W||curWeek()),d=w.t[pc()==='kr'&&sid==='kr_v'?'T1v':t];
+    if(d){const curve=(S.cat==='pb'&&!isGl()&&t==='T1'&&sid==='pb_t1')||(pc()==='kr'&&(sid==='kr_s'||sid==='kr_v'));pw={e1:curve&&d.e1,i:w.i,sets:d.sets,rir:d.rir,rg:curve?d.rg:null,pct:curve?d.pct:null,amrap:curve&&d.amrap,test:curve&&d.test,dl:PHN[w.k][0]==='Deload'}}}
+  const R=pw&&pw.rg?pw.rg:sc.r,nn=pw?(pw.e1&&id==='dlbb'&&!pw.test&&pw.sets>1?pw.sets-1:pw.sets):n,inc=e.inc;  /* Kreuzheben im Block-Schema: ein Satz weniger */
   /* Powerbuilding T1 (Einstellung im Wochenplan): erster Satz Topset, danach Back-off mit −8 % Gewicht und +2 Wdh. */
   const bo=!!(S.pbTop&&pw&&pw.pct&&!pw.test&&!pw.dl&&!e.bw);
   const mk=(w,c)=>Array.from({length:c},(_,j)=>{const b=bo&&c>1&&j>0&&w!=null;return{r:b?R[1]+2:R[1],tg:[...(sc.tg||[]),...(bo&&c>1?[j===0?'tp':'bo']:[])],w:e.bw?0:b?roundTo(w*0.92,inc):w,a:(sc.amrap&&j===c-1)||(pw&&pw.amrap)?1:0,p:pw&&pw.pct?(b?Math.round(pw.pct*0.92*2)/2:pw.pct):undefined,bo:b?1:0}});
   const out=(w,c,why,extra)=>Object.assign({sid,sc,sets:mk(w,c),rr:R,why,rir:pw?pw.rir:sc.rir,pw:pw?1:0,test:pw&&pw.test?1:0,dl:pw&&pw.dl?1:0},extra||{});
-  if(pw&&pw.pct&&tm){const t0=roundTo(tm*pw.pct/100,inc);return out(t0,nn,`Woche ${pw.i}: ${pw.pct} % vom Trainings-Max (${fmt(tm)} kg).`+(pw.test?' Testwoche.':''),pw.test?null:{band:{t:t0,lo:roundTo(t0*0.96,inc),hi:roundTo(t0*1.04,inc),pct:pw.pct}})}
+  const bm=pw&&pw.e1?e1rm(S.tm[id]):tm;
+  if(pw&&pw.pct&&bm){const t0=roundTo(bm*pw.pct/100,inc);return out(t0,nn,`Woche ${pw.i}: ${pw.pct} % ${pw.e1?'vom geschätzten Max (e1RM ':'vom Trainings-Max ('}${fmt(bm)} kg).`+(pw.test?' Testwoche.':''),pw.test?null:{band:{t:t0,lo:roundTo(t0*0.96,inc),hi:roundTo(t0*1.04,inc),pct:pw.pct}})}
   if(!last){
     if(tm){const w=roundTo(e1rm(S.tm[id])/(1+(R[1]+2)/30),inc);return out(w,nn,`Aus deinem Max abgeleitet (${fmt(S.tm[id].w)} kg × ${S.tm[id].r}), etwa 2 Wdh. Reserve.`)}
     return out(null,nn,'Erstes Mal: Gewicht wählen, bei dem die Wdh. gerade so sauber gehen.');
@@ -640,13 +656,18 @@ const isGl=()=>!!(PLANS[S.plan]&&PLANS[S.plan].wk);
    Je Übungsart (T1–T3) ist der Wdh.-Bereich fest, Sätze und RIR lassen sich pro Woche ändern (S.wov). Powerlifting (15 Wochen) ist nicht gebaut.
    PLATZHALTER (Schätzung aus dem Entwurf, nicht belegt): alle RIR-Werte bei Bodybuilding, alle RIR-Werte und die Satzregel bei T2/T3 von Powerbuilding,
    die Deload-Regel pro Tier und das Deload-Gewicht (−15 %). Nicht Platzhalter: Wdh.-Bereiche, Satzregel Bodybuilding, Wochenkurve T1 Powerbuilding. */
-const PHN={B:['Basis-Aufbau','#3D6FD9'],V:['Volumen-Peak','#7EA9FF'],U:['Aufbau','#3D6FD9'],T:['AMRAP-Test','#C81E5B'],H:['Heavy','#E08A00'],M:['Max-Test','#C81E5B'],D:['Deload','#2E8B57']};
+const PHN={B:['Basis-Aufbau','#3D6FD9'],V:['Volumen-Peak','#7EA9FF'],U:['Aufbau','#3D6FD9'],T:['AMRAP-Test','#C81E5B'],H:['Heavy','#E08A00'],M:['Max-Test','#C81E5B'],D:['Deload','#2E8B57'],I:['Intensivierung','#E08A00'],P:['Peaking','#C81E5B']};
 const PRIN={
  hy:{n:12,ph:'BBBBBVVVVVVD',blocks:'1 Block',legend:[['B',1,5,'3 Sätze je Übung'],['V',6,11,'+1 Satz bei T1 und T2, selber Block'],['D',12,12,'2 Sätze, RIR 4']]},
+ kr:{n:15,ph:'UUUUDIIIIDPPPPM',blocks:'3 Blöcke',note:'Klassisches Block-Schema, Entwurf nach gängigen Mustern. Die Zahlen sind nicht aus einer belegten Quelle. Prozente sind vom geschätzten Max (e1RM). T1: schwerer Tag und Volumentag je Hauptübung.',legend:[['U',1,4,'Block 1 Aufbau: schwer 4–5 × 5 bei 75–82,5 %, Volumentag 3–4 × 8'],['D',5,5,'Deload, Sätze und Gewicht runter'],['I',6,9,'Block 2: schwer 3 Wdh. bei 85–90 %, dann 2 bei 92,5 %, Volumentag 5 Wdh.'],['D',10,10,'Deload'],['P',11,14,'Block 3: schwer 2 bis 1 Wdh. bei 90–97,5 %, Volumentag 3 Wdh.'],['M',15,15,'Test: Singles bis zum Max']]},
  pb:{n:10,ph:'UUUUTHHHDM',blocks:'2 Blöcke',legend:[['U',1,4,'Block 1: 81 bis 89 %, 5 auf 3 Wdh.'],['T',5,5,'Ende Block 1: AMRAP-Test'],['H',6,8,'Block 2: 88 bis 94 %, 3 auf 2 Wdh.'],['D',9,9,'Deload, 3 × 3 bei 81 %'],['M',10,10,'Abschluss: Max-Test']]}};
+const KR_S={sets:[4,5,5,5,3,5,6,5,4,3,4,3,3,2,3],reps:[5,5,5,5,5,3,3,3,2,3,2,2,1,1,1],pct:[75,77.5,80,82.5,65,85,87.5,90,92.5,70,90,92.5,95,97.5,90],rir:[3,3,2,2,4,2,2,1,1,4,2,2,1,1,0]};
+const KR_V={sets:[3,4,4,4,2,4,4,4,3,2,3,3,2,2,2],reps:[8,8,8,8,8,5,5,5,4,5,3,3,3,2,3],pct:[65,65,67.5,70,55,75,77.5,80,80,60,82.5,85,85,80,70],rir:[3,3,3,2,4,3,3,2,2,4,3,3,2,2,4]};
+const KR_T2=[3,3,3,3,2,3,3,3,3,2,2,2,2,2,2],KR_T3=[3,3,3,3,2,3,3,3,3,2,2,2,2,2,2];
 const PB_T1={reps:[5,4,4,3,1,3,2,2,3,1],sets:[4,4,4,4,1,3,3,2,3,1],pct:[81,85,86,89,100,88,91,94,81,100],rir:[2,1,1,1,0,1,1,0,4,0]};
 /* Die 12-Wochen-Pläne Glute-Hybrid und Ausgewogen laufen nach dem Bodybuilding-Prinzip (hy): Sätze, RIR, Deload und Wdh.-Bereiche je Übungsart kommen aus dem Wochenplan. */
-const pc=()=>isGl()?'hy':S.cat;
+const isPl=()=>!!(PLANS[S.plan]&&PLANS[S.plan].pl);
+const pc=()=>isGl()?'hy':isPl()?'kr':S.cat;
 const pOn=()=>!!PRIN[pc()];
 /* Gilt der Wochenplan für diese Übung? Pump-Übungen behalten Sätze und Schema des Plans, Rumpf-/Körpergewichtsübungen ihren Wdh.-Bereich. */
 const pOk=(sc,id)=>pOn()&&(sc.c==='zo'||(isGl()?(sc.c==='gl'||sc.c==='be'):(sc.c===S.cat||(sc.c==='fb'&&S.cat==='hy'))))&&EXA(id).tag!=='pump';
@@ -654,12 +675,16 @@ const pwi=w=>((w-1)%PRIN[pc()].n)+1;
 function pBase(cat,i){
   if(cat==='hy'){const d=i===12,pk=i>=6&&i<=11,rir=d?4:(i===1?3:(pk?1:2));  /* rir: Platzhalter; Woche 12 = RIR 4 aus dem Entwurf */
     return{k:PRIN.hy.ph[i-1],t:{T1:{rg:[6,10],sets:d?2:pk?4:3,rir},T2:{rg:[8,12],sets:d?2:pk?4:3,rir},T3:{rg:[12,20],sets:d?2:3,rir:d?4:pk?0:1}}}}
+  if(cat==='kr'){const j=i-1,dl=i===5||i===10;
+    return{k:PRIN.kr.ph[j],t:{T1:{rg:[KR_S.reps[j],KR_S.reps[j]],sets:KR_S.sets[j],rir:KR_S.rir[j],pct:KR_S.pct[j],test:i===15,e1:1},
+      T1v:{rg:[KR_V.reps[j],KR_V.reps[j]],sets:KR_V.sets[j],rir:KR_V.rir[j],pct:KR_V.pct[j],e1:1},
+      T2:{rg:[8,12],sets:KR_T2[j],rir:dl?3:2},T3:{rg:[12,20],sets:KR_T3[j],rir:dl?3:1}}}}  /* T2/T3: Sätze und RIR Platzhalter */
   const j=i-1,half=i===5||i===9||i===10;
   return{k:PRIN.pb.ph[j],t:{T1:{rg:[PB_T1.reps[j],PB_T1.reps[j]],sets:PB_T1.sets[j],rir:PB_T1.rir[j],pct:PB_T1.pct[j],amrap:i===5,test:i===5||i===10},
     T2:{rg:[8,12],sets:half?2:3,rir:half?3:2},T3:{rg:[12,20],sets:half?2:3,rir:half?3:1}}}  /* T2/T3: Sätze und RIR Platzhalter */}
 /* Woche i (1-basiert, im Zyklus) mit deinen Änderungen aus dem Wochen-Editor */
 function pWeek(cat,w){const i=((w-1)%PRIN[cat].n)+1,b=pBase(cat,i),o=((S.wov||{})[cat]||{})[i]||{},t={};
-  ['T1','T2','T3'].forEach(k=>{const x=b.t[k];t[k]=Object.assign({},x,{sets:o[k+'s']!=null?o[k+'s']:x.sets,rir:o[k+'r']!=null?o[k+'r']:x.rir,base:{sets:x.sets,rir:x.rir}})});
+  Object.keys(b.t).forEach(k=>{const x=b.t[k];t[k]=Object.assign({},x,{sets:o[k+'s']!=null?o[k+'s']:x.sets,rir:o[k+'r']!=null?o[k+'r']:x.rir,base:{sets:x.sets,rir:x.rir}})});
   return{i,k:b.k,t,changed:Object.keys(o).length>0}}
 const wkOf=ts=>Math.floor((ts-S.pstart)/(7*864e5));
 const blk=()=>PRIN[pc()]?PRIN[pc()].ph.split('').map(k=>PHN[k][0]):BLOCK[S.cat]||BLOCK.ad;
@@ -679,7 +704,7 @@ function doneThisWeek(i){const wk=Date.now()-6*864e5;return S.sessions.some(s=>s
 function home(){
   view='home';closeKp();drawClip();const P=plan();if(pick>=P.days.length)pick=0;if(S.day>=P.days.length)S.day=0;const d=P.days[pick];
   const cw=S.cur?(S.cur.wk||curWeek()):curWeek(),wk=vWeek||cw,live=S.cur&&S.cur.day===pick&&wk===cw,pv=S.cur&&!live;
-  app.innerHTML=hd(`${isGl()?PLANS[S.plan].lbl:esc(catN(S.cat))+' · '+S.plan+' Tage'}${S.custom[S.plan]?' · angepasst':''}`,`${pick===S.day&&!pv?'Heute':'Tag '+(pick+1)}: ${esc(d.n)}`)+`
+  app.innerHTML=hd(`${isGl()||isPl()?PLANS[S.plan].lbl:esc(catN(S.cat))+' · '+S.plan+' Tage'}${S.custom[S.plan]?' · angepasst':''}`,`${pick===S.day&&!pv?'Heute':'Tag '+(pick+1)}: ${esc(d.n)}`)+`
   <div class="wkr"><button type="button" id="wk-" aria-label="Vorherige Woche" ${wk<=1?'disabled':''}>‹</button><button type="button" id="wkn" class="wkm">WOCHE ${wk} · ${phaseOf(wk).toUpperCase()}${wk===cw?' · AKTUELL':''}</button><button type="button" id="wk+" aria-label="Nächste Woche">›</button></div>
   <div class="days">${P.days.map((x,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===pick}" class="${doneThisWeek(i)?'done':''}">TAG ${i+1}</button>`).join('')}</div>
   <div class="wrap${pv?' pv':''}">${pv?`<div class="pvb">Nur Vorschau. Dein Training an Tag ${S.cur.day+1} läuft weiter.</div>`:''}<div class="sub k" style="display:flex;justify-content:space-between"><span>${pv?'Woche '+wk+' · Tag '+(pick+1):pick===S.day?'Als Nächstes dran':'Vorschlag ist Tag '+(S.day+1)} · ${visEx(d,wk).length} Übungen${isDl(wk)?' · DELOAD':''}</span>${pv?'':'<button type="button" class="lnk" id="edit">BEARBEITEN ›</button>'}</div>
@@ -703,7 +728,7 @@ function weekSet(){const L=blk().length,cw=curWeek();
 }
 /* ---------- Planwahl: Prinzip, Tage, dann Training Maxes ---------- */
 function prinPreview(cat){const P=PRIN[cat];if(!P)return'';
-  return`<div class="card" style="display:block;margin:0 0 12px"><div class="k" style="color:var(--mute)">Wochenplan · ${P.n} Wochen · ${P.blocks}</div><div class="wprev">${P.ph.split('').map((k,i)=>`<i style="background:${PHN[k][1]}${k==='V'?';color:#0B1B3A':''}">${i+1}</i>`).join('')}</div>${P.legend.map(l=>`<div class="wleg"><u style="background:${PHN[l[0]][1]}"></u><span><b>${PHN[l[0]][0]}</b> · Woche ${l[1]===l[2]?l[1]:l[1]+'–'+l[2]}<br><span class="mt">${esc(l[3]).toUpperCase()}</span></span></div>`).join('')}<div class="hint" style="padding:8px 0 0">Die Wochenpläne stammen aus einer ungeprüften Auswertung. Sätze und RIR änderst du später pro Woche im Wochenplan. Bei Bodybuilding hat jede Übung ihren eigenen Wdh.-Bereich, sonst gilt der Tier-Standard.</div></div>`}
+  return`<div class="card" style="display:block;margin:0 0 12px"><div class="k" style="color:var(--mute)">Wochenplan · ${P.n} Wochen · ${P.blocks}</div><div class="wprev">${P.ph.split('').map((k,i)=>`<i style="background:${PHN[k][1]}${k==='V'?';color:#0B1B3A':''}">${i+1}</i>`).join('')}</div>${P.legend.map(l=>`<div class="wleg"><u style="background:${PHN[l[0]][1]}"></u><span><b>${PHN[l[0]][0]}</b> · Woche ${l[1]===l[2]?l[1]:l[1]+'–'+l[2]}<br><span class="mt">${esc(l[3]).toUpperCase()}</span></span></div>`).join('')}<div class="hint" style="padding:8px 0 0">${P.note?esc(P.note)+' ':''}Die Wochenpläne stammen aus einer ungeprüften Auswertung. Sätze und RIR änderst du später pro Woche im Wochenplan. Bei Bodybuilding hat jede Übung ihren eigenen Wdh.-Bereich, sonst gilt der Tier-Standard.</div></div>`}
 /* ---------- Onboarding: Intro und 6 Schritte ---------- */
 let ob=null;
 const dOf=k=>PLANS[k].d||+k;
@@ -737,7 +762,7 @@ function onbDraw(){
     </div>${foot('Weiter',!ob.plan)}</div>`;
     app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;ob.d=d;const ps=Object.keys(PLANS).filter(k=>dOf(k)===d);ob.plan=ps.length===1?ps[0]:(ps.includes(ob.plan)?ob.plan:null);onbDraw()});
     app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ob.plan=b.dataset.p;onbDraw()});
-    nx(()=>{const np=PLANS[ob.plan]?ob.plan:+ob.plan;const changed=String(S.plan)!==String(np);S.cat=ob.cat;S.plan=np;if(changed||!S.pstart){S.day=0;pick=0;S.pstart=Date.now()}save();ob.s=3;ob.day=0;onbDraw()})}
+    nx(()=>{const np=PLANS[ob.plan]?ob.plan:+ob.plan;const changed=String(S.plan)!==String(np);S.cat=PLANS[np]&&PLANS[np].pl?'kr':ob.cat;S.plan=np;if(changed||!S.pstart){S.day=0;pick=0;S.pstart=Date.now()}save();ob.s=3;ob.day=0;onbDraw()})}
   else if(n===3){
     const P=plan(),dd=Math.min(ob.day||0,P.days.length-1);ob.day=dd;const day=P.days[dd];
     app.innerHTML=`<div class="ob">${obHead(3)}<div class="wrap"><h1>Passt das so?</h1><p class="lead">Tausch Übungen mit dem Pfeil-Kreis, bring sie mit den Pfeilen in deine Reihenfolge und ändere Details über ⋯. Das kannst du später im Profil jederzeit ändern.</p>
@@ -779,19 +804,19 @@ function maxes(onboarding){
 }
 /* ---------- Wochen-Editor (Prinzip): pro Woche und Übungsart Sätze, Wdh. und RIR ---------- */
 let wedSel=null;
-const TNAME={T1:'Hauptübung',T2:'Zweitübung',T3:'Isolation'};
+const TNAME={T1:'Hauptübung',T1v:'Hauptübung · Volumentag',T2:'Zweitübung',T3:'Isolation'};
 /* Bereich pro Übung des aktuellen Plans, nach Tag und Tier */
 function exRgList(){const P=plan();if(!P)return'';return`<div class="wt"><div class="k" style="color:var(--mute)">Wdh.-Bereich pro Übung</div><div class="hint" style="padding:2px 0 0">Eine andere Zone für eine Übung wählst du unter Programm bearbeiten › Zone.</div>${P.days.map((d,i)=>`<div class="hint" style="padding:8px 0 2px"><b>Tag ${i+1}</b> · ${esc(d.n)}</div>`+d.s.map(([t,id,n,x])=>{const sc=schOf(t,id,x);if(!sc||sc.grid||!sc.r)return'';return`<div style="display:flex;gap:8px;align-items:center;padding:3px 0;font-size:13px"><span class="tier ${t}" style="width:24px;height:24px;font-size:11px">${t}</span><span style="flex:1;min-width:0">${esc(EXA(id).n)}</span><b>${rr(sc.r)}</b></div>`}).join('')).join('')}</div>`}
 function tierNote(cat,t,d,k){if(PHN[k][0]==='Deload')return'Deload: weniger Sätze, höhere Reserve. Gewicht etwa −15 % vom letzten Mal (Platzhalter).';
   if(cat==='hy')return`Doppelte Progression im Bereich der Übung (Standard ${rr(d.rg)}). Gewicht erhöhst du selbst.`;
-  if(t==='T1')return d.test?'Testwoche: kein Ja/Nein. Ergebnis trägst du als neues Max ein.':'Folgt der Wochenkurve in % vom Trainings-Max, RIR aus RPE umgerechnet.';
+  if(t[0]==='T'&&t[1]==='1')return d.test?'Testwoche: kein Ja/Nein. Ergebnis trägst du als neues Max ein.':'Folgt der Wochenkurve in % vom Trainings-Max, RIR aus RPE umgerechnet.';
   return'Stabiler Bereich, Regel nach Tier (Platzhalter).'}
 function weekEd(){
   view='weeks';if(!pOn()){home();return}
   const P=PRIN[pc()],N=P.n,cw=pwi(curWeek()),y=scrollY;if(!wedSel||wedSel>N)wedSel=cw;
   const sw=pWeek(pc(),wedSel),ph=PHN[sw.k],leg=P.legend.find(l=>sw.i>=l[1]&&sw.i<=l[2]);
   const strip=Array.from({length:N},(_,j)=>{const i=j+1,q=pWeek(pc(),i);return`<button type="button" class="wcell${i===wedSel?' on':''}" data-w="${i}" aria-label="Woche ${i}, ${PHN[q.k][0]}${q.changed?', geändert':''}"><b>${i}</b><i>${q.changed?'●':i===cw?'JETZT':''}</i><u style="background:${PHN[q.k][1]}"></u></button>`}).join('');
-  const tiers=['T1','T2','T3'].map(t=>{const d=sw.t[t];return`<div class="wt"><div class="tp"><div class="tier ${t}">${t}</div><div class="nm" style="font-size:14px">${TNAME[t]}</div><div class="rt" style="margin-left:auto">${d.sets} × ${rr(d.rg)}${d.amrap?'+':''}${d.pct?' · '+d.pct+' %':''}<small>${d.pct?'WDH. · % VOM TRAININGS-MAX':pc()==='hy'?'STANDARD · BEREICH JE ÜBUNG':'WDH. FEST JE ÜBUNGSART'}</small></div></div>
+  const tiers=Object.keys(sw.t).map(t=>{const d=sw.t[t];return`<div class="wt"><div class="tp"><div class="tier ${t.slice(0,2)}">${t.slice(0,2)}</div><div class="nm" style="font-size:14px">${TNAME[t]}</div><div class="rt" style="margin-left:auto">${d.sets} × ${rr(d.rg)}${d.amrap?'+':''}${d.pct?' · '+d.pct+' %':''}<small>${d.pct?(d.e1?'WDH. · % VOM GESCHÄTZTEN MAX':'WDH. · % VOM TRAININGS-MAX'):pc()==='hy'?'STANDARD · BEREICH JE ÜBUNG':'WDH. FEST JE ÜBUNGSART'}</small></div></div>
    <div class="two"><div><div class="k" style="color:var(--mute)">Sätze</div><div class="mini lg"><button type="button" data-a="${t}:s-" aria-label="${t} Sätze weniger">−</button><span class="mt">${d.sets}</span><button type="button" data-a="${t}:s+" aria-label="${t} Sätze mehr">+</button></div></div>
    <div><div class="k" style="color:var(--mute)">RIR</div><div class="mini lg"><button type="button" data-a="${t}:r-" aria-label="${t} RIR senken">−</button><span class="mt">${d.rir}</span><button type="button" data-a="${t}:r+" aria-label="${t} RIR erhöhen">+</button></div></div></div>
    <div class="hint" style="padding:6px 0 0">${esc(tierNote(pc(),t,d,sw.k))}</div></div>`}).join('');
