@@ -165,6 +165,7 @@ body.cmp .hd::after{display:none}
 .grab i{display:block;width:40px;height:5px;border-radius:3px;background:#C9C6CF}
 .kp .grab i{background:#6A3F5C}
 .sheet .grab{position:sticky;top:-18px;background:var(--card);padding-top:8px;margin-top:-18px;z-index:1}
+.sheet .gx{top:10px;right:6px}
 /* Keine aufblitzende Scrollbar (Overlay-Scrollbars beim Bewegen), auch nicht im Sheet */
 html,body,.sheet{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar,.sheet::-webkit-scrollbar,.gridw::-webkit-scrollbar{display:none;width:0;height:0}
@@ -324,7 +325,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v69 · 18.12. 14:20';
+const VER='v70 · 19.12. 12:20';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -589,7 +590,7 @@ applyTheme();
 const EXA=id=>EX[id]||S.exc[id]||{n:id,inc:2.5};
 const ALLEX=()=>Object.assign({},EX,S.exc);
 /* Übungsgruppen: Ersatz-Liste zeigt nur Übungen derselben Gruppe */
-const EXG={sqbb:'Kniebeuge & Presse',benchbb:'Brust drücken',schraegbb:'Brust drücken',dlbb:'Hüftbeuge (Kreuzheben)',sq:'Kniebeuge & Presse',sqhack:'Kniebeuge & Presse',hackpress:'Kniebeuge & Presse',press:'Kniebeuge & Presse',lunge:'Kniebeuge & Presse',bss:'Kniebeuge & Presse',sldl:'Hüftbeuge (Kreuzheben)',khdl:'Hüftbeuge (Kreuzheben)',back:'Hüftbeuge (Kreuzheben)',thrust:'Hip Thrust & Glute-Brücke',bbthrust:'Hip Thrust & Glute-Brücke',hipthrust:'Hip Thrust & Glute-Brücke',thrust_pump:'Hip Thrust & Glute-Brücke',bbthrust_back:'Hip Thrust & Glute-Brücke',frog:'Hip Thrust & Glute-Brücke',kick:'Glute-Kickback',kick_pump:'Glute-Kickback',abd:'Abduktion',abd_pump:'Abduktion',kabelabd:'Abduktion',ham:'Beinbeuger',legext:'Beinstrecker',schraeg:'Brust drücken',bankmp:'Brust drücken',brust:'Brust drücken',schulter:'Schulter drücken',schultermp:'Schulter drücken',latzug:'Vertikal ziehen',klimm:'Vertikal ziehen',chin:'Vertikal ziehen',ruder:'Horizontal rudern',isolow:'Horizontal rudern',isohigh:'Horizontal rudern',kabelruder:'Horizontal rudern',mruder:'Horizontal rudern',revfly:'Hintere Schulter',face:'Hintere Schulter',seiten:'Seitheben',tri:'Trizeps',curl:'Bizeps',wade:'Waden',wades:'Waden',beinheben:'Core',oblique:'Core',plank:'Core',crunch:'Core'};
+const EXG={sqbb:'Kniebeuge & Presse',benchbb:'Brust drücken',schraegbb:'Brust drücken',dlbb:'Hüftbeuge (Kreuzheben)',sq:'Kniebeuge & Presse',sqhack:'Kniebeuge & Presse',hackpress:'Kniebeuge & Presse',press:'Kniebeuge & Presse',lunge:'Kniebeuge & Presse',bss:'Kniebeuge & Presse',hamsit:'Beinbeuger',schultermasch:'Schulter drücken',walk:'Kniebeuge & Presse',ghd:'Core',sldl:'Hüftbeuge (Kreuzheben)',khdl:'Hüftbeuge (Kreuzheben)',back:'Hüftbeuge (Kreuzheben)',thrust:'Hip Thrust & Glute-Brücke',bbthrust:'Hip Thrust & Glute-Brücke',hipthrust:'Hip Thrust & Glute-Brücke',thrust_pump:'Hip Thrust & Glute-Brücke',bbthrust_back:'Hip Thrust & Glute-Brücke',frog:'Hip Thrust & Glute-Brücke',kick:'Glute-Kickback',kick_pump:'Glute-Kickback',abd:'Abduktion',abd_pump:'Abduktion',kabelabd:'Abduktion',ham:'Beinbeuger',legext:'Beinstrecker',schraeg:'Brust drücken',bankmp:'Brust drücken',brust:'Brust drücken',schulter:'Schulter drücken',schultermp:'Schulter drücken',latzug:'Vertikal ziehen',klimm:'Vertikal ziehen',chin:'Vertikal ziehen',ruder:'Horizontal rudern',isolow:'Horizontal rudern',isohigh:'Horizontal rudern',kabelruder:'Horizontal rudern',mruder:'Horizontal rudern',revfly:'Hintere Schulter',face:'Hintere Schulter',seiten:'Seitheben',tri:'Trizeps',curl:'Bizeps',wade:'Waden',wades:'Waden',beinheben:'Core',oblique:'Core',plank:'Core',crunch:'Core'};
 const grpOf=id=>EXG[id]||null;
 const SCHA=()=>Object.assign({},SCH,S.sch);
 const catN=id=>(CATS.find(c=>c.id===id)||{n:id}).n;
@@ -977,7 +978,7 @@ function exPicker(title,cb,cur){
   <div class="k" style="color:var(--mute);margin:14px 0 6px">Eigene Übung anlegen</div>
   <div style="display:flex;gap:6px"><input id="xn" placeholder="Name" style="flex:2;height:44px;border:1.5px solid var(--line);border-radius:6px;padding:0 10px"><input id="xi" inputmode="decimal" placeholder="Schritt kg" value="2,5" style="flex:1;height:44px;border:1.5px solid var(--line);border-radius:6px;padding:0 10px"></div>
   <button type="button" class="li" id="xadd">+ Anlegen und wählen</button><button type="button" class="li" id="xx">Abbrechen</button>`);
-  const list=()=>{const q=document.getElementById('xq').value.trim().toLowerCase();document.getElementById('xl').innerHTML=Object.entries(all).filter(([k,v])=>(showAll||grpOf(k)===g||!grpOf(k)&&k!==cur)&&k!==cur&&(!q||v.n.toLowerCase().includes(q))).sort((a,b)=>a[1].n.localeCompare(b[1].n,'de')).map(([k,v])=>`<button type="button" class="li" data-id="${k}">${esc(v.n)}${S.exc[k]?' <span class="mt">· EIGENE</span>':''}</button>`).join('');
+  const list=()=>{const q=document.getElementById('xq').value.trim().toLowerCase();document.getElementById('xl').innerHTML=Object.entries(all).filter(([k,v])=>(showAll||grpOf(k)===g||!grpOf(k)&&S.exc[k])&&k!==cur&&(!q||v.n.toLowerCase().includes(q))).sort((a,b)=>a[1].n.localeCompare(b[1].n,'de')).map(([k,v])=>`<button type="button" class="li" data-id="${k}">${esc(v.n)}${S.exc[k]?' <span class="mt">· EIGENE</span>':''}</button>`).join('');
     sheet.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{closeS();cb(b.dataset.id)})};
   list();document.getElementById('xq').oninput=list;const xa=document.getElementById('xall');if(xa)xa.onchange=()=>{showAll=xa.checked;list()};
   document.getElementById('xadd').onclick=()=>{const n=document.getElementById('xn').value.trim();if(!n)return;const id='u_'+Date.now().toString(36);S.exc[id]={n,inc:num(document.getElementById('xi').value)||2.5};save();closeS();cb(id)};
