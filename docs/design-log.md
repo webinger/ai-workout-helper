@@ -10,6 +10,14 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 19.12. · v72 · Hinweisbereich schrumpft beim Scrollen, Liste dockt an
+
+**Auslöser:** Franz: Beim Scrollen verschwand die Satzliste unter dem Hinweisbereich, und der Hinweisbereich klappte schlagartig ein. Die weiße Ausführungs-Blase war außerdem zu grell fürs dunkle Theme.
+
+**Entscheidung:** Der Hinweisbereich (Ziel plus Ausführungs-Blase) wird Pixel für Pixel mit dem Scrollweg kleiner und blendet dabei aus, bis er ganz weg ist. Die Liste mit den Eingabefeldern wandert genau mit und dockt unter dem Kopf an. Die Blase ist jetzt ein dezenter, leicht aufgehellter Kasten mit feinem Rand statt Weiß.
+
+---
+
 ## 19.12. · v71 · Nadja + Po-Basics: GHD an Oberkörper-Tagen, Glute-Pump dazu
 
 **Auslöser:** Franz: Bei den Nadja-Varianten mit mehr als 2 Tagen gehört GHD-Sit-ups auf die Oberkörper-Tage und raus aus den Beine-Tagen, dort können auch Glute-Pumper stehen.
