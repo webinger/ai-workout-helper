@@ -325,7 +325,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v70 · 19.12. 12:20';
+const VER='v71 · 19.12. 12:35';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -444,17 +444,17 @@ const PLANS={
   D(['Beine & Po 2 · Beine & Po',[['T1','sq',3],['T2','thrust',2],['T2','lunge',2],['T3','kick',3],['T3','abd',2],['T3','legext',2],['T3','back',2]]]),
   D(['Oberkörper 2 · Brust & Rücken',[['T2','schraeg',3],['T2','mruder',3],['T2','schulter',2],['T3','seiten',3],['T3','face',2],['T3','curl',2],['T3','tri',2]]]),
   D(['Beine & Po 3 · Po-Pump',[['T2','press',3],['T2','thrust',2],['T3','ham',3],['T3','abd',3],['T3','back',2],['T3','wades',2]]])]},
- nj4:{d:4,bb:1,lbl:'4 Tage · Nadja + Po-Basics',sub:'Nadjas Übungen, nach Brets Basics um Hip Thrust und Abduktion erweitert: 2× Beine & Po (Hip Thrust, Squat/Lunge, Hinge, Abduktion), 2× Oberkörper (Bankdrücken, Latzug). Pro Woche: Hip Thrust 6 Sätze (2×), Squat/Lunge 6, Hinge 10, Abduktion 6.',days:[
-  D(['Beine & Po 1 · Hip Thrust Langhantel',[['T1','bbthrust',3,'p3_bbthrust'],['T1','bss',3,'p3_bss'],['T1','sldl',3,'p3_sldl'],['T2','abd',3,'p3_abd'],['T1','back',2,'nj_back'],['T2','ghd',2,'p3_ghd']]]),
-  D(['Oberkörper 1 · Bankdrücken & Latzug',[['T1','benchbb',3,'p3_benchbb'],['T1','latzug',3,'p3_latzug'],['T2','kabelruder',2,'p3_kabelruder'],['T3','seiten',2,'p3_seiten']]]),
-  D(['Beine & Po 2 · Hip Thrust Maschine',[['T1','thrust',3,'p3_thrust'],['T1','bss',3,'p3_bss'],['T1','sldl',3,'p3_sldl'],['T2','abd',3,'p3_abd'],['T1','back',2,'nj_back'],['T2','ghd',2,'p3_ghd']]]),
-  D(['Oberkörper 2 · Bankdrücken & Latzug',[['T1','benchbb',3,'p3_benchbb'],['T1','latzug',3,'p3_latzug'],['T2','schultermasch',2,'p3_schultermasch'],['T3','curl',2,'p3_curl'],['T3','tri',2,'p3_tri']]])]},
- nj5:{d:5,bb:1,lbl:'5 Tage · Nadja + Po-Basics',sub:'Wie 4 Tage, dazu ein dritter Beine-&-Po-Tag. Alle drei tragen Hip Thrust, Squat/Lunge, Hinge und Abduktion nach Brets Basics. Pro Woche: Hip Thrust 9 Sätze (3×), Squat/Lunge 9, Hinge 10, Abduktion 8, Kickbacks 2.',days:[
-  D(['Beine & Po 1 · Hip Thrust Langhantel',[['T1','bbthrust',3,'p3_bbthrust'],['T1','bss',3,'p3_bss'],['T1','sldl',3,'p3_sldl'],['T2','abd',3,'p3_abd'],['T1','back',2,'nj_back'],['T2','ghd',2,'p3_ghd']]]),
-  D(['Oberkörper 1 · Bankdrücken & Latzug',[['T1','benchbb',3,'p3_benchbb'],['T1','latzug',3,'p3_latzug'],['T2','kabelruder',2,'p3_kabelruder'],['T3','seiten',2,'p3_seiten']]]),
-  D(['Beine & Po 2 · Hip Thrust Maschine',[['T1','thrust',3,'p3_thrust'],['T1','bss',3,'p3_bss'],['T1','sldl',3,'p3_sldl'],['T2','abd',3,'p3_abd'],['T1','back',2,'nj_back'],['T2','ghd',2,'p3_ghd']]]),
-  D(['Oberkörper 2 · Bankdrücken & Latzug',[['T1','benchbb',3,'p3_benchbb'],['T1','latzug',3,'p3_latzug'],['T2','schultermasch',2,'p3_schultermasch'],['T3','curl',2,'p3_curl'],['T3','tri',2,'p3_tri']]]),
-  D(['Beine & Po 3 · Po-Pump',[['T1','bbthrust',3,'p3_bbthrust'],['T1','walk',3,'p3_walk'],['T2','abd',2,'p3_abd'],['T2','kick',2,'p3_kick'],['T2','ghd',2,'p3_ghd']]])]},
+ nj4:{d:4,bb:1,lbl:'4 Tage · Nadja + Po-Basics',sub:'Nadjas Übungen, nach Brets Basics um Hip Thrust und Abduktion erweitert: 2× Beine & Po (Hip Thrust, Squat/Lunge, Hinge, Abduktion), 2× Oberkörper (Bankdrücken, Latzug). Pro Woche: Hip Thrust 6 Sätze (2×), Squat/Lunge 6, Hinge 10, Abduktion 6. GHD-Sit-ups und Glute-Pump (Kickbacks) liegen an den Oberkörper-Tagen.',days:[
+  D(['Beine & Po 1 · Hip Thrust Langhantel',[['T1','bbthrust',3,'p3_bbthrust'],['T1','bss',3,'p3_bss'],['T1','sldl',3,'p3_sldl'],['T2','abd',3,'p3_abd'],['T1','back',2,'nj_back']]]),
+  D(['Oberkörper 1 · Bankdrücken & Latzug',[['T1','benchbb',3,'p3_benchbb'],['T1','latzug',3,'p3_latzug'],['T2','kabelruder',2,'p3_kabelruder'],['T3','seiten',2,'p3_seiten'],['T2','ghd',2,'p3_ghd'],['T3','kick_pump',2]]]),
+  D(['Beine & Po 2 · Hip Thrust Maschine',[['T1','thrust',3,'p3_thrust'],['T1','bss',3,'p3_bss'],['T1','sldl',3,'p3_sldl'],['T2','abd',3,'p3_abd'],['T1','back',2,'nj_back']]]),
+  D(['Oberkörper 2 · Bankdrücken & Latzug',[['T1','benchbb',3,'p3_benchbb'],['T1','latzug',3,'p3_latzug'],['T2','schultermasch',2,'p3_schultermasch'],['T3','curl',2,'p3_curl'],['T3','tri',2,'p3_tri'],['T2','ghd',2,'p3_ghd'],['T3','kick_pump',2]]])]},
+ nj5:{d:5,bb:1,lbl:'5 Tage · Nadja + Po-Basics',sub:'Wie 4 Tage, dazu ein dritter Beine-&-Po-Tag. Alle drei tragen Hip Thrust, Squat/Lunge, Hinge und Abduktion nach Brets Basics. Pro Woche: Hip Thrust 9 Sätze (3×), Squat/Lunge 9, Hinge 10, Abduktion 8, Kickbacks 2 plus 4 Pump-Sätze. GHD-Sit-ups und Glute-Pump liegen an den Oberkörper-Tagen.',days:[
+  D(['Beine & Po 1 · Hip Thrust Langhantel',[['T1','bbthrust',3,'p3_bbthrust'],['T1','bss',3,'p3_bss'],['T1','sldl',3,'p3_sldl'],['T2','abd',3,'p3_abd'],['T1','back',2,'nj_back']]]),
+  D(['Oberkörper 1 · Bankdrücken & Latzug',[['T1','benchbb',3,'p3_benchbb'],['T1','latzug',3,'p3_latzug'],['T2','kabelruder',2,'p3_kabelruder'],['T3','seiten',2,'p3_seiten'],['T2','ghd',2,'p3_ghd'],['T3','kick_pump',2]]]),
+  D(['Beine & Po 2 · Hip Thrust Maschine',[['T1','thrust',3,'p3_thrust'],['T1','bss',3,'p3_bss'],['T1','sldl',3,'p3_sldl'],['T2','abd',3,'p3_abd'],['T1','back',2,'nj_back']]]),
+  D(['Oberkörper 2 · Bankdrücken & Latzug',[['T1','benchbb',3,'p3_benchbb'],['T1','latzug',3,'p3_latzug'],['T2','schultermasch',2,'p3_schultermasch'],['T3','curl',2,'p3_curl'],['T3','tri',2,'p3_tri'],['T2','ghd',2,'p3_ghd'],['T3','kick_pump',2]]]),
+  D(['Beine & Po 3 · Po-Pump',[['T1','bbthrust',3,'p3_bbthrust'],['T1','walk',3,'p3_walk'],['T2','abd',2,'p3_abd'],['T2','kick',2,'p3_kick']]])]},
  5:{lbl:'5 Tage · Studioplan',sub:'Dein Studioplan: 3× Beine & Po, 2× Oberkörper. Tag 2 Drücken zuerst, Tag 4 Ziehen zuerst.',days:[D(L1),D(UA),D(L3),D(UB),D(L5)]}
 };
 const REST={T1:120,T2:90,T3:60};
