@@ -10,6 +10,16 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 19.12. · v71 · Nadja + Po-Basics: GHD an Oberkörper-Tagen, Glute-Pump dazu
+
+**Auslöser:** Franz: Bei den Nadja-Varianten mit mehr als 2 Tagen gehört GHD-Sit-ups auf die Oberkörper-Tage und raus aus den Beine-Tagen, dort können auch Glute-Pumper stehen.
+
+**Entscheidung:** In „4 Tage · Nadja + Po-Basics“ und „5 Tage · Nadja + Po-Basics“ liegen GHD-Sit-ups (2×10–15) und Kabel-Kickbacks als Pump (2 Sätze) an den Oberkörper-Tagen. Die Beine-&-Po-Tage haben kein GHD mehr. Der 2-Tage-Plan bleibt 1:1.
+
+**Idee offen:** Tageweise Extras (Schwachstellen wie Waden, Glute extra) ähnlich der Zeit-Auswahl „nur Tier 1“.
+
+---
+
 ## 18.12. · v69 · Nadjas Plan 1:1 als 2-Tage-Plan, 4- und 5-Tage-Varianten mit Po-Basics
 
 **Auslöser:** Der freie 2-Tage-Plan aus v68 war falsch. Nadjas echter Plan steht in Franz' Screenshots (Onboarding der Referenz-App): zwei gleiche Einheiten.
