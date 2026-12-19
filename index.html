@@ -324,7 +324,7 @@ body:not(.dk) .pbtn{border-color:#6A3F5C}
 <script>
 {
 const KEY='smartlift.v2';
-const VER='v69 · 18.12. 14:20';
+const VER='v71 · 19.12. 11:20';
 document.documentElement.style.setProperty('--ver',JSON.stringify(VER));
 /* ---------- Übungen (Studioplan „Ausdauer Definition“) ---------- */
 const EX={
@@ -642,7 +642,7 @@ for(const k in SCH)if(/^(ad_|gl_|be_|fb_|p3_|nj_)/.test(k)||['pb_t2','pb_t3','kr
 for(const k of ['hy_t1','hy_t2','hy_t3'])SCH[k].n=SCH[k].n.replace('Bodybuilding','Tier-Standard');
 const LIBS=[
  {id:'zo',n:'Wdh.-Zonen',d:'Bereiche von … bis …: Kraft (bis Singles), Hypertrophie und Ausdauer. Jede Übung kann in jeder Zone laufen, auch eine Kniebeuge. Das Tier legt nur den Standard fest.'},
- {id:'pv',n:'Pavel-Prinzip (Klimmzüge)',d:'Pavel Ladder nach Pavel Tsatsouline: 1 Wdh., absetzen, 2 Wdh., absetzen, 3 Wdh., absetzen, dann wieder bei 1. Nie bis zum Versagen. Gedacht für Klimmzüge (Chin-ups, Pull-ups), wählbar für jede Übung.'},
+ {id:'pv',n:'Ladder-Prinzip (Klimmzüge)',d:'Pavel Ladder nach Pavel Tsatsouline: 1 Wdh., absetzen, 2 Wdh., absetzen, 3 Wdh., absetzen, dann wieder bei 1. Nie bis zum Versagen. Gedacht für Klimmzüge (Chin-ups, Pull-ups), wählbar für jede Übung.'},
  {id:'std',n:'Tier-Standards',d:'Gelten, wo im Plan oder bei der Übung nichts anderes steht: T1 6–10, T2 8–12, T3 12–20.'},
  {id:'ex',n:'Progressionsmodelle (Beispiele)',d:'Wochenkurve in % vom Trainings-Max und Raster. Weitere Modelle folgen.'},
  {id:'pu',n:'Pump',d:'Kurze Blöcke am Ende: leichtes Gewicht, 15–20 Wdh., kurze Pause.'},
