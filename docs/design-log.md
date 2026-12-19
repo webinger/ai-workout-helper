@@ -10,6 +10,16 @@ Hinweis: Die Problem- und Begründungstexte stammen aus dem Projekt-Chat und den
 
 ---
 
+## 19.12. · v71 · Schema-Kategorie heißt Ladder-Prinzip
+
+**Auslöser:** Franz: In den Schemata soll „Pavel-Prinzip“ als „Ladder-Prinzip“ heißen. In der Beschreibung darf Pavel erwähnt bleiben.
+
+**Entscheidung:** Die Kategorie in der Schema-Bibliothek heißt „Ladder-Prinzip (Klimmzüge)“. Beschreibung und Schema „Pavel Ladder 1–2–3“ bleiben unverändert, interne Schlüssel (`pv`) auch.
+
+**Ergebnis:** Nur Anzeigename geändert, alte Daten laufen weiter.
+
+---
+
 ## 18.12. · v69 · Nadjas Plan 1:1 als 2-Tage-Plan, 4- und 5-Tage-Varianten mit Po-Basics
 
 **Auslöser:** Der freie 2-Tage-Plan aus v68 war falsch. Nadjas echter Plan steht in Franz' Screenshots (Onboarding der Referenz-App): zwei gleiche Einheiten.
